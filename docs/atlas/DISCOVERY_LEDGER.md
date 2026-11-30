@@ -183,9 +183,20 @@ that hypothesis. Record it under **evidence already seen**.
   citation.
 - **Conjecture:** None stated. The attribution of the zigzag picture to Cantor is in question.
 - **Status:** `exploratory`. The source is TBD; it blocks encoding of P5.
+  - **2026-11-30 (Gary, from the planning conversation's source search; not yet checked against
+    the texts in the repo):**
+    - Cantor's own 1873 proof is in his letters to Dedekind.
+    - In the published 1874 paper (*J. reine angew. Math.* 77, pp. 258–262), the rationals appear
+      only within the height enumeration of the algebraic numbers, which is P6.
+  - **P5 is no longer blocked.** It now encodes the **textbook zigzag enumeration** (Hammack,
+    *Book of Proof*, Theorem 14.4), labelled "textbook form, not Cantor's own" (`INVENTORY.md`
+    row 4). The question of Cantor's own form stays open as history, but it no longer gates
+    encoding.
 - **Validation plan:** Locate Cantor's own statement and proof of the countability of the
   rationals in the primary literature, with exact edition and pages. Record what form the
-  argument takes. Fix P5's argument record from that source alone.
+  argument takes. Fix P5's argument record from that source alone. (Superseded for encoding by
+  the 2026-11-30 decision above. It still applies if a "Cantor's own form" variant is ever
+  added, for example from the 1873 Dedekind correspondence.)
 - **Related artifacts:** `INVENTORY.md` row 4 (P5); P6 (row 5); L-012. The legacy
   `rationals-are-countable` sub-graph of Cantor Diagonal Proofs (PR #3) shows how the old corpus
   encoded it. It is not a source.
@@ -251,6 +262,12 @@ that hypothesis. Record it under **evidence already seen**.
   arguments. P5 would then be P6 restricted to degree 1, or a scope on P6's encoding.
 - **Status:** `exploratory`. It bears on L-009 (P5's source) and on whether P5 stays a separate
   row in category A.
+  - **2026-11-30 (Gary):** in the published 1874 paper, the rationals appear only within the
+    height enumeration of the algebraic numbers (P6). Cantor's own 1873 proof is in his letters to
+    Dedekind. This supports the conjecture *for Cantor's published form*.
+  - **P5 stays a separate row** because it now encodes the textbook zigzag enumeration (Hammack,
+    Theorem 14.4), which is a different argument from P6's height ordering. The P5/P6 overlap
+    therefore no longer arises in Phase 1.
 - **Validation plan:** Resolve L-009 first. Read Cantor 1874 and any later Cantor text that
   treats the rationals on their own. If no separate argument exists, Gary decides whether P5
   becomes a scope on P6's encoding or is dropped from category A.
@@ -269,6 +286,14 @@ that hypothesis. Record it under **evidence already seen**.
 - **Conjecture:** None. This is a design decision.
 - **Status:** Decided (Gary, 2026-11-30). The waist test is a **pre-registered exploratory case
   series**. Its results are reported as exploratory and are not claimed as a confirmatory test.
+  - **2026-11-30, pilot growth (Gary):** four rows are added, G1–G4, none with a legacy graph.
+    - G1 is the Baire-category uncountability proof and G2 is Fourier's proof that e is
+      irrational: *refutes, not diagonal*.
+    - G3 is Löb's theorem and G4 is the λ-calculus fixed-point theorem: *constructs, diagonal*.
+
+    Category A now has **15 arguments**: 5 with a legacy graph; **10 independent**; **7
+    discriminating** (P2, P8, P9, G1–G4). The framing is unchanged: still an exploratory case
+    series.
 - **Validation plan:**
   - **Phase 2: a confirmatory replication on unseen proofs,** starting with
     Cantor–Schröder–Bernstein, which is held out of Phase 1 for this purpose.
