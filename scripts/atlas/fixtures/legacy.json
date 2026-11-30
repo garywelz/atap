@@ -1,0 +1,19 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "notes": "Test fixture (not atlas data): legacy record: must be refused",
+  "encodings": [
+    {
+      "encoding_id": "fixture.legacy",
+      "argument_ids": [
+        "fixture.arg"
+      ],
+      "provenance": "legacy",
+      "status": "archived",
+      "legacy_archive_path": "data/atlas/legacy/fixture/",
+      "pi_informed_review": null,
+      "blinded_independent_review": null
+    }
+  ],
+  "scopes": []
+}
