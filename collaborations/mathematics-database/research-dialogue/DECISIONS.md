@@ -25,11 +25,12 @@ linking the old one. Old entries are never edited away.
 | Topic | Recorded in |
 |---|---|
 | Framing of the waist test | [LEDGER, L-013](../../../docs/atlas/DISCOVERY_LEDGER.md#l-013--the-waist-test-is-an-exploratory-case-series-not-a-confirmatory-test) |
-| Pilot growth | [INVENTORY, open task](../../../docs/atlas/INVENTORY.md#open-task-pilot-growth-no-rows-added-yet) |
+| Pilot growth | [INVENTORY, pilot growth](../../../docs/atlas/INVENTORY.md#pilot-growth-4-rows-added) |
 | P7a theorem | [INVENTORY, section A, P7a note](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | P9 source | [INVENTORY, section A, P9 note](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | P11 source | [INVENTORY, section A, row 11](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | Euler's formula: statement and Cauchy's proof | [INVENTORY, section B](../../../docs/atlas/INVENTORY.md#b--comparison-families-9) |
+| Sources for all rows; P5 in textbook form | [INVENTORY, section A](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) and sections B–E |
 | Sources for P4, P7b, P8 | [INVENTORY, section A, rows 3, 7, 8](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | Source-access principle | [ENCODING_PROTOCOL §1](../../../docs/atlas/ENCODING_PROTOCOL.md#1-work-from-the-cited-source) |
 | Response to the induction observation | [LEDGER, L-014](../../../docs/atlas/DISCOVERY_LEDGER.md#l-014--induction-proofs-show-no-binding-w1-waist) |
