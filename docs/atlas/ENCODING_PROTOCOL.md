@@ -14,6 +14,15 @@ defines no structural measures. Encoders apply the rules below and record their 
   figures in the manuscript, or the Mathematics Database entry pages) before or while encoding.
 - When an argument is double-encoded, the two encoders work blind to each other and to every
   other encoding of the argument. Set `blind: true` only if that held.
+- **Source-access principle** (Gary, 2026-11-30). Blind encoders must be able to read the
+  source.
+  - When choosing a source, prefer one that is **freely readable online**: a public-domain
+    scan, an open-access book, or freely distributed lecture notes. Record where it can be
+    read in `source.url`.
+  - Free to read is not the same as free to copy. `text_policy` stays `citation-only` for
+    every in-copyright source, however freely readable (see §7).
+  - Use a source that is not freely readable only when no open source is rigorous enough.
+    Record that judgment in the argument's `notes`.
 
 ## 2. The nine roles
 

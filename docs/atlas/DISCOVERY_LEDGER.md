@@ -255,3 +255,26 @@ that hypothesis. Record it under **evidence already seen**.
   treats the rationals on their own. If no separate argument exists, Gary decides whether P5
   becomes a scope on P6's encoding or is dropped from category A.
 - **Related artifacts:** `INVENTORY.md` rows 4–5 (P5, P6); L-009.
+
+## L-013 — The waist test is an exploratory case series, not a confirmatory test
+
+- **Question:** Can the Phase 1 waist test (category A) confirm or refute the hypotheses, given
+  how many of its arguments the hypothesis developers have already seen?
+- **Origin:** Gary's review of the inventory and ledger, 2026-11-30.
+- **Evidence already seen:** Category A has 11 arguments.
+  - **5 have legacy graphs** (P1, P5, P7b, P10, P11), so the hypothesis developers have seen
+    them.
+  - **6 are independent:** P2, P4-lemma, P6, P7a, P8 and P9.
+  - **Only 3 of the 6 discriminate** between the hypotheses: **P2, P8 and P9**.
+- **Conjecture:** None. This is a design decision.
+- **Status:** Decided (Gary, 2026-11-30). The waist test is a **pre-registered exploratory case
+  series**. Its results are reported as exploratory and are not claimed as a confirmatory test.
+- **Validation plan:**
+  - **Phase 2: a confirmatory replication on unseen proofs,** starting with
+    Cantor–Schröder–Bernstein, which is held out of Phase 1 for this purpose.
+  - **Phase 1 pilot growth:** a search for unseen discriminating proofs (no legacy graph;
+    reflexive fixed-point proofs or non-diagonal refutations) is allowed, capped at about 5
+    additions. See the open task in `INVENTORY.md`.
+  - **The W1′ pre-registration** (pending, `docs/preregistration/`) should state this framing.
+- **Related artifacts:** `INVENTORY.md` category A and its open task; L-003; L-012 (P5 may fold
+  into P6, which would change the counts).
