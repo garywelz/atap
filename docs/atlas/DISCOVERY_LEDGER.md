@@ -164,7 +164,8 @@ that hypothesis. Record it under **evidence already seen**.
   developers, so any result is exploratory.
 - **Conjecture:** None stated.
 - **Status:** `exploratory`.
-- **Validation plan:** For each of the 15 arguments with a legacy graph (`INVENTORY.md`),
+- **Validation plan:** For each of the 17 arguments with a legacy graph (`INVENTORY.md`; 15 before
+  PR #3 located the P1 and P5 sub-graphs, 2026-11-29),
   compare the legacy graph with the reviewed new encoding. Compare node and edge counts, role
   distribution, capsule placement, and any measures adopted under L-003 and L-006. The legacy
   graph is read only after the new encoding is complete and reviewed.
@@ -185,4 +186,72 @@ that hypothesis. Record it under **evidence already seen**.
 - **Validation plan:** Locate Cantor's own statement and proof of the countability of the
   rationals in the primary literature, with exact edition and pages. Record what form the
   argument takes. Fix P5's argument record from that source alone.
-- **Related artifacts:** `INVENTORY.md` row 4 (P5); P6 (row 5).
+- **Related artifacts:** `INVENTORY.md` row 4 (P5); P6 (row 5); L-012. The legacy
+  `rationals-are-countable` sub-graph of Cantor Diagonal Proofs (PR #3) shows how the old corpus
+  encoded it. It is not a source.
+
+## L-010 — Legacy storage is fragmented
+
+- **Question:** Where do the legacy proof graphs actually live, and is any one store complete?
+- **Origin:** Core-lane legacy archive, atap PR #3, 2026-11-29.
+- **Evidence already seen:** Of the 14 Table 1 entries:
+  - **5 are stored as GCS JSON** (`processes/proof_graphs/`), mirrored exactly in Firestore
+    `copernicusai/atap_graphs`. These are Pythagorean, FTA, Cantor Diagonal Proofs, Gödel
+    Completeness and Gödel First Incompleteness.
+  - **3 are stored as pages only** (`proof-graphs/*.md` / `.html`): Euclid Book I, Infinitely
+    Many Primes and Goodstein.
+  - **6 exist only in the manuscript:** Turing, Rice, Kleene, Dickson, Higman and Lawvere.
+
+  Firestore `math_processes` is empty. The deployed `process-index.json` stores `nodes: 0,
+  edges: 0` for the proof-graph entries.
+- **Conjecture:** None. This is a state-of-the-record finding.
+- **Status:** Recorded. Gary's decision (2026-11-29) is that the repo archive
+  `data/atlas/legacy/` (PR #3) is the legacy record, and that nothing is written back to GCS or
+  Firestore.
+- **Validation plan:** None needed for the atlas, which uses only new encodings. If the live
+  database is ever cleaned up, that is a separate Core-lane task.
+- **Related artifacts:** PR #3 `data/atlas/legacy/README.md` (findings L1, L2, L4) and
+  `MANIFEST.md`.
+
+## L-011 — Table 1 counts differ from the stored graphs; the Gödel copies diverge
+
+- **Question:** Do the published node and edge counts (manuscript Table 1) describe the graphs
+  that are actually stored?
+- **Origin:** Core-lane legacy archive, atap PR #3, 2026-11-29.
+- **Evidence already seen:**
+  - **Five entries do not match.** These are the inherited ones: Euclid Book I (Table 1
+    41/48; stored 43/59), Pythagorean (33/39 vs 38/48), Infinitely Many Primes (14/17 vs 22/24),
+    FTA (27/34 vs 46/49) and Cantor (42/50 vs 63/66). Counts are from PR #3's counter.
+  - **The Gödel First Incompleteness copies diverge.** The HTML page and Figure 9 give 15/17,
+    which matches Table 1; this is designated the primary legacy record. The JSON and its
+    Firestore mirror, updated 2026-08-23, give 14/13; this is designated a divergent copy.
+  - **The other entries match:** Goodstein, Gödel Completeness and the six manuscript-only
+    entries.
+- **Conjecture:** None. The original counting method is undocumented; helper charts may have
+  been counted.
+- **Status:** `unresolved`. Manuscript revision is deferred to Gary. Neither the manuscript nor
+  the stored graphs are changed.
+- **Validation plan:** If Gary revises Table 1, recount from the archived files with a
+  documented method. For the atlas, all counts come from the new JSON encodings, so this does
+  not block encoding.
+- **Related artifacts:** PR #3 `data/atlas/legacy/README.md` (findings L3, L5) and `MANIFEST.md`;
+  `proof-graphs.md` Table 1; L-008.
+
+## L-012 — P5 may be essentially P6
+
+- **Question:** Is Cantor's own proof that the rationals are countable a separate argument, or a
+  special case of his 1874 result on the real algebraic numbers?
+- **Origin:** Gary's planning conversation, relayed 2026-11-29.
+- **Evidence already seen:** In Cantor 1874 (*J. reine angew. Math.* 77, pp. 258–262), the
+  countability of the rationals follows as a special case of the algebraic-numbers result,
+  because rationals are the algebraic numbers of degree 1. That makes it P6's argument rather
+  than a separate zigzag argument. This is as relayed from the planning dialogue; it has not yet
+  been checked against the text in the repo.
+- **Conjecture:** If Cantor's own form is the 1874 special case, P5 and P6 may not be distinct
+  arguments. P5 would then be P6 restricted to degree 1, or a scope on P6's encoding.
+- **Status:** `exploratory`. It bears on L-009 (P5's source) and on whether P5 stays a separate
+  row in category A.
+- **Validation plan:** Resolve L-009 first. Read Cantor 1874 and any later Cantor text that
+  treats the rationals on their own. If no separate argument exists, Gary decides whether P5
+  becomes a scope on P6's encoding or is dropped from category A.
+- **Related artifacts:** `INVENTORY.md` rows 4–5 (P5, P6); L-009.
