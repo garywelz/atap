@@ -57,7 +57,7 @@ holds the statement; the argument record holds the source.
 | 8 | `reals-uncountable` | `reals-uncountable.measure` | P8 | Uncountability of the reals by measure: countable sets have Lebesgue measure zero, while [0,1] has measure 1 | no | yes | Axler, *Measure, Integration & Real Analysis* (open access), section on the outer measure of countable sets. **Verify edition and section.** | citation-only |
 | 9 | `diagonal-lemma` | `diagonal-lemma.smith-gwt` | P9 | The diagonal (fixed-point) lemma, general form | no | yes | Peter Smith, *Gödel Without (Too Many) Tears* (freely available). **Verify edition and section.** | citation-only |
 | 10 | `lawvere-fixed-point` | `lawvere-fixed-point.lawvere1969` | P10 | Lawvere's fixed-point theorem | **yes**: `data/atlas/legacy/lawvere-fixed-point/` (manuscript Figure 13 only) | yes | Lawvere 1969, "Diagonal arguments and cartesian closed categories", *Lecture Notes in Mathematics* 92, 134–145. **Open copy:** *Reprints in Theory and Applications of Categories* No. 15 (2006), pp. 1–13, with added author commentary: <https://emis.univie.ac.at/journals/TAC/reprints/articles/15/tr15abs.html>. Encode the 1969 text, not the commentary. | citation-only (Gary, 2026-11-29) |
-| 11 | `kleene-recursion` | `kleene-recursion.kleene1938` | P11 | Kleene's recursion theorem | **yes**: `data/atlas/legacy/kleene-recursion/` (manuscript Figure 12 only) | yes | Kleene 1938, "On notation for ordinal numbers", *Journal of Symbolic Logic* 3, 150–155 (doi:10.2307/2267778). **No open copy found** (Cambridge/JSTOR, paywalled); per the source-access principle, blind encoders need institutional access or a substitute open source, a choice for Gary. | citation-only (Gary, 2026-11-29) |
+| 11 | `kleene-recursion` | `kleene-recursion.TBD` | P11 | Kleene's recursion theorem | **yes**: `data/atlas/legacy/kleene-recursion/` (manuscript Figure 12 only) | yes | **Pending source search** (in the same search as P4's). P11 is encoded from a freely readable modern account of the recursion theorem (Gary, 2026-11-30). Kleene 1938, "On notation for ordinal numbers", *Journal of Symbolic Logic* 3, 150–155 (doi:10.2307/2267778) stays as the historical citation; no open copy of it was found. | Kleene 1938: citation-only (Gary, 2026-11-29). Modern account: **pending source search** (assessed when chosen) |
 
 - **The Cantor Diagonal Proofs legacy graph covers several arguments.** One legacy encoding
   record points to `data/atlas/legacy/cantor-diagonal-proofs/` with `argument_ids` = P1, P5,
@@ -73,7 +73,10 @@ holds the statement; the argument record holds the source.
 - **Copyright (decided by Gary, 2026-11-29).** P9, P10 and P11 are `citation-only`. Cantor
   (died 1918) is public domain, so P1, P2, P6 and P7a are `public-domain-text`.
   - Lawvere 1969 has a freely readable official reprint (TAC Reprints No. 15).
-  - No open copy of Kleene 1938 was found (search 2026-11-30).
+  - No open copy of Kleene 1938 was found (search 2026-11-30). P11 is therefore encoded from a
+    freely readable modern account of the recursion theorem (Gary, 2026-11-30), which is still
+    to be found in the same source search as P4's. Kleene 1938 stays as the historical
+    citation.
 - **Deferred:** P3 (Gödel's L) and the full P4 stay deferred to Phase 2.
 
 ### Open task: pilot growth (no rows added yet)

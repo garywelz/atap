@@ -1,0 +1,102 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "notes": "Test fixture (not atlas data): parallel relays with r1 relabeled r9",
+  "encodings": [
+    {
+      "encoding_id": "fixture.parallel_relays_relabeled",
+      "argument_id": "fixture.arg",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "fixture",
+        "model": "hand-built",
+        "prompt_version": "n/a",
+        "date": "2026-11-30"
+      },
+      "blind": false,
+      "status": "example",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "parallel relays with r1 relabeled r9",
+      "graph": {
+        "nodes": [
+          {
+            "id": "P1",
+            "role": "premise",
+            "label": "P1",
+            "statement": "toy node P1",
+            "premise_subtype": "axiom"
+          },
+          {
+            "id": "P2",
+            "role": "premise",
+            "label": "P2",
+            "statement": "toy node P2",
+            "premise_subtype": "axiom"
+          },
+          {
+            "id": "T",
+            "role": "conclusion",
+            "label": "T",
+            "statement": "toy node T"
+          },
+          {
+            "id": "U",
+            "role": "assertion",
+            "label": "U",
+            "statement": "toy node U"
+          },
+          {
+            "id": "r2",
+            "role": "assertion",
+            "label": "r2",
+            "statement": "toy node r2"
+          },
+          {
+            "id": "r9",
+            "role": "assertion",
+            "label": "r9",
+            "statement": "toy node r9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "P1",
+            "to": "U"
+          },
+          {
+            "from": "P2",
+            "to": "U"
+          },
+          {
+            "from": "U",
+            "to": "r9"
+          },
+          {
+            "from": "U",
+            "to": "r2"
+          },
+          {
+            "from": "r9",
+            "to": "T"
+          },
+          {
+            "from": "r2",
+            "to": "T"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "fixture.parallel_relays_relabeled.scope",
+      "encoding_id": "fixture.parallel_relays_relabeled",
+      "target_node_id": "T",
+      "target_kind": "conclusion",
+      "description": "toy scope"
+    }
+  ]
+}

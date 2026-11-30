@@ -1,0 +1,167 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "notes": "Test fixture (not atlas data): two derived dominators in sequence: only the later one (W2) can qualify",
+  "encodings": [
+    {
+      "encoding_id": "fixture.two_dominators",
+      "argument_id": "fixture.arg",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "fixture",
+        "model": "hand-built",
+        "prompt_version": "n/a",
+        "date": "2026-11-30"
+      },
+      "blind": false,
+      "status": "example",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "two derived dominators in sequence: only the later one (W2) can qualify",
+      "graph": {
+        "nodes": [
+          {
+            "id": "A",
+            "role": "assertion",
+            "label": "A",
+            "statement": "toy node A"
+          },
+          {
+            "id": "B",
+            "role": "assertion",
+            "label": "B",
+            "statement": "toy node B"
+          },
+          {
+            "id": "P1",
+            "role": "premise",
+            "label": "P1",
+            "statement": "toy node P1",
+            "premise_subtype": "axiom"
+          },
+          {
+            "id": "P2",
+            "role": "premise",
+            "label": "P2",
+            "statement": "toy node P2",
+            "premise_subtype": "axiom"
+          },
+          {
+            "id": "P3",
+            "role": "premise",
+            "label": "P3",
+            "statement": "toy node P3",
+            "premise_subtype": "axiom"
+          },
+          {
+            "id": "T",
+            "role": "conclusion",
+            "label": "T",
+            "statement": "toy node T"
+          },
+          {
+            "id": "W1",
+            "role": "assertion",
+            "label": "W1",
+            "statement": "toy node W1"
+          },
+          {
+            "id": "W2",
+            "role": "assertion",
+            "label": "W2",
+            "statement": "toy node W2"
+          },
+          {
+            "id": "X",
+            "role": "assertion",
+            "label": "X",
+            "statement": "toy node X"
+          },
+          {
+            "id": "X2",
+            "role": "assertion",
+            "label": "X2",
+            "statement": "toy node X2"
+          },
+          {
+            "id": "Y",
+            "role": "assertion",
+            "label": "Y",
+            "statement": "toy node Y"
+          },
+          {
+            "id": "Y2",
+            "role": "assertion",
+            "label": "Y2",
+            "statement": "toy node Y2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "P1",
+            "to": "A"
+          },
+          {
+            "from": "P2",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "W1"
+          },
+          {
+            "from": "B",
+            "to": "W1"
+          },
+          {
+            "from": "W1",
+            "to": "X"
+          },
+          {
+            "from": "W1",
+            "to": "Y"
+          },
+          {
+            "from": "P3",
+            "to": "Y"
+          },
+          {
+            "from": "X",
+            "to": "W2"
+          },
+          {
+            "from": "Y",
+            "to": "W2"
+          },
+          {
+            "from": "W2",
+            "to": "X2"
+          },
+          {
+            "from": "W2",
+            "to": "Y2"
+          },
+          {
+            "from": "X2",
+            "to": "T"
+          },
+          {
+            "from": "Y2",
+            "to": "T"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "fixture.two_dominators.scope",
+      "encoding_id": "fixture.two_dominators",
+      "target_node_id": "T",
+      "target_kind": "conclusion",
+      "description": "toy scope"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# scripts/atlas tooling. gen_mermaid.py itself needs only the standard library.
+networkx>=3.4        # atlas_profile.py: dominators and max-flow (tested with 3.7)
+# optional, for tests:
+jsonschema>=4.0      # schema validation of fixtures and derived records
+pytest>=8.0

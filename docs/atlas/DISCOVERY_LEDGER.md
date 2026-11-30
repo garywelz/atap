@@ -278,3 +278,37 @@ that hypothesis. Record it under **evidence already seen**.
   - **The W1′ pre-registration** (pending, `docs/preregistration/`) should state this framing.
 - **Related artifacts:** `INVENTORY.md` category A and its open task; L-003; L-012 (P5 may fold
   into P6, which would change the counts).
+
+## L-014 — Induction proofs show no binding W1′ waist
+
+- **Question:** Does the binding W1′ definition systematically find no waist in proofs by
+  induction?
+- **Origin:** The profile tool (`scripts/atlas/atlas_profile.py`, atap PR #6), run on the
+  schema's induction example on 2026-11-30. This is a definition-level observation, not atlas
+  data.
+- **Evidence already seen:**
+  - In the example, the base case and the inductive step enter G_N independently. Each has only
+    root inputs: premises and the induction hypothesis, which is an Assumption and therefore a
+    structural root.
+  - They meet only at the final inference, so t has no derived dominator.
+  - The induction-shaped test fixture `induction_local_waist` reproduces this.
+- **Interpretation:** At the top level, an induction is a conjunction of independent subproofs.
+  This matches a concern relayed from the ChatGPT review: that W1′ favors branching refutations
+  over proofs built from independent parts.
+- **Status:** `exploratory`.
+- **Response (Gary, 2026-11-30):**
+  - The binding definition is unchanged.
+  - A **local waist profile** is added as an exploratory measure: the W1′ analysis repeated with
+    each derived node as the target, on its ancestors. It is reported in a separate
+    "exploratory" section of each profile and never changes the binding result.
+  - On the fixture, the binding result is "no waist", while the inductive step's conclusion has
+    a local W1′ waist.
+- **Affects:** Euler's formula by edge induction (`INVENTORY.md` row 16) and the fundamental
+  theorem of arithmetic (row 26). Both are expected to show no binding waist for this structural
+  reason.
+- **Validation plan:** When those encodings exist, report the binding and local results side by
+  side. Check whether any non-induction argument shows the same pattern of independent
+  conjunctive subproofs.
+- **Related artifacts:** `scripts/atlas/atlas_profile.py` (`local_waist_profile`);
+  `scripts/atlas/fixtures/induction_local_waist.json`; `scripts/atlas/examples/example_induction.json`;
+  L-003.
