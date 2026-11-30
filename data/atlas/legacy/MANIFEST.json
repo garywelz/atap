@@ -1,0 +1,718 @@
+{
+  "description": "Legacy ATAP proof-graph encodings, archived byte-for-byte. Never migrated, never analyzed as atlas data. See README.md.",
+  "retrieved": "2026-11-29",
+  "retrieved_by": "Claude Code (Core lane), read-only on GCS and Firestore",
+  "count_method": "count_mermaid.py: per flowchart, distinct node ids and one edge per arrow (A & B --> C counts 2); JSON mermaid is HTML-unescaped before counting; totals sum the charts in a file",
+  "table1_source": "collaborations/mathematics-database/proof-graphs.md, Table 1 (lines 507-524) at commit db27f329fcf5d50f9a65912d7eb0ec2a641b51f2",
+  "entries": {
+    "euclid-book-i-bundle": {
+      "primary_legacy_record": null,
+      "table1_title": "Euclid Book I bundle",
+      "table1_nodes": 41,
+      "table1_edges": 48,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "euclid-book-i-pilot.md",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/euclid-book-i-pilot.md",
+          "gcs_generation": "1778166203820671",
+          "gcs_updated": "2026-05-07T15:03:23.937000+00:00",
+          "gcs_md5": "84rWuJ29j0JtvmVGWVXT3g==",
+          "gcs_md5_verified": true,
+          "sha256": "67bd7cf5cb3a3a3132bbbb940b1bf78afbeac0d941f62f180844ce8d13f733a9",
+          "size": 6074,
+          "charts": 3,
+          "per_chart": [
+            "13/18",
+            "13/19",
+            "17/22"
+          ],
+          "nodes_total": 43,
+          "edges_total": 59,
+          "archive_path": "data/atlas/legacy/euclid-book-i-bundle/euclid-book-i-pilot.md",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "euclid-book-i-pilot.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/euclid-book-i-pilot.html",
+          "gcs_generation": "1782695014959819",
+          "gcs_updated": "2026-06-29T01:03:35.079000+00:00",
+          "gcs_md5": "juxAcFj90CTXgecmp3Z5hQ==",
+          "gcs_md5_verified": true,
+          "sha256": "41bf0c6f9b9cb1e77ea0b1969f60b7b65650daf8eb6ef8fab9d58da1a4cc96eb",
+          "size": 16566,
+          "charts": 3,
+          "per_chart": [
+            "13/18",
+            "13/19",
+            "17/22"
+          ],
+          "nodes_total": 43,
+          "edges_total": 59,
+          "archive_path": "data/atlas/legacy/euclid-book-i-bundle/euclid-book-i-pilot.html",
+          "table1_match": false,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "pythagorean-theorem": {
+      "primary_legacy_record": null,
+      "table1_title": "Pythagorean Theorem",
+      "table1_nodes": 33,
+      "table1_edges": 39,
+      "firestore": "atap_graphs/pythagorean-comparison",
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "pythagorean-comparison.json",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/processes/proof_graphs/pythagorean-comparison.json",
+          "gcs_generation": "1780663355018303",
+          "gcs_updated": "2026-06-05T12:42:35.074000+00:00",
+          "gcs_md5": "oVTHfAdS5MLuyLL1Z5RfTA==",
+          "gcs_md5_verified": true,
+          "sha256": "e9a174e721224d0496f3a7a22e0de52ede33713a27a94eeffb7a19cb90a3c786",
+          "size": 5263,
+          "charts": 3,
+          "per_chart": [
+            "17/23",
+            "13/17",
+            "8/8"
+          ],
+          "nodes_total": 38,
+          "edges_total": 48,
+          "archive_path": "data/atlas/legacy/pythagorean-theorem/pythagorean-comparison.json",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "pythagorean-comparison.md",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/pythagorean-comparison.md",
+          "gcs_generation": "1782695015081153",
+          "gcs_updated": "2026-06-29T01:03:35.202000+00:00",
+          "gcs_md5": "9zSA3yPzvxvnzWH7ev2rPQ==",
+          "gcs_md5_verified": true,
+          "sha256": "d832503b909828bd38669836250adb238975fee35d8361f2da937399ad4c3587",
+          "size": 6143,
+          "charts": 3,
+          "per_chart": [
+            "17/23",
+            "13/17",
+            "8/8"
+          ],
+          "nodes_total": 38,
+          "edges_total": 48,
+          "archive_path": "data/atlas/legacy/pythagorean-theorem/pythagorean-comparison.md",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "pythagorean-comparison.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/pythagorean-comparison.html",
+          "gcs_generation": "1782695015062436",
+          "gcs_updated": "2026-06-29T01:03:35.188000+00:00",
+          "gcs_md5": "XZTfQDgd/Gh5g+bQBCDsIA==",
+          "gcs_md5_verified": true,
+          "sha256": "6ccff4c78424243deb1ba17abd15b7b1e787630e788a6f313dbcdcc6fb6ee121",
+          "size": 16513,
+          "charts": 3,
+          "per_chart": [
+            "17/23",
+            "13/17",
+            "8/8"
+          ],
+          "nodes_total": 38,
+          "edges_total": 48,
+          "archive_path": "data/atlas/legacy/pythagorean-theorem/pythagorean-comparison.html",
+          "table1_match": false,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "infinitely-many-primes": {
+      "primary_legacy_record": null,
+      "table1_title": "Infinitely Many Primes",
+      "table1_nodes": 14,
+      "table1_edges": 17,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "infinitely-many-primes.md",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/infinitely-many-primes.md",
+          "gcs_generation": "1778166203685446",
+          "gcs_updated": "2026-05-07T15:03:23.797000+00:00",
+          "gcs_md5": "sXd8BcLQ62t5gqGa1qiIFg==",
+          "gcs_md5_verified": true,
+          "sha256": "df027c564f405455156a88e8304d62485a1861dc1aa178d863cd128cd64a8c2c",
+          "size": 3198,
+          "charts": 2,
+          "per_chart": [
+            "16/18",
+            "6/6"
+          ],
+          "nodes_total": 22,
+          "edges_total": 24,
+          "archive_path": "data/atlas/legacy/infinitely-many-primes/infinitely-many-primes.md",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "infinitely-many-primes.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/infinitely-many-primes.html",
+          "gcs_generation": "1782695014930626",
+          "gcs_updated": "2026-06-29T01:03:35.058000+00:00",
+          "gcs_md5": "xpqkre663XUWfTix1eS7+g==",
+          "gcs_md5_verified": true,
+          "sha256": "b3ff8cc77a9d7d0fe7ef0d415a40ea1128cd476362a404cf66003c1801646b4e",
+          "size": 13138,
+          "charts": 2,
+          "per_chart": [
+            "16/18",
+            "6/6"
+          ],
+          "nodes_total": 22,
+          "edges_total": 24,
+          "archive_path": "data/atlas/legacy/infinitely-many-primes/infinitely-many-primes.html",
+          "table1_match": false,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "fundamental-theorem-arithmetic": {
+      "primary_legacy_record": null,
+      "table1_title": "Fundamental Theorem of Arithmetic",
+      "table1_nodes": 27,
+      "table1_edges": 34,
+      "firestore": "atap_graphs/fundamental-theorem-arithmetic",
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "fundamental-theorem-arithmetic.json",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/processes/proof_graphs/fundamental-theorem-arithmetic.json",
+          "gcs_generation": "1780663355280171",
+          "gcs_updated": "2026-06-05T12:42:35.332000+00:00",
+          "gcs_md5": "x+PCjxAJ5Eq9UOTzgqVQtA==",
+          "gcs_md5_verified": true,
+          "sha256": "5e7f8d4b2b8d8e040373ff088a2c68d5c4a320ce5b8c150d52acdfcc544ddc5f",
+          "size": 5237,
+          "charts": 3,
+          "per_chart": [
+            "27/30",
+            "9/9",
+            "10/10"
+          ],
+          "nodes_total": 46,
+          "edges_total": 49,
+          "archive_path": "data/atlas/legacy/fundamental-theorem-arithmetic/fundamental-theorem-arithmetic.json",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "fundamental-theorem-arithmetic.md",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/fundamental-theorem-arithmetic.md",
+          "gcs_generation": "1782695015212721",
+          "gcs_updated": "2026-06-29T01:03:35.331000+00:00",
+          "gcs_md5": "4aP1VZ81E5yWahRMNfJmrg==",
+          "gcs_md5_verified": true,
+          "sha256": "ffd7740ebd2f44cf3811708fbfac917287fe030c08b53e56a52a53e7545e4447",
+          "size": 5323,
+          "charts": 3,
+          "per_chart": [
+            "27/30",
+            "9/9",
+            "10/10"
+          ],
+          "nodes_total": 46,
+          "edges_total": 49,
+          "archive_path": "data/atlas/legacy/fundamental-theorem-arithmetic/fundamental-theorem-arithmetic.md",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "fundamental-theorem-arithmetic.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/fundamental-theorem-arithmetic.html",
+          "gcs_generation": "1782695015222832",
+          "gcs_updated": "2026-06-29T01:03:35.350000+00:00",
+          "gcs_md5": "GbqJtEEL+u0VfNk3fa48ww==",
+          "gcs_md5_verified": true,
+          "sha256": "8e93d77549795161d7c61882b5b6f42ef80700c6c5bbb936fe743c8a9f302f9d",
+          "size": 15631,
+          "charts": 3,
+          "per_chart": [
+            "27/30",
+            "9/9",
+            "10/10"
+          ],
+          "nodes_total": 46,
+          "edges_total": 49,
+          "archive_path": "data/atlas/legacy/fundamental-theorem-arithmetic/fundamental-theorem-arithmetic.html",
+          "table1_match": false,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "goodstein-termination": {
+      "primary_legacy_record": null,
+      "table1_title": "Goodstein termination",
+      "table1_nodes": 8,
+      "table1_edges": 7,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "goodstein-theorem-termination.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/goodstein-theorem-termination.html",
+          "gcs_generation": "1782695015161211",
+          "gcs_updated": "2026-06-29T01:03:35.288000+00:00",
+          "gcs_md5": "guiSUJYn0OaqdXiLOQ8mZw==",
+          "gcs_md5_verified": true,
+          "sha256": "83d56caadd146e411c4a263ee22b0f88e93b5cdd666432691e052bca4689c7fc",
+          "size": 10237,
+          "charts": 1,
+          "per_chart": [
+            "8/7"
+          ],
+          "nodes_total": 8,
+          "edges_total": 7,
+          "archive_path": "data/atlas/legacy/goodstein-termination/goodstein-theorem-termination.html",
+          "table1_match": true,
+          "designation": "legacy record"
+        },
+        {
+          "name": "proof-graphs-md_figure-14.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 757-774 (Figure 14; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "d40ebacb621d25deda9eedb2ffac692ab5612fff76bea9d7552ce107d2cdfefc",
+          "size": 883,
+          "charts": 1,
+          "per_chart": [
+            "8/7"
+          ],
+          "nodes_total": 8,
+          "edges_total": 7,
+          "archive_path": "data/atlas/legacy/goodstein-termination/proof-graphs-md_figure-14.mmd",
+          "table1_match": true,
+          "designation": "comparison copy"
+        }
+      ]
+    },
+    "cantor-diagonal-proofs": {
+      "primary_legacy_record": null,
+      "table1_title": "Cantor Diagonal Proofs",
+      "table1_nodes": 42,
+      "table1_edges": 50,
+      "firestore": "atap_graphs/cantor-diagonal-proofs",
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "cantor-diagonal-proofs.json",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/processes/proof_graphs/cantor-diagonal-proofs.json",
+          "gcs_generation": "1787497652102178",
+          "gcs_updated": "2026-08-23T15:07:32.213000+00:00",
+          "gcs_md5": "AxmrEYeLCP9bTJYKU7DR0A==",
+          "gcs_md5_verified": true,
+          "sha256": "98d99f0e23d381caa05c3ccc92fe09aacf045bce6a38ff064f75dd840f0f0061",
+          "size": 7955,
+          "charts": 7,
+          "per_chart": [
+            "6/6",
+            "12/14",
+            "4/3",
+            "15/14",
+            "7/9",
+            "13/14",
+            "6/6"
+          ],
+          "nodes_total": 63,
+          "edges_total": 66,
+          "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/cantor-diagonal-proofs.json",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "cantor-diagonal-proofs.md",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/cantor-diagonal-proofs.md",
+          "gcs_generation": "1782695015188312",
+          "gcs_updated": "2026-06-29T01:03:35.312000+00:00",
+          "gcs_md5": "adgNoNTqCIuU9GxJinZOdg==",
+          "gcs_md5_verified": true,
+          "sha256": "ed1d41ead34503ba19ed7ec4cf29721c3cb1d2d78075a9bece5ec285105e5b45",
+          "size": 9082,
+          "charts": 7,
+          "per_chart": [
+            "6/6",
+            "12/14",
+            "4/3",
+            "15/14",
+            "7/9",
+            "13/14",
+            "6/6"
+          ],
+          "nodes_total": 63,
+          "edges_total": 66,
+          "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/cantor-diagonal-proofs.md",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "cantor-diagonal-proofs.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/cantor-diagonal-proofs.html",
+          "gcs_generation": "1782695015088784",
+          "gcs_updated": "2026-06-29T01:03:35.210000+00:00",
+          "gcs_md5": "Wj2rRJEDCG20c8XMxr/D+A==",
+          "gcs_md5_verified": true,
+          "sha256": "fc9bd70750d3237b666a7dd77cefbf02cca1c5c9ddcf8fee8ebefac257912175",
+          "size": 20184,
+          "charts": 7,
+          "per_chart": [
+            "6/6",
+            "12/14",
+            "4/3",
+            "15/14",
+            "7/9",
+            "13/14",
+            "6/6"
+          ],
+          "nodes_total": 63,
+          "edges_total": 66,
+          "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/cantor-diagonal-proofs.html",
+          "table1_match": false,
+          "designation": "legacy record"
+        },
+        {
+          "name": "proof-graphs-md_figure-08.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 563-595 (Figure 8; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "01da4cf84a94ba917ffa353580368a21d19d716aff6d2a810ba3ff78f68a826b",
+          "size": 1322,
+          "charts": 1,
+          "per_chart": [
+            "12/13"
+          ],
+          "nodes_total": 12,
+          "edges_total": 13,
+          "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/proof-graphs-md_figure-08.mmd",
+          "table1_match": false,
+          "designation": "comparison copy"
+        }
+      ]
+    },
+    "godel-completeness": {
+      "primary_legacy_record": null,
+      "table1_title": "Gödel Completeness",
+      "table1_nodes": 15,
+      "table1_edges": 15,
+      "firestore": "atap_graphs/godel-completeness-theorem",
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "godel-completeness-theorem.json",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/processes/proof_graphs/godel-completeness-theorem.json",
+          "gcs_generation": "1780663354831112",
+          "gcs_updated": "2026-06-05T12:42:34.888000+00:00",
+          "gcs_md5": "pyMP66yeyAsOyRgZ/RIXTg==",
+          "gcs_md5_verified": true,
+          "sha256": "011aef9c146a245888c1acd4c67edbf46469fe41ca964155203ade7c4545ece2",
+          "size": 2511,
+          "charts": 1,
+          "per_chart": [
+            "15/15"
+          ],
+          "nodes_total": 15,
+          "edges_total": 15,
+          "archive_path": "data/atlas/legacy/godel-completeness/godel-completeness-theorem.json",
+          "table1_match": true,
+          "designation": "legacy record"
+        },
+        {
+          "name": "godel-completeness-theorem.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/godel-completeness-theorem.html",
+          "gcs_generation": "1782695014964794",
+          "gcs_updated": "2026-06-29T01:03:35.098000+00:00",
+          "gcs_md5": "YZs2/JJO/aSL4QQNtXxbIA==",
+          "gcs_md5_verified": true,
+          "sha256": "a79aabef89bd1c5e5994b174be43b81b10d8718b7d99156a9ca41714fdbebc39",
+          "size": 10890,
+          "charts": 1,
+          "per_chart": [
+            "15/15"
+          ],
+          "nodes_total": 15,
+          "edges_total": 15,
+          "archive_path": "data/atlas/legacy/godel-completeness/godel-completeness-theorem.html",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "godel-first-incompleteness": {
+      "primary_legacy_record": "godel-first-incompleteness.html",
+      "table1_title": "Gödel First Incompleteness",
+      "table1_nodes": 15,
+      "table1_edges": 17,
+      "firestore": "atap_graphs/godel-first-incompleteness",
+      "stored_in_gcs_or_firestore": true,
+      "files": [
+        {
+          "name": "godel-first-incompleteness.json",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/processes/proof_graphs/godel-first-incompleteness.json",
+          "gcs_generation": "1787497649957956",
+          "gcs_updated": "2026-08-23T15:07:30.073000+00:00",
+          "gcs_md5": "AShUe8zwfQLTmnZZPOU6Rg==",
+          "gcs_md5_verified": true,
+          "sha256": "dca66a8c69dfdae0bd07d768c835c2319dfdaed5a7e54ad68757657b73a67d1e",
+          "size": 3070,
+          "charts": 1,
+          "per_chart": [
+            "14/13"
+          ],
+          "nodes_total": 14,
+          "edges_total": 13,
+          "archive_path": "data/atlas/legacy/godel-first-incompleteness/godel-first-incompleteness.json",
+          "table1_match": false,
+          "designation": "divergent copy (14/13; GCS and Firestore updated 2026-08-23)"
+        },
+        {
+          "name": "godel-first-incompleteness.html",
+          "kind": "gcs-object",
+          "source": "gs://regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/proof-graphs/godel-first-incompleteness.html",
+          "gcs_generation": "1782695015218628",
+          "gcs_updated": "2026-06-29T01:03:35.339000+00:00",
+          "gcs_md5": "LJ3Sne9IdFcHbovCnIlXBg==",
+          "gcs_md5_verified": true,
+          "sha256": "cbf362b0472d5d0c4f3d4797afb50642643acbfbdc7d247223795ee2579b4885",
+          "size": 10885,
+          "charts": 1,
+          "per_chart": [
+            "15/17"
+          ],
+          "nodes_total": 15,
+          "edges_total": 17,
+          "archive_path": "data/atlas/legacy/godel-first-incompleteness/godel-first-incompleteness.html",
+          "table1_match": true,
+          "designation": "primary legacy record"
+        },
+        {
+          "name": "proof-graphs-md_figure-09.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 603-640 (Figure 9; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "b7775b2245dba55899d9ac15fe37cf55f2404286e623773ce8b7a802da271000",
+          "size": 1565,
+          "charts": 1,
+          "per_chart": [
+            "15/17"
+          ],
+          "nodes_total": 15,
+          "edges_total": 17,
+          "archive_path": "data/atlas/legacy/godel-first-incompleteness/proof-graphs-md_figure-09.mmd",
+          "table1_match": true,
+          "designation": "primary legacy record (manuscript form)"
+        }
+      ]
+    },
+    "turing-halting": {
+      "primary_legacy_record": null,
+      "table1_title": "Turing halting problem",
+      "table1_nodes": 7,
+      "table1_edges": 7,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": false,
+      "files": [
+        {
+          "name": "proof-graphs-md_figure-10.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 646-665 (Figure 10; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "4750e12474804803d1d6a9cb5e5203f1b5d4f2589ebd98674a2eed0831ddc43a",
+          "size": 939,
+          "charts": 1,
+          "per_chart": [
+            "7/7"
+          ],
+          "nodes_total": 7,
+          "edges_total": 7,
+          "archive_path": "data/atlas/legacy/turing-halting/proof-graphs-md_figure-10.mmd",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "rice": {
+      "primary_legacy_record": null,
+      "table1_title": "Rice's theorem",
+      "table1_nodes": 9,
+      "table1_edges": 9,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": false,
+      "files": [
+        {
+          "name": "proof-graphs-md_figure-11.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 671-692 (Figure 11; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "867ac4a05fc759d3dc448ba25d74ecaad2d5fa31346f88b55c01493c12bcb4ca",
+          "size": 1145,
+          "charts": 1,
+          "per_chart": [
+            "9/9"
+          ],
+          "nodes_total": 9,
+          "edges_total": 9,
+          "archive_path": "data/atlas/legacy/rice/proof-graphs-md_figure-11.mmd",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "kleene-recursion": {
+      "primary_legacy_record": null,
+      "table1_title": "Kleene's recursion theorem",
+      "table1_nodes": 7,
+      "table1_edges": 6,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": false,
+      "files": [
+        {
+          "name": "proof-graphs-md_figure-12.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 704-720 (Figure 12; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "5b52a0d16daef6d2d85756ec1066965e7f4ba7262854909eb364b7f8d221338e",
+          "size": 919,
+          "charts": 1,
+          "per_chart": [
+            "7/6"
+          ],
+          "nodes_total": 7,
+          "edges_total": 6,
+          "archive_path": "data/atlas/legacy/kleene-recursion/proof-graphs-md_figure-12.mmd",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "dickson": {
+      "primary_legacy_record": null,
+      "table1_title": "Dickson's Lemma",
+      "table1_nodes": 7,
+      "table1_edges": 6,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": false,
+      "files": [
+        {
+          "name": "proof-graphs-md_figure-15.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 780-796 (Figure 15; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "ff219db68827fdeb47913fa3a4a7451fde8daabd8af737d3164523e127288c55",
+          "size": 1001,
+          "charts": 1,
+          "per_chart": [
+            "7/6"
+          ],
+          "nodes_total": 7,
+          "edges_total": 6,
+          "archive_path": "data/atlas/legacy/dickson/proof-graphs-md_figure-15.mmd",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "higman": {
+      "primary_legacy_record": null,
+      "table1_title": "Higman's Lemma",
+      "table1_nodes": 9,
+      "table1_edges": 9,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": false,
+      "files": [
+        {
+          "name": "proof-graphs-md_figure-16.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 802-823 (Figure 16; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "d368b1df18153041416e1642f493df006ae09b53cc01cafb377b140dc4e94d4a",
+          "size": 1216,
+          "charts": 1,
+          "per_chart": [
+            "9/9"
+          ],
+          "nodes_total": 9,
+          "edges_total": 9,
+          "archive_path": "data/atlas/legacy/higman/proof-graphs-md_figure-16.mmd",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    },
+    "lawvere-fixed-point": {
+      "primary_legacy_record": null,
+      "table1_title": "Lawvere's fixed-point theorem",
+      "table1_nodes": 8,
+      "table1_edges": 7,
+      "firestore": null,
+      "stored_in_gcs_or_firestore": false,
+      "files": [
+        {
+          "name": "proof-graphs-md_figure-13.mmd",
+          "kind": "manuscript-extract",
+          "source": "garywelz/atap@db27f329fcf5d50f9a65912d7eb0ec2a641b51f2:collaborations/mathematics-database/proof-graphs.md lines 726-743 (Figure 13; Mermaid body between the fences)",
+          "git_blob": "0a70cd2f7718b0570ba461737ce8e0c1e59f8c68",
+          "sha256": "b1a222562aeaae34b55369f01e83bde7dbcbe71bdcf91aa51bb0f9c714ca0dfb",
+          "size": 1129,
+          "charts": 1,
+          "per_chart": [
+            "8/7"
+          ],
+          "nodes_total": 8,
+          "edges_total": 7,
+          "archive_path": "data/atlas/legacy/lawvere-fixed-point/proof-graphs-md_figure-13.mmd",
+          "table1_match": true,
+          "designation": "legacy record"
+        }
+      ]
+    }
+  },
+  "known_not_archived": [
+    {
+      "id": "infinitely-many-primes-v2-demo",
+      "why": "shape-and-palette demo, not in Table 1",
+      "gcs": [
+        "processes/proof_graphs/infinitely-many-primes-v2-demo.json",
+        "proof-graphs/infinitely-many-primes-v2-demo.{md,html}"
+      ],
+      "firestore": "atap_graphs/infinitely-many-primes-v2-demo"
+    },
+    {
+      "id": "kirby-paris-goodstein-independence",
+      "why": "former Table 1 row; still a linked database entry flagged frontier, not printed in the manuscript",
+      "gcs": [
+        "processes/proof_graphs/kirby-paris-goodstein-independence.json",
+        "proof-graphs/kirby-paris-goodstein-independence.html"
+      ],
+      "firestore": "atap_graphs/kirby-paris-goodstein-independence"
+    }
+  ]
+}

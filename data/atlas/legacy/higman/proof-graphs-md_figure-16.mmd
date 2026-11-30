@@ -1,0 +1,22 @@
+flowchart TD
+  T["Source: every infinite sequence of words over a finite alphabet contains a word embeddable into a later one"]
+  G["Given: infinite sequence w1, w2, w3, ... over finite alphabet Sigma"]
+  A["Assumption: no embedding exists — the sequence is a bad sequence"]
+  C["Construction: among all bad sequences, choose a minimal one by greedy lexicographic construction"]
+  AC["Algorithm capsule: at each position choose the shortest possible word that extends the bad sequence minimally"]
+  E["Assertion: any extension of the minimal bad sequence contradicts its minimality"]
+  Q["Contradiction: the assumed minimal bad sequence cannot exist"]
+  DS["Inference: discharge reductio — no bad sequence exists"]
+  K["Conclusion: Higman's Lemma holds"]
+  T --> G --> A --> C --> AC --> E --> Q --> DS --> K
+  A --> Q
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G,Q red
+  class A,C yellow
+  class AC,E green
+  class DS lightblue
+  class K violet

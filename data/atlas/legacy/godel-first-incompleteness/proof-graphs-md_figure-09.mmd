@@ -1,0 +1,38 @@
+flowchart TD
+  T["Target: Gödel first incompleteness for consistent recursive T extending PA"]
+  G["Given: arithmetization of syntax in T"]
+  A["Assumption: T is consistent and strong enough for representability"]
+  L1["Lemma: provability predicate Bew is Sigma1 definable"]
+  R["Assertion: recursive sets are representable in T"]
+  N["Construction: fix Gödel numbering of terms formulas and proofs"]
+  DL["Construction: diagonal lemma yields fixed-point schema"]
+  P["Algorithm capsule: build G by primitive recursive self-substitution on Bew negation code"]
+  E["Assertion: G is equivalent in T to formal unprovability of G"]
+  F["Assertion: if T proves G then standard arithmetic is inconsistent with truth of G"]
+  TP["Assumption: T proves G"]
+  Q["Contradiction: T consistency forbids T proving G"]
+  DS["Inference: discharge reductio — G is not provable in T"]
+  W["Assertion: under soundness G holds in the standard model"]
+  K["Conclusion: T cannot decide every arithmetic sentence"]
+  T --> G
+  T --> A
+  G --> L1 --> R --> N --> DL --> P
+  P --> E
+  A --> F
+  E --> F
+  TP --> Q
+  P --> Q
+  E --> Q
+  F --> Q
+  Q --> DS --> W --> K
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G,L1 red
+  class A,TP,N,DL yellow
+  class P,R,E,F,W green
+  class Q red
+  class DS lightblue
+  class K violet

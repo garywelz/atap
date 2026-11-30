@@ -1,0 +1,18 @@
+flowchart TD
+  T["Source: every endomorphism of A has a fixed point, given point-surjectivity"]
+  G1["Given: cartesian closed category C with object A and exponential object A^A"]
+  G2["Given: point-surjective morphism f from A to A^A — every morphism from A to A is in the image of f"]
+  C["Construction: for any endomorphism g of A, define h from A to A by h(a) = g applied to f(a) evaluated at a"]
+  AC["Algorithm capsule: diagonal self-application — evaluate f at a and apply the result to a itself"]
+  E["Assertion: point-surjectivity of f guarantees some d in A with f(d) equal to h"]
+  F["Assertion: substituting d yields h(d) equal to g(f(d)(d)) equal to g(h(d))"]
+  K["Conclusion: h(d) is a fixed point of g — every endomorphism of A has a fixed point"]
+  T --> G1 --> G2 --> C --> AC --> E --> F --> K
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G1,G2 red
+  class C yellow
+  class AC,E,F green
+  class K violet

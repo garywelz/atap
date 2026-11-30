@@ -1,0 +1,17 @@
+flowchart TD
+  T["Source: every infinite sequence of k-tuples of natural numbers has an infinite non-decreasing subsequence"]
+  G["Given: infinite sequence s1, s2, s3, ... of k-tuples in N^k"]
+  C["Construction: assign componentwise partial order to N^k"]
+  AC["Algorithm capsule: at each stage extract the componentwise minimal elements remaining"]
+  L["Lemma: N^k is well-founded under componentwise order — no infinite strictly decreasing chain exists"]
+  E["Assertion: well-founded descent forces eventual non-decrease in every component"]
+  K["Conclusion: Dickson's Lemma holds — every infinite sequence contains a non-decreasing subsequence"]
+  T --> G --> C --> AC --> L --> E --> K
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G,L red
+  class C yellow
+  class AC,E green
+  class K violet

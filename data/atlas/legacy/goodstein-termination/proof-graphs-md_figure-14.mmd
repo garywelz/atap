@@ -1,0 +1,18 @@
+flowchart TD
+  T["Source: every Goodstein sequence reaches zero"]
+  G["Given: Goodstein game on hereditary base-k numerals"]
+  BG["Construction: hereditary base-k expansion at each stage"]
+  SG["Algorithm capsule: reweight bases, subtract one, and rewrite"]
+  OG["Construction: attach a countable ordinal below epsilon-zero to each term"]
+  WG["Lemma: each Goodstein step strictly lowers the ordinal"]
+  TG0["Assertion: well-founded descent forces termination"]
+  K["Conclusion: every Goodstein sequence terminates"]
+  T --> G --> BG --> SG --> OG --> WG --> TG0 --> K
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G,WG red
+  class BG,OG yellow
+  class SG,TG0 green
+  class K violet

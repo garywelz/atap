@@ -1,0 +1,17 @@
+flowchart TD
+  T["Source: for any total computable function f, some program e satisfies phi-e equals phi-f(e)"]
+  G["Given: let f be any total computable function"]
+  C["Construction: define a computable function s such that phi-s(x)(y) simulates f(x) applied to phi-x"]
+  AC["Algorithm capsule: apply the s-m-n theorem to construct a self-referential index"]
+  E["Assertion: the constructed index e satisfies e equals s(e)"]
+  F["Assertion: phi-e equals phi-f(e) by definition of s"]
+  K["Conclusion: e is the required fixed point — Kleene's recursion theorem holds"]
+  T --> G --> C --> AC --> E --> F --> K
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G red
+  class C yellow
+  class AC,E,F green
+  class K violet
