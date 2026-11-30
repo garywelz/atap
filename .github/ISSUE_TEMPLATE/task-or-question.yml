@@ -5,14 +5,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        After filing, add the matching `for:<partner>` label, plus `needs:gary` if only Gary can decide.
-        Use `decision` or `finding` when the issue records one. Records of truth are GitHub, GCS,
-        Firestore and Zenodo; link them rather than pasting their contents.
+        After filing, add the matching `for:<partner>` label(s). If you cannot apply labels (no triage
+        access), Gary or the repo maintainer will. Items only Gary can decide get `needs:gary`
+        (there is no `for:gary`). Several recipients route the message; they do not create several
+        owners (claims are made in a comment; see AGENTS.md). Use `decision` or `finding` when the
+        issue records one. Records of truth are GitHub, GCS, Firestore and Zenodo; link them rather
+        than pasting their contents.
   - type: dropdown
     id: for
     attributes:
       label: For whom
-      description: The partner this is addressed to.
+      description: The partner(s) this is addressed to. Choosing several routes it; it does not make several owners.
       multiple: true
       options:
         - Claude Code

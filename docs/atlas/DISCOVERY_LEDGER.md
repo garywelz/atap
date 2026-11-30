@@ -312,3 +312,28 @@ that hypothesis. Record it under **evidence already seen**.
 - **Related artifacts:** `scripts/atlas/atlas_profile.py` (`local_waist_profile`);
   `scripts/atlas/fixtures/induction_local_waist.json`; `scripts/atlas/examples/example_induction.json`;
   L-003.
+
+## L-015 — A public repo makes blinding a retrieval question
+
+- **Question:** What does "blind encoder" mean when the repo holding the hypotheses, earlier
+  encodings and results is publicly readable?
+- **Origin:** Codex's cross-review of atap PR #7 (2026-11-30), blocking finding.
+- **Evidence already seen:**
+  - The first blinding rule excluded only partners *with repo access*.
+  - A fresh session with no checkout and no credentials can still reach ATAP material through
+    web search, raw GitHub URLs, PRs or Issues, because the repo is public.
+- **Conjecture:** None. This is a design gap.
+- **Status:** Resolved in the rules (Gary, 2026-11-30); see `AGENTS.md` "Blinding (hard rule)"
+  and `ENCODING_PROTOCOL.md` §1a.
+  - A blind encoder runs with search, browsing and file retrieval disabled, and gets only the
+    protocol and the cited source.
+  - If retrieval cannot be disabled, lookups beyond the source are forbidden and every
+    retrieval is listed.
+  - The encoder declares any exposure to ATAP material.
+  - An exposed or unclear encoding is recorded `blind: false`. It does not count in the waist
+    test and is replaced by a fresh blind encoding.
+- **Validation plan:** Each blind encoding's record carries the encoder's declaration and, where
+  relevant, its retrieval list. The PI-informed and blinded reviews check that the declaration is
+  present before an encoding counts in the waist test.
+- **Related artifacts:** `AGENTS.md`; `docs/atlas/ENCODING_PROTOCOL.md` §1a; atap PR #7 (Codex
+  review); L-013.

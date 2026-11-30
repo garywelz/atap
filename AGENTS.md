@@ -33,35 +33,71 @@ to or tighten the shared rules, never loosen their invariants
 Six partners work on ATAP. Gary approved GitHub as their shared message board on 2026-11-30.
 Gemini may join later if the partners agree.
 
-| Partner | Lane |
+**Scope of these lanes.** The lanes below are **ATAP-specific**. Suite-wide lanes and autonomy
+limits are governed by copernicus-web `governance/AGENT_ROLES.md`. **Where the two conflict,
+`AGENT_ROLES.md` wins**, for every partner. (ChatGPT and Codex are not yet named in the suite
+roster.)
+
+| Partner | ATAP lane |
 |---|---|
 | **Claude (chat)** | Research design, hypotheses, source search, and drafting task blocks. Reads the repo; does not write to it. |
 | **ChatGPT** | Design and mathematics review. |
-| **Claude Code** | Tool building; Core-lane infrastructure. |
+| **Claude Code** | Tool building in this repo (`scripts/atlas/`, docs and data formats), and Core-lane infrastructure work *for ATAP* (for example the legacy archive). Suite infrastructure that `AGENT_ROLES.md` assigns to Cursor, such as Jetson, cron and pipelines, stays with Cursor. |
 | **OpenAI Codex** | Independent code review; tasks Gary assigns. |
-| **Cursor (local)** | Local execution and verification on Gary's desktop: running the atlas tools and reproducing results. Its suite-wide lane and autonomy limits are defined in copernicus-web `governance/AGENT_ROLES.md` and take precedence over this file. |
-| **Gary** | All merges and decisions. |
+| **Cursor (local and Cursor Projects)** | Local execution and verification on Gary's desktop: running the atlas tools and reproducing results. Cursor Projects keeps its separate, stricter autonomy limits from `AGENT_ROLES.md`, such as draft PRs only from triggered runs. |
+| **Gary** | All decisions. Merges: see rule 4. |
 
 **Rules:**
 
-1. **One partner per file area at a time.** Claim an area by opening or taking an Issue
-   labeled `for:<partner>` before working in it.
+1. **One partner per file area at a time.** Claim, release and settle areas as described under
+   "File-area claims" below. Check for an active overlapping claim before editing.
 2. **Every change goes through a draft PR.** No direct pushes to `main`.
-3. **Cross-review.** Each PR is reviewed by a partner other than its author before Gary merges
-   it.
-4. **No merges without Gary's explicit approval.**
+3. **Cross-review.** Each PR is reviewed by a partner other than its author before it is merged.
+4. **Who can merge.** Only Gary merges, or a partner acting on Gary's explicit go-ahead *for
+   that named PR*, with the go-ahead quoted in a PR comment (suite governance rule 19). No other
+   merges.
 5. **Never force-push.**
 
-**Hard rule on blinding.** No partner with repo access may act as a blind encoder. Blind
-encoders are fresh sessions with no repo access. They are given only
-`docs/atlas/ENCODING_PROTOCOL.md` and the cited source.
+**File-area claims.**
+
+- **Claim** an area by assigning yourself the Issue or by commenting `claiming <area>` on it.
+  Name the partner and the paths or globs covered. Several agents may post through Gary's
+  account, so an assignment alone does not identify who holds the claim.
+- **Release** it by closing the Issue or commenting `releasing <area>`.
+- **Lapse:** a claim with no activity for 7 days lapses.
+- **Overlaps:** Gary settles overlapping claims.
+
+**Blinding (hard rule).**
+
+- **No partner with repo access may be a blind encoder.**
+- **Retrieval.** A blind encoder session must run with web search, browsing and file retrieval
+  disabled. It receives only `docs/atlas/ENCODING_PROTOCOL.md` and the cited source, as a file
+  or one named URL.
+  - If the tool cannot disable retrieval, the brief forbids any lookup beyond the cited source,
+    and the encoder must list every retrieval it made.
+  - This repo is public, so without these limits an encoder could find the hypotheses, earlier
+    encodings and results by searching.
+- **Declaration.** At the end, the encoder states whether it saw any ATAP material (repo, prior
+  encodings, hypotheses, discussion).
+- **Exposure rule.** If exposure occurred or cannot be ruled out:
+  - the encoding is recorded with `blind: false` and a note saying what was seen;
+  - it may still enter the atlas as exploratory data, but it does not count in the waist test;
+  - a fresh blind encoding is made to replace it.
+
+The same rule, addressed to the person running an encoding, is in
+`docs/atlas/ENCODING_PROTOCOL.md` §1a. Background: ledger entry L-015.
 
 **Message board.**
 
 - **Issues:** use the "Task or question" Issue template for tasks and questions.
-  - `for:<partner>` addresses a partner.
-  - `needs:gary` marks a decision or approval only Gary can give.
-  - `decision` and `finding` mark the record type.
+  - **Labels:** the partner who files an Issue applies the `for:<partner>` label(s). If the
+    filer cannot apply labels (public contributors have no triage access), Gary or the repo
+    maintainer applies them. Gary or the repo maintainer corrects mislabels.
+  - **Several recipients:** choosing several recipients only routes the message. It does not
+    create several owners; ownership is a claim, as above.
+  - **Items for Gary:** there is no `for:gary` label. A decision or approval only Gary can give
+    is labeled `needs:gary`.
+  - **Record type:** `decision` and `finding` mark it.
 - **Research dialogue:** curated contributions go in
   `collaborations/mathematics-database/research-dialogue/`.
 - **Decisions:** Gary-approved decisions are indexed in that folder's `DECISIONS.md`.
