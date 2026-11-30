@@ -39,6 +39,21 @@ historical record and for later comparison with the new atlas encodings.
 | Turing halting, Rice, Kleene recursion, Dickson, Higman, Lawvere | **not stored** in GCS or Firestore | none |
 | "Cantor Power Set" | inside `cantor-diagonal-proofs` (section id `cantor-power-set-theorem`); no separate object | inside `atap_graphs/cantor-diagonal-proofs` |
 
+## Known, not archived
+
+These are stored in GCS and Firestore but are not Table 1 entries, so they are not archived
+here (scope accepted by Gary, 2026-11-29):
+
+- `infinitely-many-primes-v2-demo`: the shape-and-palette demo of §5.4.
+  - GCS: `processes/proof_graphs/infinitely-many-primes-v2-demo.json` and
+    `proof-graphs/infinitely-many-primes-v2-demo.{md,html}`.
+  - Firestore: `atap_graphs/infinitely-many-primes-v2-demo`.
+- `kirby-paris-goodstein-independence`: a former Table 1 row, still a linked database entry
+  flagged frontier (§5.1).
+  - GCS: `processes/proof_graphs/kirby-paris-goodstein-independence.json` and
+    `proof-graphs/kirby-paris-goodstein-independence.html`.
+  - Firestore: `atap_graphs/kirby-paris-goodstein-independence`.
+
 ## Findings (reported, not fixed)
 
 **L1. Six entries exist only in the manuscript.**
@@ -51,6 +66,8 @@ historical record and for later comparison with the new atlas encodings.
   - both computer-science process prefixes.
 - Their only stored form is the manuscript figure (Figures 10–13, 15, 16). These figures are
   archived as `proof-graphs-md_figure-NN.mmd` extracts from commit `db27f32`.
+- **This repo archive is their legacy record** (Gary, 2026-11-29). They are not to be written to
+  GCS or Firestore.
 
 **L2. Firestore `math_processes` is empty.**
 
@@ -74,18 +91,24 @@ manifest.
 - These are the inherited entries whose Table 1 figures are "May 2026 deployed-manifest counts".
 - The stored files hold several charts each. No single chart, and no sum of all charts,
   reproduces Table 1.
+- **Status: the counting method is undocumented; helper charts were possibly counted.
+  Manuscript revision is deferred to Gary.** The manuscript is not changed here.
 
 **L4. The manifest no longer carries counts.** The deployed `process-index.json` records
 `nodes: 0, edges: 0` for every proof-graph entry. So Table 1's manifest counts for the inherited
 entries cannot be re-derived from the current manifest. `metadata.json` has no entry for these
 ids.
 
-**L5. Gödel First Incompleteness: the stored copies disagree.**
+**L5. Gödel First Incompleteness: the stored copies diverge.**
 
-- The JSON (and its Firestore mirror), GCS generation dated 2026-08-23, gives 14 nodes / 13
-  edges.
-- The HTML page (2026-06-29) and manuscript Figure 9 give 15 / 17, which matches Table 1.
-- Both are archived. Which one is "the" legacy graph is a judgment for Gary.
+- **Primary legacy record:** the HTML page `godel-first-incompleteness.html` (GCS, 2026-06-29),
+  with manuscript Figure 9 (`proof-graphs-md_figure-09.mmd`) as its manuscript form. Both give
+  15 nodes / 17 edges, which matches Table 1.
+- **Divergent copy:** the JSON `godel-first-incompleteness.json` and its Firestore mirror
+  `atap_graphs/godel-first-incompleteness`, both updated 2026-08-23. They give 14 / 13.
+- Gary designated these on 2026-11-29. Both copies stay archived unchanged.
+- **The divergence is a finding:** the copy that the live database serves was changed after the
+  graph in the manuscript, and it no longer matches it.
 
 **L6. "Cantor Power Set proofs" located.**
 

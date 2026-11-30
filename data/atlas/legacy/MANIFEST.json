@@ -6,6 +6,7 @@
   "table1_source": "collaborations/mathematics-database/proof-graphs.md, Table 1 (lines 507-524) at commit db27f329fcf5d50f9a65912d7eb0ec2a641b51f2",
   "entries": {
     "euclid-book-i-bundle": {
+      "primary_legacy_record": null,
       "table1_title": "Euclid Book I bundle",
       "table1_nodes": 41,
       "table1_edges": 48,
@@ -31,7 +32,8 @@
           "nodes_total": 43,
           "edges_total": 59,
           "archive_path": "data/atlas/legacy/euclid-book-i-bundle/euclid-book-i-pilot.md",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "euclid-book-i-pilot.html",
@@ -52,11 +54,13 @@
           "nodes_total": 43,
           "edges_total": 59,
           "archive_path": "data/atlas/legacy/euclid-book-i-bundle/euclid-book-i-pilot.html",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         }
       ]
     },
     "pythagorean-theorem": {
+      "primary_legacy_record": null,
       "table1_title": "Pythagorean Theorem",
       "table1_nodes": 33,
       "table1_edges": 39,
@@ -82,7 +86,8 @@
           "nodes_total": 38,
           "edges_total": 48,
           "archive_path": "data/atlas/legacy/pythagorean-theorem/pythagorean-comparison.json",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "pythagorean-comparison.md",
@@ -103,7 +108,8 @@
           "nodes_total": 38,
           "edges_total": 48,
           "archive_path": "data/atlas/legacy/pythagorean-theorem/pythagorean-comparison.md",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "pythagorean-comparison.html",
@@ -124,11 +130,13 @@
           "nodes_total": 38,
           "edges_total": 48,
           "archive_path": "data/atlas/legacy/pythagorean-theorem/pythagorean-comparison.html",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         }
       ]
     },
     "infinitely-many-primes": {
+      "primary_legacy_record": null,
       "table1_title": "Infinitely Many Primes",
       "table1_nodes": 14,
       "table1_edges": 17,
@@ -153,7 +161,8 @@
           "nodes_total": 22,
           "edges_total": 24,
           "archive_path": "data/atlas/legacy/infinitely-many-primes/infinitely-many-primes.md",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "infinitely-many-primes.html",
@@ -173,11 +182,13 @@
           "nodes_total": 22,
           "edges_total": 24,
           "archive_path": "data/atlas/legacy/infinitely-many-primes/infinitely-many-primes.html",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         }
       ]
     },
     "fundamental-theorem-arithmetic": {
+      "primary_legacy_record": null,
       "table1_title": "Fundamental Theorem of Arithmetic",
       "table1_nodes": 27,
       "table1_edges": 34,
@@ -203,7 +214,8 @@
           "nodes_total": 46,
           "edges_total": 49,
           "archive_path": "data/atlas/legacy/fundamental-theorem-arithmetic/fundamental-theorem-arithmetic.json",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "fundamental-theorem-arithmetic.md",
@@ -224,7 +236,8 @@
           "nodes_total": 46,
           "edges_total": 49,
           "archive_path": "data/atlas/legacy/fundamental-theorem-arithmetic/fundamental-theorem-arithmetic.md",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "fundamental-theorem-arithmetic.html",
@@ -245,11 +258,13 @@
           "nodes_total": 46,
           "edges_total": 49,
           "archive_path": "data/atlas/legacy/fundamental-theorem-arithmetic/fundamental-theorem-arithmetic.html",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         }
       ]
     },
     "goodstein-termination": {
+      "primary_legacy_record": null,
       "table1_title": "Goodstein termination",
       "table1_nodes": 8,
       "table1_edges": 7,
@@ -273,7 +288,8 @@
           "nodes_total": 8,
           "edges_total": 7,
           "archive_path": "data/atlas/legacy/goodstein-termination/goodstein-theorem-termination.html",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         },
         {
           "name": "proof-graphs-md_figure-14.mmd",
@@ -289,11 +305,13 @@
           "nodes_total": 8,
           "edges_total": 7,
           "archive_path": "data/atlas/legacy/goodstein-termination/proof-graphs-md_figure-14.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "comparison copy"
         }
       ]
     },
     "cantor-diagonal-proofs": {
+      "primary_legacy_record": null,
       "table1_title": "Cantor Diagonal Proofs",
       "table1_nodes": 42,
       "table1_edges": 50,
@@ -323,7 +341,8 @@
           "nodes_total": 63,
           "edges_total": 66,
           "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/cantor-diagonal-proofs.json",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "cantor-diagonal-proofs.md",
@@ -348,7 +367,8 @@
           "nodes_total": 63,
           "edges_total": 66,
           "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/cantor-diagonal-proofs.md",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "cantor-diagonal-proofs.html",
@@ -373,7 +393,8 @@
           "nodes_total": 63,
           "edges_total": 66,
           "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/cantor-diagonal-proofs.html",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "legacy record"
         },
         {
           "name": "proof-graphs-md_figure-08.mmd",
@@ -389,11 +410,13 @@
           "nodes_total": 12,
           "edges_total": 13,
           "archive_path": "data/atlas/legacy/cantor-diagonal-proofs/proof-graphs-md_figure-08.mmd",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "comparison copy"
         }
       ]
     },
     "godel-completeness": {
+      "primary_legacy_record": null,
       "table1_title": "Gödel Completeness",
       "table1_nodes": 15,
       "table1_edges": 15,
@@ -417,7 +440,8 @@
           "nodes_total": 15,
           "edges_total": 15,
           "archive_path": "data/atlas/legacy/godel-completeness/godel-completeness-theorem.json",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         },
         {
           "name": "godel-completeness-theorem.html",
@@ -436,11 +460,13 @@
           "nodes_total": 15,
           "edges_total": 15,
           "archive_path": "data/atlas/legacy/godel-completeness/godel-completeness-theorem.html",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     },
     "godel-first-incompleteness": {
+      "primary_legacy_record": "godel-first-incompleteness.html",
       "table1_title": "Gödel First Incompleteness",
       "table1_nodes": 15,
       "table1_edges": 17,
@@ -464,7 +490,8 @@
           "nodes_total": 14,
           "edges_total": 13,
           "archive_path": "data/atlas/legacy/godel-first-incompleteness/godel-first-incompleteness.json",
-          "table1_match": false
+          "table1_match": false,
+          "designation": "divergent copy (14/13; GCS and Firestore updated 2026-08-23)"
         },
         {
           "name": "godel-first-incompleteness.html",
@@ -483,7 +510,8 @@
           "nodes_total": 15,
           "edges_total": 17,
           "archive_path": "data/atlas/legacy/godel-first-incompleteness/godel-first-incompleteness.html",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "primary legacy record"
         },
         {
           "name": "proof-graphs-md_figure-09.mmd",
@@ -499,11 +527,13 @@
           "nodes_total": 15,
           "edges_total": 17,
           "archive_path": "data/atlas/legacy/godel-first-incompleteness/proof-graphs-md_figure-09.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "primary legacy record (manuscript form)"
         }
       ]
     },
     "turing-halting": {
+      "primary_legacy_record": null,
       "table1_title": "Turing halting problem",
       "table1_nodes": 7,
       "table1_edges": 7,
@@ -524,11 +554,13 @@
           "nodes_total": 7,
           "edges_total": 7,
           "archive_path": "data/atlas/legacy/turing-halting/proof-graphs-md_figure-10.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     },
     "rice": {
+      "primary_legacy_record": null,
       "table1_title": "Rice's theorem",
       "table1_nodes": 9,
       "table1_edges": 9,
@@ -549,11 +581,13 @@
           "nodes_total": 9,
           "edges_total": 9,
           "archive_path": "data/atlas/legacy/rice/proof-graphs-md_figure-11.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     },
     "kleene-recursion": {
+      "primary_legacy_record": null,
       "table1_title": "Kleene's recursion theorem",
       "table1_nodes": 7,
       "table1_edges": 6,
@@ -574,11 +608,13 @@
           "nodes_total": 7,
           "edges_total": 6,
           "archive_path": "data/atlas/legacy/kleene-recursion/proof-graphs-md_figure-12.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     },
     "dickson": {
+      "primary_legacy_record": null,
       "table1_title": "Dickson's Lemma",
       "table1_nodes": 7,
       "table1_edges": 6,
@@ -599,11 +635,13 @@
           "nodes_total": 7,
           "edges_total": 6,
           "archive_path": "data/atlas/legacy/dickson/proof-graphs-md_figure-15.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     },
     "higman": {
+      "primary_legacy_record": null,
       "table1_title": "Higman's Lemma",
       "table1_nodes": 9,
       "table1_edges": 9,
@@ -624,11 +662,13 @@
           "nodes_total": 9,
           "edges_total": 9,
           "archive_path": "data/atlas/legacy/higman/proof-graphs-md_figure-16.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     },
     "lawvere-fixed-point": {
+      "primary_legacy_record": null,
       "table1_title": "Lawvere's fixed-point theorem",
       "table1_nodes": 8,
       "table1_edges": 7,
@@ -649,9 +689,30 @@
           "nodes_total": 8,
           "edges_total": 7,
           "archive_path": "data/atlas/legacy/lawvere-fixed-point/proof-graphs-md_figure-13.mmd",
-          "table1_match": true
+          "table1_match": true,
+          "designation": "legacy record"
         }
       ]
     }
-  }
+  },
+  "known_not_archived": [
+    {
+      "id": "infinitely-many-primes-v2-demo",
+      "why": "shape-and-palette demo, not in Table 1",
+      "gcs": [
+        "processes/proof_graphs/infinitely-many-primes-v2-demo.json",
+        "proof-graphs/infinitely-many-primes-v2-demo.{md,html}"
+      ],
+      "firestore": "atap_graphs/infinitely-many-primes-v2-demo"
+    },
+    {
+      "id": "kirby-paris-goodstein-independence",
+      "why": "former Table 1 row; still a linked database entry flagged frontier, not printed in the manuscript",
+      "gcs": [
+        "processes/proof_graphs/kirby-paris-goodstein-independence.json",
+        "proof-graphs/kirby-paris-goodstein-independence.html"
+      ],
+      "firestore": "atap_graphs/kirby-paris-goodstein-independence"
+    }
+  ]
 }
