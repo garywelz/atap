@@ -229,6 +229,10 @@
         {
           "if": { "not": { "properties": { "role": { "const": "premise" } } } },
           "then": { "not": { "required": ["premise_subtype"] } }
+        },
+        {
+          "if": { "properties": { "role": { "const": "algorithm_capsule" } } },
+          "then": { "required": ["capsule_id"] }
         }
       ]
     },
@@ -246,45 +250,18 @@
       }
     },
 
-    "internal_node": {
-      "description": "A step inside a capsule's internal graph. Roles are optional here.",
-      "type": "object",
-      "required": ["id", "label"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "label": { "type": "string", "minLength": 1 },
-        "statement": { "type": "string" },
-        "role": { "$ref": "#/$defs/role" },
-        "notes": { "type": "string" }
-      }
-    },
-
     "capsule": {
+      "description": "The single storage form: the capsule's steps are ordinary graph nodes carrying this capsule_id; this record lists them and gives the procedure's inputs and outputs. (A nested internal-graph form is reserved and not accepted; see SCHEMA.md.)",
       "type": "object",
-      "required": ["capsule_id", "inputs", "outputs"],
+      "required": ["capsule_id", "member_node_ids", "inputs", "outputs"],
       "additionalProperties": false,
       "properties": {
         "capsule_id": { "$ref": "#/$defs/id" },
         "description": { "type": "string" },
-        "member_node_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "description": "Expanded form: proof-level nodes that make up the capsule." },
-        "internal_graph": {
-          "description": "Collapsed form: the capsule is one proof-level node (role algorithm_capsule) and its steps live here. Cycles are allowed.",
-          "type": "object",
-          "required": ["nodes", "edges"],
-          "additionalProperties": false,
-          "properties": {
-            "nodes": { "type": "array", "items": { "$ref": "#/$defs/internal_node" } },
-            "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
-          }
-        },
-        "inputs": { "type": "array", "items": { "type": "string" }, "description": "What the procedure takes in (proof-level node ids it reads, or a description)." },
+        "member_node_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "description": "The graph nodes that make up the capsule; each carries capsule_id. Cycles among them are allowed." },
+        "inputs": { "type": "array", "items": { "type": "string" }, "description": "What the procedure takes in (graph node ids it reads, or a description)." },
         "outputs": { "type": "array", "items": { "type": "string" }, "description": "What the procedure produces." }
-      },
-      "oneOf": [
-        { "required": ["member_node_ids"], "not": { "required": ["internal_graph"] } },
-        { "required": ["internal_graph"], "not": { "required": ["member_node_ids"] } }
-      ]
+      }
     },
 
     "assumption": {

@@ -147,39 +147,32 @@ def check_graph(graph: dict) -> list[str]:
         if cid in cap_ids:
             errors.append(f"duplicate capsule id {cid!r}")
         cap_ids.add(cid)
-        has_members = "member_node_ids" in c
-        has_internal = "internal_graph" in c
-        if has_members == has_internal:
-            errors.append(f"capsule {cid!r}: give exactly one of member_node_ids or internal_graph")
-            continue
-        if has_members:
-            for m in c["member_node_ids"]:
-                if m not in by_id:
-                    errors.append(f"capsule {cid!r}: unknown member {m!r}")
-                    continue
-                if by_id[m].get("capsule_id") != cid:
-                    errors.append(f"capsule {cid!r}: member {m!r} does not carry capsule_id {cid!r}")
-                collapse[m] = f"capsule::{cid}"
-        else:
-            holders = [n["id"] for n in nodes if n.get("capsule_id") == cid]
-            if len(holders) != 1 or by_id[holders[0]].get("role") != "algorithm_capsule":
-                errors.append(
-                    f"capsule {cid!r}: a collapsed capsule needs exactly one proof-level "
-                    f"algorithm_capsule node with capsule_id {cid!r}"
-                )
-            ig = c["internal_graph"]
-            inner = {n.get("id") for n in ig.get("nodes", [])}
-            for e in ig.get("edges", []):
-                if e.get("from") not in inner or e.get("to") not in inner:
-                    errors.append(f"capsule {cid!r}: internal edge {e.get('from')!r}->{e.get('to')!r} leaves the capsule")
-    member_sets = {c.get("capsule_id"): set(c.get("member_node_ids", [])) for c in capsules if "member_node_ids" in c}
+        if "internal_graph" in c:
+            # Reserved form; one storage form only, so the same structure is never encoded two ways.
+            errors.append(
+                f"capsule {cid!r}: the nested internal_graph form is reserved and not accepted; "
+                "store the capsule's steps as graph nodes carrying capsule_id"
+            )
+        members = c.get("member_node_ids") or []
+        if not members:
+            errors.append(f"capsule {cid!r}: member_node_ids is required and non-empty")
+        for m in members:
+            if m not in by_id:
+                errors.append(f"capsule {cid!r}: unknown member {m!r}")
+                continue
+            if by_id[m].get("capsule_id") != cid:
+                errors.append(f"capsule {cid!r}: member {m!r} does not carry capsule_id {cid!r}")
+            collapse[m] = f"capsule::{cid}"
+    member_sets = {c.get("capsule_id"): set(c.get("member_node_ids") or []) for c in capsules}
     for n in nodes:
         cid = n.get("capsule_id")
         if cid is None:
+            if n.get("role") == "algorithm_capsule":
+                errors.append(f"node {n['id']!r}: an algorithm_capsule node must belong to a capsule record")
             continue
         if cid not in cap_ids:
             errors.append(f"node {n['id']!r}: capsule_id {cid!r} has no capsule record")
-        elif cid in member_sets and n["id"] not in member_sets[cid]:
+        elif n["id"] not in member_sets[cid]:
             errors.append(f"node {n['id']!r}: carries capsule_id {cid!r} but is not listed as a member")
 
     # Proof-level acyclicity: collapse each capsule to one vertex; cycles may only
@@ -348,7 +341,7 @@ def render(graph: dict, title: str | None = None) -> str:
         return f"{indent}{mid[n['id']]}{open_}{_esc(name + ': ' + n['label'])}{close}"
 
     members: dict[str, list[dict]] = defaultdict(list)
-    member_caps = {c["capsule_id"]: c for c in graph.get("capsules", []) if "member_node_ids" in c}
+    member_caps = {c["capsule_id"]: c for c in graph.get("capsules", [])}
     for n in nodes:
         if n.get("capsule_id") in member_caps:
             members[n["capsule_id"]].append(n)

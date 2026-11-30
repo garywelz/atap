@@ -68,9 +68,10 @@ The capsule criterion, verbatim from `proof-graphs.md` §6.1:
 
 - Mark a capsule only where the source's argument meets this criterion. Do not mark one because
   the theorem or its subject matter is expected to have one.
-- Record each capsule with its `inputs` and `outputs`. Use either form from `SCHEMA.md`:
-  - expanded: member nodes carrying the `capsule_id`;
-  - collapsed: one `algorithm_capsule` node, with the procedure's steps in `internal_graph`.
+- Record each capsule in one form only. Its steps are ordinary graph nodes carrying the
+  `capsule_id`, each with whatever role fits. The capsule record lists them and gives the
+  procedure's `inputs` and `outputs`. A one-step capsule is a single `algorithm_capsule` node.
+  Do not use a nested internal graph: it is reserved and rejected.
 - **Iteration in an algorithm goes inside a capsule.** Loops and recursion within a procedure
   are internal to the capsule. They never appear at proof level.
 

@@ -85,32 +85,34 @@ class AcyclicityTests(unittest.TestCase):
         }
         self.assertTrue(any("proof-level cycle" in e for e in gm.check_graph(g)))
 
-    def test_collapsed_capsule_with_cyclic_internal_graph(self):
+    def test_nested_internal_graph_form_rejected(self):
         g = {
-            "nodes": [node("IN", "construction"), node("K", "algorithm_capsule", capsule_id="loop"), node("OUT", "assertion")],
-            "edges": [edge("IN", "K"), edge("K", "OUT")],
-            "capsules": [
-                {
-                    "capsule_id": "loop",
-                    "internal_graph": {
-                        "nodes": [{"id": "s1", "label": "step"}, {"id": "s2", "label": "next index"}],
-                        "edges": [edge("s1", "s2"), edge("s2", "s1")],
-                    },
-                    "inputs": ["IN"],
-                    "outputs": ["OUT"],
-                }
-            ],
-        }
-        self.assertEqual(gm.check_graph(g), [])
-        self.assertIn('n_K[["Algorithm capsule: K"]]', gm.render(g))
-
-    def test_collapsed_capsule_needs_capsule_role_holder(self):
-        g = {
-            "nodes": [node("K", "assertion", capsule_id="loop")],
+            "nodes": [node("K", "algorithm_capsule", capsule_id="loop")],
             "edges": [],
-            "capsules": [{"capsule_id": "loop", "internal_graph": {"nodes": [], "edges": []}, "inputs": [], "outputs": []}],
+            "capsules": [{"capsule_id": "loop", "member_node_ids": ["K"],
+                          "internal_graph": {"nodes": [], "edges": []}, "inputs": [], "outputs": []}],
         }
-        self.assertTrue(any("collapsed capsule" in e for e in gm.check_graph(g)))
+        self.assertTrue(any("reserved and not accepted" in e for e in gm.check_graph(g)))
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "jsonschema not installed")
+    def test_schema_rejects_nested_internal_graph_form(self):
+        doc = copy.deepcopy(EXAMPLE)
+        doc["encodings"][0]["graph"]["capsules"] = [
+            {"capsule_id": "loop", "internal_graph": {"nodes": [], "edges": []}, "inputs": [], "outputs": []}
+        ]
+        self.assertNotEqual(gm.schema_errors(doc), [])
+
+    def test_capsule_role_node_needs_capsule(self):
+        g = {"nodes": [node("K", "algorithm_capsule")], "edges": []}
+        self.assertTrue(any("must belong to a capsule record" in e for e in gm.check_graph(g)))
+
+    def test_node_with_capsule_id_must_be_listed_member(self):
+        g = {
+            "nodes": [node("K1", "algorithm_capsule", capsule_id="cap"), node("K2", "construction", capsule_id="cap")],
+            "edges": [edge("K1", "K2")],
+            "capsules": [{"capsule_id": "cap", "member_node_ids": ["K1"], "inputs": [], "outputs": []}],
+        }
+        self.assertTrue(any("not listed as a member" in e for e in gm.check_graph(g)))
 
 
 class RoleAndReferenceTests(unittest.TestCase):
@@ -147,6 +149,24 @@ class AssumptionTests(unittest.TestCase):
         g = example_graph()
         g["edges"].append(edge("A1", "C1"))  # conclusion uses the hypothesis undischarged
         self.assertTrue(any("outside its recorded scope" in e for e in gm.check_graph(g)))
+
+    def test_check_stops_at_discharging_node(self):
+        # C1 depends on A1 only through the discharging node I1. It lies outside A1's scope
+        # and must not be flagged, and neither must a further step that uses C1.
+        g = example_graph()
+        self.assertNotIn("C1", g["assumptions"][0]["scope_node_ids"])
+        g["nodes"].append(node("D1", "assertion"))
+        g["edges"].append(edge("C1", "D1"))
+        g["edges"].append(edge("I1", "D1"))
+        self.assertEqual(gm.check_graph(g), [])
+
+    def test_step_using_discharge_and_open_assumption_is_flagged(self):
+        # A step that uses the discharge *and* the open assumption directly is still in scope.
+        g = example_graph()
+        g["nodes"].append(node("D1", "assertion"))
+        g["edges"] += [edge("I1", "D1"), edge("A1", "D1")]
+        errs = gm.check_graph(g)
+        self.assertTrue(any("outside its recorded scope" in e and "D1" in e for e in errs))
 
     def test_unrecorded_assumption_rejected(self):
         g = example_graph()

@@ -117,7 +117,7 @@ encoding.
 "graph": {
   "nodes":       [ { "id", "role", "premise_subtype"?, "label", "statement", "capsule_id"?, "notes"? } ],
   "edges":       [ { "from", "to", "dependency_type"?, "notes"? } ],
-  "capsules":    [ { "capsule_id", "description"?, "member_node_ids" | "internal_graph", "inputs", "outputs" } ],
+  "capsules":    [ { "capsule_id", "description"?, "member_node_ids", "inputs", "outputs" } ],
   "assumptions": [ { "assumption_node_id", "scope_node_ids", "discharged_by_node_id" } ]
 }
 ```
@@ -132,15 +132,17 @@ encoding.
 - **Edges.** `{from: A, to: B}` means **B depends on, follows from, or uses A**.
   `dependency_type` is reserved and defaults to `AND`. Use `OR` only for genuine alternatives,
   where B needs just one of the OR-sources.
-- **Capsules** come in two forms. A capsule uses exactly one of them.
-  - *Expanded* (`member_node_ids`): the capsule is a set of proof-level nodes, each carrying
-    `capsule_id`. They are rendered as a Mermaid subgraph.
-  - *Collapsed* (`internal_graph`): the capsule is a single proof-level node with role
-    `algorithm_capsule` and that `capsule_id`. Its steps live in `internal_graph`, whose nodes
-    may omit roles and whose edges may form cycles.
-
-  `inputs` and `outputs` list what the procedure takes in and produces, as proof-level node ids
-  or short descriptions.
+- **Capsules** have a single storage form (Gary, 2026-11-29). The capsule's steps are ordinary
+  graph nodes, each carrying the `capsule_id`. The capsule record lists them in
+  `member_node_ids` and gives the procedure's `inputs` and `outputs`, as graph node ids or short
+  descriptions. Cycles among a capsule's members are allowed. Members are rendered as a Mermaid
+  subgraph.
+  - Member steps take whatever role fits. A node with role `algorithm_capsule` must belong to a
+    capsule record. A one-step capsule is a single `algorithm_capsule` node listed as the
+    capsule's only member.
+  - *Reserved, not accepted:* a nested `internal_graph` form, where a capsule's steps sit inside
+    the capsule record. The schema does not allow it, and `gen_mermaid.py` rejects it with an
+    explicit message. One form means the same structure is never encoded two ways.
 - **Assumptions.** Each Assumption node has exactly one record. The record gives the nodes that
   lie within its scope and the node at which it is discharged.
 
@@ -152,18 +154,23 @@ rendered.
 
 1. **Proof-level acyclicity.** Each capsule is collapsed to one vertex, and the resulting graph
    must be acyclic.
-2. **Cycles only inside capsules.** Cycles may appear among the members of an expanded capsule
-   or inside a collapsed capsule's `internal_graph`, and nowhere else. An induction back-edge
-   (inductive step → hypothesis) is therefore rejected.
+2. **Cycles only inside capsules.** Cycles may appear among the members of a capsule and
+   nowhere else. An induction back-edge (inductive step → hypothesis) is therefore rejected.
 3. **No Source node in the graph.**
 4. **Each scope target exists.** A `conclusion`-kind target must have role `conclusion`.
-5. **References resolve.** Every edge endpoint, capsule member, capsule holder, assumption,
+5. **References resolve.** Every edge endpoint, capsule member, assumption,
    scope node and discharging node exists. Inside a bundle, theorem, argument and encoding ids
    resolve too.
-6. **Assumption discharge.** The discharging node depends on the assumption. It lies outside
-   the scope. Every node that depends on the assumption without passing through the
-   discharging node is listed in the scope. So no node outside the scope uses an undischarged
-   assumption.
+6. **Assumption discharge (strict).** The discharging node depends on the assumption. It lies
+   outside the scope. Every node that depends on the assumption without passing through the
+   discharging node is listed in the scope. As in natural deduction, anything derived while an
+   assumption is open lies within its scope.
+
+   The check **stops at the discharging node**. A step that depends on the assumption only
+   through the discharging step is outside the scope and is not flagged. A step that also uses
+   the open assumption directly is still in scope. Both cases are tested.
+7. **Capsule records are complete.** Each capsule lists its members. Every node carrying a
+   `capsule_id` is a listed member. Every `algorithm_capsule` node belongs to a capsule.
 
 ## Tooling
 

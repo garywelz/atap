@@ -70,13 +70,15 @@ that hypothesis. Record it under **evidence already seen**.
     bottleneck through which every upstream construction must pass". That makes the waist a
     capsule bottleneck by construction.
   - The pre-registered waist (W1′) is defined without reference to capsules. Its definition
-    lives in the pre-registration, which is not in this repo (location TBD).
+    will live in the pre-registration, which does not exist yet. It will be written at the end
+    of Phase 0, after calibration.
 - **Conjecture:** None stated here. Both are to be measured.
 - **Status:** `exploratory`.
 - **Validation plan:** Measure both on the category A encodings, from the new encodings only.
   Report where they coincide and where they differ. Encoders are not told either definition:
   the protocol contains no waist definitions.
-- **Related artifacts:** `INVENTORY.md` category A; `proof-graphs.md` §6.1.
+- **Related artifacts:** `INVENTORY.md` category A; `proof-graphs.md` §6.1; W1′
+  pre-registration: **pending**, to be written at `docs/preregistration/` (filename TBD).
 
 ## L-004 — Pure derived-edge subdivision preserves reachability, dominance and disjoint-path counts
 
@@ -89,7 +91,7 @@ that hypothesis. Record it under **evidence already seen**.
 - **Conjecture:** Under those conditions, pure subdivision preserves reachability between
   original vertices, the dominance relations among them, and vertex-disjoint path counts
   between them.
-- **Status:** `exploratory`. It has not been checked independently.
+- **Status:** `exploratory`. Relayed from the planning dialogue; not yet verified in the repo.
 - **Validation plan:** (1) Write the proof out and have it checked by a reviewer outside the
   model that produced it. (2) Test it empirically: apply subdivision as a `derived` transform to
   the transformation-test set (Euclid primes, P7b, Dickson) and compare the quantities.
@@ -107,8 +109,8 @@ that hypothesis. Record it under **evidence already seen**.
 - **Conjecture:** Open. W1′ may be invariant under the choice of reduction order even though the
   reduced graph is not. A route to a general statement is Newman's lemma: termination plus local
   confluence, restricted to whatever W1′ observes.
-- **Status:**
-  - Non-confluence of the reduction: supported by counterexample.
+- **Status:** Relayed from the planning dialogue; not yet verified in the repo.
+  - Non-confluence of the reduction: supported by counterexample, as relayed.
   - Invariance of W1′ in general: `unresolved`.
 - **Validation plan:** (1) Write up the counterexample as a `derived`-record test fixture. (2)
   Attempt the Newman's-lemma argument. (3) Run every reduction order on the
@@ -168,3 +170,19 @@ that hypothesis. Record it under **evidence already seen**.
   graph is read only after the new encoding is complete and reviewed.
 - **Related artifacts:** `INVENTORY.md` (protocol comparison); `data/atlas/legacy/` (after
   block C).
+
+## L-009 — In what form did Cantor himself prove the rationals countable?
+
+- **Question:** What is the primary source for P5, the countability of the rationals in
+  Cantor's own form? Is Cantor's argument a height ordering (as in his 1874 treatment of the
+  algebraic numbers, P6) rather than the zigzag (diagonal-walk) picture usually credited to him?
+- **Origin:** Gary's planning conversation, relayed 2026-11-29, which defined P5.
+- **Evidence already seen:** None recorded in the repo. The manuscript (`proof-graphs.md` §3.3)
+  refers to "the diagonal enumeration in the Rationals Are Countable proof" without a primary
+  citation.
+- **Conjecture:** None stated. The attribution of the zigzag picture to Cantor is in question.
+- **Status:** `exploratory`. The source is TBD; it blocks encoding of P5.
+- **Validation plan:** Locate Cantor's own statement and proof of the countability of the
+  rationals in the primary literature, with exact edition and pages. Record what form the
+  argument takes. Fix P5's argument record from that source alone.
+- **Related artifacts:** `INVENTORY.md` row 4 (P5); P6 (row 5).
