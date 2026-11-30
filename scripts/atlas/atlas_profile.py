@@ -559,6 +559,8 @@ def profile_document(doc: dict, scope_id: str | None = None) -> list[dict]:
             if scope_id and s["scope_id"] != scope_id:
                 continue
             if s["target_node_id"] not in ids:
+                print(f"warning: scope {s['scope_id']!r} skipped for {rec_id!r}: target node "
+                      f"{s['target_node_id']!r} is not in its graph", file=sys.stderr)
                 continue
             out.append({
                 "pipeline_version": PIPELINE_VERSION,
@@ -591,6 +593,10 @@ def main(argv=None) -> int:
         profiles = profile_document(doc, args.scope)
     except ValueError as exc:
         print(exc, file=sys.stderr)
+        return 1
+    if not profiles:
+        what = f"scope {args.scope!r}" if args.scope else "any scope"
+        print(f"nothing profiled: no new encoding or derived record matched {what} in {args.file}", file=sys.stderr)
         return 1
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for pr in profiles:

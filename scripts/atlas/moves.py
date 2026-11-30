@@ -76,8 +76,10 @@ def subdivide(record: dict, u: str, v: str, *, new_id: str | None = None, derive
                        "statement": f"Intermediate step inserted between {u} and {v} (pure subdivision).",
                        "notes": "Inserted by moves.subdivide; carries no mathematical content."})
     g["edges"].remove(edge)
-    g["edges"] += [{"from": u, "to": s, **({"dependency_type": edge["dependency_type"]} if "dependency_type" in edge else {})},
-                   {"from": s, "to": v}]
+    # dependency_type describes how the edge's target uses its inputs, so it stays on the edge into
+    # v; s has a single input, so u->s is plain AND.
+    g["edges"] += [{"from": u, "to": s},
+                   {"from": s, "to": v, **({"dependency_type": edge["dependency_type"]} if "dependency_type" in edge else {})}]
     # s depends on u: it is derived under an assumption exactly when u is that assumption or lies
     # in its scope (a node downstream of the discharge is outside the scope).
     for a in g.get("assumptions", []):
@@ -125,6 +127,8 @@ def expand_lemma(record: dict, node_id: str, spec: dict, *, derived_id: str, cre
             "assumptions": [...optional new assumption records...],
             "note": "why this expansion"}
     Incoming edges of node_id are dropped; the spec must supply the edges that feed the new nodes.
+    If node_id is a scope target, let spec["output"] reuse node_id so the target survives;
+    otherwise the profiler reports that scope as skipped for the derived record.
     """
     _, g0 = _source(record)
     g = copy.deepcopy(g0)
@@ -133,7 +137,7 @@ def expand_lemma(record: dict, node_id: str, spec: dict, *, derived_id: str, cre
         raise ValueError(f"expand_lemma: no node {node_id!r}")
     new_ids = {n["id"] for n in spec.get("nodes", [])}
     if new_ids & (ids - {node_id}):
-        raise ValueError(f"expand_lemma: new node ids clash with existing ones: {sorted(new_ids & ids)}")
+        raise ValueError(f"expand_lemma: new node ids clash with existing ones: {sorted(new_ids & (ids - {node_id}))}")
     if spec.get("output") not in new_ids:
         raise ValueError("expand_lemma: spec['output'] must be one of the new nodes")
     for c in g.get("capsules", []):
@@ -147,6 +151,12 @@ def expand_lemma(record: dict, node_id: str, spec: dict, *, derived_id: str, cre
     g["nodes"] = [n for n in g["nodes"] if n["id"] != node_id] + copy.deepcopy(spec["nodes"])
     g["edges"] += copy.deepcopy(spec.get("edges", []))
     g["edges"] += [{**e, "from": spec["output"]} for e in out_edges]
+    seen, deduped = set(), []
+    for e in g["edges"]:  # the spec may repeat a re-pointed edge; keep the first copy
+        if (e["from"], e["to"]) not in seen:
+            seen.add((e["from"], e["to"]))
+            deduped.append(e)
+    g["edges"] = deduped
     # The new nodes replace node_id, so they inherit its place in any assumption scope.
     for a in g.get("assumptions", []):
         if node_id in a["scope_node_ids"]:

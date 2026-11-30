@@ -66,6 +66,12 @@ class SubdivideTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             moves.subdivide(leg, "A", "B", derived_id="x")
 
+    def test_or_stays_on_the_edge_into_v(self):
+        d = moves.subdivide(enc("hourglass_or"), "X", "T", new_id="S0", derived_id="x", created="2026-11-30")
+        by = {(e["from"], e["to"]): e for e in d["graph"]["edges"]}
+        self.assertEqual(by[("S0", "T")].get("dependency_type"), "OR")
+        self.assertNotIn("dependency_type", by[("X", "S0")])
+
     def test_chains_on_derived_record(self):
         d1 = moves.subdivide(enc("hourglass"), "W", "X", derived_id="d1", created="2026-11-30")
         d2 = moves.subdivide(d1, "W", "Y", derived_id="d2", created="2026-11-30")
@@ -98,6 +104,32 @@ class LemmaExpansionStubTests(unittest.TestCase):
         edges = {(x["from"], x["to"]) for x in d["graph"]["edges"]}
         self.assertTrue({("W.b", "X"), ("W.b", "Y")} <= edges)
         self.assertEqual(gm.check_graph(d["graph"]), [])
+
+    def test_repeated_edge_is_deduplicated(self):
+        spec = {"nodes": [{"id": "W.a", "role": "assertion", "label": "a", "statement": "a"}],
+                "edges": [{"from": "A", "to": "W.a"}, {"from": "B", "to": "W.a"}, {"from": "W.a", "to": "X"}],
+                "output": "W.a"}
+        d = moves.expand_lemma(enc("hourglass"), "W", spec, derived_id="x", created="2026-11-30")
+        pairs = [(e["from"], e["to"]) for e in d["graph"]["edges"]]
+        self.assertEqual(len(pairs), len(set(pairs)))
+        self.assertIn(("W.a", "X"), pairs)
+
+    def test_output_may_reuse_the_expanded_id(self):
+        spec = {"nodes": [{"id": "W.a", "role": "assertion", "label": "a", "statement": "a"},
+                          {"id": "W", "role": "assertion", "label": "w", "statement": "w"}],
+                "edges": [{"from": "A", "to": "W.a"}, {"from": "B", "to": "W.a"}, {"from": "W.a", "to": "W"}],
+                "output": "W"}
+        d = moves.expand_lemma(enc("hourglass"), "W", spec, derived_id="x", created="2026-11-30")
+        self.assertIn("W", {n["id"] for n in d["graph"]["nodes"]})
+        self.assertEqual(gm.check_graph(d["graph"]), [])
+
+    def test_clash_message_names_only_real_clashes(self):
+        spec = {"nodes": [{"id": "W", "role": "assertion", "label": "w", "statement": "w"},
+                          {"id": "X", "role": "assertion", "label": "x", "statement": "x"}],
+                "edges": [], "output": "W"}
+        with self.assertRaises(ValueError) as cm:
+            moves.expand_lemma(enc("hourglass"), "W", spec, derived_id="x")
+        self.assertIn("['X']", str(cm.exception))
 
     def test_bad_spec_refused(self):
         with self.assertRaises(ValueError):

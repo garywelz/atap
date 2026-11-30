@@ -331,6 +331,28 @@ class LocalWaistProfile(unittest.TestCase):
         with self.assertRaises(ValueError):
             P.profile_document(bare)
 
+    def test_cli_fails_when_nothing_profiled(self):
+        import contextlib
+        import io
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stderr(io.StringIO()) as err:
+            rc = P.main([str(FIX / "hourglass.json"), "--scope", "no.such.scope", "--out-dir", d])
+            self.assertEqual(rc, 1)
+            self.assertEqual(list(Path(d).glob("*.json")), [])
+        self.assertIn("nothing profiled", err.getvalue())
+
+    def test_missing_target_in_derived_record_warns(self):
+        import contextlib
+        import io
+        doc = load("hourglass")
+        spec = {"nodes": [{"id": "T2", "role": "conclusion", "label": "t2", "statement": "t2"}],
+                "edges": [{"from": "X", "to": "T2"}, {"from": "Y", "to": "T2"}], "output": "T2"}
+        doc["derived"] = [moves.expand_lemma(doc["encodings"][0], "T", spec, derived_id="d1", created="2026-11-30")]
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            out = P.profile_document(doc)
+        self.assertEqual([p["record_id"] for p in out], ["fixture.hourglass"])
+        self.assertIn("skipped for 'd1'", err.getvalue())
+
     def test_cli_writes_profile(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
