@@ -1,0 +1,219 @@
+"""Tests for scripts/atlas/gen_mermaid.py. Run: python -m pytest scripts/atlas  (or python -m unittest)."""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import gen_mermaid as gm  # noqa: E402
+
+EXAMPLE = json.loads((HERE / "examples" / "example_induction.json").read_text(encoding="utf-8"))
+
+try:
+    import jsonschema  # noqa: F401
+
+    HAVE_JSONSCHEMA = True
+except ImportError:
+    HAVE_JSONSCHEMA = False
+
+
+def example_graph() -> dict:
+    return copy.deepcopy(EXAMPLE["encodings"][0]["graph"])
+
+
+def node(nid, role, **kw):
+    return {"id": nid, "role": role, "label": nid, "statement": nid, **kw}
+
+
+def edge(a, b, **kw):
+    return {"from": a, "to": b, **kw}
+
+
+class ExampleTests(unittest.TestCase):
+    def test_example_passes_checks(self):
+        self.assertEqual(gm.check_bundle(EXAMPLE), [])
+
+    def test_example_renders(self):
+        text = gm.render_document(EXAMPLE)
+        self.assertIn("flowchart TD", text)
+        self.assertIn('n_A1(["Assumption: hypothesis P(n)"])', text)
+        self.assertIn('n_P1[/"Premise (axiom): induction principle"/]', text)
+        self.assertIn("n_S2 --> n_I1", text)
+        self.assertIn("class n_C1 conclusion", text)
+        self.assertNotIn("Source", text)
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "jsonschema not installed")
+    def test_example_matches_schema(self):
+        self.assertEqual(gm.schema_errors(EXAMPLE), [])
+
+
+class AcyclicityTests(unittest.TestCase):
+    def test_induction_back_edge_rejected(self):
+        g = example_graph()
+        g["edges"].append(edge("S2", "A1"))  # the manuscript's section 4.2 back-edge
+        self.assertTrue(any("proof-level cycle" in e for e in gm.check_graph(g)))
+
+    def test_cycle_inside_member_capsule_allowed(self):
+        g = {
+            "nodes": [
+                node("IN", "construction"),
+                node("K1", "algorithm_capsule", capsule_id="cap"),
+                node("K2", "construction", capsule_id="cap"),
+                node("OUT", "assertion"),
+            ],
+            "edges": [edge("IN", "K1"), edge("K1", "K2"), edge("K2", "K1"), edge("K2", "OUT")],
+            "capsules": [{"capsule_id": "cap", "member_node_ids": ["K1", "K2"], "inputs": ["IN"], "outputs": ["OUT"]}],
+        }
+        self.assertEqual(gm.check_graph(g), [])
+        text = gm.render(g)
+        self.assertIn('subgraph cap_cap["Algorithm capsule: cap"]', text)
+
+    def test_cycle_through_capsule_boundary_rejected(self):
+        g = {
+            "nodes": [
+                node("IN", "construction"),
+                node("K1", "algorithm_capsule", capsule_id="cap"),
+                node("OUT", "assertion"),
+            ],
+            "edges": [edge("IN", "K1"), edge("K1", "OUT"), edge("OUT", "IN")],
+            "capsules": [{"capsule_id": "cap", "member_node_ids": ["K1"], "inputs": [], "outputs": []}],
+        }
+        self.assertTrue(any("proof-level cycle" in e for e in gm.check_graph(g)))
+
+    def test_collapsed_capsule_with_cyclic_internal_graph(self):
+        g = {
+            "nodes": [node("IN", "construction"), node("K", "algorithm_capsule", capsule_id="loop"), node("OUT", "assertion")],
+            "edges": [edge("IN", "K"), edge("K", "OUT")],
+            "capsules": [
+                {
+                    "capsule_id": "loop",
+                    "internal_graph": {
+                        "nodes": [{"id": "s1", "label": "step"}, {"id": "s2", "label": "next index"}],
+                        "edges": [edge("s1", "s2"), edge("s2", "s1")],
+                    },
+                    "inputs": ["IN"],
+                    "outputs": ["OUT"],
+                }
+            ],
+        }
+        self.assertEqual(gm.check_graph(g), [])
+        self.assertIn('n_K[["Algorithm capsule: K"]]', gm.render(g))
+
+    def test_collapsed_capsule_needs_capsule_role_holder(self):
+        g = {
+            "nodes": [node("K", "assertion", capsule_id="loop")],
+            "edges": [],
+            "capsules": [{"capsule_id": "loop", "internal_graph": {"nodes": [], "edges": []}, "inputs": [], "outputs": []}],
+        }
+        self.assertTrue(any("collapsed capsule" in e for e in gm.check_graph(g)))
+
+
+class RoleAndReferenceTests(unittest.TestCase):
+    def test_source_node_rejected(self):
+        g = example_graph()
+        g["nodes"].append(node("T", "source"))
+        self.assertTrue(any("Source is theorem metadata" in e for e in gm.check_graph(g)))
+
+    def test_premise_subtype_only_on_premise(self):
+        g = example_graph()
+        g["nodes"][2]["premise_subtype"] = "axiom"  # B1, an assertion
+        self.assertTrue(any("premise_subtype" in e for e in gm.check_graph(g)))
+
+    def test_unknown_edge_endpoint(self):
+        g = example_graph()
+        g["edges"].append(edge("B1", "NOPE"))
+        self.assertTrue(any("unknown to node" in e for e in gm.check_graph(g)))
+
+    def test_scope_target_must_exist(self):
+        doc = copy.deepcopy(EXAMPLE)
+        doc["scopes"][0]["target_node_id"] = "NOPE"
+        self.assertTrue(any("does not exist" in e for e in gm.check_bundle(doc)))
+
+    def test_scope_conclusion_kind_checks_role(self):
+        doc = copy.deepcopy(EXAMPLE)
+        doc["scopes"][0]["target_node_id"] = "S2"
+        self.assertTrue(any("target_kind conclusion" in e for e in gm.check_bundle(doc)))
+        doc["scopes"][0]["target_kind"] = "designated_lemma"
+        self.assertEqual(gm.check_bundle(doc), [])
+
+
+class AssumptionTests(unittest.TestCase):
+    def test_dependence_outside_scope_rejected(self):
+        g = example_graph()
+        g["edges"].append(edge("A1", "C1"))  # conclusion uses the hypothesis undischarged
+        self.assertTrue(any("outside its recorded scope" in e for e in gm.check_graph(g)))
+
+    def test_unrecorded_assumption_rejected(self):
+        g = example_graph()
+        g["assumptions"] = []
+        self.assertTrue(any("needs exactly one assumption record" in e for e in gm.check_graph(g)))
+
+    def test_discharge_must_depend_on_assumption(self):
+        g = example_graph()
+        g["assumptions"][0]["discharged_by_node_id"] = "B1"
+        errs = gm.check_graph(g)
+        self.assertTrue(any("does not depend on it" in e for e in errs))
+
+
+class RenderTests(unittest.TestCase):
+    def test_or_edge_is_dashed(self):
+        g = {"nodes": [node("A", "premise"), node("B", "premise"), node("C", "assertion")],
+             "edges": [edge("A", "C", dependency_type="OR"), edge("B", "C", dependency_type="OR")]}
+        self.assertIn("n_A -. OR .-> n_C", gm.render(g))
+
+    def test_quotes_escaped(self):
+        g = {"nodes": [node("A", "assertion", label='say "hi"')], "edges": []}
+        self.assertIn("say #quot;hi#quot;", gm.render(g))
+
+    def test_legacy_encoding_not_rendered(self):
+        doc = copy.deepcopy(EXAMPLE)
+        doc["encodings"].append({
+            "encoding_id": "legacy.example",
+            "argument_ids": ["example.sum-of-odds.induction"],
+            "provenance": "legacy",
+            "status": "archived",
+            "legacy_archive_path": "data/atlas/legacy/example.mmd",
+            "pi_informed_review": None,
+            "blinded_independent_review": None,
+        })
+        text = gm.render_document(doc)
+        self.assertNotIn("legacy.example", text)
+        with self.assertRaises(ValueError):
+            gm.render_document(doc, "legacy.example")
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "jsonschema not installed")
+    def test_schema_rejects_legacy_with_graph(self):
+        doc = copy.deepcopy(EXAMPLE)
+        enc = doc["encodings"][0]
+        enc["provenance"] = "legacy"
+        self.assertNotEqual(gm.schema_errors(doc), [])
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "jsonschema not installed")
+    def test_schema_rejects_source_role(self):
+        doc = copy.deepcopy(EXAMPLE)
+        doc["encodings"][0]["graph"]["nodes"].append(node("T", "source"))
+        self.assertNotEqual(gm.schema_errors(doc), [])
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "jsonschema not installed")
+    def test_schema_rejects_text_under_citation_only(self):
+        doc = copy.deepcopy(EXAMPLE)
+        doc["arguments"][0]["source_text"] = "copied text"
+        self.assertNotEqual(gm.schema_errors(doc), [])
+
+    def test_cli_writes_file(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out.mmd"
+            rc = gm.main([str(HERE / "examples" / "example_induction.json"), "-o", str(out)])
+            self.assertEqual(rc, 0)
+            self.assertTrue(out.read_text(encoding="utf-8").lstrip("-\n").startswith("title:"))
+
+
+if __name__ == "__main__":
+    unittest.main()

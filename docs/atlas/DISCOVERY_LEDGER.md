@@ -1,0 +1,170 @@
+# Atlas discovery ledger
+
+A running record of questions, observations and conjectures that come up while building and
+studying the atlas. Each entry is kept separate from the
+[encoding protocol](ENCODING_PROTOCOL.md), which states no hypotheses. Entries are appended and
+never deleted. When an entry changes status, add a dated line under its **status** field rather
+than rewriting history.
+
+**Fields:** id · question · origin · evidence already seen · conjecture · status · validation
+plan · related artifacts.
+
+**Status values:**
+
+- `exploratory`: not yet set up as a test;
+- `under test`: a validation plan is running;
+- `supported`
+- `refuted`
+- `unresolved`: examined, but undecided.
+
+Evidence a hypothesis developer has already seen cannot later count as an independent test of
+that hypothesis. Record it under **evidence already seen**.
+
+---
+
+## L-001 — The Premise role is missing from the eight-role vocabulary
+
+- **Question:** Does the eight-role vocabulary have a role for established facts that an
+  argument uses but does not prove? These include axioms, definitions, imported theorems and
+  lemmas, and background facts.
+- **Origin:** Atlas design review, 2026-11-29. Bears on frontier question `atap-f2` in
+  `docs/research_focus.json`.
+- **Evidence already seen:** In `proof-graphs.md` §6.1, Figure 8 gives the background
+  requirement "choose decimal expansions not ending in repeating 9s" the role **Source**. Figure 9
+  uses the labels "Given:", "Lemma:" and "Target:", which are outside the eight roles. In both
+  cases a background fact had no role of its own.
+- **Conjecture:** A ninth role, Premise, is needed. It is distinct from Assumption, because a
+  Premise is never discharged.
+- **Status:** Adopted into the protocol (Gary, 2026-11-29). Whether nine roles are enough
+  remains `exploratory` (atap-f2).
+- **Validation plan:** Encoders record every node they found hard to place in its `notes`. After
+  Phase 1, tally the role-placement difficulties across the 44 encodings, focusing on categories
+  D and B (unfamiliar proof types).
+- **Related artifacts:** `ENCODING_PROTOCOL.md` §2; `schema/atlas.schema.json` (`premise_subtype`);
+  `collaborations/mathematics-database/proof-graphs.md` §3.3 and §6.1.
+
+## L-002 — Manuscript conflict: proof-level acyclicity vs induction back-edges
+
+- **Question:** Can proof graphs be acyclic at the proof level while induction is drawn with a
+  back-edge?
+- **Origin:** Atlas design review, 2026-11-29.
+- **Evidence already seen:** `proof-graphs.md` §3.3 says that at the proof level proof graphs
+  are DAGs. §4.2 then draws induction with an edge from the inductive step back to the
+  hypothesis, which together with IH → ST forms a cycle (IH → ST → IH) at proof level.
+- **Conjecture:** None. This is an inconsistency, not a hypothesis.
+- **Status:** Resolved for the atlas by the protocol. Induction is acyclic: the hypothesis is an
+  Assumption scoped to the step and discharged there, and the induction principle is a Premise.
+  The manuscript text is still to be revised by Gary. This PR does not touch it.
+- **Validation plan:** The checker rejects proof-level cycles (`gen_mermaid.check_graph`).
+  Category B edge induction (Euler's formula) and the FTA re-encoding exercise the rule.
+- **Related artifacts:** `ENCODING_PROTOCOL.md` §5; `scripts/atlas/test_gen_mermaid.py`
+  (`test_induction_back_edge_rejected`); `proof-graphs.md` §3.3, §4.2.
+
+## L-003 — Two notions of "waist"
+
+- **Question:** The manuscript's waist and the pre-registered waist are different notions. Do
+  they pick out the same structure in the new encodings?
+- **Origin:** Atlas design review, 2026-11-29.
+- **Evidence already seen:**
+  - `proof-graphs.md` §6.1 describes the waist as the algorithm capsule: "a procedural
+    bottleneck through which every upstream construction must pass". That makes the waist a
+    capsule bottleneck by construction.
+  - The pre-registered waist (W1′) is defined without reference to capsules. Its definition
+    lives in the pre-registration, which is not in this repo (location TBD).
+- **Conjecture:** None stated here. Both are to be measured.
+- **Status:** `exploratory`.
+- **Validation plan:** Measure both on the category A encodings, from the new encodings only.
+  Report where they coincide and where they differ. Encoders are not told either definition:
+  the protocol contains no waist definitions.
+- **Related artifacts:** `INVENTORY.md` category A; `proof-graphs.md` §6.1.
+
+## L-004 — Pure derived-edge subdivision preserves reachability, dominance and disjoint-path counts
+
+- **Question:** Which structural quantities are unchanged when a derived edge is subdivided by
+  a new intermediate node?
+- **Origin:** ChatGPT, 2026-11-29. Relayed through Claude Chat and not re-derived in this PR.
+- **Evidence already seen:** Claimed argument, under two conditions:
+  - the protected vertices are not the subdividing vertex;
+  - no direct edge already exists between the endpoints.
+- **Conjecture:** Under those conditions, pure subdivision preserves reachability between
+  original vertices, the dominance relations among them, and vertex-disjoint path counts
+  between them.
+- **Status:** `exploratory`. It has not been checked independently.
+- **Validation plan:** (1) Write the proof out and have it checked by a reviewer outside the
+  model that produced it. (2) Test it empirically: apply subdivision as a `derived` transform to
+  the transformation-test set (Euclid primes, P7b, Dickson) and compare the quantities.
+- **Related artifacts:** `INVENTORY.md` (transformation-test set); `schema/SCHEMA.md` (derived
+  records).
+
+## L-005 — Attributed relay reduction is not confluent
+
+- **Question:** Does attributed relay reduction give the same result whatever order the
+  reductions are applied in?
+- **Origin:** Atlas design discussion, 2026-11-29.
+- **Evidence already seen:**
+  - A parallel-relay counterexample shows that reduction is **not confluent** in general.
+  - In that example, W1′ agrees on both outcomes.
+- **Conjecture:** Open. W1′ may be invariant under the choice of reduction order even though the
+  reduced graph is not. A route to a general statement is Newman's lemma: termination plus local
+  confluence, restricted to whatever W1′ observes.
+- **Status:**
+  - Non-confluence of the reduction: supported by counterexample.
+  - Invariance of W1′ in general: `unresolved`.
+- **Validation plan:** (1) Write up the counterexample as a `derived`-record test fixture. (2)
+  Attempt the Newman's-lemma argument. (3) Run every reduction order on the
+  transformation-test set and compare W1′.
+- **Related artifacts:** L-003, L-006.
+
+## L-006 — Invariance framework: three transformation classes
+
+- **Question:** Under which changes of presentation should structural measurements of a proof
+  graph stay the same?
+- **Origin:** Atlas design discussion, 2026-11-29.
+- **Evidence already seen:** L-004 and L-005.
+- **Conjecture:** There are three transformation classes, studied as progressively broader
+  equivalences:
+  1. **representation**: relabelling, edge-direction conventions, capsule form;
+  2. **granularity**: subdivision, relay reduction, merging steps;
+  3. **logical presentation**: e.g. reordering independent steps, or contrapositive versus
+     contradiction.
+
+  A measure earns trust by being invariant under the narrower classes. The examples in each
+  class are the drafter's illustrations and are not part of the approved framework.
+- **Status:** `exploratory`.
+- **Validation plan:** Define each class as a versioned `derived` transform. Apply the classes
+  in order to the transformation-test set, recording which measures survive which class.
+- **Related artifacts:** `schema/SCHEMA.md` (derived records); L-004, L-005.
+
+## L-007 — Edge semantics differ across engines
+
+- **Question:** Can graph-structural findings transfer between engines whose edges mean
+  different things?
+- **Origin:** Atlas design discussion, 2026-11-29.
+- **Evidence already seen:**
+  - In ATAP an edge is justification: "B follows from, depends on, or uses A"
+    (`proof-graphs.md` §3.3).
+  - In GLMP an edge is process: a step or flow between stages.
+- **Conjecture:** A candidate suite-wide principle: every engine states its edge semantics
+  explicitly, and a cross-engine structural comparison is valid only between graphs with the
+  same edge semantics, or through an explicit translation.
+- **Status:** `exploratory`.
+- **Validation plan:** Raise with Gary as a governance or suite question before treating it as a
+  principle. If adopted, it belongs in shared governance, not here.
+- **Related artifacts:** `research_focus.json` `atap-f4`; GLMP (copernicus-web).
+
+## L-008 — How much does the change of encoding protocol alter measured structure?
+
+- **Question:** For arguments that have both a legacy graph and a new encoding, how different
+  are the two?
+- **Origin:** Atlas design review, 2026-11-29. The decision to re-encode rather than migrate
+  makes this measurable.
+- **Evidence already seen:** None yet. The legacy graphs have been seen by the hypothesis
+  developers, so any result is exploratory.
+- **Conjecture:** None stated.
+- **Status:** `exploratory`.
+- **Validation plan:** For each of the 15 arguments with a legacy graph (`INVENTORY.md`),
+  compare the legacy graph with the reviewed new encoding. Compare node and edge counts, role
+  distribution, capsule placement, and any measures adopted under L-003 and L-006. The legacy
+  graph is read only after the new encoding is complete and reviewed.
+- **Related artifacts:** `INVENTORY.md` (protocol comparison); `data/atlas/legacy/` (after
+  block C).
