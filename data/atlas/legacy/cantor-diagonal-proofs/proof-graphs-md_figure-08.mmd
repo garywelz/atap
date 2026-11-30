@@ -1,0 +1,33 @@
+flowchart TD
+  T["Source: reals in (0,1) are uncountable"]
+  AL["Assumption: every real in (0,1) appears in a sequence r1, r2, r3, ..."]
+  DR["Construction: write each rn as a decimal row"]
+  DC["Source: choose decimal expansions not ending in repeating 9s"]
+  DD["Algorithm capsule: read nth digit of rn and choose a different digit, avoiding 9"]
+  CX["Construction: define x by the changed diagonal digits"]
+  XI["Assertion: x is a real number in (0,1)"]
+  DF["Assertion: x differs from rn in the nth digit for every n"]
+  NL["Assertion: x is not equal to any listed rn"]
+  CT["Contradiction: list was assumed complete, but x is missing"]
+  DS["Inference: discharge assumption — no sequence lists all reals in (0,1)"]
+  CC["Conclusion: reals are uncountable"]
+  T --> AL --> DR --> DD --> CX
+  DC --> DR
+  DC --> DF
+  CX --> XI
+  CX --> DF
+  DF --> NL
+  AL --> CT
+  NL --> CT
+  CT --> DS --> CC
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,DC,CT red
+  class AL yellow
+  class DR,CX yellow
+  class DD,XI,DF,NL green
+  class DS lightblue
+  class CC violet

@@ -1,0 +1,6 @@
+# Archived files are kept byte-for-byte: no line-ending or text conversion.
+* -text
+README.md text eol=lf
+MANIFEST.md text eol=lf
+MANIFEST.json text eol=lf
+.gitattributes text eol=lf

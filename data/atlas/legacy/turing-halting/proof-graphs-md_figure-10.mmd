@@ -1,0 +1,20 @@
+flowchart TD
+  T["Source: no Turing machine decides halting for all inputs"]
+  A["Assumption: machine H decides halting for all inputs"]
+  C["Construction: build machine D — on input x, run H(x,x) and do the opposite"]
+  AC["Algorithm capsule: run D on its own code — D(D)"]
+  Q["Contradiction: H cannot correctly decide D(D) — if H says halt, D loops; if H says loop, D halts"]
+  DS["Inference: discharge reductio — no such H exists"]
+  K["Conclusion: the halting problem is undecidable"]
+  T --> A --> C --> AC --> Q --> DS --> K
+  A --> Q
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,Q red
+  class A,C yellow
+  class AC green
+  class DS lightblue
+  class K violet

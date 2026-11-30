@@ -1,0 +1,22 @@
+flowchart TD
+  T["Source: no non-trivial semantic property of programs is decidable"]
+  G["Given: let P be any non-trivial semantic property of programs"]
+  A["Assumption: machine M decides property P for all inputs"]
+  C["Construction: fix a program p0 without property P and a program p1 with property P"]
+  AC["Algorithm capsule: given input x, build program D(x) that simulates p1 if x halts, else simulates p0"]
+  E["Assertion: D(x) has property P if and only if x halts"]
+  I["Inference: M decides P implies M decides halting"]
+  Q["Contradiction: halting is undecidable — contradiction with assumption"]
+  K["Conclusion: no non-trivial semantic property of programs is decidable"]
+  T --> G --> A --> C --> AC --> E --> I --> Q --> K
+  A --> Q
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G,Q red
+  class A,C yellow
+  class AC,E green
+  class I lightblue
+  class K violet
