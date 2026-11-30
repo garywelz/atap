@@ -1,0 +1,56 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "notes": "Test fixture (not atlas data): induction-shaped graph. Base case B1 and inductive step (A1 ... I1) meet only at T, so t has no binding W1' waist; the step's conclusion I1 has a local W1' waist at W.",
+  "encodings": [
+    {
+      "encoding_id": "fixture.induction_local_waist",
+      "argument_id": "fixture.arg",
+      "provenance": "new",
+      "encoder": {"model_family": "fixture", "model": "hand-built", "prompt_version": "n/a", "date": "2026-11-30"},
+      "blind": false,
+      "status": "example",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "induction: base case and step are independent subproofs joined at the conclusion",
+      "graph": {
+        "nodes": [
+          {"id": "P1", "role": "premise", "premise_subtype": "axiom", "label": "induction principle", "statement": "toy"},
+          {"id": "P2", "role": "premise", "premise_subtype": "definition", "label": "base fact", "statement": "toy"},
+          {"id": "P3", "role": "premise", "premise_subtype": "background_fact", "label": "step fact", "statement": "toy"},
+          {"id": "B1", "role": "assertion", "label": "base case", "statement": "toy"},
+          {"id": "A1", "role": "assumption", "label": "hypothesis P(n)", "statement": "toy"},
+          {"id": "S1", "role": "assertion", "label": "use hypothesis", "statement": "toy"},
+          {"id": "S2", "role": "assertion", "label": "use step fact", "statement": "toy"},
+          {"id": "W", "role": "assertion", "label": "combine", "statement": "toy"},
+          {"id": "X", "role": "assertion", "label": "case 1", "statement": "toy"},
+          {"id": "Y", "role": "assertion", "label": "case 2", "statement": "toy"},
+          {"id": "I1", "role": "inference", "label": "discharge: P(n) implies P(n+1)", "statement": "toy"},
+          {"id": "T", "role": "conclusion", "label": "for all n, P(n)", "statement": "toy"}
+        ],
+        "edges": [
+          {"from": "P2", "to": "B1"},
+          {"from": "A1", "to": "S1"},
+          {"from": "P3", "to": "S2"},
+          {"from": "S1", "to": "W"},
+          {"from": "S2", "to": "W"},
+          {"from": "W", "to": "X"},
+          {"from": "W", "to": "Y"},
+          {"from": "X", "to": "I1"},
+          {"from": "Y", "to": "I1"},
+          {"from": "P1", "to": "T"},
+          {"from": "B1", "to": "T"},
+          {"from": "I1", "to": "T"}
+        ],
+        "capsules": [],
+        "assumptions": [
+          {"assumption_node_id": "A1", "scope_node_ids": ["S1", "W", "X", "Y"], "discharged_by_node_id": "I1"}
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {"scope_id": "fixture.induction_local_waist.scope", "encoding_id": "fixture.induction_local_waist",
+     "target_node_id": "T", "target_kind": "conclusion", "description": "toy scope"}
+  ]
+}

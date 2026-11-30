@@ -1,7 +1,7 @@
 """Slow exhaustive-path reference implementation, used only by the tests.
 
 Independent of networkx: plain adjacency dicts, explicit path enumeration, brute-force search.
-Exponential; only for toy graphs. The tests require it to agree with profile.py on every fixture.
+Exponential; only for toy graphs. The tests require it to agree with atlas_profile.py on every fixture.
 """
 from __future__ import annotations
 

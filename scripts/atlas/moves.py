@@ -10,8 +10,8 @@ Moves (transform name, version 0.1.0):
   expand_lemma         lemma expansion stub: splices a hand-written replacement subgraph (manual
                        input); there is no automatic expansion
 
-OPEN ITEM (moves) OM-1: the role given to a subdividing node is "assertion" (approved default);
-a subdivision inside an assumption's scope adds the new node to that scope so the graph stays valid.
+OM-1 (accepted by Gary, 2026-11-30): a subdividing node gets role "assertion"; a subdivision
+inside an assumption's scope adds the new node to that scope so the graph stays valid.
 """
 from __future__ import annotations
 

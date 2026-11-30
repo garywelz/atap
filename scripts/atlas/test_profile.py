@@ -1,11 +1,10 @@
-"""Tests for scripts/atlas/profile.py (needs networkx; see requirements.txt).
+"""Tests for scripts/atlas/atlas_profile.py (needs networkx; see requirements.txt).
 
 Run: python -m pytest scripts/atlas
 """
 from __future__ import annotations
 
 import copy
-import importlib.util
 import json
 import random
 import sys
@@ -20,12 +19,7 @@ try:
 except ImportError:  # pragma: no cover
     raise unittest.SkipTest("networkx not installed; see scripts/atlas/requirements.txt")
 
-# Load profile.py under a private name so the standard-library `profile` module is not shadowed.
-_spec = importlib.util.spec_from_file_location("atlas_profile", HERE / "profile.py")
-P = importlib.util.module_from_spec(_spec)
-sys.modules["atlas_profile"] = P
-_spec.loader.exec_module(P)
-
+import atlas_profile as P  # noqa: E402
 import moves  # noqa: E402
 import reference as ref  # noqa: E402
 
@@ -289,8 +283,46 @@ class PipelineAndViews(unittest.TestCase):
 
     def test_output_carries_versions(self):
         out = P.profile_document(load("hourglass"))[0]
-        self.assertEqual((out["pipeline_version"], out["source_encoding_id"], out["transform"]),
-                         (P.PIPELINE_VERSION, "fixture.hourglass", None))
+        self.assertEqual((out["pipeline_version"], out["source_encoding_id"], out["transform"], out["transform_version"]),
+                         (P.PIPELINE_VERSION, "fixture.hourglass", None, None))
+        doc = load("hourglass")
+        doc["derived"] = [moves.subdivide(doc["encodings"][0], "W", "X", derived_id="d1", created="2026-11-30")]
+        der = next(p for p in P.profile_document(doc) if p["record_id"] == "d1")
+        self.assertEqual((der["source_encoding_id"], der["transform_version"]), ("fixture.hourglass", moves.MOVES_VERSION))
+
+
+class LocalWaistProfile(unittest.TestCase):
+    """Exploratory local waist profile (Gary, 2026-11-30)."""
+
+    def test_induction_no_binding_waist_but_local_waist_at_step(self):
+        v = prof(load("induction_local_waist"))
+        self.assertEqual(v["structure"]["waist"]["dominators_of_t"], [])  # binding: none
+        self.assertEqual(v["structure"]["waist"]["noncapsule_w1prime"], [])
+        local = v["exploratory"]["local_waist_profile"]
+        by = {w["node"]: w for w in local["waists"]}
+        self.assertIn("W", by)
+        self.assertIn("I1", by["W"]["targets"])  # the inductive step's conclusion
+        self.assertNotIn("T", by["W"]["targets"])
+        self.assertEqual(local["count"], len(local["waists"]))
+
+    def test_local_and_binding_agree_on_hourglass(self):
+        v = prof(load("hourglass"))
+        local = v["exploratory"]["local_waist_profile"]
+        self.assertEqual([w["node"] for w in local["waists"]], v["structure"]["waist"]["noncapsule_w1prime"])
+        self.assertEqual(local["waists"][0]["targets"], ["T"])
+        self.assertEqual(local["targets_analyzed"], 6)  # derived nodes A, B, W, X, Y, T
+
+    def test_local_profile_never_changes_binding_result(self):
+        for f in sorted(FIX.glob("*.json")):
+            if f.stem == "legacy":
+                continue
+            doc = load(f.stem)
+            g = doc["encodings"][0]["graph"]
+            t = doc["scopes"][0]["target_node_id"]
+            p = P.prepare(g, t)
+            before = P.waist_measures(p)
+            P.local_waist_profile(p)
+            self.assertEqual(before, P.waist_measures(p), f.stem)
 
     def test_derived_without_source_is_refused(self):
         doc = load("hourglass")

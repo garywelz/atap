@@ -6,7 +6,7 @@ measures, after a deterministic, traceable reduction. Definitions follow the Met
 brief approved by Gary on 2026-11-30 (see the draft PR for the brief and the 21 settled items).
 
 Usage:
-    python scripts/atlas/profile.py FILE.json [--scope SCOPE_ID] [--out-dir data/atlas/profiles]
+    python scripts/atlas/atlas_profile.py FILE.json [--scope SCOPE_ID] [--out-dir data/atlas/profiles]
 
 Inputs: encodings with provenance "new", and derived records whose source encoding is "new" (so
 that transformed copies made by moves.py can be profiled). Legacy records are refused.
@@ -34,14 +34,17 @@ Documented limitations (also exercised by tests):
   - AND vs OR: edge dependency_type is not used by any measure; identical topologies read as AND
     or as OR give identical measures. The counts of AND/OR edges are reported under `limitations`.
 
-OPEN ITEMS (recorded, not resolved silently):
-  OI-1  "transform version" in the output is read as the transform of a derived input record
-        (null for an encoding); confirm this reading.
-  OI-2  The module name profile.py (approved layout) shadows the standard-library `profile`
-        module when scripts/atlas is first on sys.path (e.g. `python -m cProfile
-        scripts/atlas/profile.py`). Renaming to atlas_profile.py would remove the hazard.
-  OI-3  "Size before reduction" is reported for the prepared graph (after steps 2-5); the
-        restricted input graph (before capsule contraction) is reported as well.
+Exploratory measure (Gary, 2026-11-30): the local waist profile. For each derived node u of the
+prepared graph, the W1' analysis is rerun with u as the target, on u and its ancestors. The profile
+records which nodes are W1' waists for some target, the targets they serve, and their count, in a
+separate "exploratory" section. It never changes the binding waist result for the scope's target.
+
+Settled items (Gary, 2026-11-30):
+  OI-1  transform_version is null for an original encoding and set for a derived record.
+  OI-2  Module renamed from profile.py to atlas_profile.py (it shadowed the standard-library
+        `profile` module).
+  OI-3  "Size before reduction" is the prepared graph (after steps 2-5); the restricted input
+        graph (before capsule contraction) is reported separately as input_size.
 """
 from __future__ import annotations
 
@@ -183,10 +186,7 @@ def prepare(graph: dict, target: str, *, transitive_reduction: bool = False,
     # Step 5: roots and derived nodes.
     roots = sorted(n for n in G if G.in_degree(n) == 0)
     root_set = set(roots)
-    initial_members = set()
-    for n in G:
-        if n not in root_set and not any(p not in root_set for p in G.predecessors(n)):
-            initial_members.update(G.nodes[n]["members"])
+    initial_members = _initial_members(G, root_set)
     G0 = G.copy()
 
     if reduce and t not in root_set:
@@ -195,6 +195,15 @@ def prepare(graph: dict, target: str, *, transitive_reduction: bool = False,
     return Prepared(graph=graph, target=target, t=t, restricted=keep, dropped=dropped, G0=G0, G=G,
                     roots=roots, initial_members=initial_members, provenance=provenance,
                     warnings=warnings, tr_edges_removed=tr_removed, tr_edges_before=tr_before)
+
+
+def _initial_members(G, roots):
+    """Original ids of derived nodes with in-degree 0 in G_N (used to classify initial waists)."""
+    out = set()
+    for n in G:
+        if n not in roots and not any(p not in roots for p in G.predecessors(n)):
+            out.update(G.nodes[n]["members"])
+    return out
 
 
 def _derived_preds(G, x, roots):
@@ -406,6 +415,36 @@ def waist_measures(p: Prepared):
     }
 
 
+def local_waist_profile(p: Prepared):
+    """Exploratory: rerun the W1' analysis with each derived node u of the prepared graph as the
+    target, on u and its ancestors (steps 5-8 then the waist analysis). Never changes the binding
+    result for the scope's own target."""
+    G0, roots = p.G0, set(p.roots)
+    serves: dict = {}
+    analyzed = 0
+    for u in sorted(x for x in G0 if x not in roots):
+        sub = G0.subgraph(nx.ancestors(G0, u) | {u}).copy()
+        # An ancestor-closed subgraph keeps every in-degree, so its roots are the global roots in it.
+        sub_roots = sorted(x for x in sub if sub.in_degree(x) == 0)
+        q = Prepared(graph=p.graph, target=u, t=u, restricted=[], dropped=[], G0=sub.copy(), G=sub,
+                     roots=sub_roots, initial_members=_initial_members(sub, set(sub_roots)))
+        _reduce(sub, u, set(sub_roots), q.provenance)
+        analyzed += 1
+        for c in waist_measures(q)["candidates"]:
+            if c["w1prime"]:
+                entry = serves.setdefault(c["node"], {"node": c["node"], "capsule": c["capsule"],
+                                                      "members": c["members"], "targets": []})
+                entry["targets"].append(u)
+    waists = [serves[k] for k in sorted(serves)]
+    return {
+        "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as "
+                "target (on its ancestors); never changes the binding waist result for the scope's target",
+        "targets_analyzed": analyzed,
+        "waists": waists,
+        "count": len(waists),
+    }
+
+
 def original_w1(p_unreduced: Prepared):
     """Original W1: plain dominance of t in the full graph (capsules contracted; no relay
     suppression or series contraction), from a super-source joined to all roots."""
@@ -474,6 +513,7 @@ def profile_graph(graph: dict, target: str) -> dict:
     tr_block["edges_removed_by_transitive_reduction"] = p_tr.tr_edges_removed
     common["structure"] = _structure(p)
     common["sensitivity"] = {"transitive_reduction": tr_block, "original_w1": original_w1(p_w1)}
+    common["exploratory"] = {"local_waist_profile": local_waist_profile(p)}
     # The unlabeled view omits only the role-dependent descriptive measures (role distribution,
     # role-transition matrix, premise subtypes, roots by role); everything else is identical.
     labeled = copy.deepcopy(common)
@@ -525,6 +565,7 @@ def profile_document(doc: dict, scope_id: str | None = None) -> list[dict]:
                 "record_id": rec_id,
                 "source_encoding_id": src_enc,
                 "transform": transform,
+                "transform_version": transform["version"] if transform else None,
                 "scope_id": s["scope_id"],
                 "target_node_id": s["target_node_id"],
                 "target_kind": s["target_kind"],
