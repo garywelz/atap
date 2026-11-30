@@ -64,6 +64,18 @@ graph node.
 
 In-copyright sources are always `citation-only`.
 
+**Source-access principle** (Gary, 2026-11-30). Blind encoders must be able to read the source,
+so prefer a source that is freely readable online and record where in `source.url`.
+
+- `text_policy` stays `citation-only` for in-copyright sources, even when they are freely
+  readable. Only public-domain sources may carry `source_text`.
+- Where a source that is not freely readable is chosen because no open source is rigorous
+  enough, say so in the argument's `notes`.
+- Adaptations of a source's argument, such as Cauchy's polyhedral proof of Euler's formula
+  encoded in plane-graph form, are recorded the same way, as a judgment call in `notes`.
+
+See `ENCODING_PROTOCOL.md` §1.
+
 ### encoding — one encoder's graph of one argument
 
 | field | required | meaning |
