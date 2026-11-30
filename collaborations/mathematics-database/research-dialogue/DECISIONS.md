@@ -30,6 +30,7 @@ linking the old one. Old entries are never edited away.
 | P9 source | [INVENTORY, section A, P9 note](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | P11 source | [INVENTORY, section A, row 11](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | Euler's formula: statement and Cauchy's proof | [INVENTORY, section B](../../../docs/atlas/INVENTORY.md#b--comparison-families-9) |
+| Source decisions on the verification findings (P7b → PLP; Euler → Conrad; Cauchy → Eppstein Proof 13; Cut-the-Knot #6 and #4) | [INVENTORY, sections A and B](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | Sources for all rows; P5 in textbook form | [INVENTORY, section A](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) and sections B–E |
 | Sources for P4, P7b, P8 | [INVENTORY, section A, rows 3, 7, 8](../../../docs/atlas/INVENTORY.md#a--waist-test-11-all-double-encoded) |
 | Source-access principle | [ENCODING_PROTOCOL §1](../../../docs/atlas/ENCODING_PROTOCOL.md#1-work-from-the-cited-source) |
