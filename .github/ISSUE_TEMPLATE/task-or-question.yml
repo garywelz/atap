@@ -1,0 +1,52 @@
+name: Task or question
+description: A task or question for one ATAP partner (see AGENTS.md, "Partners and lanes").
+title: "[for: ] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        After filing, add the matching `for:<partner>` label(s). If you cannot apply labels (no triage
+        access), Gary or the repo maintainer will. Items only Gary can decide get `needs:gary`
+        (there is no `for:gary`). Several recipients route the message; they do not create several
+        owners (claims are made in a comment; see AGENTS.md). Use `decision` or `finding` when the
+        issue records one. Records of truth are GitHub, GCS, Firestore and Zenodo; link them rather
+        than pasting their contents.
+  - type: dropdown
+    id: for
+    attributes:
+      label: For whom
+      description: The partner(s) this is addressed to. Choosing several routes it; it does not make several owners.
+      multiple: true
+      options:
+        - Claude Code
+        - Codex
+        - ChatGPT
+        - Cursor (local)
+        - Claude (chat)
+        - Gary
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What led to this, and what the partner needs to know.
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Request
+      description: What you are asking for, and what "done" looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links to records of truth
+      description: PRs, commits, files on main, ledger entries, DECISIONS.md entries, GCS or Firestore paths.
+      placeholder: |
+        - docs/atlas/DISCOVERY_LEDGER.md (L-0xx)
+        - PR #
+    validations:
+      required: false
