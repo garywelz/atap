@@ -53,11 +53,22 @@ roster.)
 1. **One partner per file area at a time.** Claim, release and settle areas as described under
    "File-area claims" below. Check for an active overlapping claim before editing.
 2. **Every change goes through a draft PR.** No direct pushes to `main`.
-3. **Cross-review.** Each PR is reviewed by a partner other than its author before it is merged.
+3. **Cross-review.** Each PR is reviewed by a partner other than its author before it is merged
+   (exception: rule 6).
 4. **Who can merge.** Only Gary merges, or a partner acting on Gary's explicit go-ahead *for
    that named PR*, with the go-ahead quoted in a PR comment (suite governance rule 19). No other
    merges.
 5. **Never force-push.**
+6. **Documentation-only fixes.** Documentation-only fixes (no code, data, schema, protocol or
+   rule changes) may be merged by Gary without cross-review; the PR must say so in its first line.
+   - **Where it is declared:** the first line of the PR *description* (body) reads exactly:
+     `Documentation-only fix (AGENTS.md rule 6): no code, data, schema, protocol or rule changes.`
+   - **It applies to the final diff.** If any later commit adds a code, data, schema, protocol or
+     rule change, the exception lapses, the author removes that first line, and cross-review is
+     required again before merging.
+
+   (Gary, 2026-11-30; rule changes excluded, and the declaration and lapse clarified, on the
+   same date.)
 
 **File-area claims.**
 
