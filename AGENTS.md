@@ -35,16 +35,15 @@ Gemini may join later if the partners agree.
 
 **Scope of these lanes.** The lanes below are **ATAP-specific**. Suite-wide lanes and autonomy
 limits are governed by copernicus-web `governance/AGENT_ROLES.md`. **Where the two conflict,
-`AGENT_ROLES.md` wins**, for every partner. (ChatGPT and Codex are not yet named in the suite
-roster.)
+`AGENT_ROLES.md` wins**, for every partner.
 
 | Partner | ATAP lane |
 |---|---|
 | **Claude (chat)** | Research design, hypotheses, source search, and drafting task blocks. Reads the repo; does not write to it. |
 | **ChatGPT** | Design and mathematics review. |
-| **Claude Code** | Tool building in this repo (`scripts/atlas/`, docs and data formats), and Core-lane infrastructure work *for ATAP* (for example the legacy archive). Suite infrastructure that `AGENT_ROLES.md` assigns to Cursor, such as Jetson, cron and pipelines, stays with Cursor. |
+| **Claude Code** | The suite's primary coding agent (`AGENT_ROLES.md` v2.11). Tool building in this repo (`scripts/atlas/`, docs and data formats), and Core-lane infrastructure work *for ATAP* (for example the legacy archive). Suite infrastructure that `AGENT_ROLES.md` assigns to Cursor, such as Jetson, cron and pipelines, stays with Cursor. |
 | **OpenAI Codex** | Independent code review; tasks Gary assigns. |
-| **Cursor (local)** | Local execution and verification on Gary's desktop: running the atlas tools and reproducing results. |
+| **Cursor (local)** | Publishing: preparing files for preprint servers and journals (`AGENT_ROLES.md` v2.11). Local execution and verification on Gary's desktop: running the atlas tools and reproducing results. |
 | **Cursor Projects (cloud coordinator)** | The Cursor lane on a Cursor cloud machine, under `AGENT_ROLES.md` → *Cursor Projects* → *Starting autonomy*, which controls. **Recurring or trigger-started runs are read-only and report:** "Recurring or trigger-started runs are limited to this tier" (read-only work only). **Draft PRs come only from attended sessions,** never from a triggered run. Anything left running only observes and reports (session rule 21). The cloud coordinator is not on Gary's desktop; local execution and verification belong to Cursor (local). |
 | **Gary** | All decisions. Merges: see rule 4. |
 
