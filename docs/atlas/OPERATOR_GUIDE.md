@@ -4,20 +4,31 @@ This guide is for **whoever runs an encoder** (Gary, or a partner acting for him
 given to the encoder**. The encoder receives only [`ENCODER_PACKET.md`](ENCODER_PACKET.md) and
 the source text.
 
-The rules in §1 moved here unchanged from `ENCODING_PROTOCOL.md` §1a (2026-12-01). §2 and §3
-add the session rules from ledger L-016.
+**History of this guide:**
+
+- **2026-12-01:** §1 moved here from `ENCODING_PROTOCOL.md` §1a, and §2 and §3 were added for
+  the session rules (ledger L-016).
+- **2026-12-02:** updated after dry run 1 and Codex's review of PR #13 (ledger L-017):
+  - the source is never a URL alone;
+  - every encoding gets a brand-new chat;
+  - the session log has fuller fields;
+  - the operator fills the metadata after the run.
 
 ## 1. Blinding and exposure (formerly protocol §1a)
 
 This repo is public, so blinding is a question of retrieval, not only of repo access (ledger
 L-015; Gary, 2026-11-30).
 
-- **No partner with repo access may be a blind encoder.** Use a fresh session.
+- **No partner with repo access may be a blind encoder.** Use a fresh session (§2).
 - **Disable retrieval.** Run the encoder session with web search, browsing and file retrieval
   disabled.
-- **Inputs.** Give it only the encoder packet and the cited source, as a file or one named URL.
-- **If retrieval cannot be disabled,** the brief must forbid any lookup beyond the cited source,
-  and the encoder must list every retrieval it made.
+- **Inputs.** Give it only the encoder packet and the cited source.
+  - The source is **always pasted text or an attached file, in the same message as the
+    packet**, never a URL alone.
+  - A URL cannot be read with retrieval disabled, and the packet forbids look-ups (Codex
+    review of PR #13, 2026-12-02).
+- **If retrieval cannot be disabled,** the brief must forbid any lookup beyond the source text
+  supplied, and the encoder must list every retrieval it made.
 - **Declaration.** At the end, the encoder states whether it saw any ATAP material: the repo,
   prior encodings, hypotheses or discussion. The packet's closing section asks for this.
 - **Exposure rule.** If exposure occurred or cannot be ruled out:
@@ -26,46 +37,69 @@ L-015; Gary, 2026-11-30).
     test**;
   - make a fresh blind encoding to replace it.
 
-## 2. Setting up the session (ledger L-016)
+## 2. Setting up the session (ledgers L-016, L-017)
 
+- **A brand-new chat for every encoding.** Never reuse a chat, even for a retry after an earlier
+  attempt. Dry run 1 ran in a reused chat, and its earlier exchange showed the packet's GitHub
+  URL.
 - **Use a memory-off session,** so no memory of this project reaches the encoder:
   - **Claude:** an **incognito** chat;
   - **ChatGPT:** a **temporary chat**;
-  - in both cases, **memory off and web search off**.
+  - in both cases, **memory off, and web search, browsing and file retrieval off**.
 
   Do not use a project, workspace, or custom instructions that mention this work.
-- **Give it only two things:** `ENCODER_PACKET.md`, pasted or attached as it stands in the repo,
-  and the **source text**.
-  - Source text means the proof from the cited edition and pages, or one named URL if the
-    session cannot take the text.
-  - Add the theorem statement, citation and any designated lemma target, in neutral words.
-  - Add nothing about the research, the other arguments, or what the results are expected to
-    show.
+- **Account personal preferences and custom instructions** can still reach the encoder; in dry
+  run 1, the account's personal preferences were visible. Check what they contain before the
+  run. Record them in the session log (§3), and remove anything about this project.
+- **One message, two parts:**
+  - the full text of `ENCODER_PACKET.md`, pasted inline as it stands in the repo;
+  - the **source text** (the proof from the cited edition and pages), pasted or attached.
+
+  Add only, in neutral words:
+  - the theorem statement;
+  - the citation and edition;
+  - the scope target. That is the conclusion, unless you request a lemma-only scope; then name
+    the designated lemma.
+
+  Add nothing about the research, the other arguments, or what the results are expected to
+  show.
 - **For double encoding,** run the second encoder in a different model family, with the same
   inputs and the same setup.
 
-## 3. Recording the session
+## 3. Recording the session and finishing the record
 
-- **Record:**
-  - the **session type** (Claude incognito, or ChatGPT temporary chat);
-  - the **model** (exact name and version, if shown);
-  - the **date**;
-  - whether memory and web search were confirmed off;
-  - the packet version (`ENCODER_PACKET 0.1.0`);
-  - exactly what source text or URL was given.
+- **Session log.** Record, for every run:
+  - session type (Claude incognito, or ChatGPT temporary chat);
+  - model (exact name and version, if shown);
+  - date;
+  - memory setting;
+  - web search and browsing setting;
+  - file-retrieval setting;
+  - whether **account personal preferences or custom instructions** were visible to the
+    encoder, and **what they contain**;
+  - packet version (`ENCODER_PACKET 0.2.0`);
+  - exactly what source text was given;
+  - any fallback used. For example: retrieval could not be disabled, so the brief forbade
+    look-ups.
 - **Save the raw output unedited, before any conversion:** the full response, including the JSON
   and the three closing answers. Keep it exactly as returned (Gary, 2026-12-02):
   - **Encodings** go in **`data/atlas/raw/`**, named `<encoding_id>.<YYYY-MM-DD>.txt` (see
     [`data/atlas/raw/README.md`](../../data/atlas/raw/README.md)).
   - **Dry runs** go in **`data/atlas/raw/dry-runs/`**. They are rehearsals, **not atlas data**,
-    and must **never be profiled as atlas data** (see
-    [`data/atlas/raw/dry-runs/README.md`](../../data/atlas/raw/dry-runs/README.md)).
+    and must **never be profiled as atlas data**. `scripts/atlas/atlas_profile.py` refuses any
+    input under that folder. See
+    [`data/atlas/raw/dry-runs/README.md`](../../data/atlas/raw/dry-runs/README.md).
+- **Fill the metadata after the run.** The encoder leaves these empty, and the operator fills
+  them from the session log and the source:
+  - the `encoder` fields (`model_family`, `model`, `prompt_version`, `date`);
+  - the source's `pages` and `url`;
+  - the source's `public_domain` status;
+  - the argument's `text_policy`: `citation-only` for anything in copyright;
+    `public-domain-text` only for public-domain sources.
 - **Then convert:**
   1. Copy the JSON into an atlas file.
-  2. Complete the `encoder` block (model family, model, `prompt_version`, `date`) from your
-     session record.
-  3. Set `blind` from the encoder's declaration and the exposure rule (§1).
-  4. Run `python scripts/atlas/gen_mermaid.py FILE.json`, which validates before rendering.
+  2. Set `blind` from the encoder's declaration and the exposure rule (§1).
+  3. Run `python scripts/atlas/gen_mermaid.py FILE.json`, which validates before rendering.
 
   If the JSON fails validation, record the failure. Ask the same encoder to fix it in the same
   session if possible, and keep both raw outputs. Never repair the graph's content yourself;

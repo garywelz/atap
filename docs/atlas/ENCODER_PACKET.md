@@ -1,8 +1,8 @@
-# Encoder packet (version 0.1.0)
+# Encoder packet (version 0.2.0)
 
-You will be given this packet and **one source text** containing a proof. Your task is to turn
-that proof into a **dependency graph** in the JSON format below. Everything you need is in this
-packet and the source. Use nothing else.
+You will be given this packet and **one source text** containing a proof, in the same message.
+Your task is to turn that proof into a **dependency graph** in the JSON format below. Everything
+you need is in this packet and the source. Use nothing else.
 
 ---
 
@@ -14,6 +14,9 @@ packet and the source. Use nothing else.
 - **Write statements in your own words.** Do not copy sentences from the source.
 - **Record every judgment call** in a `notes` field, either on the node concerned or in the
   encoding's `notes` for decisions that affect the whole graph.
+- **Omit the notes field on nodes with no judgment call.**
+- **Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray
+  letter) and record each repair in the encoding's notes.**
 
 ## 2. Roles
 
@@ -35,6 +38,13 @@ Every graph node has **exactly one** of these eight roles:
 `definition`, `imported_theorem`, `imported_lemma` or `background_fact`. Use it only on premise
 nodes.
 
+- **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are
+  imported_theorem.**
+- **Give an unstated background fact a premise node only if the source states or cites it;
+  otherwise record it in notes.**
+- **A cited result used more than once is one node, with an edge to every step that uses it,
+  even where the source does not re-cite it; note the uncited uses.**
+
 **When a step could take two roles,** choose the one that captures its main job in the proof:
 
 - A step that constructs an object and states a property of it is a `construction` if the
@@ -50,6 +60,8 @@ nodes.
   needs just one of several alternatives, and say why in the edge's `notes`.
 - **No cycles.** If A leads to B, B must not lead back to A. The only exception is inside an
   algorithm capsule (section 4).
+- **When a step re-chooses objects (for example, "choose the smallest such n instead"), every
+  later step that uses the re-chosen objects depends on the re-choice node.**
 
 ## 4. Algorithm capsules
 
@@ -80,8 +92,11 @@ No node outside the scope may depend on the assumption except through the discha
 - Its scope includes every node derived under it, including the `contradiction` node.
 - It is discharged at the step that concludes from the contradiction, typically an
   `inference` such as "so the assumption is false".
-- If the source stops at the contradiction without stating that step, add it, and record in
-  `notes` that you supplied it.
+- **When the assumption is exactly the negation of the theorem, the conclusion node discharges
+  it directly; do not add a separate inference node.**
+- If the source stops at the contradiction without stating the discharging step, add the step
+  your graph needs (by the rule above, usually the `conclusion`), and record in `notes` that
+  you supplied it.
 
 **Proof by induction:**
 
@@ -96,8 +111,9 @@ No node outside the scope may depend on the assumption except through the discha
 
 ## 6. Level of detail
 
-- **One step per node, at the level the source states it.** Do not split a step the source
-  gives as one, and do not merge steps it gives separately.
+- **One node per inference as the source presents it; a chain of equalities in one sentence is
+  one node.** Do not split a step the source gives as one, and do not merge steps it gives
+  separately.
 - A result the source cites without proving it (for example "as shown earlier" or "by Exercise
   1") is a single `premise` node. Do not expand its proof.
 - Where the level of a step is unclear, choose, and record the choice in `notes`.
@@ -107,10 +123,20 @@ No node outside the scope may depend on the assumption except through the discha
 Produce **one JSON object**, a bundle, in exactly this shape. The field names and allowed values
 are fixed.
 
+**Ids.** **Every id (theorem, argument, encoding, scope and node) starts with a letter or digit
+and continues with letters, digits, '.', '_' or '-'.**
+
+**What you fill and what you leave empty.** **Leave the encoder fields, the date, the pages, the
+URL, the public-domain status and the text policy empty; the operator fills them in after the
+run.**
+
+- Use `""` for empty text and `null` for the empty public-domain status.
+- Copy the citation and edition exactly as the operator gives them.
+
 **Records:**
 
 - **`theorems`** (one record):
-  - `theorem_id`: as given by the operator, or a short slug you choose;
+  - `theorem_id`: as given by the operator, or a short id you choose;
   - `statement`: the exact statement proved, in your words;
   - `domain`: mathematical area;
   - `background_assumptions`: an optional list;
@@ -119,34 +145,32 @@ are fixed.
   - `argument_id`, `theorem_id`;
   - `variant_id`: `null`;
   - `method`: one line;
-  - `source`: `citation`, `edition`, `pages`, `public_domain` (true or false), optional `url`;
-  - `text_policy`: `"citation-only"` unless the source is in the public domain, in which case
-    `"public-domain-text"`;
+  - `source`:
+    - `citation` and `edition`, as given by the operator;
+    - `pages`: `""`; `public_domain`: `null`; `url`: `""`;
+  - `text_policy`: `""`;
   - `notes`.
-
-  Copy the citation details from what the operator gives you.
 - **`encodings`** (one record):
   - `encoding_id`, `argument_id`;
   - `provenance`: `"new"`;
   - `status`: `"encoded"`;
   - `blind`: `true`;
-  - `encoder`: fill in your model family and model name. The operator completes the other
-    fields.
+  - `encoder`: all four fields `""`;
   - `pi_informed_review` and `blinded_independent_review`: both `null`;
   - `notes`: your global judgment calls;
   - `graph` (below).
-- **`scopes`** (at least one record):
+- **`scopes`**: **Record exactly one scope, targeting the node the operator names: the
+  conclusion, or a designated lemma when the operator requests a lemma-only scope.** It has:
   - `scope_id`, `encoding_id`;
-  - `target_node_id`: normally your `conclusion` node;
-  - `target_kind`: `"conclusion"`, or `"designated_lemma"` if the operator names a lemma as the
-    target;
+  - `target_node_id`;
+  - `target_kind`: `"conclusion"` or `"designated_lemma"`;
   - `description`.
 
 **`graph`:**
 
-- **`nodes`:** each has `id` (letters, digits, `.`, `_`, `-`), `role` (one of the eight values in
-  section 2), `label` (a few words), `statement` (a short paraphrase), and optionally
-  `premise_subtype`, `capsule_id` and `notes`.
+- **`nodes`:** each has `id`, `role` (one of the eight values in section 2), `label` (a few
+  words), `statement` (a short paraphrase), and optionally `premise_subtype`, `capsule_id` and
+  `notes`.
 - **`edges`:** each has `from` and `to`, and optionally `dependency_type` and `notes`.
 - **`capsules`:** each has `capsule_id`, `member_node_ids`, `inputs` and `outputs`, and
   optionally `description`.
@@ -167,8 +191,10 @@ capsules: capsule_id, member_node_ids, inputs, outputs, description
 assumptions: assumption_node_id, scope_node_ids, discharged_by_node_id
 ```
 
-**Template.** It shows one node of each role, in a made-up proof by contradiction. Replace
-every value marked `EXAMPLE`, keep the structure, and delete roles your proof does not use.
+**Template.** It shows one node of each role, in a made-up proof by contradiction. The
+assumption is exactly the negation of the theorem, so the conclusion discharges it. Replace
+every value marked `EXAMPLE`, keep the structure, leave the operator's fields empty, and delete
+roles your proof does not use.
 
 ```json
 {
@@ -190,13 +216,13 @@ every value marked `EXAMPLE`, keep the structure, and delete roles your proof do
       "variant_id": null,
       "method": "EXAMPLE: proof by contradiction",
       "source": {
-        "citation": "EXAMPLE: author, title, publisher",
-        "edition": "EXAMPLE: edition or version",
-        "pages": "EXAMPLE: pages or section",
-        "public_domain": false,
-        "url": "EXAMPLE: where the source can be read"
+        "citation": "EXAMPLE: copied from the operator",
+        "edition": "EXAMPLE: copied from the operator",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
       },
-      "text_policy": "citation-only",
+      "text_policy": "",
       "notes": ""
     }
   ],
@@ -206,10 +232,10 @@ every value marked `EXAMPLE`, keep the structure, and delete roles your proof do
       "argument_id": "EXAMPLE-theorem.EXAMPLE-method",
       "provenance": "new",
       "encoder": {
-        "model_family": "EXAMPLE: your model family",
-        "model": "EXAMPLE: your model name",
-        "prompt_version": "ENCODER_PACKET 0.1.0",
-        "date": "2000-01-01"
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
       },
       "blind": true,
       "status": "encoded",
@@ -222,10 +248,10 @@ every value marked `EXAMPLE`, keep the structure, and delete roles your proof do
           {"id": "n2", "role": "assumption", "label": "EXAMPLE assume the opposite", "statement": "EXAMPLE: suppose, for contradiction, that the theorem fails."},
           {"id": "n3", "role": "construction", "label": "EXAMPLE object", "statement": "EXAMPLE: an object introduced under the assumption."},
           {"id": "n4", "role": "algorithm_capsule", "capsule_id": "c1", "label": "EXAMPLE procedure", "statement": "EXAMPLE: a self-contained procedure applied to the object."},
-          {"id": "n5", "role": "assertion", "label": "EXAMPLE property", "statement": "EXAMPLE: a property of the procedure's output, using the definition."},
-          {"id": "n6", "role": "contradiction", "label": "EXAMPLE contradiction", "statement": "EXAMPLE: the property conflicts with the assumption."},
-          {"id": "n7", "role": "inference", "label": "EXAMPLE discharge", "statement": "EXAMPLE: so the assumption is false."},
-          {"id": "n8", "role": "conclusion", "label": "EXAMPLE theorem", "statement": "EXAMPLE: the theorem holds."}
+          {"id": "n5", "role": "inference", "label": "EXAMPLE apply the definition", "statement": "EXAMPLE: apply the definition to the procedure's output."},
+          {"id": "n6", "role": "assertion", "label": "EXAMPLE property", "statement": "EXAMPLE: the output has a certain property."},
+          {"id": "n7", "role": "contradiction", "label": "EXAMPLE contradiction", "statement": "EXAMPLE: the property conflicts with the assumption."},
+          {"id": "n8", "role": "conclusion", "label": "EXAMPLE theorem", "statement": "EXAMPLE: so the assumption is false, and the theorem holds."}
         ],
         "edges": [
           {"from": "n2", "to": "n3"},
@@ -233,15 +259,15 @@ every value marked `EXAMPLE`, keep the structure, and delete roles your proof do
           {"from": "n4", "to": "n5"},
           {"from": "n1", "to": "n5"},
           {"from": "n5", "to": "n6"},
-          {"from": "n2", "to": "n6"},
           {"from": "n6", "to": "n7"},
+          {"from": "n2", "to": "n7"},
           {"from": "n7", "to": "n8"}
         ],
         "capsules": [
           {"capsule_id": "c1", "member_node_ids": ["n4"], "inputs": ["n3"], "outputs": ["n5"], "description": "EXAMPLE: what the procedure does."}
         ],
         "assumptions": [
-          {"assumption_node_id": "n2", "scope_node_ids": ["n3", "n4", "n5", "n6"], "discharged_by_node_id": "n7"}
+          {"assumption_node_id": "n2", "scope_node_ids": ["n3", "n4", "n5", "n6", "n7"], "discharged_by_node_id": "n8"}
         ]
       }
     }
@@ -266,10 +292,15 @@ every value marked `EXAMPLE`, keep the structure, and delete roles your proof do
   outside its scope and depends on it.
 - No node outside an assumption's scope uses that assumption except through its discharging
   node.
-- Exactly one node is the `conclusion`, and a scope targets it.
+- Exactly one node is the `conclusion`.
+- There is exactly one scope. It targets the node the operator named: the `conclusion`, or the
+  designated lemma if the operator asked for a lemma-only scope.
 - `premise_subtype` appears only on `premise` nodes.
 - Every node in a capsule carries its `capsule_id` and is listed in that capsule's
   `member_node_ids`.
+- Every id follows the id rule in section 7.
+- The operator's fields are left empty: the encoder fields, pages, URL, public-domain status
+  and text policy.
 
 ## 9. At the end
 

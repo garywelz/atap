@@ -65,6 +65,40 @@ FORBIDDEN = {
 P_LABELS = r"\bP(?:1[01]|[1-9])[ab]?\b"
 
 
+# Rules mirrored word for word in the packet and the protocol (dry run 1 and the Codex review of
+# PR #13, 2026-12-02). Compared after collapsing whitespace and removing ** emphasis.
+MIRRORED_RULES = [
+    "When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.",
+    "Give an unstated background fact a premise node only if the source states or cites it; otherwise record it in notes.",
+    "A cited result used more than once is one node, with an edge to every step that uses it, even where the source does not re-cite it; note the uncited uses.",
+    "One node per inference as the source presents it; a chain of equalities in one sentence is one node.",
+    'When a step re-chooses objects (for example, "choose the smallest such n instead"), every later step that uses the re-chosen objects depends on the re-choice node.',
+    "Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are imported_theorem.",
+    "Omit the notes field on nodes with no judgment call.",
+    "Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray letter) and record each repair in the encoding's notes.",
+    "Leave the encoder fields, the date, the pages, the URL, the public-domain status and the text policy empty; the operator fills them in after the run.",
+    "Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.",
+    "Every id (theorem, argument, encoding, scope and node) starts with a letter or digit and continues with letters, digits, '.', '_' or '-'.",
+]
+
+
+def normalized(text: str) -> str:
+    return " ".join(text.replace("**", "").split())
+
+
+def operator_fill(doc: dict) -> dict:
+    """What the operator does after the run (OPERATOR_GUIDE.md §3): fill the metadata the encoder left empty."""
+    import copy
+    d = copy.deepcopy(doc)
+    for a in d["arguments"]:
+        a["source"].update({"pages": "1-2", "public_domain": False, "url": "https://example.org/source"})
+        a["text_policy"] = "citation-only"
+    for e in d["encodings"]:
+        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.2.0",
+                        "date": "2026-12-02"}
+    return d
+
+
 def packet_text() -> str:
     return PACKET.read_text(encoding="utf-8")
 
@@ -101,10 +135,53 @@ class ForbiddenTerms(unittest.TestCase):
 
 
 class PacketContent(unittest.TestCase):
-    def test_template_is_a_valid_bundle(self):
+    def test_template_is_structurally_valid_as_the_encoder_leaves_it(self):
+        self.assertEqual(gm.check_bundle(template()), [])
+
+    def test_template_leaves_operator_fields_empty(self):
         doc = template()
+        self.assertEqual(doc["encodings"][0]["encoder"],
+                         {"model_family": "", "model": "", "prompt_version": "", "date": ""})
+        src = doc["arguments"][0]["source"]
+        self.assertEqual((src["pages"], src["public_domain"], src["url"], doc["arguments"][0]["text_policy"]),
+                         ("", None, "", ""))
+
+    def test_template_is_schema_valid_after_operator_fill(self):
+        doc = operator_fill(template())
         self.assertEqual(gm.check_bundle(doc), [])
         self.assertEqual(gm.schema_errors(doc), [])  # empty if jsonschema is not installed
+
+    def test_conclusion_discharges_a_negation_assumption(self):
+        g = template()["encodings"][0]["graph"]
+        roles = {n["id"]: n["role"] for n in g["nodes"]}
+        (a,) = g["assumptions"]
+        self.assertEqual(roles[a["discharged_by_node_id"]], "conclusion")
+
+    def test_exactly_one_scope(self):
+        self.assertEqual(len(template()["scopes"]), 1)
+
+    def test_designated_lemma_only_scope_is_valid(self):
+        # Codex review of PR #13 (blocking): a lemma-only scope needs no conclusion scope.
+        doc = operator_fill(template())
+        doc["scopes"] = [{"scope_id": "EXAMPLE-theorem.EXAMPLE-method.enc1.lemma",
+                          "encoding_id": "EXAMPLE-theorem.EXAMPLE-method.enc1",
+                          "target_node_id": "n6", "target_kind": "designated_lemma",
+                          "description": "lemma-only scope"}]
+        self.assertEqual(gm.check_bundle(doc), [])
+        self.assertEqual(gm.schema_errors(doc), [])
+        conclusions = [n for n in doc["encodings"][0]["graph"]["nodes"] if n["role"] == "conclusion"]
+        self.assertEqual(len(conclusions), 1)  # still exactly one conclusion node
+
+    def test_id_rule_matches_schema(self):
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        self.assertEqual(schema["$defs"]["id"]["pattern"], "^[A-Za-z0-9][A-Za-z0-9._-]*$")
+        pat = re.compile(schema["$defs"]["id"]["pattern"])
+        doc = template()
+        ids = [doc["theorems"][0]["theorem_id"], doc["arguments"][0]["argument_id"],
+               doc["encodings"][0]["encoding_id"], doc["scopes"][0]["scope_id"]]
+        ids += [n["id"] for n in doc["encodings"][0]["graph"]["nodes"]]
+        for i in ids:
+            self.assertRegex(i, pat)
 
     def test_every_schema_role_is_explained_and_used(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -157,6 +234,13 @@ class ProtocolPacketParity(unittest.TestCase):
             props = set(schema[SCHEMA_DEF[rec]]["properties"])
             missing = [f for f in fields if f not in props]
             self.assertEqual(missing, [], f"{rec}: fields not in schema def {SCHEMA_DEF[rec]!r}: {missing}")
+
+    def test_mirrored_rules_present_in_both(self):
+        packet, proto = normalized(packet_text()), normalized(PROTOCOL.read_text(encoding="utf-8"))
+        for rule in MIRRORED_RULES:
+            r = normalized(rule)
+            self.assertIn(r, packet, f"rule missing from ENCODER_PACKET.md: {rule}")
+            self.assertIn(r, proto, f"rule missing from ENCODING_PROTOCOL.md: {rule}")
 
     def test_parity_check_detects_a_change(self):
         # The comparison must notice a one-field difference.

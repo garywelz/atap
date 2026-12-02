@@ -14,5 +14,8 @@ or the conversion steps, run on a proof chosen for practice (Gary, 2026-12-02).
 - **What to keep:** the raw output (unedited), the session record (session type, model, date,
   packet version, exact input), and a short note of what the rehearsal showed. Findings that
   change the packet or the protocol go in the discovery ledger or the research dialogue.
-- **Naming:** `<YYYY-MM-DD>_<short-topic>_<session>.txt`, for example
-  `2026-12-02_sqrt2_claude-incognito.txt`.
+- **Naming:** `<YYYY-MM-DD>-<short-topic>-<session>.md`, for example
+  `2026-12-02-sqrt2-claude-incognito.md`.
+  - Put the session record and any exposure notes in a header comment at the top.
+  - Put the raw output below a separator line, unedited.
+- **Enforcement:** `scripts/atlas/atlas_profile.py` refuses any input under this folder.
