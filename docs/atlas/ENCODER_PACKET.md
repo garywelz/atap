@@ -123,8 +123,9 @@ No node outside the scope may depend on the assumption except through the discha
 Produce **one JSON object**, a bundle, in exactly this shape. The field names and allowed values
 are fixed.
 
-**Ids.** **Every id (theorem, argument, encoding, scope and node) starts with a letter or digit
-and continues with letters, digits, '.', '_' or '-'.**
+**Ids.** **Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters
+only: it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_'
+or '-'.**
 
 **What you fill and what you leave empty.** **Leave the encoder fields, the date, the pages, the
 URL, the public-domain status and the text policy empty; the operator fills them in after the

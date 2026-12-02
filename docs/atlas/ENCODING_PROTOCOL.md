@@ -185,8 +185,9 @@ required.
 
 These are the field names an encoder's output uses. The full definitions are in `SCHEMA.md`.
 
-- **Every id (theorem, argument, encoding, scope and node) starts with a letter or digit and
-  continues with letters, digits, '.', '_' or '-'.**
+- **Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters only:
+  it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_' or
+  '-'.**
 - **Leave the encoder fields, the date, the pages, the URL, the public-domain status and the text
   policy empty; the operator fills them in after the run.** See `OPERATOR_GUIDE.md` §3. The
   encoder uses `""` for empty text and `null` for the public-domain status. The

@@ -10,7 +10,7 @@ the source text.
   the session rules (ledger L-016).
 - **2026-12-02:** updated after dry run 1 and Codex's review of PR #13 (ledger L-017):
   - the source is never a URL alone;
-  - every encoding gets a brand-new chat;
+  - every encoding starts in a brand-new chat, and repairs are made in that same chat;
   - the session log has fuller fields;
   - the operator fills the metadata after the run.
 
@@ -39,9 +39,15 @@ L-015; Gary, 2026-11-30).
 
 ## 2. Setting up the session (ledgers L-016, L-017)
 
-- **A brand-new chat for every encoding.** Never reuse a chat, even for a retry after an earlier
-  attempt. Dry run 1 ran in a reused chat, and its earlier exchange showed the packet's GitHub
-  URL.
+- **Each encoding starts in a brand-new chat.**
+  - Never start an encoding in a chat that has been used before, whether for another encoding
+    or for anything else. Dry run 1 ran in a reused chat, and its earlier exchange showed the
+    packet's GitHub URL.
+  - **Repairs stay in the same chat.** If the encoder's output needs a repair (for example, it
+    fails validation), the repair request is made **in that same chat**, and the session log
+    records it (§3).
+  - **Restarting.** Starting the whole encoding over is a new encoding, and it begins in another
+    brand-new chat.
 - **Use a memory-off session,** so no memory of this project reaches the encoder:
   - **Claude:** an **incognito** chat;
   - **ChatGPT:** a **temporary chat**;
@@ -80,7 +86,8 @@ L-015; Gary, 2026-11-30).
   - packet version (`ENCODER_PACKET 0.2.0`);
   - exactly what source text was given;
   - any fallback used. For example: retrieval could not be disabled, so the brief forbade
-    look-ups.
+    look-ups;
+  - **every repair request** made in the chat: what was asked and why.
 - **Save the raw output unedited, before any conversion:** the full response, including the JSON
   and the three closing answers. Keep it exactly as returned (Gary, 2026-12-02):
   - **Encodings** go in **`data/atlas/raw/`**, named `<encoding_id>.<YYYY-MM-DD>.txt` (see
@@ -101,7 +108,11 @@ L-015; Gary, 2026-11-30).
   2. Set `blind` from the encoder's declaration and the exposure rule (§1).
   3. Run `python scripts/atlas/gen_mermaid.py FILE.json`, which validates before rendering.
 
-  If the JSON fails validation, record the failure. Ask the same encoder to fix it in the same
-  session if possible, and keep both raw outputs. Never repair the graph's content yourself;
-  only obvious syntax fixes are allowed, and note them.
+  If the JSON fails validation, record the failure.
+  - Make the repair request in the **same chat** (§2), and record it in the session log.
+  - Save **every** raw response, the original and each repair, as separate files.
+  - Never repair the graph's content yourself. Only obvious syntax fixes are allowed, and you
+    note them.
+  - If the encoding has to be restarted rather than repaired, start a brand-new chat; that is a
+    new encoding.
 - **Reviews** are added later, as `pi_informed_review` and `blinded_independent_review`.

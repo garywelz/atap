@@ -78,7 +78,7 @@ MIRRORED_RULES = [
     "Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray letter) and record each repair in the encoding's notes.",
     "Leave the encoder fields, the date, the pages, the URL, the public-domain status and the text policy empty; the operator fills them in after the run.",
     "Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.",
-    "Every id (theorem, argument, encoding, scope and node) starts with a letter or digit and continues with letters, digits, '.', '_' or '-'.",
+    "Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters only: it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_' or '-'.",
 ]
 
 
@@ -180,8 +180,13 @@ class PacketContent(unittest.TestCase):
         ids = [doc["theorems"][0]["theorem_id"], doc["arguments"][0]["argument_id"],
                doc["encodings"][0]["encoding_id"], doc["scopes"][0]["scope_id"]]
         ids += [n["id"] for n in doc["encodings"][0]["graph"]["nodes"]]
+        ids += [c["capsule_id"] for c in doc["encodings"][0]["graph"]["capsules"]]
         for i in ids:
             self.assertRegex(i, pat)
+            self.assertTrue(i.isascii(), i)
+        # The schema's pattern is ASCII-only: a non-ASCII letter is rejected.
+        self.assertIsNone(pat.match("é1"))
+        self.assertIsNone(pat.match("n_é"))
 
     def test_every_schema_role_is_explained_and_used(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
