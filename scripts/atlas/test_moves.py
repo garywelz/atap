@@ -92,22 +92,99 @@ class TransitiveEdgeTests(unittest.TestCase):
             moves.add_transitive_edge(enc("hourglass"), "X", "Y", derived_id="x")  # no path
 
 
+def _premise_rich_encoding() -> dict:
+    """A premise PM with an incoming and an outgoing edge (both with metadata), membership in two
+    assumption scopes, and capsule membership plus a capsule input reference."""
+    def node(i, role, **kw):
+        return {"id": i, "role": role, "label": i, "statement": f"statement {i}", **kw}
+    g = {
+        "nodes": [node("Q", "premise", premise_subtype="axiom"), node("A1", "assumption"), node("A2", "assumption"),
+                  node("PM", "premise", premise_subtype="definition", capsule_id="c1", notes="judgment call"),
+                  node("K", "algorithm_capsule", capsule_id="c1"), node("S", "assertion"),
+                  node("I1", "inference"), node("I2", "inference"), node("T", "conclusion")],
+        "edges": [{"from": "Q", "to": "PM", "notes": "into the premise"},
+                  {"from": "A1", "to": "K"}, {"from": "PM", "to": "K", "dependency_type": "OR", "notes": "alt"},
+                  {"from": "A2", "to": "K", "dependency_type": "OR"}, {"from": "K", "to": "S"},
+                  {"from": "S", "to": "I1"}, {"from": "A1", "to": "I1"}, {"from": "I1", "to": "I2"},
+                  {"from": "A2", "to": "I2"}, {"from": "I2", "to": "T"}],
+        "capsules": [{"capsule_id": "c1", "member_node_ids": ["PM", "K"], "inputs": ["PM", "A1"],
+                      "outputs": ["S"], "description": "toy"}],
+        "assumptions": [{"assumption_node_id": "A1", "scope_node_ids": ["K", "PM", "S"], "discharged_by_node_id": "I1"},
+                        {"assumption_node_id": "A2", "scope_node_ids": ["PM", "K", "S", "I1"], "discharged_by_node_id": "I2"}],
+    }
+    return {"encoding_id": "toy.premise-rich", "argument_id": "toy.arg", "provenance": "new",
+            "encoder": {"model_family": "t", "model": "t", "prompt_version": "t", "date": "2026-12-02"},
+            "blind": True, "status": "example", "pi_informed_review": None, "blinded_independent_review": None,
+            "graph": g}
+
+
 class PremiseMoveTests(unittest.TestCase):
-    def test_remove_then_add_restores_the_graph(self):
-        e = enc("hourglass")
-        before = copy.deepcopy(e)
-        d = moves.remove_premise(e, "P1", derived_id="hg.minusP1", created="2026-12-02")
-        self.assertEqual(e, before)  # original untouched
-        self.assertNotIn("P1", {n["id"] for n in d["graph"]["nodes"]})
-        self.assertFalse(any("P1" in (x["from"], x["to"]) for x in d["graph"]["edges"]))
-        self.assertEqual(gm.check_graph(d["graph"]), [])
-        params = d["transform"]["parameters"]
-        back = moves.add_premise(d, params["removed_node"], params["removed_edges"], derived_id="hg.back",
-                                 created="2026-12-02")
-        key = lambda g: (sorted(json.dumps(n, sort_keys=True) for n in g["nodes"]),
-                         sorted((x["from"], x["to"]) for x in g["edges"]))
-        self.assertEqual(key(back["graph"]), key(e["graph"]))
-        self.assertEqual(back["source_encoding_id"], "fixture.hourglass")
+    """remove_premise then restore_premise must reproduce the graph EXACTLY (Codex review of PR #14)."""
+
+    def _round_trip(self, record, node_id):
+        before = copy.deepcopy(record)
+        removed = moves.remove_premise(record, node_id, derived_id=f"rt.minus.{node_id}", created="2026-12-02")
+        self.assertEqual(record, before)  # original untouched
+        g = removed["graph"]
+        self.assertNotIn(node_id, {n["id"] for n in g["nodes"]})
+        self.assertFalse(any(node_id in (e["from"], e["to"]) for e in g["edges"]))
+        self.assertFalse(any(node_id in a["scope_node_ids"] for a in g.get("assumptions", [])))
+        self.assertFalse(any(node_id in c.get(f, []) for c in g.get("capsules", [])
+                             for f in moves.CAPSULE_REF_FIELDS))
+        self.assertEqual(gm.check_graph(g), [])
+        restored = moves.restore_premise(removed, derived_id=f"rt.back.{node_id}", created="2026-12-02")
+        # Full graph content, list order included: nodes with all fields, edges with metadata,
+        # capsules and assumptions.
+        self.assertEqual(restored["graph"], record["graph"])
+        return removed
+
+    def test_round_trip_induction_example(self):
+        ex = example()
+        enc_ = ex["encodings"][0]
+        for pid in ("P1", "P2"):
+            self._round_trip(enc_, pid)
+        # Scope records still resolve against the restored graph.
+        restored = moves.restore_premise(moves.remove_premise(enc_, "P2", derived_id="d", created="2026-12-02"),
+                                         derived_id="b", created="2026-12-02")
+        bundle = {"atlas_schema_version": "0.1.0", "record_type": "bundle",
+                  "encodings": [dict(enc_, graph=restored["graph"])], "scopes": ex["scopes"]}
+        self.assertEqual(gm.check_bundle(bundle), [])
+
+    def test_round_trip_keeps_scope_membership_codex_case(self):
+        # Codex's reproduction: P1 in scope [S1, S2, P1] must survive the round trip.
+        enc_ = copy.deepcopy(example()["encodings"][0])
+        enc_["graph"]["assumptions"][0]["scope_node_ids"].append("P1")
+        self.assertEqual(gm.check_graph(enc_["graph"]), [])
+        removed = self._round_trip(enc_, "P1")
+        self.assertEqual(removed["transform"]["parameters"]["scope_memberships"],
+                         [{"assumption_node_id": "A1", "position": 2}])
+
+    def test_round_trip_hourglass(self):
+        for pid in ("P1", "P2"):
+            self._round_trip(enc("hourglass"), pid)
+
+    def test_round_trip_edges_metadata_scopes_and_capsules(self):
+        rec = _premise_rich_encoding()
+        self.assertEqual(gm.check_graph(rec["graph"]), [])
+        removed = self._round_trip(rec, "PM")
+        p = removed["transform"]["parameters"]
+        self.assertEqual(len(p["removed_edges"]), 2)  # one incoming, one outgoing, with metadata
+        self.assertEqual(len(p["scope_memberships"]), 2)
+        self.assertEqual(sorted((r["field"], r["position"]) for r in p["capsule_refs"]),
+                         [("inputs", 0), ("member_node_ids", 0)])
+
+    def test_refuses_sole_capsule_member(self):
+        rec = _premise_rich_encoding()
+        rec["graph"]["capsules"][0]["member_node_ids"] = ["PM"]
+        rec["graph"]["nodes"][4].pop("capsule_id")  # K no longer a member
+        rec["graph"]["nodes"][4]["role"] = "assertion"
+        with self.assertRaises(ValueError):
+            moves.remove_premise(rec, "PM", derived_id="x")
+
+    def test_restore_requires_a_removal_record(self):
+        with self.assertRaises(ValueError):
+            moves.restore_premise(moves.subdivide(enc("hourglass"), "W", "X", derived_id="d", created="2026-12-02"),
+                                  derived_id="x")
 
     def test_refuses_non_premise_and_unknown(self):
         with self.assertRaises(ValueError):

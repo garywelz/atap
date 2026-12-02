@@ -10,8 +10,9 @@ Session record:
 Exposure notes (the run is NOT blind, so it is a rehearsal only):
 - The session was exposed to prior project context. The encoder reports prior conversation
   context about the project, including discussions of graph reduction, assumption discharge
-  and the pilot inventory. The likely cause is that the temporary chat was personalized.
-  OpenAI's temporary chats are non-personalized by default but can be personalized.
+  and the pilot inventory. The exposure mechanism is unverified: Gary used a temporary chat,
+  and whether it was personalized was not checked. (OpenAI's temporary chats are
+  non-personalized by default but can be personalized.)
 - The encoder set "blind": true because packet 0.2.0 required it, not as a certification of
   blindness. It says so in its answer to question 1. Packet 0.3.0 has the encoder leave
   `blind` empty for the operator to set.

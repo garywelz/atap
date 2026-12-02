@@ -9,8 +9,10 @@ Moves (transform name, version 0.1.0):
   add_transitive_edge  add u->w where a path u->...->w of length >= 2 exists and u->w does not
   expand_lemma         lemma expansion stub: splices a hand-written replacement subgraph (manual
                        input); there is no automatic expansion
-  remove_premise       remove a (root) premise node and its outgoing edges, for paired sensitivity
-                       checks (L-018); add_premise is its exact inverse
+  remove_premise       remove a premise node with all its edges, scope memberships and capsule
+                       references, recording each with its position, for paired sensitivity checks
+                       (L-018); restore_premise (add_premise with the recorded parameters) is its
+                       exact inverse
 
 OM-1 (accepted by Gary, 2026-11-30): a subdividing node gets role "assertion"; a subdivision
 inside an assumption's scope adds the new node to that scope so the graph stays valid.
@@ -120,48 +122,118 @@ def add_transitive_edge(record: dict, u: str, w: str, *, derived_id: str, create
                     f"Transitive edge {u}->{w} added.")
 
 
+CAPSULE_REF_FIELDS = ("member_node_ids", "inputs", "outputs")
+
+
 def remove_premise(record: dict, node_id: str, *, derived_id: str, created: str | None = None) -> dict:
-    """Remove a premise node and its edges, for paired sensitivity checks (L-018): the same graph
-    with and without, for example, a definition premise. The removed node and its targets are
-    recorded in transform.parameters, so add_premise can restore it exactly."""
+    """Remove a premise node, for paired sensitivity checks (L-018): the same graph with and
+    without, for example, a definition premise.
+
+    Everything the node takes part in is removed AND recorded, with its exact position, in
+    transform.parameters, so that restore_premise (or add_premise with those parameters)
+    rebuilds the original graph exactly, list order included:
+      - the node itself (all fields) and its index in graph.nodes;
+      - every incident edge (incoming and outgoing, all fields) and its index in graph.edges;
+      - every assumption-scope membership (assumption id and position in scope_node_ids);
+      - every capsule reference (capsule id, field member_node_ids/inputs/outputs, position).
+    Refused when the premise is an assumption's own node or discharging node, or the only
+    member of a capsule (removal would leave an invalid graph)."""
     _, g0 = _source(record)
     g = copy.deepcopy(g0)
-    node = next((n for n in g["nodes"] if n["id"] == node_id), None)
-    if node is None:
+    idx = next((i for i, n in enumerate(g["nodes"]) if n["id"] == node_id), None)
+    if idx is None:
         raise ValueError(f"remove_premise: no node {node_id!r}")
+    node = g["nodes"][idx]
     if node["role"] != "premise":
         raise ValueError(f"remove_premise: {node_id!r} is a {node['role']}, not a premise")
-    if any(e["to"] == node_id for e in g["edges"]):
-        raise ValueError(f"remove_premise: {node_id!r} has incoming edges; only root premises can be removed and restored")
-    if any(node_id in c.get("member_node_ids", []) for c in g.get("capsules", [])):
-        raise ValueError(f"remove_premise: {node_id!r} is a capsule member")
-    out_edges = [e for e in g["edges"] if e["from"] == node_id]
-    g["nodes"] = [n for n in g["nodes"] if n["id"] != node_id]
-    g["edges"] = [e for e in g["edges"] if e["from"] != node_id]
+    for a in g.get("assumptions", []):
+        if node_id in (a["assumption_node_id"], a["discharged_by_node_id"]):
+            raise ValueError(f"remove_premise: {node_id!r} is an assumption's own or discharging node")
+    for c in g.get("capsules", []):
+        if c.get("member_node_ids") == [node_id]:
+            raise ValueError(f"remove_premise: {node_id!r} is the only member of capsule {c['capsule_id']!r}")
+
+    removed_edges = [{"index": i, "edge": e} for i, e in enumerate(g["edges"]) if node_id in (e["from"], e["to"])]
+    scope_memberships = [{"assumption_node_id": a["assumption_node_id"], "position": pos}
+                         for a in g.get("assumptions", [])
+                         for pos, x in enumerate(a["scope_node_ids"]) if x == node_id]
+    capsule_refs = [{"capsule_id": c["capsule_id"], "field": f, "position": pos}
+                    for c in g.get("capsules", []) for f in CAPSULE_REF_FIELDS
+                    for pos, x in enumerate(c.get(f, [])) if x == node_id]
+
+    g["nodes"].pop(idx)
+    g["edges"] = [e for e in g["edges"] if node_id not in (e["from"], e["to"])]
     for a in g.get("assumptions", []):
         a["scope_node_ids"] = [x for x in a["scope_node_ids"] if x != node_id]
-    return _derived(record, g, "remove_premise",
-                    {"node": node_id, "removed_node": node, "removed_edges": out_edges},
-                    derived_id, created, f"Premise {node_id} and its {len(out_edges)} outgoing edge(s) removed.")
+    for c in g.get("capsules", []):
+        for f in CAPSULE_REF_FIELDS:
+            if f in c:
+                c[f] = [x for x in c[f] if x != node_id]
+    params = {"node": node_id, "removed_node": node, "node_index": idx, "removed_edges": removed_edges,
+              "scope_memberships": scope_memberships, "capsule_refs": capsule_refs}
+    return _derived(record, g, "remove_premise", params, derived_id, created,
+                    f"Premise {node_id} removed with {len(removed_edges)} edge(s), "
+                    f"{len(scope_memberships)} scope membership(s) and {len(capsule_refs)} capsule reference(s).")
 
 
-def add_premise(record: dict, node: dict, edges: list, *, derived_id: str, created: str | None = None) -> dict:
-    """Inverse of remove_premise: add a premise node with outgoing edges (each {"from": node id,
-    "to": ...}, optionally with dependency_type and notes)."""
+def add_premise(record: dict, node: dict, edges: list, *, node_index: int | None = None,
+                edge_indices: list | None = None, scope_memberships: list = (), capsule_refs: list = (),
+                derived_id: str, created: str | None = None) -> dict:
+    """Add a premise node with its edges (each edge must touch the node; all fields kept). The inverse
+    of remove_premise: with node_index, edge_indices, scope_memberships and capsule_refs from a
+    removal, everything goes back at its original position. Without them the node and edges are
+    appended and no memberships are added."""
     _, g0 = _source(record)
     g = copy.deepcopy(g0)
     if node.get("role") != "premise":
         raise ValueError("add_premise: the node must have role 'premise'")
     ids = {n["id"] for n in g["nodes"]}
-    if node["id"] in ids:
-        raise ValueError(f"add_premise: node id {node['id']!r} already exists")
+    nid = node["id"]
+    if nid in ids:
+        raise ValueError(f"add_premise: node id {nid!r} already exists")
     for e in edges:
-        if e.get("from") != node["id"] or e.get("to") not in ids:
-            raise ValueError(f"add_premise: bad edge {e}")
-    g["nodes"].append(copy.deepcopy(node))
-    g["edges"] += copy.deepcopy(edges)
-    return _derived(record, g, "add_premise", {"node": node["id"], "edges": [[e["from"], e["to"]] for e in edges]},
-                    derived_id, created, f"Premise {node['id']} added with {len(edges)} outgoing edge(s).")
+        if nid not in (e.get("from"), e.get("to")):
+            raise ValueError(f"add_premise: edge {e} does not touch {nid!r}")
+        other = e["to"] if e["from"] == nid else e["from"]
+        if other not in ids:
+            raise ValueError(f"add_premise: edge {e} refers to unknown node {other!r}")
+    if edge_indices is not None and len(edge_indices) != len(edges):
+        raise ValueError("add_premise: edge_indices must match edges")
+
+    g["nodes"].insert(len(g["nodes"]) if node_index is None else node_index, copy.deepcopy(node))
+    if edge_indices is None:
+        g["edges"] += copy.deepcopy(edges)
+    else:
+        for i, e in sorted(zip(edge_indices, edges), key=lambda p: p[0]):
+            g["edges"].insert(i, copy.deepcopy(e))
+    by_assumption = {a["assumption_node_id"]: a for a in g.get("assumptions", [])}
+    for m in sorted(scope_memberships, key=lambda m: m["position"]):
+        a = by_assumption.get(m["assumption_node_id"])
+        if a is None:
+            raise ValueError(f"add_premise: no assumption {m['assumption_node_id']!r}")
+        a["scope_node_ids"].insert(m["position"], nid)
+    by_capsule = {c["capsule_id"]: c for c in g.get("capsules", [])}
+    for r in sorted(capsule_refs, key=lambda r: r["position"]):
+        c = by_capsule.get(r["capsule_id"])
+        if c is None:
+            raise ValueError(f"add_premise: no capsule {r['capsule_id']!r}")
+        c.setdefault(r["field"], []).insert(r["position"], nid)
+    params = {"node": nid, "edges": [[e["from"], e["to"]] for e in edges],
+              "scope_memberships": list(scope_memberships), "capsule_refs": list(capsule_refs)}
+    return _derived(record, g, "add_premise", params, derived_id, created,
+                    f"Premise {nid} added with {len(edges)} edge(s).")
+
+
+def restore_premise(removal: dict, *, derived_id: str, created: str | None = None) -> dict:
+    """Exact inverse of remove_premise: rebuild the original graph from a removal record."""
+    t = removal.get("transform", {})
+    if t.get("name") != "remove_premise":
+        raise ValueError("restore_premise: the record was not produced by remove_premise")
+    p = t["parameters"]
+    return add_premise(removal, p["removed_node"], [r["edge"] for r in p["removed_edges"]],
+                       node_index=p["node_index"], edge_indices=[r["index"] for r in p["removed_edges"]],
+                       scope_memberships=p["scope_memberships"], capsule_refs=p["capsule_refs"],
+                       derived_id=derived_id, created=created)
 
 
 def expand_lemma(record: dict, node_id: str, spec: dict, *, derived_id: str, created: str | None = None) -> dict:

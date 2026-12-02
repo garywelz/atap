@@ -51,9 +51,10 @@ L-015; Gary, 2026-11-30).
 - **Use a memory-off session,** so no memory of this project reaches the encoder:
   - **Claude:** an **incognito** chat;
   - **ChatGPT:** a **non-personalized temporary chat.** Temporary chats are non-personalized by
-    default but can be personalized. **Check that personalization is off before pasting.** Dry
-    run 2 was exposed to prior project context, probably through a personalized temporary chat
-    (ledger L-019).
+    default but can be personalized. **Check that personalization is off before pasting.** In dry
+    run 2, run in a temporary chat, the encoder reported prior project context (ledger L-019).
+    Whether that chat was personalized was not checked, so how the context reached it is
+    unverified; this check closes one possible route.
   - in both cases, **memory off, and web search, browsing and file retrieval off**;
   - **record the choice in the session log:** incognito, or non-personalized temporary chat,
     and how personalization was checked.

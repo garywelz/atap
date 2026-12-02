@@ -454,7 +454,12 @@ that hypothesis. Record it under **evidence already seen**.
   `docs/atlas/ENCODER_PACKET.md`; `docs/atlas/ENCODING_PROTOCOL.md`;
   `docs/atlas/OPERATOR_GUIDE.md`; L-016.
 
-## L-018 — Same proof, two encoders: the definition-as-premise convention decides whether the opening construction qualifies as a waist
+## L-018 — Two dry-run encodings of the same proof differ in definition premises and in whether the opening construction qualifies as a W1′ waist
+
+*Retitled 2026-12-02 (Codex review of PR #14, accepted by Gary). The entry records an observed
+contrast. The causal claim, that the premise convention alone decides the result, awaits the
+paired calibration check below. The two dry runs also differ in encoder, packet version and
+other parts of the graph.*
 
 - **Question:** Does an encoding convention, here whether a definition the proof relies on gets
   its own Premise node, decide whether the opening construction of a proof qualifies as a waist?
@@ -476,8 +481,10 @@ that hypothesis. Record it under **evidence already seen**.
     - the encoder's notes say it treated the definitions of rationality, evenness and oddness
       as implicit background.
 - **Conjecture:** None stated beyond the question.
-- **Status:** `exploratory`. It is to be checked by the profiler on the calibration encodings,
-  not on dry runs, which the profiler refuses.
+- **Status:** `exploratory`, an observed contrast only. The dry runs differ in more than the
+  premise convention (encoder, packet version, and other nodes and edges), so they do not show
+  that the convention is the cause. That claim is tested only by the paired calibration check
+  below, on calibration encodings, not on dry runs, which the profiler refuses.
 - **Response (Gary, 2026-12-02):** rule 2b is rewritten in packet and protocol 0.3.0. **Every
   definition a step relies on gets a Premise node** (`premise_subtype` definition), even when the
   source does not state it. Other unstated background facts stay in notes. The convention is
@@ -489,11 +496,14 @@ that hypothesis. Record it under **evidence already seen**.
   - **A paired sensitivity check.** For each calibration encoding, run the same graph with and
     without each definition premise through the real pipeline:
     - `scripts/atlas/moves.py` `remove_premise` produces the "without" derived record, and
-      `add_premise` is its inverse;
-    - for every W1′ candidate, `scripts/atlas/atlas_profile.py` reports the converging inputs
-      (the root and entry of each disjoint path counted for C) and the first node of each
-      diverging path counted for V. Any flip can therefore be traced to the premise that caused
-      it.
+      `restore_premise` is its exact inverse (node, edges with metadata, scope memberships and
+      capsule references all return to their original positions);
+    - for every W1′ candidate, `scripts/atlas/atlas_profile.py` reports one maximum witness
+      each way: the converging inputs (the root and entry of each disjoint path counted for C)
+      and the first node of each diverging path counted for V. Witnesses need not be unique, so
+      a displayed root shows only that a qualifying route through it exists. **Whether a
+      premise changes the result is established by the controlled remove-and-rerun
+      comparison**, not by the witness alone.
   - **Reporting rule, decided in advance:**
     - the **primary result uses the definitions convention**;
     - **any flip under the paired check is reported alongside it as a known sensitivity**.
@@ -503,7 +513,10 @@ that hypothesis. Record it under **evidence already seen**.
 - **Related artifacts:** `docs/atlas/ENCODER_PACKET.md` §2; `docs/atlas/ENCODING_PROTOCOL.md`
   §2; the two dry-run files; L-017; L-003.
 
-## L-019 — A personalized temporary chat exposes the encoder to project context
+## L-019 — A ChatGPT temporary-chat encoder reported prior project context
+
+*Retitled 2026-12-02 (Codex review of PR #14, accepted by Gary): the title states the observed
+exposure. How the context reached the session is unverified.*
 
 - **Question:** Does a ChatGPT temporary chat keep the encoder blind?
 - **Origin:** Dry run 2 (√2, ChatGPT temporary chat, packet 0.2.0), run by Gary on 2026-12-02.
@@ -511,8 +524,10 @@ that hypothesis. Record it under **evidence already seen**.
 - **Evidence already seen:**
   - **The encoding was valid, but the session was not blind:** the encoder reported prior
     project context in its session.
-  - **The likely cause is a personalized temporary chat.** OpenAI's temporary chats are
-    non-personalized by default but can be personalized.
+  - **The exposure mechanism is unverified.** Gary used a temporary chat; whether it was
+    personalized was not checked. A personalized temporary chat is one possible route (OpenAI's
+    temporary chats are non-personalized by default but can be personalized); the record does
+    not establish it.
   - **The encoder set `blind: true`** because packet 0.2.0 required it.
   - **Checked 2026-12-02** against
     `data/atlas/raw/dry-runs/2026-12-02-sqrt2-chatgpt-temporary.md`, which holds the raw output,
