@@ -353,6 +353,28 @@ class LocalWaistProfile(unittest.TestCase):
         self.assertEqual([p["record_id"] for p in out], ["fixture.hourglass"])
         self.assertIn("skipped for 'd1'", err.getvalue())
 
+    def test_dry_run_inputs_are_refused(self):
+        import contextlib
+        import io
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            dry = Path(d) / "data" / "atlas" / "raw" / "dry-runs"
+            dry.mkdir(parents=True)
+            f = dry / "rehearsal.json"
+            shutil.copyfile(FIX / "hourglass.json", f)  # a perfectly valid bundle, but a dry run
+            out = Path(d) / "profiles"
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                rc = P.main([str(f), "--out-dir", str(out)])
+            self.assertEqual(rc, 1)
+            self.assertIn("refused", err.getvalue())
+            self.assertIn("not atlas data", err.getvalue())
+            self.assertFalse(out.exists())
+        # the real dry-run file in the repo is refused too
+        real = HERE.parents[1] / "data" / "atlas" / "raw" / "dry-runs" / "2026-12-02-sqrt2-claude-incognito.md"
+        self.assertTrue(P.is_dry_run_path(real))
+        self.assertFalse(P.is_dry_run_path(FIX / "hourglass.json"))
+
     def test_cli_writes_profile(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:

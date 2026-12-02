@@ -362,3 +362,94 @@ that hypothesis. Record it under **evidence already seen**.
   present before an encoding counts in the waist test.
 - **Related artifacts:** `AGENTS.md`; `docs/atlas/ENCODING_PROTOCOL.md` §1a; atap PR #7 (Codex
   review); L-013.
+  - **2026-12-01:** §1a moved to `docs/atlas/OPERATOR_GUIDE.md` §1, unchanged in substance.
+    The encoder now receives `ENCODER_PACKET.md` rather than the protocol. See L-016.
+
+## L-016 — Blinding needs a self-contained encoder packet and memory-off sessions
+
+- **Question:** Can a blind encoder actually be given "only the protocol and the source", and
+  can that input avoid revealing the research questions?
+- **Origin:** Claude (chat) review, 2026-12-01.
+- **Evidence already seen:**
+  - **The protocol was not self-contained.** `ENCODING_PROTOCOL.md` referred encoders to
+    `SCHEMA.md` for the output format, but the blinding rule (L-015) gave encoders only the
+    protocol and the source.
+  - **The protocol leaked the research questions.** Its operator section (§1a) mentioned the
+    waist test, and its scope section named an inventory label. It also pointed to the legacy
+    graphs and the manuscript. An encoder reading the protocol would learn what is being
+    measured.
+  - **Memory carries context.** A chat session with memory on, or with project instructions, can
+    carry knowledge of this project into the encoder even when retrieval is off.
+- **Conjecture:** None. This is a design gap.
+- **Status:** Resolved in the documents (2026-12-01; atap PR introducing this entry).
+  - **`ENCODER_PACKET.md`** is everything an encoder receives besides the source: the encoding
+    rules, the exact output format, a template with one node of each role, a self-check, and
+    the closing declaration and lookup list. It names no research question.
+    `scripts/atlas/test_encoder_packet.py` checks that it contains none of the forbidden terms,
+    and that its template is a valid bundle.
+  - **`OPERATOR_GUIDE.md`** holds the former §1a and the session rules: Claude incognito or a
+    ChatGPT temporary chat, with memory and web search off; only the packet and the source
+    text; record the session type, model and date; save the raw output unedited before any
+    conversion.
+  - **`ENCODING_PROTOCOL.md`** stays the maintainers' reference, unchanged in substance, and
+    points to both.
+- **Validation plan:** The first dry runs, on rehearsal proofs that are not atlas data, should
+  show whether:
+  - the packet alone yields valid bundles;
+  - encoders declare no exposure;
+  - the "unclear instructions" answers point to gaps in the packet.
+
+  Record the outcomes in the research dialogue, and revise the packet's version when it
+  changes.
+- **Related artifacts:** `docs/atlas/ENCODER_PACKET.md`; `docs/atlas/OPERATOR_GUIDE.md`;
+  `docs/atlas/ENCODING_PROTOCOL.md`; `scripts/atlas/test_encoder_packet.py`; L-015.
+
+## L-017 — Dry run 1 (√2): packet gaps found; encoder judgment on re-chosen objects can move a structural feature
+
+- **Question:** Does `ENCODER_PACKET.md` 0.1.0 let a fresh encoder produce a usable encoding,
+  and where does it leave the encoder to guess?
+- **Origin:** Dry run 1, a rehearsal and not atlas data. It used Hammack, *Book of Proof*,
+  Edition 3.4, §6.1 (√2 is irrational), run in a Claude incognito chat by Gary on 2026-12-02.
+  The raw output is in `data/atlas/raw/dry-runs/2026-12-02-sqrt2-claude-incognito.md`.
+- **Evidence already seen:**
+  - **The encoding is structurally valid.** `check_bundle` reports no errors. It has 20 nodes
+    and 26 edges, one assumption, no capsule, and one scope on the conclusion.
+  - **It fails the schema in one place:** `source.public_domain` is missing. The encoder lacked
+    the information and said so.
+  - **The run was not clean.** The chat was not fresh: an earlier exchange showed the packet's
+    GitHub URL. The account's personal preferences were visible to the encoder; they contain no
+    ATAP content. The encoder reported no lookups.
+  - **The encoder listed eleven unclear points:**
+    1. discharge by an inference node versus by the conclusion;
+    2. unstated background facts;
+    3. a cited result used twice;
+    4. a chain of equalities;
+    5. re-chosen variables;
+    6. public-domain status, and missing pages or URL;
+    7. who fills the encoder fields;
+    8. exercises versus lemmas;
+    9. empty notes;
+    10. packet delivery;
+    11. text-extraction artifacts.
+  - **Re-chosen objects.** The source re-chooses a and b ("let this fraction be fully reduced").
+    - **The encoder's judgment:** it encoded that step as an assertion (`n_s3`) and drew the
+      squaring step (`n_s4`) from the original equation (`n_s2`) only. With that choice, `n_s3`
+      feeds only `n_s8`.
+    - **Under the rule now added** (later steps that use re-chosen objects depend on the
+      re-choice node), `n_s4` and the steps after it would also depend on `n_s3`. So the edges
+      into the main chain of the proof depend on this one judgment.
+- **Conjecture:** None.
+- **Status:** Packet gaps addressed (2026-12-02, atap PR #13).
+  - **Packet 0.2.0 and protocol 0.2.0** add the mirrored rules on: conclusion discharge for a
+    negated theorem; unstated background facts; reused cited results; one node per inference
+    as presented; re-chosen objects; exercises and lemmas; omitting empty notes; repairing
+    extraction artifacts; operator-filled metadata; exactly one scope; and the id syntax.
+  - **`OPERATOR_GUIDE.md`** now requires a brand-new chat per encoding, with the packet and
+    source in one message and never a URL alone, a fuller session log, and operator-filled
+    metadata.
+  - **`atlas_profile.py`** refuses dry-run inputs.
+- **Validation plan:** Repeat the rehearsal under packet 0.2.0 in a brand-new memory-off chat.
+  Compare the unclear-points list with this one.
+- **Related artifacts:** `data/atlas/raw/dry-runs/2026-12-02-sqrt2-claude-incognito.md`;
+  `docs/atlas/ENCODER_PACKET.md`; `docs/atlas/ENCODING_PROTOCOL.md`;
+  `docs/atlas/OPERATOR_GUIDE.md`; L-016.

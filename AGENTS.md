@@ -82,8 +82,9 @@ limits are governed by copernicus-web `governance/AGENT_ROLES.md`. **Where the t
 
 - **No partner with repo access may be a blind encoder.**
 - **Retrieval.** A blind encoder session must run with web search, browsing and file retrieval
-  disabled. It receives only `docs/atlas/ENCODING_PROTOCOL.md` and the cited source, as a file
-  or one named URL.
+  disabled, in a memory-off session (Claude incognito, or a ChatGPT temporary chat). It
+  receives only `docs/atlas/ENCODER_PACKET.md` and the source as pasted text or an attached
+  file, in one message. Never a URL alone.
   - If the tool cannot disable retrieval, the brief forbids any lookup beyond the cited source,
     and the encoder must list every retrieval it made.
   - This repo is public, so without these limits an encoder could find the hypotheses, earlier
@@ -96,7 +97,8 @@ limits are governed by copernicus-web `governance/AGENT_ROLES.md`. **Where the t
   - a fresh blind encoding is made to replace it.
 
 The same rule, addressed to the person running an encoding, is in
-`docs/atlas/ENCODING_PROTOCOL.md` §1a. Background: ledger entry L-015.
+`docs/atlas/OPERATOR_GUIDE.md` §1 (formerly `ENCODING_PROTOCOL.md` §1a). The encoder's own
+instructions are in `docs/atlas/ENCODER_PACKET.md`. Background: ledger entries L-015 and L-016.
 
 **Message board.**
 

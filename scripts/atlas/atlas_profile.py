@@ -578,6 +578,16 @@ def profile_document(doc: dict, scope_id: str | None = None) -> list[dict]:
     return out
 
 
+DRY_RUN_PARTS = ("data", "atlas", "raw", "dry-runs")
+
+
+def is_dry_run_path(path: Path) -> bool:
+    """True if the path lies under data/atlas/raw/dry-runs/ (rehearsals, never atlas data)."""
+    parts = [p.lower() for p in Path(path).resolve().parts]
+    n = len(DRY_RUN_PARTS)
+    return any(tuple(parts[i:i + n]) == DRY_RUN_PARTS for i in range(len(parts) - n + 1))
+
+
 def dumps(profile: dict) -> str:
     return json.dumps(profile, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
@@ -588,6 +598,10 @@ def main(argv=None) -> int:
     ap.add_argument("--scope")
     ap.add_argument("--out-dir", type=Path, default=Path("data/atlas/profiles"))
     args = ap.parse_args(argv)
+    if is_dry_run_path(args.file):
+        print(f"refused: {args.file} is under data/atlas/raw/dry-runs/. Dry runs are rehearsals, not "
+              "atlas data, and are never profiled as atlas data (OPERATOR_GUIDE.md §3).", file=sys.stderr)
+        return 1
     doc = json.loads(args.file.read_text(encoding="utf-8"))
     try:
         profiles = profile_document(doc, args.scope)
