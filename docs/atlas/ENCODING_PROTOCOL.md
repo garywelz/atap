@@ -1,4 +1,4 @@
-# ATAP atlas encoding protocol (version 0.3.0)
+# ATAP atlas encoding protocol (version 0.3.1)
 
 This protocol is the **maintainers' reference** for how one cited argument becomes one atlas
 encoding. The data format is in [`schema/SCHEMA.md`](schema/SCHEMA.md). Record the protocol (or
@@ -70,7 +70,7 @@ new.
   `ENCODER_PACKET.md`.
   - **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are
     imported_theorem.**
-  - **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.**
+  - **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.**
   - **A cited result used more than once is one node, with an edge to every step that uses it,
     even where the source does not re-cite it; note the uncited uses.**
 

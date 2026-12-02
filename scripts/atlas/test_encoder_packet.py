@@ -69,7 +69,7 @@ P_LABELS = r"\bP(?:1[01]|[1-9])[ab]?\b"
 # PR #13, 2026-12-02). Compared after collapsing whitespace and removing ** emphasis.
 MIRRORED_RULES = [
     "When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.",
-    "Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.",
+    'Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.',
     "A cited result used more than once is one node, with an edge to every step that uses it, even where the source does not re-cite it; note the uncited uses.",
     "One node per inference, even within one sentence; a chain of equalities counts as one inference.",
     'When a step re-chooses objects (for example, "choose the smallest such n instead"), a later step has a direct edge from the re-choice node only if the step itself uses the re-chosen objects; otherwise its dependence may be transitive.',
@@ -96,7 +96,7 @@ def operator_fill(doc: dict) -> dict:
         a["source"].update({"pages": "1-2", "public_domain": False, "url": "https://example.org/source"})
         a["text_policy"] = "citation-only"
     for e in d["encodings"]:
-        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.3.0",
+        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.3.1",
                         "date": "2026-12-02"}
         e["blind"] = True  # set by the operator after reading the exposure declaration
     return d

@@ -92,6 +92,37 @@ class TransitiveEdgeTests(unittest.TestCase):
             moves.add_transitive_edge(enc("hourglass"), "X", "Y", derived_id="x")  # no path
 
 
+class PremiseMoveTests(unittest.TestCase):
+    def test_remove_then_add_restores_the_graph(self):
+        e = enc("hourglass")
+        before = copy.deepcopy(e)
+        d = moves.remove_premise(e, "P1", derived_id="hg.minusP1", created="2026-12-02")
+        self.assertEqual(e, before)  # original untouched
+        self.assertNotIn("P1", {n["id"] for n in d["graph"]["nodes"]})
+        self.assertFalse(any("P1" in (x["from"], x["to"]) for x in d["graph"]["edges"]))
+        self.assertEqual(gm.check_graph(d["graph"]), [])
+        params = d["transform"]["parameters"]
+        back = moves.add_premise(d, params["removed_node"], params["removed_edges"], derived_id="hg.back",
+                                 created="2026-12-02")
+        key = lambda g: (sorted(json.dumps(n, sort_keys=True) for n in g["nodes"]),
+                         sorted((x["from"], x["to"]) for x in g["edges"]))
+        self.assertEqual(key(back["graph"]), key(e["graph"]))
+        self.assertEqual(back["source_encoding_id"], "fixture.hourglass")
+
+    def test_refuses_non_premise_and_unknown(self):
+        with self.assertRaises(ValueError):
+            moves.remove_premise(enc("hourglass"), "W", derived_id="x")
+        with self.assertRaises(ValueError):
+            moves.remove_premise(enc("hourglass"), "nope", derived_id="x")
+
+    def test_add_premise_validates(self):
+        e = enc("hourglass")
+        with self.assertRaises(ValueError):
+            moves.add_premise(e, {"id": "P1", "role": "premise", "label": "x", "statement": "x"}, [], derived_id="x")
+        with self.assertRaises(ValueError):
+            moves.add_premise(e, {"id": "Q", "role": "assertion", "label": "x", "statement": "x"}, [], derived_id="x")
+
+
 class LemmaExpansionStubTests(unittest.TestCase):
     def test_manual_expansion_splices_and_validates(self):
         spec = {"nodes": [{"id": "W.a", "role": "assertion", "label": "first half", "statement": "first half"},

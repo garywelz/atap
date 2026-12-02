@@ -89,7 +89,7 @@ L-015; Gary, 2026-11-30).
   - file-retrieval setting;
   - whether **account personal preferences or custom instructions** were visible to the
     encoder, and **what they contain**;
-  - packet version (`ENCODER_PACKET 0.3.0`);
+  - packet version (`ENCODER_PACKET 0.3.1`);
   - exactly what source text was given;
   - any fallback used. For example: retrieval could not be disabled, so the brief forbade
     look-ups;

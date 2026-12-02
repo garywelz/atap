@@ -468,8 +468,13 @@ that hypothesis. Record it under **evidence already seen**.
     `data/atlas/raw/dry-runs/2026-12-02-sqrt2-claude-incognito.md`: node `n_s2` has exactly two
     inputs, `n_s1` and the definition premise `n_p1` (definition of rational).
   - **Dry run 2 (ChatGPT):** following packet 0.2.0 rule 2b (an unstated fact gets a premise node
-    only if the source states or cites it), it had one input there. **Not yet checked in the
-    repo:** dry run 2's raw output is pending (see L-019).
+    only if the source states or cites it), it had one input there. **Checked 2026-12-02**
+    against `data/atlas/raw/dry-runs/2026-12-02-sqrt2-chatgpt-temporary.md`:
+    - the opening construction `n2` ("sqrt(2) = a/b") has exactly one input, `n1` (the
+      assumption);
+    - the graph has no definition premises; its only premise is the imported lemma `n7`;
+    - the encoder's notes say it treated the definitions of rationality, evenness and oddness
+      as implicit background.
 - **Conjecture:** None stated beyond the question.
 - **Status:** `exploratory`. It is to be checked by the profiler on the calibration encodings,
   not on dry runs, which the profiler refuses.
@@ -477,6 +482,24 @@ that hypothesis. Record it under **evidence already seen**.
   definition a step relies on gets a Premise node** (`premise_subtype` definition), even when the
   source does not state it. Other unstated background facts stay in notes. The convention is
   thereby fixed for every encoder.
+  - **Sharpened in 0.3.1:** a step relies on a definition when it uses the definition to move
+    from a claim to its defining conditions. Mere use of a defined term does not create a
+    premise.
+- **Planned response in calibration (Gary, 2026-12-02):**
+  - **A paired sensitivity check.** For each calibration encoding, run the same graph with and
+    without each definition premise through the real pipeline:
+    - `scripts/atlas/moves.py` `remove_premise` produces the "without" derived record, and
+      `add_premise` is its inverse;
+    - for every W1′ candidate, `scripts/atlas/atlas_profile.py` reports the converging inputs
+      (the root and entry of each disjoint path counted for C) and the first node of each
+      diverging path counted for V. Any flip can therefore be traced to the premise that caused
+      it.
+  - **Reporting rule, decided in advance:**
+    - the **primary result uses the definitions convention**;
+    - **any flip under the paired check is reported alongside it as a known sensitivity**.
+  - **A toy demonstration exists:**
+    `test_removing_definition_premise_flips_w1prime_and_report_names_cause` in
+    `scripts/atlas/test_profile.py`.
 - **Related artifacts:** `docs/atlas/ENCODER_PACKET.md` §2; `docs/atlas/ENCODING_PROTOCOL.md`
   §2; the two dry-run files; L-017; L-003.
 
@@ -491,8 +514,17 @@ that hypothesis. Record it under **evidence already seen**.
   - **The likely cause is a personalized temporary chat.** OpenAI's temporary chats are
     non-personalized by default but can be personalized.
   - **The encoder set `blind: true`** because packet 0.2.0 required it.
-  - **Not yet checked in the repo:** the raw output is still to be saved at
-    `data/atlas/raw/dry-runs/2026-12-02-sqrt2-chatgpt-temporary.md` once Gary supplies it.
+  - **Checked 2026-12-02** against
+    `data/atlas/raw/dry-runs/2026-12-02-sqrt2-chatgpt-temporary.md`, which holds the raw output,
+    saved unedited:
+    - in its answer to question 1, the encoder reports that prior conversation context about
+      the project was available in the session, including discussions of graph reduction,
+      assumption discharge and the proposed pilot inventory;
+    - it says it did not consult that context, and reports no lookups;
+    - it states that it set `blind` to `true` because the packet required it, not as a
+      certification of blindness;
+    - the encoding is structurally valid (`check_bundle` reports no errors; 15 nodes, 18
+      edges).
 - **Conjecture:** None.
 - **Status:** Resolved in the rules (Gary, 2026-12-02):
   - **OPERATOR_GUIDE §2:** ChatGPT encodings use a **non-personalized** temporary chat, checked

@@ -9,6 +9,8 @@ Moves (transform name, version 0.1.0):
   add_transitive_edge  add u->w where a path u->...->w of length >= 2 exists and u->w does not
   expand_lemma         lemma expansion stub: splices a hand-written replacement subgraph (manual
                        input); there is no automatic expansion
+  remove_premise       remove a (root) premise node and its outgoing edges, for paired sensitivity
+                       checks (L-018); add_premise is its exact inverse
 
 OM-1 (accepted by Gary, 2026-11-30): a subdividing node gets role "assertion"; a subdivision
 inside an assumption's scope adds the new node to that scope so the graph stays valid.
@@ -116,6 +118,50 @@ def add_transitive_edge(record: dict, u: str, w: str, *, derived_id: str, create
     g["edges"].append({"from": u, "to": w})
     return _derived(record, g, "add_transitive_edge", {"edge": [u, w]}, derived_id, created,
                     f"Transitive edge {u}->{w} added.")
+
+
+def remove_premise(record: dict, node_id: str, *, derived_id: str, created: str | None = None) -> dict:
+    """Remove a premise node and its edges, for paired sensitivity checks (L-018): the same graph
+    with and without, for example, a definition premise. The removed node and its targets are
+    recorded in transform.parameters, so add_premise can restore it exactly."""
+    _, g0 = _source(record)
+    g = copy.deepcopy(g0)
+    node = next((n for n in g["nodes"] if n["id"] == node_id), None)
+    if node is None:
+        raise ValueError(f"remove_premise: no node {node_id!r}")
+    if node["role"] != "premise":
+        raise ValueError(f"remove_premise: {node_id!r} is a {node['role']}, not a premise")
+    if any(e["to"] == node_id for e in g["edges"]):
+        raise ValueError(f"remove_premise: {node_id!r} has incoming edges; only root premises can be removed and restored")
+    if any(node_id in c.get("member_node_ids", []) for c in g.get("capsules", [])):
+        raise ValueError(f"remove_premise: {node_id!r} is a capsule member")
+    out_edges = [e for e in g["edges"] if e["from"] == node_id]
+    g["nodes"] = [n for n in g["nodes"] if n["id"] != node_id]
+    g["edges"] = [e for e in g["edges"] if e["from"] != node_id]
+    for a in g.get("assumptions", []):
+        a["scope_node_ids"] = [x for x in a["scope_node_ids"] if x != node_id]
+    return _derived(record, g, "remove_premise",
+                    {"node": node_id, "removed_node": node, "removed_edges": out_edges},
+                    derived_id, created, f"Premise {node_id} and its {len(out_edges)} outgoing edge(s) removed.")
+
+
+def add_premise(record: dict, node: dict, edges: list, *, derived_id: str, created: str | None = None) -> dict:
+    """Inverse of remove_premise: add a premise node with outgoing edges (each {"from": node id,
+    "to": ...}, optionally with dependency_type and notes)."""
+    _, g0 = _source(record)
+    g = copy.deepcopy(g0)
+    if node.get("role") != "premise":
+        raise ValueError("add_premise: the node must have role 'premise'")
+    ids = {n["id"] for n in g["nodes"]}
+    if node["id"] in ids:
+        raise ValueError(f"add_premise: node id {node['id']!r} already exists")
+    for e in edges:
+        if e.get("from") != node["id"] or e.get("to") not in ids:
+            raise ValueError(f"add_premise: bad edge {e}")
+    g["nodes"].append(copy.deepcopy(node))
+    g["edges"] += copy.deepcopy(edges)
+    return _derived(record, g, "add_premise", {"node": node["id"], "edges": [[e["from"], e["to"]] for e in edges]},
+                    derived_id, created, f"Premise {node['id']} added with {len(edges)} outgoing edge(s).")
 
 
 def expand_lemma(record: dict, node_id: str, spec: dict, *, derived_id: str, created: str | None = None) -> dict:
