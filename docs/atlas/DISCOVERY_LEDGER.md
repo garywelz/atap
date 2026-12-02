@@ -362,3 +362,44 @@ that hypothesis. Record it under **evidence already seen**.
   present before an encoding counts in the waist test.
 - **Related artifacts:** `AGENTS.md`; `docs/atlas/ENCODING_PROTOCOL.md` §1a; atap PR #7 (Codex
   review); L-013.
+  - **2026-12-01:** §1a moved to `docs/atlas/OPERATOR_GUIDE.md` §1, unchanged in substance.
+    The encoder now receives `ENCODER_PACKET.md` rather than the protocol. See L-016.
+
+## L-016 — Blinding needs a self-contained encoder packet and memory-off sessions
+
+- **Question:** Can a blind encoder actually be given "only the protocol and the source", and
+  can that input avoid revealing the research questions?
+- **Origin:** Claude (chat) review, 2026-12-01.
+- **Evidence already seen:**
+  - **The protocol was not self-contained.** `ENCODING_PROTOCOL.md` referred encoders to
+    `SCHEMA.md` for the output format, but the blinding rule (L-015) gave encoders only the
+    protocol and the source.
+  - **The protocol leaked the research questions.** Its operator section (§1a) mentioned the
+    waist test, and its scope section named an inventory label. It also pointed to the legacy
+    graphs and the manuscript. An encoder reading the protocol would learn what is being
+    measured.
+  - **Memory carries context.** A chat session with memory on, or with project instructions, can
+    carry knowledge of this project into the encoder even when retrieval is off.
+- **Conjecture:** None. This is a design gap.
+- **Status:** Resolved in the documents (2026-12-01; atap PR introducing this entry).
+  - **`ENCODER_PACKET.md`** is everything an encoder receives besides the source: the encoding
+    rules, the exact output format, a template with one node of each role, a self-check, and
+    the closing declaration and lookup list. It names no research question.
+    `scripts/atlas/test_encoder_packet.py` checks that it contains none of the forbidden terms,
+    and that its template is a valid bundle.
+  - **`OPERATOR_GUIDE.md`** holds the former §1a and the session rules: Claude incognito or a
+    ChatGPT temporary chat, with memory and web search off; only the packet and the source
+    text; record the session type, model and date; save the raw output unedited before any
+    conversion.
+  - **`ENCODING_PROTOCOL.md`** stays the maintainers' reference, unchanged in substance, and
+    points to both.
+- **Validation plan:** The first dry runs, on rehearsal proofs that are not atlas data, should
+  show whether:
+  - the packet alone yields valid bundles;
+  - encoders declare no exposure;
+  - the "unclear instructions" answers point to gaps in the packet.
+
+  Record the outcomes in the research dialogue, and revise the packet's version when it
+  changes.
+- **Related artifacts:** `docs/atlas/ENCODER_PACKET.md`; `docs/atlas/OPERATOR_GUIDE.md`;
+  `docs/atlas/ENCODING_PROTOCOL.md`; `scripts/atlas/test_encoder_packet.py`; L-015.

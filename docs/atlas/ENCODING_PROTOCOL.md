@@ -1,8 +1,20 @@
 # ATAP atlas encoding protocol (version 0.1.0)
 
-This protocol tells an encoder how to turn one cited argument into one atlas encoding. The
-data format is in [`schema/SCHEMA.md`](schema/SCHEMA.md). Record the protocol version you used
-in `encoder.prompt_version`.
+This protocol is the **maintainers' reference** for how one cited argument becomes one atlas
+encoding. The data format is in [`schema/SCHEMA.md`](schema/SCHEMA.md). Record the protocol (or
+packet) version used in `encoder.prompt_version`.
+
+**What encoders and operators receive (2026-12-01; ledger L-016):**
+
+- **Encoders** do not receive this file. They receive only
+  [`ENCODER_PACKET.md`](ENCODER_PACKET.md) and the source text. The packet restates these rules
+  self-containedly, with the output format and a template, and leaves out anything about the
+  research questions.
+- **Operators**, meaning whoever runs an encoder, follow
+  [`OPERATOR_GUIDE.md`](OPERATOR_GUIDE.md). It covers blinding, the exposure rule, memory-off
+  sessions, and recording and saving output.
+- **Keep the three in step.** When a rule here changes, change the packet to match. A test
+  (`scripts/atlas/test_encoder_packet.py`) checks that the packet contains no forbidden terms.
 
 The protocol deliberately states no hypotheses about what encoded proofs will show. It also
 defines no structural measures. Encoders apply the rules below and record their judgment calls.
@@ -24,24 +36,11 @@ defines no structural measures. Encoders apply the rules below and record their 
   - Use a source that is not freely readable only when no open source is rigorous enough.
     Record that judgment in the argument's `notes`.
 
-## 1a. Running a blind encoding (for the person who runs the encoder)
+## 1a. Running a blind encoding
 
-This repo is public, so blinding is a question of retrieval, not only of repo access (ledger
-L-015; Gary, 2026-11-30).
-
-- **No partner with repo access may be a blind encoder.** Use a fresh session.
-- **Disable retrieval.** Run the encoder session with web search, browsing and file retrieval
-  disabled.
-- **Inputs.** Give it only this protocol and the cited source, as a file or one named URL.
-- **If retrieval cannot be disabled,** the brief must forbid any lookup beyond the cited source,
-  and the encoder must list every retrieval it made.
-- **Declaration.** At the end, the encoder states whether it saw any ATAP material: the repo,
-  prior encodings, hypotheses or discussion.
-- **Exposure rule.** If exposure occurred or cannot be ruled out:
-  - record the encoding with `blind: false` and a note in `notes` saying what was seen;
-  - it may still enter the atlas as exploratory data, but **it does not count in the waist
-    test**;
-  - make a fresh blind encoding to replace it.
+**Moved to [`OPERATOR_GUIDE.md`](OPERATOR_GUIDE.md) §1 (2026-12-01), unchanged in substance.**
+It covers blinding as a retrieval question, the encoder's inputs, the exposure declaration, and
+the exposure rule. It is addressed to the operator, not the encoder.
 
 ## 2. The nine roles
 
@@ -148,9 +147,9 @@ recorded scope without passing through the discharge.
 
 ## 8. Scope
 
-Record at least one scope per encoding. Its target is usually the Conclusion node. Where the
-inventory says "scope only" (e.g. P4's generic-real lemma), the scope targets that designated
-lemma node with `target_kind: "designated_lemma"`.
+Record at least one scope per encoding. Its target is usually the Conclusion node. Where an
+argument is encoded for a designated lemma only (the operator names the lemma), the scope
+targets that lemma node with `target_kind: "designated_lemma"`.
 
 ## 9. After encoding
 

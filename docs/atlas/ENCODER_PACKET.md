@@ -1,0 +1,266 @@
+# Encoder packet (version 0.1.0)
+
+You will be given this packet and **one source text** containing a proof. Your task is to turn
+that proof into a **dependency graph** in the JSON format below. Everything you need is in this
+packet and the source. Use nothing else.
+
+---
+
+## 1. Ground rules
+
+- **Work only from the source text you were given,** at the level of detail it uses.
+- **Do not look anything up:** no web search, no browsing, no other files, no other proofs or
+  encodings of this result.
+- **Write statements in your own words.** Do not copy sentences from the source.
+- **Record every judgment call** in a `notes` field, either on the node concerned or in the
+  encoding's `notes` for decisions that affect the whole graph.
+
+## 2. Roles
+
+The theorem being proved is **not a graph node**. Its statement goes in the `theorem` record.
+Every graph node has **exactly one** of these eight roles:
+
+| Role (JSON value) | Use it for |
+|---|---|
+| `premise` | An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, or a background fact. It is never discharged. |
+| `assumption` | A temporary assumption, such as the one made for a proof by contradiction or the inductive assumption in a proof by induction. It has a recorded scope and is discharged. |
+| `construction` | An object explicitly constructed or introduced in the proof. |
+| `assertion` | A claim that follows from earlier steps. |
+| `inference` | A step that applies a rule of reasoning, for example discharging an assumption. |
+| `algorithm_capsule` | An embedded procedure: a self-contained procedural substructure with its own inputs and outputs, not merely a sequence of construction steps. |
+| `contradiction` | The point where a contradiction is reached. |
+| `conclusion` | The final conclusion that establishes the theorem. |
+
+**Premise subtypes.** Give each premise a `premise_subtype` where it is clear: `axiom`,
+`definition`, `imported_theorem`, `imported_lemma` or `background_fact`. Use it only on premise
+nodes.
+
+**When a step could take two roles,** choose the one that captures its main job in the proof:
+
+- A step that constructs an object and states a property of it is a `construction` if the
+  proof needs the object to exist, and an `assertion` if the proof needs the property.
+- A step that draws the final inference establishing the theorem is the `conclusion`, not an
+  `inference`.
+- Record each such choice in that node's `notes`.
+
+## 3. Edges
+
+- An edge `{"from": "A", "to": "B"}` means **B depends on, follows from, or uses A**.
+- Leave `dependency_type` out (it defaults to `"AND"`). Use `"OR"` only when a step genuinely
+  needs just one of several alternatives, and say why in the edge's `notes`.
+- **No cycles.** If A leads to B, B must not lead back to A. The only exception is inside an
+  algorithm capsule (section 4).
+
+## 4. Algorithm capsules
+
+- Mark a capsule only where the source's argument contains a **self-contained procedure with
+  its own inputs and outputs**, not merely a sequence of construction steps.
+- **How to record it:**
+  - The procedure's steps are ordinary nodes, each carrying the same `capsule_id`. Each step
+    takes whatever role fits; a one-step procedure is a single `algorithm_capsule` node.
+  - Add a capsule record listing those nodes (`member_node_ids`) and the procedure's `inputs`
+    and `outputs`.
+  - Loops or repetition inside the procedure stay among its member nodes. These are the only
+    place a cycle may appear.
+- If the proof contains no such procedure, leave `capsules` empty. That is a normal outcome.
+
+## 5. Assumptions, contradiction and induction
+
+For **every** `assumption` node, add a record to `assumptions` with:
+
+- `assumption_node_id`;
+- `scope_node_ids`: every node derived while the assumption is in force;
+- `discharged_by_node_id`: the step that ends the assumption. It lies **outside** the scope.
+
+No node outside the scope may depend on the assumption except through the discharging node.
+
+**Proof by contradiction:**
+
+- The assumption made for contradiction is an `assumption` node.
+- Its scope includes every node derived under it, including the `contradiction` node.
+- It is discharged at the step that concludes from the contradiction, typically an
+  `inference` such as "so the assumption is false".
+- If the source stops at the contradiction without stating that step, add it, and record in
+  `notes` that you supplied it.
+
+**Proof by induction:**
+
+- The base case and the inductive step are separate parts of the graph.
+- The inductive assumption P(n) is an `assumption` node. Its scope is the inductive step.
+- It is discharged by the node that concludes "P(n) implies P(n+1) for every n" (or the
+  strong or structural analogue).
+- The induction principle is a `premise` (usually `axiom` or `imported_theorem`).
+- The `conclusion` depends on the base case, the discharging node and the induction-principle
+  premise.
+- Do **not** draw an edge from the inductive step back to the inductive assumption.
+
+## 6. Level of detail
+
+- **One step per node, at the level the source states it.** Do not split a step the source
+  gives as one, and do not merge steps it gives separately.
+- A result the source cites without proving it (for example "as shown earlier" or "by Exercise
+  1") is a single `premise` node. Do not expand its proof.
+- Where the level of a step is unclear, choose, and record the choice in `notes`.
+
+## 7. Output format
+
+Produce **one JSON object**, a bundle, in exactly this shape. The field names and allowed values
+are fixed.
+
+**Records:**
+
+- **`theorems`** (one record):
+  - `theorem_id`: as given by the operator, or a short slug you choose;
+  - `statement`: the exact statement proved, in your words;
+  - `domain`: mathematical area;
+  - `background_assumptions`: an optional list;
+  - `notes`.
+- **`arguments`** (one record):
+  - `argument_id`, `theorem_id`;
+  - `variant_id`: `null`;
+  - `method`: one line;
+  - `source`: `citation`, `edition`, `pages`, `public_domain` (true or false), optional `url`;
+  - `text_policy`: `"citation-only"` unless the source is in the public domain, in which case
+    `"public-domain-text"`;
+  - `notes`.
+
+  Copy the citation details from what the operator gives you.
+- **`encodings`** (one record):
+  - `encoding_id`, `argument_id`;
+  - `provenance`: `"new"`;
+  - `status`: `"encoded"`;
+  - `blind`: `true`;
+  - `encoder`: fill in your model family and model name. The operator completes the other
+    fields.
+  - `pi_informed_review` and `blinded_independent_review`: both `null`;
+  - `notes`: your global judgment calls;
+  - `graph` (below).
+- **`scopes`** (at least one record):
+  - `scope_id`, `encoding_id`;
+  - `target_node_id`: normally your `conclusion` node;
+  - `target_kind`: `"conclusion"`, or `"designated_lemma"` if the operator names a lemma as the
+    target;
+  - `description`.
+
+**`graph`:**
+
+- **`nodes`:** each has `id` (letters, digits, `.`, `_`, `-`), `role` (one of the eight values in
+  section 2), `label` (a few words), `statement` (a short paraphrase), and optionally
+  `premise_subtype`, `capsule_id` and `notes`.
+- **`edges`:** each has `from` and `to`, and optionally `dependency_type` and `notes`.
+- **`capsules`:** each has `capsule_id`, `member_node_ids`, `inputs` and `outputs`, and
+  optionally `description`.
+- **`assumptions`:** each has `assumption_node_id`, `scope_node_ids` and `discharged_by_node_id`.
+
+**Template.** It shows one node of each role, in a made-up proof by contradiction. Replace
+every value marked `EXAMPLE`, keep the structure, and delete roles your proof does not use.
+
+```json
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "EXAMPLE-theorem",
+      "statement": "EXAMPLE: the exact statement proved, in your words.",
+      "domain": "EXAMPLE: number theory",
+      "background_assumptions": ["EXAMPLE: classical logic"],
+      "notes": ""
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "EXAMPLE-theorem.EXAMPLE-method",
+      "theorem_id": "EXAMPLE-theorem",
+      "variant_id": null,
+      "method": "EXAMPLE: proof by contradiction",
+      "source": {
+        "citation": "EXAMPLE: author, title, publisher",
+        "edition": "EXAMPLE: edition or version",
+        "pages": "EXAMPLE: pages or section",
+        "public_domain": false,
+        "url": "EXAMPLE: where the source can be read"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "EXAMPLE-theorem.EXAMPLE-method.enc1",
+      "argument_id": "EXAMPLE-theorem.EXAMPLE-method",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "EXAMPLE: your model family",
+        "model": "EXAMPLE: your model name",
+        "prompt_version": "ENCODER_PACKET 0.1.0",
+        "date": "2000-01-01"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "EXAMPLE: global judgment calls.",
+      "graph": {
+        "nodes": [
+          {"id": "n1", "role": "premise", "premise_subtype": "definition", "label": "EXAMPLE definition", "statement": "EXAMPLE: a definition the proof uses."},
+          {"id": "n2", "role": "assumption", "label": "EXAMPLE assume the opposite", "statement": "EXAMPLE: suppose, for contradiction, that the theorem fails."},
+          {"id": "n3", "role": "construction", "label": "EXAMPLE object", "statement": "EXAMPLE: an object introduced under the assumption."},
+          {"id": "n4", "role": "algorithm_capsule", "capsule_id": "c1", "label": "EXAMPLE procedure", "statement": "EXAMPLE: a self-contained procedure applied to the object."},
+          {"id": "n5", "role": "assertion", "label": "EXAMPLE property", "statement": "EXAMPLE: a property of the procedure's output, using the definition."},
+          {"id": "n6", "role": "contradiction", "label": "EXAMPLE contradiction", "statement": "EXAMPLE: the property conflicts with the assumption."},
+          {"id": "n7", "role": "inference", "label": "EXAMPLE discharge", "statement": "EXAMPLE: so the assumption is false."},
+          {"id": "n8", "role": "conclusion", "label": "EXAMPLE theorem", "statement": "EXAMPLE: the theorem holds."}
+        ],
+        "edges": [
+          {"from": "n2", "to": "n3"},
+          {"from": "n3", "to": "n4"},
+          {"from": "n4", "to": "n5"},
+          {"from": "n1", "to": "n5"},
+          {"from": "n5", "to": "n6"},
+          {"from": "n2", "to": "n6"},
+          {"from": "n6", "to": "n7"},
+          {"from": "n7", "to": "n8"}
+        ],
+        "capsules": [
+          {"capsule_id": "c1", "member_node_ids": ["n4"], "inputs": ["n3"], "outputs": ["n5"], "description": "EXAMPLE: what the procedure does."}
+        ],
+        "assumptions": [
+          {"assumption_node_id": "n2", "scope_node_ids": ["n3", "n4", "n5", "n6"], "discharged_by_node_id": "n7"}
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "EXAMPLE-theorem.EXAMPLE-method.enc1.main",
+      "encoding_id": "EXAMPLE-theorem.EXAMPLE-method.enc1",
+      "target_node_id": "n8",
+      "target_kind": "conclusion",
+      "description": "EXAMPLE: the whole proof, up to its conclusion."
+    }
+  ]
+}
+```
+
+## 8. Check before you finish
+
+- Every edge points from a node that exists to a node that exists, and there are no cycles
+  outside a capsule.
+- Every `assumption` node has exactly one record in `assumptions`. Its discharging node is
+  outside its scope and depends on it.
+- No node outside an assumption's scope uses that assumption except through its discharging
+  node.
+- Exactly one node is the `conclusion`, and a scope targets it.
+- `premise_subtype` appears only on `premise` nodes.
+- Every node in a capsule carries its `capsule_id` and is listed in that capsule's
+  `member_node_ids`.
+
+## 9. At the end
+
+After the JSON, answer in plain text:
+
+1. **Did you see any material from this project beyond this packet and the source text?** Say
+   yes or no, and if yes, what.
+2. **List every lookup you made** (searches, pages, files), or write "none".
+3. **Which instructions in this packet were unclear?**
