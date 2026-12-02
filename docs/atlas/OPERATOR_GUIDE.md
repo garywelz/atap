@@ -54,8 +54,12 @@ L-015; Gary, 2026-11-30).
   - the packet version (`ENCODER_PACKET 0.1.0`);
   - exactly what source text or URL was given.
 - **Save the raw output unedited, before any conversion:** the full response, including the JSON
-  and the three closing answers. Save it as a file, for example
-  `data/atlas/raw/<encoding_id>.<date>.txt`, and keep it as returned.
+  and the three closing answers. Keep it exactly as returned (Gary, 2026-12-02):
+  - **Encodings** go in **`data/atlas/raw/`**, named `<encoding_id>.<YYYY-MM-DD>.txt` (see
+    [`data/atlas/raw/README.md`](../../data/atlas/raw/README.md)).
+  - **Dry runs** go in **`data/atlas/raw/dry-runs/`**. They are rehearsals, **not atlas data**,
+    and must **never be profiled as atlas data** (see
+    [`data/atlas/raw/dry-runs/README.md`](../../data/atlas/raw/dry-runs/README.md)).
 - **Then convert:**
   1. Copy the JSON into an atlas file.
   2. Complete the `encoder` block (model family, model, `prompt_version`, `date`) from your

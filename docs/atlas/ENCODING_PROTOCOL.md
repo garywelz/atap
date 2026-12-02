@@ -158,3 +158,24 @@ targets that lemma node with `target_kind: "designated_lemma"`.
 - An encoding is never modified once accepted. Corrections create a new encoding; the old one
   is marked `superseded`. Transformations create `derived` records.
 - Reviews are recorded separately: `pi_informed_review` and `blinded_independent_review`.
+
+## 10. Encoder output fields
+
+These are the field names an encoder's output uses. The full definitions are in `SCHEMA.md`. The
+block below must be **identical** in `ENCODER_PACKET.md` §7, and so must the role list in §2
+(names and order, with Source excluded from the packet because it is not a node).
+`scripts/atlas/test_encoder_packet.py` fails if either differs, or if a field is missing from
+the schema.
+
+```fields
+theorems: theorem_id, statement, domain, background_assumptions, notes
+arguments: argument_id, theorem_id, variant_id, method, source, text_policy, notes
+source: citation, edition, pages, public_domain, url
+encodings: encoding_id, argument_id, provenance, status, blind, encoder, pi_informed_review, blinded_independent_review, notes, graph
+encoder: model_family, model, prompt_version, date
+scopes: scope_id, encoding_id, target_node_id, target_kind, description
+nodes: id, role, premise_subtype, label, statement, capsule_id, notes
+edges: from, to, dependency_type, notes
+capsules: capsule_id, member_node_ids, inputs, outputs, description
+assumptions: assumption_node_id, scope_node_ids, discharged_by_node_id
+```

@@ -152,6 +152,21 @@ are fixed.
   optionally `description`.
 - **`assumptions`:** each has `assumption_node_id`, `scope_node_ids` and `discharged_by_node_id`.
 
+**All field names, by record.** These are the only field names to use:
+
+```fields
+theorems: theorem_id, statement, domain, background_assumptions, notes
+arguments: argument_id, theorem_id, variant_id, method, source, text_policy, notes
+source: citation, edition, pages, public_domain, url
+encodings: encoding_id, argument_id, provenance, status, blind, encoder, pi_informed_review, blinded_independent_review, notes, graph
+encoder: model_family, model, prompt_version, date
+scopes: scope_id, encoding_id, target_node_id, target_kind, description
+nodes: id, role, premise_subtype, label, statement, capsule_id, notes
+edges: from, to, dependency_type, notes
+capsules: capsule_id, member_node_ids, inputs, outputs, description
+assumptions: assumption_node_id, scope_node_ids, discharged_by_node_id
+```
+
 **Template.** It shows one node of each role, in a made-up proof by contradiction. Replace
 every value marked `EXAMPLE`, keep the structure, and delete roles your proof does not use.
 
