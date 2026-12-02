@@ -1,4 +1,4 @@
-# Encoder packet (version 0.2.0)
+# Encoder packet (version 0.3.0)
 
 You will be given this packet and **one source text** containing a proof, in the same message.
 Your task is to turn that proof into a **dependency graph** in the JSON format below. Everything
@@ -40,8 +40,7 @@ nodes.
 
 - **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are
   imported_theorem.**
-- **Give an unstated background fact a premise node only if the source states or cites it;
-  otherwise record it in notes.**
+- **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.**
 - **A cited result used more than once is one node, with an edge to every step that uses it,
   even where the source does not re-cite it; note the uncited uses.**
 
@@ -60,8 +59,7 @@ nodes.
   needs just one of several alternatives, and say why in the edge's `notes`.
 - **No cycles.** If A leads to B, B must not lead back to A. The only exception is inside an
   algorithm capsule (section 4).
-- **When a step re-chooses objects (for example, "choose the smallest such n instead"), every
-  later step that uses the re-chosen objects depends on the re-choice node.**
+- **When a step re-chooses objects (for example, "choose the smallest such n instead"), a later step has a direct edge from the re-choice node only if the step itself uses the re-chosen objects; otherwise its dependence may be transitive.**
 
 ## 4. Algorithm capsules
 
@@ -92,8 +90,7 @@ No node outside the scope may depend on the assumption except through the discha
 - Its scope includes every node derived under it, including the `contradiction` node.
 - It is discharged at the step that concludes from the contradiction, typically an
   `inference` such as "so the assumption is false".
-- **When the assumption is exactly the negation of the theorem, the conclusion node discharges
-  it directly; do not add a separate inference node.**
+- **When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.** **The discharging node always has a direct edge from the assumption it discharges.**
 - If the source stops at the contradiction without stating the discharging step, add the step
   your graph needs (by the rule above, usually the `conclusion`), and record in `notes` that
   you supplied it.
@@ -111,8 +108,7 @@ No node outside the scope may depend on the assumption except through the discha
 
 ## 6. Level of detail
 
-- **One node per inference as the source presents it; a chain of equalities in one sentence is
-  one node.** Do not split a step the source gives as one, and do not merge steps it gives
+- **One node per inference, even within one sentence; a chain of equalities counts as one inference.** Do not split a step the source gives as one, and do not merge steps it gives
   separately.
 - A result the source cites without proving it (for example "as shown earlier" or "by Exercise
   1") is a single `premise` node. Do not expand its proof.
@@ -127,11 +123,10 @@ are fixed.
 only: it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_'
 or '-'.**
 
-**What you fill and what you leave empty.** **Leave the encoder fields, the date, the pages, the
-URL, the public-domain status and the text policy empty; the operator fills them in after the
-run.**
+**What you fill and what you leave empty.** **Leave the encoder fields, the date, the pages, the URL, the public-domain status, the text policy and the blind field empty; the operator fills them in after the run, setting blind after reading your exposure declaration.**
 
-- Use `""` for empty text and `null` for the empty public-domain status.
+- Use `""` for empty text, and `null` for the empty public-domain status and the empty `blind`
+  field.
 - Copy the citation and edition exactly as the operator gives them.
 
 **Records:**
@@ -155,13 +150,12 @@ run.**
   - `encoding_id`, `argument_id`;
   - `provenance`: `"new"`;
   - `status`: `"encoded"`;
-  - `blind`: `true`;
+  - `blind`: `null` (the operator sets it after reading your answer to question 1 in section 9);
   - `encoder`: all four fields `""`;
   - `pi_informed_review` and `blinded_independent_review`: both `null`;
   - `notes`: your global judgment calls;
   - `graph` (below).
-- **`scopes`**: **Record exactly one scope, targeting the node the operator names: the
-  conclusion, or a designated lemma when the operator requests a lemma-only scope.** It has:
+- **`scopes`**: **Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.** **The operator always names the scope target; if none is named, the default is the conclusion.** It has:
   - `scope_id`, `encoding_id`;
   - `target_node_id`;
   - `target_kind`: `"conclusion"` or `"designated_lemma"`;
@@ -238,7 +232,7 @@ roles your proof does not use.
         "prompt_version": "",
         "date": ""
       },
-      "blind": true,
+      "blind": null,
       "status": "encoded",
       "pi_informed_review": null,
       "blinded_independent_review": null,
@@ -262,7 +256,8 @@ roles your proof does not use.
           {"from": "n5", "to": "n6"},
           {"from": "n6", "to": "n7"},
           {"from": "n2", "to": "n7"},
-          {"from": "n7", "to": "n8"}
+          {"from": "n7", "to": "n8"},
+          {"from": "n2", "to": "n8"}
         ],
         "capsules": [
           {"capsule_id": "c1", "member_node_ids": ["n4"], "inputs": ["n3"], "outputs": ["n5"], "description": "EXAMPLE: what the procedure does."}
@@ -290,18 +285,20 @@ roles your proof does not use.
 - Every edge points from a node that exists to a node that exists, and there are no cycles
   outside a capsule.
 - Every `assumption` node has exactly one record in `assumptions`. Its discharging node is
-  outside its scope and depends on it.
+  outside its scope and has a direct edge from it.
 - No node outside an assumption's scope uses that assumption except through its discharging
   node.
 - Exactly one node is the `conclusion`.
 - There is exactly one scope. It targets the node the operator named: the `conclusion`, or the
-  designated lemma if the operator asked for a lemma-only scope.
+  designated lemma if the operator asked for a lemma-only scope. If the operator named none,
+  it targets the `conclusion`.
+- Every definition a step relies on has a `premise` node with `premise_subtype` `definition`.
 - `premise_subtype` appears only on `premise` nodes.
 - Every node in a capsule carries its `capsule_id` and is listed in that capsule's
   `member_node_ids`.
 - Every id follows the id rule in section 7.
-- The operator's fields are left empty: the encoder fields, pages, URL, public-domain status
-  and text policy.
+- The operator's fields are left empty: the encoder fields, pages, URL, public-domain status,
+  text policy and `blind`.
 
 ## 9. At the end
 

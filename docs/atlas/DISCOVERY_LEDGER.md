@@ -453,3 +453,54 @@ that hypothesis. Record it under **evidence already seen**.
 - **Related artifacts:** `data/atlas/raw/dry-runs/2026-12-02-sqrt2-claude-incognito.md`;
   `docs/atlas/ENCODER_PACKET.md`; `docs/atlas/ENCODING_PROTOCOL.md`;
   `docs/atlas/OPERATOR_GUIDE.md`; L-016.
+
+## L-018 — Same proof, two encoders: the definition-as-premise convention decides whether the opening construction qualifies as a waist
+
+- **Question:** Does an encoding convention, here whether a definition the proof relies on gets
+  its own Premise node, decide whether the opening construction of a proof qualifies as a waist?
+- **Origin:** Hand trace by Claude (chat) of the two dry-run graphs of the √2 proof, 2026-12-02.
+  These are dry runs, rehearsals and not atlas data:
+  - dry run 1, Claude incognito, packet 0.1.0;
+  - dry run 2, ChatGPT temporary chat, packet 0.2.0.
+- **Evidence already seen** (relayed from the hand trace; one part checked in the repo):
+  - **Dry run 1 (Claude):** definition premises fed the opening construction "√2 = a/b", giving
+    it two converging inputs. Checked against
+    `data/atlas/raw/dry-runs/2026-12-02-sqrt2-claude-incognito.md`: node `n_s2` has exactly two
+    inputs, `n_s1` and the definition premise `n_p1` (definition of rational).
+  - **Dry run 2 (ChatGPT):** following packet 0.2.0 rule 2b (an unstated fact gets a premise node
+    only if the source states or cites it), it had one input there. **Not yet checked in the
+    repo:** dry run 2's raw output is pending (see L-019).
+- **Conjecture:** None stated beyond the question.
+- **Status:** `exploratory`. It is to be checked by the profiler on the calibration encodings,
+  not on dry runs, which the profiler refuses.
+- **Response (Gary, 2026-12-02):** rule 2b is rewritten in packet and protocol 0.3.0. **Every
+  definition a step relies on gets a Premise node** (`premise_subtype` definition), even when the
+  source does not state it. Other unstated background facts stay in notes. The convention is
+  thereby fixed for every encoder.
+- **Related artifacts:** `docs/atlas/ENCODER_PACKET.md` §2; `docs/atlas/ENCODING_PROTOCOL.md`
+  §2; the two dry-run files; L-017; L-003.
+
+## L-019 — A personalized temporary chat exposes the encoder to project context
+
+- **Question:** Does a ChatGPT temporary chat keep the encoder blind?
+- **Origin:** Dry run 2 (√2, ChatGPT temporary chat, packet 0.2.0), run by Gary on 2026-12-02.
+  It is a rehearsal, not atlas data.
+- **Evidence already seen:**
+  - **The encoding was valid, but the session was not blind:** the encoder reported prior
+    project context in its session.
+  - **The likely cause is a personalized temporary chat.** OpenAI's temporary chats are
+    non-personalized by default but can be personalized.
+  - **The encoder set `blind: true`** because packet 0.2.0 required it.
+  - **Not yet checked in the repo:** the raw output is still to be saved at
+    `data/atlas/raw/dry-runs/2026-12-02-sqrt2-chatgpt-temporary.md` once Gary supplies it.
+- **Conjecture:** None.
+- **Status:** Resolved in the rules (Gary, 2026-12-02):
+  - **OPERATOR_GUIDE §2:** ChatGPT encodings use a **non-personalized** temporary chat, checked
+    before pasting; Claude encodings use incognito; the choice and how personalization was
+    checked go in the session log.
+  - **Packet and protocol 0.3.0:** the encoder leaves `blind` empty, and the operator sets it
+    after reading the exposure declaration.
+- **Validation plan:** Repeat the ChatGPT rehearsal under packet 0.3.0 in a non-personalized
+  temporary chat, and check that the exposure declaration reports no project context.
+- **Related artifacts:** `docs/atlas/OPERATOR_GUIDE.md` §§2–3; `docs/atlas/ENCODER_PACKET.md`
+  §7; L-016; L-017.
