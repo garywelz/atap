@@ -69,14 +69,16 @@ P_LABELS = r"\bP(?:1[01]|[1-9])[ab]?\b"
 # PR #13, 2026-12-02). Compared after collapsing whitespace and removing ** emphasis.
 MIRRORED_RULES = [
     "When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.",
-    "Give an unstated background fact a premise node only if the source states or cites it; otherwise record it in notes.",
+    'Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.',
     "A cited result used more than once is one node, with an edge to every step that uses it, even where the source does not re-cite it; note the uncited uses.",
-    "One node per inference as the source presents it; a chain of equalities in one sentence is one node.",
-    'When a step re-chooses objects (for example, "choose the smallest such n instead"), every later step that uses the re-chosen objects depends on the re-choice node.',
+    "One node per inference, even within one sentence; a chain of equalities counts as one inference.",
+    'When a step re-chooses objects (for example, "choose the smallest such n instead"), a later step has a direct edge from the re-choice node only if the step itself uses the re-chosen objects; otherwise its dependence may be transitive.',
     "Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are imported_theorem.",
     "Omit the notes field on nodes with no judgment call.",
     "Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray letter) and record each repair in the encoding's notes.",
-    "Leave the encoder fields, the date, the pages, the URL, the public-domain status and the text policy empty; the operator fills them in after the run.",
+    "Leave the encoder fields, the date, the pages, the URL, the public-domain status, the text policy and the blind field empty; the operator fills them in after the run, setting blind after reading your exposure declaration.",
+    "The discharging node always has a direct edge from the assumption it discharges.",
+    "The operator always names the scope target; if none is named, the default is the conclusion.",
     "Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.",
     "Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters only: it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_' or '-'.",
 ]
@@ -94,8 +96,9 @@ def operator_fill(doc: dict) -> dict:
         a["source"].update({"pages": "1-2", "public_domain": False, "url": "https://example.org/source"})
         a["text_policy"] = "citation-only"
     for e in d["encodings"]:
-        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.2.0",
+        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.3.1",
                         "date": "2026-12-02"}
+        e["blind"] = True  # set by the operator after reading the exposure declaration
     return d
 
 
@@ -145,6 +148,7 @@ class PacketContent(unittest.TestCase):
         src = doc["arguments"][0]["source"]
         self.assertEqual((src["pages"], src["public_domain"], src["url"], doc["arguments"][0]["text_policy"]),
                          ("", None, "", ""))
+        self.assertIsNone(doc["encodings"][0]["blind"])
 
     def test_template_is_schema_valid_after_operator_fill(self):
         doc = operator_fill(template())
@@ -156,6 +160,16 @@ class PacketContent(unittest.TestCase):
         roles = {n["id"]: n["role"] for n in g["nodes"]}
         (a,) = g["assumptions"]
         self.assertEqual(roles[a["discharged_by_node_id"]], "conclusion")
+
+    def test_discharging_node_has_direct_edge_from_assumption(self):
+        g = template()["encodings"][0]["graph"]
+        edges = {(e["from"], e["to"]) for e in g["edges"]}
+        for a in g["assumptions"]:
+            self.assertIn((a["assumption_node_id"], a["discharged_by_node_id"]), edges)
+
+    def test_definitions_are_premises_in_template(self):
+        nodes = template()["encodings"][0]["graph"]["nodes"]
+        self.assertTrue(any(n["role"] == "premise" and n.get("premise_subtype") == "definition" for n in nodes))
 
     def test_exactly_one_scope(self):
         self.assertEqual(len(template()["scopes"]), 1)

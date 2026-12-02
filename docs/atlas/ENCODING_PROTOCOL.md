@@ -1,4 +1,4 @@
-# ATAP atlas encoding protocol (version 0.2.0)
+# ATAP atlas encoding protocol (version 0.3.1)
 
 This protocol is the **maintainers' reference** for how one cited argument becomes one atlas
 encoding. The data format is in [`schema/SCHEMA.md`](schema/SCHEMA.md). Record the protocol (or
@@ -25,7 +25,8 @@ defines no structural measures. Encoders apply the rules below and record their 
 - **Never look at a legacy graph** (the archived Mermaid graphs under `data/atlas/legacy/`, the
   figures in the manuscript, or the Mathematics Database entry pages) before or while encoding.
 - When an argument is double-encoded, the two encoders work blind to each other and to every
-  other encoding of the argument. Set `blind: true` only if that held.
+  other encoding of the argument. The operator sets `blind: true` only if that held, after
+  reading the encoder's exposure declaration. The encoder leaves `blind` empty (v0.3.0).
 - **Source-access principle** (Gary, 2026-11-30). Blind encoders must be able to read the
   source.
   - When choosing a source, prefer one that is **freely readable online**: a public-domain
@@ -69,8 +70,7 @@ new.
   `ENCODER_PACKET.md`.
   - **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are
     imported_theorem.**
-  - **Give an unstated background fact a premise node only if the source states or cites it;
-    otherwise record it in notes.**
+  - **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.**
   - **A cited result used more than once is one node, with an edge to every step that uses it,
     even where the source does not re-cite it; note the uncited uses.**
 
@@ -93,8 +93,7 @@ new.
   genuinely needs just one of several alternatives, and say why in the edge's `notes`.
 - **Statements.** `label` is a short display label and `statement` a short paraphrase in your own
   words.
-- **When a step re-chooses objects (for example, "choose the smallest such n instead"), every
-  later step that uses the re-chosen objects depends on the re-choice node.**
+- **When a step re-chooses objects (for example, "choose the smallest such n instead"), a later step has a direct edge from the re-choice node only if the step itself uses the re-chosen objects; otherwise its dependence may be transitive.**
 - **Omit the notes field on nodes with no judgment call.**
 
 ## 4. Algorithm capsules
@@ -136,8 +135,7 @@ The proof-level graph is acyclic. Cycles may appear only inside capsules.
 - Record its scope: every node derived under it, including the Contradiction node.
 - It is discharged at the step that concludes from the Contradiction node, typically an
   Inference ("so the assumption is false"). That step lies outside the scope.
-- **When the assumption is exactly the negation of the theorem, the conclusion node discharges
-  it directly; do not add a separate inference node.**
+- **When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.** **The discharging node always has a direct edge from the assumption it discharges.**
 
 For every Assumption, `assumptions[]` records `assumption_node_id`, `scope_node_ids` and
 `discharged_by_node_id`. The checker rejects any node that uses an assumption outside its
@@ -147,8 +145,7 @@ recorded scope without passing through the discharge.
 
 - **One inference per node, at the level the source states it.** Do not split a step that the
   source treats as one, and do not merge steps that it gives separately.
-- **One node per inference as the source presents it; a chain of equalities in one sentence is
-  one node.**
+- **One node per inference, even within one sentence; a chain of equalities counts as one inference.**
 - **Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray
   letter) and record each repair in the encoding's notes.**
 - Imported results the source cites stay as single Premise nodes. Do not expand their proofs.
@@ -164,8 +161,7 @@ recorded scope without passing through the discharge.
 
 ## 8. Scope
 
-**Record exactly one scope, targeting the node the operator names: the conclusion, or a
-designated lemma when the operator requests a lemma-only scope.** In the lemma-only case the
+**Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.** **The operator always names the scope target; if none is named, the default is the conclusion.** In the lemma-only case the
 scope targets that lemma node with `target_kind: "designated_lemma"`, and no conclusion scope is
 required.
 
@@ -188,9 +184,8 @@ These are the field names an encoder's output uses. The full definitions are in 
 - **Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters only:
   it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_' or
   '-'.**
-- **Leave the encoder fields, the date, the pages, the URL, the public-domain status and the text
-  policy empty; the operator fills them in after the run.** See `OPERATOR_GUIDE.md` §3. The
-  encoder uses `""` for empty text and `null` for the public-domain status. The
+- **Leave the encoder fields, the date, the pages, the URL, the public-domain status, the text policy and the blind field empty; the operator fills them in after the run, setting blind after reading your exposure declaration.** See `OPERATOR_GUIDE.md` §3. The
+  encoder uses `""` for empty text, and `null` for the public-domain status and `blind`. The
 block below must be **identical** in `ENCODER_PACKET.md` §7, and so must the role list in §2
 (names and order, with Source excluded from the packet because it is not a node).
 `scripts/atlas/test_encoder_packet.py` fails if either differs, or if a field is missing from

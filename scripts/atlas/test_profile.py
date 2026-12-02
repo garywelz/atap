@@ -291,6 +291,76 @@ class PipelineAndViews(unittest.TestCase):
         self.assertEqual((der["source_encoding_id"], der["transform_version"]), ("fixture.hourglass", moves.MOVES_VERSION))
 
 
+def _definition_toy() -> dict:
+    """A toy bundle in which a definition premise D supplies the second converging input to W.
+    R1 -> X -> W, D -> W, W -> Y1 -> T, W -> Y2 -> T. With D, W qualifies as a W1' waist (C = 2);
+    without D, only R1 converges (C = 1)."""
+    def node(i, role, **kw):
+        return {"id": i, "role": role, "label": i, "statement": i, **kw}
+    nodes = [node("R1", "premise", premise_subtype="background_fact"), node("D", "premise", premise_subtype="definition"),
+             node("X", "assertion"), node("W", "assertion"), node("Y1", "assertion"), node("Y2", "assertion"),
+             node("T", "conclusion")]
+    edges = [("R1", "X"), ("X", "W"), ("D", "W"), ("W", "Y1"), ("W", "Y2"), ("Y1", "T"), ("Y2", "T")]
+    enc = {"encoding_id": "toy.defpremise", "argument_id": "toy.arg", "provenance": "new",
+           "encoder": {"model_family": "fixture", "model": "hand-built", "prompt_version": "n/a", "date": "2026-12-02"},
+           "blind": True, "status": "example", "pi_informed_review": None, "blinded_independent_review": None,
+           "graph": {"nodes": nodes, "edges": [{"from": a, "to": b} for a, b in edges], "capsules": [], "assumptions": []}}
+    return {"atlas_schema_version": "0.1.0", "record_type": "bundle", "encodings": [enc],
+            "scopes": [{"scope_id": "toy.defpremise.scope", "encoding_id": "toy.defpremise", "target_node_id": "T",
+                        "target_kind": "conclusion", "description": "toy"}]}
+
+
+class QualificationReport(unittest.TestCase):
+    """For every W1' candidate the profile names the inputs that make it qualify (Gary, 2026-12-02)."""
+
+    def test_hourglass_reports_c_inputs_and_v_first_nodes(self):
+        c = waist(load("hourglass"))["candidates"][0]
+        self.assertEqual(c["node"], "W")
+        self.assertEqual(sorted((i["root"], i["entry"]) for i in c["C_inputs"]), [("P1", "A"), ("P2", "B")])
+        self.assertEqual(sorted(c["V_first_nodes"]), ["T", "Y"])
+        self.assertEqual((len(c["C_paths"]), len(c["V_paths"])), (c["C"], c["V"]))
+
+    def test_reported_paths_are_real_and_disjoint(self):
+        for f in sorted(FIX.glob("*.json")):
+            if f.stem == "legacy":
+                continue
+            doc = load(f.stem)
+            p = P.prepare(doc["encodings"][0]["graph"], doc["scopes"][0]["target_node_id"])
+            for c in P.waist_measures(p)["candidates"]:
+                for paths, end in ((c["C_paths"], c["node"]), (c["V_paths"], p.t)):
+                    inner = set()
+                    for path in paths:
+                        self.assertEqual(path[-1], end, f.stem)
+                        for a, b in zip(path, path[1:]):
+                            self.assertTrue(p.G.has_edge(a, b), (f.stem, a, b))
+                        mid = set(path[1:-1])
+                        self.assertFalse(inner & mid, (f.stem, "paths share an internal vertex"))
+                        inner |= mid
+                # C paths may share no root either (roots are internal to super-source paths)
+                roots = [cp[0] for cp in c["C_paths"]]
+                self.assertEqual(len(roots), len(set(roots)), f.stem)
+
+    def test_removing_definition_premise_flips_w1prime_and_report_names_cause(self):
+        doc = _definition_toy()
+        base = P.profile_document(doc)[0]["views"]["labeled"]["structure"]["waist"]
+        (cand,) = [c for c in base["candidates"] if "W" in c["members"]]
+        self.assertTrue(cand["w1prime"])
+        self.assertEqual(cand["C"], 2)
+        self.assertEqual(sorted(i["root"] for i in cand["C_inputs"]), ["D", "R1"])
+        self.assertIn({"root": "D", "entry": cand["node"], "root_roles": ["premise"]}, cand["C_inputs"])
+        # paired check: same graph without the definition premise, through the real pipeline
+        der = moves.remove_premise(doc["encodings"][0], "D", derived_id="toy.defpremise.minusD", created="2026-12-02")
+        doc2 = copy.deepcopy(doc)
+        doc2["derived"] = [der]
+        out = {p["record_id"]: p for p in P.profile_document(doc2)}
+        paired = out["toy.defpremise.minusD"]["views"]["labeled"]["structure"]["waist"]
+        (cand2,) = [c for c in paired["candidates"] if "W" in c["members"]]
+        self.assertFalse(cand2["w1prime"])
+        self.assertEqual(cand2["C"], 1)
+        self.assertEqual([i["root"] for i in cand2["C_inputs"]], ["R1"])  # D, the cause, is gone
+        self.assertEqual(paired["noncapsule_w1prime"], [])
+
+
 class LocalWaistProfile(unittest.TestCase):
     """Exploratory local waist profile (Gary, 2026-11-30)."""
 

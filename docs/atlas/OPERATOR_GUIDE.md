@@ -50,8 +50,14 @@ L-015; Gary, 2026-11-30).
     brand-new chat.
 - **Use a memory-off session,** so no memory of this project reaches the encoder:
   - **Claude:** an **incognito** chat;
-  - **ChatGPT:** a **temporary chat**;
-  - in both cases, **memory off, and web search, browsing and file retrieval off**.
+  - **ChatGPT:** a **non-personalized temporary chat.** Temporary chats are non-personalized by
+    default but can be personalized. **Check that personalization is off before pasting.** In dry
+    run 2, run in a temporary chat, the encoder reported prior project context (ledger L-019).
+    Whether that chat was personalized was not checked, so how the context reached it is
+    unverified; this check closes one possible route.
+  - in both cases, **memory off, and web search, browsing and file retrieval off**;
+  - **record the choice in the session log:** incognito, or non-personalized temporary chat,
+    and how personalization was checked.
 
   Do not use a project, workspace, or custom instructions that mention this work.
 - **Account personal preferences and custom instructions** can still reach the encoder; in dry
@@ -75,7 +81,8 @@ L-015; Gary, 2026-11-30).
 ## 3. Recording the session and finishing the record
 
 - **Session log.** Record, for every run:
-  - session type (Claude incognito, or ChatGPT temporary chat);
+  - session type (Claude incognito, or ChatGPT non-personalized temporary chat), and how
+    personalization was checked;
   - model (exact name and version, if shown);
   - date;
   - memory setting;
@@ -83,7 +90,7 @@ L-015; Gary, 2026-11-30).
   - file-retrieval setting;
   - whether **account personal preferences or custom instructions** were visible to the
     encoder, and **what they contain**;
-  - packet version (`ENCODER_PACKET 0.2.0`);
+  - packet version (`ENCODER_PACKET 0.3.1`);
   - exactly what source text was given;
   - any fallback used. For example: retrieval could not be disabled, so the brief forbade
     look-ups;
@@ -102,10 +109,13 @@ L-015; Gary, 2026-11-30).
   - the source's `pages` and `url`;
   - the source's `public_domain` status;
   - the argument's `text_policy`: `citation-only` for anything in copyright;
-    `public-domain-text` only for public-domain sources.
+    `public-domain-text` only for public-domain sources;
+  - the encoding's `blind` field (v0.3.0: the encoder leaves it empty). Set it after reading the
+    encoder's exposure declaration, applying the exposure rule (§1). Set it `true` only if the
+    session was clean.
 - **Then convert:**
   1. Copy the JSON into an atlas file.
-  2. Set `blind` from the encoder's declaration and the exposure rule (§1).
+  2. Check that `blind` has been set from the encoder's declaration and the exposure rule (§1).
   3. Run `python scripts/atlas/gen_mermaid.py FILE.json`, which validates before rendering.
 
   If the JSON fails validation, record the failure.

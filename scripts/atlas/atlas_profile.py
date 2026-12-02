@@ -340,9 +340,11 @@ def assumption_measures(graph, restricted):
             "max_nesting_depth": max(depth.values()) if depth else 0}
 
 
-def disjoint_paths(G, s, t):
-    """Number of internally vertex-disjoint s->t paths (networkx max-flow on a split graph).
-    A direct edge s->t counts as one path."""
+def disjoint_path_set(G, s, t):
+    """A maximum set of internally vertex-disjoint s->t paths, each as a list of vertices from s to
+    t (networkx max-flow on a split graph, then flow decomposition). A direct edge s->t counts as
+    one path. The count is unique; the particular paths are one valid choice, made
+    deterministically by following successors in sorted order."""
     if s == t:
         raise ValueError("s == t")
     aux = nx.DiGraph()
@@ -356,8 +358,25 @@ def disjoint_paths(G, s, t):
     for a, b in G.edges():
         aux.add_edge(out(a), inn(b), capacity=1)
     if s not in aux or t not in aux:
-        return 0
-    return int(nx.maximum_flow_value(aux, s, t))
+        return []
+    value, flow = nx.maximum_flow(aux, s, t)
+    paths = []
+    for _ in range(int(value)):
+        node, path = s, [s]
+        while node != t:
+            nxt = next(w for w in sorted(flow[node], key=str) if flow[node][w] > 0)
+            flow[node][nxt] -= 1
+            node = nxt
+            v = node if node in (s, t) else node[0]
+            if node in (s, t) or node[1] == "in":
+                path.append(v)
+        paths.append(path)
+    return sorted(paths, key=lambda p: [str(x) for x in p])
+
+
+def disjoint_paths(G, s, t):
+    """Number of internally vertex-disjoint s->t paths. A direct edge s->t counts as one path."""
+    return len(disjoint_path_set(G, s, t))
 
 
 def _dominators(H, start, target):
@@ -395,13 +414,23 @@ def waist_measures(p: Prepared):
         full.add_edge(SUPER, r)
     cands = []
     for w in doms:
-        C = disjoint_paths(full, SUPER, w)
-        V = disjoint_paths(G, w, t)
+        c_paths = [path[1:] for path in disjoint_path_set(full, SUPER, w)]  # drop the super-source
+        v_paths = disjoint_path_set(G, w, t)
+        C, V = len(c_paths), len(v_paths)
         cap = G.nodes[w]["capsule"]
         cands.append({"node": w, "capsule": cap, "B": True, "C": C, "V": V,
                       "w1prime": C >= 2 and V >= 2,
                       "position": "initial" if set(G.nodes[w]["members"]) & p.initial_members else "interior",
-                      "members": G.nodes[w]["members"], "roles": G.nodes[w]["roles"]})
+                      "members": G.nodes[w]["members"], "roles": G.nodes[w]["roles"],
+                      # What makes it qualify (or not): one maximum set of disjoint paths each way.
+                      # C inputs: the root that starts each converging path and the first derived
+                      # node it enters (the candidate itself if the root feeds it directly).
+                      "C_paths": c_paths,
+                      "C_inputs": [{"root": cp[0], "entry": cp[1] if len(cp) > 1 else w,
+                                    "root_roles": G.nodes[cp[0]]["roles"]} for cp in c_paths],
+                      # V outputs: the first node after the candidate on each diverging path.
+                      "V_paths": v_paths,
+                      "V_first_nodes": [vp[1] for vp in v_paths]})
     status = "ok" if doms else "no derived dominator of t"
     return {
         "status": status,
