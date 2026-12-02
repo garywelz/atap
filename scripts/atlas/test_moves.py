@@ -173,6 +173,19 @@ class PremiseMoveTests(unittest.TestCase):
         self.assertEqual(sorted((r["field"], r["position"]) for r in p["capsule_refs"]),
                          [("inputs", 0), ("member_node_ids", 0)])
 
+    def test_round_trip_self_loop_inside_capsule_codex_case(self):
+        # Codex final check of PR #14: a PM->PM edge inside the capsule. The original passes
+        # check_graph; removal records the loop; restore must rebuild the graph exactly.
+        rec = _premise_rich_encoding()
+        loop = {"from": "PM", "to": "PM", "notes": "self-loop inside capsule c1"}
+        rec["graph"]["edges"].insert(3, loop)
+        self.assertEqual(gm.check_graph(rec["graph"]), [])
+        removed = self._round_trip(rec, "PM")
+        recorded = removed["transform"]["parameters"]["removed_edges"]
+        self.assertIn({"index": 3, "edge": loop}, recorded)
+        restored = moves.restore_premise(removed, derived_id="rt.loop.back", created="2026-12-02")
+        self.assertEqual(restored["graph"]["edges"][3], loop)  # position and metadata
+
     def test_refuses_sole_capsule_member(self):
         rec = _premise_rich_encoding()
         rec["graph"]["capsules"][0]["member_node_ids"] = ["PM"]

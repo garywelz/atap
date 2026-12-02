@@ -191,16 +191,21 @@ def add_premise(record: dict, node: dict, edges: list, *, node_index: int | None
     nid = node["id"]
     if nid in ids:
         raise ValueError(f"add_premise: node id {nid!r} already exists")
+    if edge_indices is not None and len(edge_indices) != len(edges):
+        raise ValueError("add_premise: edge_indices must match edges")
+
+    # Order matters (Codex final check of PR #14): reinsert the node FIRST, so an edge whose
+    # other endpoint is the premise itself (a self-loop) resolves; then edges, then scope
+    # memberships and capsule references. The whole graph is validated only at the end, by
+    # check_graph in _derived (which enforces, among others, the capsule cycle rule).
+    g["nodes"].insert(len(g["nodes"]) if node_index is None else node_index, copy.deepcopy(node))
+    ids.add(nid)
     for e in edges:
         if nid not in (e.get("from"), e.get("to")):
             raise ValueError(f"add_premise: edge {e} does not touch {nid!r}")
         other = e["to"] if e["from"] == nid else e["from"]
         if other not in ids:
             raise ValueError(f"add_premise: edge {e} refers to unknown node {other!r}")
-    if edge_indices is not None and len(edge_indices) != len(edges):
-        raise ValueError("add_premise: edge_indices must match edges")
-
-    g["nodes"].insert(len(g["nodes"]) if node_index is None else node_index, copy.deepcopy(node))
     if edge_indices is None:
         g["edges"] += copy.deepcopy(edges)
     else:
