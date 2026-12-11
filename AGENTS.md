@@ -3,16 +3,16 @@
 Read by every agent that works in this repo: Claude Code (via `CLAUDE.md`), Cursor (local
 and Cursor Projects), Claude (chat), ChatGPT and OpenAI Codex. See **Partners and lanes**
 below. This file holds only pointers and facts specific to this repo. **Everything shared lives in one place:**
-https://raw.githubusercontent.com/garywelz/copernicus-web/main/governance/AGENT_ROLES.md
+https://raw.githubusercontent.com/garywelz/copernicus-governance/main/governance/AGENT_ROLES.md
 
 ## Before you do anything
 
 Fetch these live, with plain fetches (no cache-busters). GitHub wins over any uploaded,
 remembered, or pasted copy.
 
-- Agent roles, lanes, session rules, repo↔Space map: https://raw.githubusercontent.com/garywelz/copernicus-web/main/governance/AGENT_ROLES.md
-- Constitution: https://raw.githubusercontent.com/garywelz/copernicus-web/main/governance/CONSTITUTION.md
-- Bulletin (read the newest entries): https://raw.githubusercontent.com/garywelz/copernicus-web/main/governance/BULLETIN.md
+- Agent roles, lanes, session rules, repo↔Space map: https://raw.githubusercontent.com/garywelz/copernicus-governance/main/governance/AGENT_ROLES.md
+- Constitution: https://raw.githubusercontent.com/garywelz/copernicus-governance/main/governance/CONSTITUTION.md
+- Bulletin (read the newest entries): https://raw.githubusercontent.com/garywelz/copernicus-governance/main/governance/BULLETIN.md
 
 Then follow the **Session rules** and your lane in `AGENT_ROLES.md`, and report in its
 four-section format. If this repo has `docs/GOVERNANCE_LOCAL.md`, read it too: it may add
