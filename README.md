@@ -25,7 +25,7 @@ The Hugging Face Space for this engine is **[huggingface.co/spaces/garywelz/atap
 | **Open questions** | [`docs/research_focus.json`](docs/research_focus.json) — the engine's current questions and frontier, including the limit that the central empirical claim still rests on a small encoded set |
 | **Papers** | [`collaborations/mathematics-database/`](collaborations/mathematics-database/) — current manuscript `proof-graphs.md`, submission packets, and LaTeX rebuild |
 
-The chart files and process metadata that the table renders are **not** sourced from this repository. Their source of truth remains the `mathematics-processes-database` folder in the [copernicus-web](https://github.com/garywelz/copernicus-web) Hugging Face Space tree, published on GCS at the browse URL above.
+The chart files and process metadata that the table renders are **not** sourced from this repository. Their source of truth remains the `mathematics-processes-database` folder in the Hugging Face Space tree of `copernicus-web` (a private repo), published on GCS at the browse URL above.
 
 ---
 
