@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATAP — Axiomatic Theories, Algorithms and Proofs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --math-indigo: #3d2d8e;
+            --math-indigo-dark: #241d5c;
+            --math-bg: #f7f6f2;
+            --math-surface: #ffffff;
+            --math-border: #e2dfe8;
+        }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--math-bg);
+            color: #1a1a1a;
+        }
+        .font-serif-headline {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        .math-header {
+            background: var(--math-indigo);
+            border-bottom: 4px solid var(--math-indigo-dark);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        .stat-number {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.75rem;
+            line-height: 1;
+            color: var(--math-indigo);
+            flex-shrink: 0;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #6b6560;
+            text-align: right;
+            flex: 1;
+        }
+        .stat-box {
+            background: #fafaf8;
+            border: 1px solid var(--math-border);
+            border-radius: 6px;
+            padding: 0.9rem 1rem;
+            text-align: left;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .stats-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+        .mermaid-wrap {
+            background: #fafaf8;
+            border: 1px solid var(--math-border);
+            border-radius: 6px;
+            padding: 1.5rem 1rem;
+            overflow-x: auto;
+        }
+        .color-key {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            font-size: 0.72rem;
+            color: #6b6560;
+            line-height: 1.5;
+        }
+        .color-key span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .color-key i {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+        .section-card {
+            background: var(--math-surface);
+            border: 1px solid var(--math-border);
+            border-radius: 6px;
+        }
+        .section-title {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--math-indigo);
+        }
+        .hero-columns {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .hero-columns {
+                flex-direction: row;
+                gap: 2rem;
+                align-items: flex-start;
+            }
+            .hero-col-left {
+                width: 28%;
+                flex-shrink: 0;
+            }
+            .hero-col-right {
+                width: 72%;
+                flex-shrink: 0;
+            }
+        }
+        .browse-card {
+            background: var(--math-surface);
+            border: 1px solid var(--math-border);
+            border-left: 4px solid var(--math-indigo);
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            text-decoration: none !important;
+            color: #1a1a1a !important;
+            cursor: pointer;
+            height: 100%;
+        }
+        a.browse-card:hover,
+        a.browse-card:visited,
+        a.browse-card:active,
+        a.browse-card:focus {
+            text-decoration: none !important;
+            color: #1a1a1a !important;
+        }
+        .browse-card h3 {
+            color: var(--math-indigo);
+            text-decoration: none;
+        }
+        .browse-card p {
+            color: #4b5563;
+            text-decoration: none;
+        }
+        .browse-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+        @media (min-width: 768px) {
+            .browse-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        a.resource-link {
+            color: var(--math-indigo);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        a.resource-link:hover {
+            color: var(--math-indigo-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Hero -->
+    <header class="math-header text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <p class="text-xs sm:text-sm tracking-widest uppercase opacity-75 mb-3">
+                ATAP · Axiomatic Theories, Algorithms and Proofs · Gary Welz · CUNY Graduate Center
+            </p>
+            <h1 class="font-serif-headline text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-5">
+                Formal mathematical structure as visual graphs
+            </h1>
+            <p class="text-base sm:text-lg opacity-90 leading-relaxed max-w-3xl">
+                Algorithms, axiomatic theories, and proofs expressed as labeled directed graphs
+                using Mermaid Markdown — revealing structure that prose alone cannot show.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10 sm:space-y-14">
+
+        <!-- Current accomplishment: full-width text, positioned directly above the flowchart -->
+        <section class="section-card p-6 sm:p-8">
+            <div class="mb-6">
+                <div class="stat-box mb-4" style="display:inline-flex;">
+                    <div class="stat-number" id="stat-math-papers">18,393</div>
+                    <div class="stat-label" style="align-self:center;margin-left:0.6rem;">Mathematics papers in corpus</div>
+                </div>
+                <p class="text-gray-700 text-base leading-relaxed">
+                    ATAP represents algorithms, axiomatic theories, and proofs as labeled directed graphs using
+                    Mermaid Markdown — a single graph-based representation across mathematically distant domains,
+                    from classical geometry and number theory to mathematical logic and theoretical computer
+                    science. The same representation that makes an algorithm's steps and branch points legible also
+                    makes a proof's justification structure and an axiom system's dependency chain legible, in the
+                    same visual language. That structural regularity — the same kind of graph doing the same kind
+                    of explanatory work across unrelated mathematical fields — is what the corpus is built to make
+                    visible.
+                </p>
+            </div>
+
+            <div>
+                <h2 class="section-title text-lg sm:text-xl font-normal mb-4">
+                    The Euclidean Algorithm — one of the oldest algorithms in recorded mathematics (~300 BC)
+                </h2>
+                <div class="mermaid-wrap mb-3">
+                    <div class="mermaid">
+graph TD
+    A["Input: two integers a, b"] --> B{Is b = 0?}
+    B -->|Yes| C["Return a — this is the GCD"]
+    B -->|No| D["Compute remainder: r = a mod b"]
+    D --> E["Set a = b, b = r"]
+    E --> B
+    style A fill:#ddd8f5,stroke:#3d2d8e,color:#000
+    style B fill:#e1bee7,stroke:#4a148c,color:#000
+    style C fill:#c8e6c9,stroke:#1b5e20,color:#000
+    style D fill:#ddd8f5,stroke:#3d2d8e,color:#000
+    style E fill:#ddd8f5,stroke:#3d2d8e,color:#000
+                    </div>
+                </div>
+                <div class="color-key">
+                    <span><i style="background:#ddd8f5"></i> Indigo = computation step</span>
+                    <span><i style="background:#e1bee7"></i> Purple = decision</span>
+                    <span><i style="background:#c8e6c9"></i> Green = terminal result</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- What this is -->
+        <section class="section-card p-6 sm:p-8">
+            <h2 class="section-title text-xl sm:text-2xl font-normal mb-4">What this is</h2>
+            <p class="text-gray-700 leading-relaxed">
+                ATAP represents algorithms, axiomatic theories, and proofs as labeled
+                directed graphs using Mermaid Markdown. The same representation that makes an algorithm's
+                steps legible also makes a proof's justification structure legible. Early encodings suggest
+                regularity in algorithm capsules across distant domains — a preliminary pattern, not yet
+                an established finding. The corpus spans classical geometry, number theory, algebra, set
+                theory, mathematical logic, and theoretical computer science.
+            </p>
+        </section>
+
+        <!-- Browse and explore -->
+        <section>
+            <h2 class="section-title text-xl sm:text-2xl font-normal mb-6 px-1">Browse and explore</h2>
+            <a href="https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/mathematics-database-table.html?v=2"
+               target="_blank" rel="noopener noreferrer" class="card-hover browse-card" style="display:block;">
+                <h3 class="font-serif-headline text-lg mb-2">Collection of Directed Graphs representing Axiomatic Theories, Algorithms and Proofs</h3>
+                <p class="text-sm leading-relaxed">
+                    Flowcharts of computational procedures, dependency graphs of logical structures, and proof
+                    graphs encoding justification structure — sorting and searching algorithms, Euclid's Elements,
+                    Peano arithmetic, ZFC set theory, group theory, category theory, the diagonalization family,
+                    incompleteness, and independence results.
+                </p>
+            </a>
+        </section>
+
+        <!-- Papers and resources — lean counterpart of the GLMP papers/resources block -->
+        <section class="section-card p-6 sm:p-8">
+            <h2 class="section-title text-xl sm:text-2xl font-normal mb-5">Papers and resources</h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs tracking-widest uppercase text-gray-500 mb-3">Papers and manuscripts</h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a class="resource-link font-semibold" href="https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md" target="_blank" rel="noopener">
+                            Proof Graphs and Three Families of Self-Referential and Descent Proofs
+                        </a>
+                        <p class="text-sm text-gray-600 mt-0.5">
+                            Current manuscript. The central empirical claim still rests on a small encoded set;
+                            that limit is part of the finding, not a gap to paper over.
+                        </p>
+                    </li>
+                    <li>
+                        <a class="resource-link" href="https://github.com/garywelz/atap/tree/main/collaborations/mathematics-database" target="_blank" rel="noopener">
+                            Manuscript tree on GitHub
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xs tracking-widest uppercase text-gray-500 mb-3">Resources</h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a class="resource-link" href="https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/mathematics-database-table.html?v=2" target="_blank" rel="noopener">
+                            Full catalog — algorithms, axiomatic theories, and proof graphs
+                        </a>
+                    </li>
+                    <li>
+                        <a class="resource-link" href="https://github.com/garywelz/atap/blob/main/docs/research_focus.json" target="_blank" rel="noopener">
+                            research_focus.json
+                        </a>
+                        <p class="text-sm text-gray-600 mt-0.5">Open questions and marked limits, read live from GitHub.</p>
+                    </li>
+                    <li>
+                        <a class="resource-link" href="https://github.com/garywelz/atap" target="_blank" rel="noopener">GitHub repository</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xs tracking-widest uppercase text-gray-500 mb-3">ATAP in the suite</h3>
+                <p class="text-sm text-gray-600 mb-3">
+                    ATAP is the other working engine of the CopernicusAI Knowledge Engine, beside
+                    <a class="resource-link" href="https://huggingface.co/spaces/garywelz/glmp" target="_blank" rel="noopener">GLMP</a>.
+                    Same method, disjoint subject matter.
+                </p>
+                <ul class="space-y-2">
+                    <li>
+                        <a class="resource-link" href="https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/knowledge-engine-status.html" target="_blank" rel="noopener">Suite status dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#e2dfe8] bg-white mt-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-sm text-gray-600 leading-relaxed">
+            <p class="mb-2">
+                Gary Welz · CUNY Graduate Center / New Media Lab ·
+                <a href="mailto:gwelz@gc.cuny.edu" class="resource-link">gwelz@gc.cuny.edu</a> ·
+                ORCID: <a href="https://orcid.org/0009-0005-7806-0892" class="resource-link" target="_blank" rel="noopener">0009-0005-7806-0892</a>
+            </p>
+            <p class="mb-2"><a href="https://github.com/garywelz/atap" class="resource-link" target="_blank" rel="noopener">GitHub repository</a></p>
+            <!-- Copernicus suite links: the same line on all seven science Spaces (CopernicusAI, GLMP, ATAP, TDAP, Programming Framework, Metadata Database, Science Video Database). Change it on all seven together. -->
+            <p class="mb-2">Copernicus science suite:
+                <a href="https://huggingface.co/spaces/garywelz/copernicusai" class="resource-link" target="_blank" rel="noopener">CopernicusAI</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/glmp" class="resource-link" target="_blank" rel="noopener">GLMP</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/atap" class="resource-link" target="_blank" rel="noopener">ATAP</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/tdap" class="resource-link" target="_blank" rel="noopener">TDAP</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/programming_framework" class="resource-link" target="_blank" rel="noopener">Programming Framework</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/metadata_database" class="resource-link" target="_blank" rel="noopener">Metadata Database</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/sciencevideodb" class="resource-link" target="_blank" rel="noopener">Science Video Database</a>
+            </p>
+            <p class="mb-2">License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" class="resource-link" target="_blank" rel="noopener">CC0 1.0 Universal</a></p>
+            <p>Last updated: August 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+
+        // Live-fetch the mathematics paper count so this page can't drift from
+        // the shared Knowledge Base status. Sourced from
+        // papers_by_discipline.mathematics (Firestore count aggregation,
+        // refreshed daily). On fetch failure, the hardcoded value already in
+        // the markup stands as a static fallback.
+        fetch('https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/knowledge-engine-status.json', { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : Promise.reject(r.status))
+            .then(d => {
+                const mathPapersEl = document.getElementById('stat-math-papers');
+                const mathCount = d.papers_by_discipline && d.papers_by_discipline.mathematics;
+                if (mathPapersEl && typeof mathCount === 'number') {
+                    mathPapersEl.textContent = mathCount.toLocaleString();
+                }
+            })
+            .catch(() => { /* keep static fallback value */ });
+    </script>
+</body>
+</html>
