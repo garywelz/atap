@@ -79,6 +79,9 @@ that hypothesis. Record it under **evidence already seen**.
   the protocol contains no waist definitions.
 - **Related artifacts:** `INVENTORY.md` category A; `proof-graphs.md` §6.1; W1′
   pre-registration: **pending**, to be written at `docs/preregistration/` (filename TBD).
+  - **2026-12-24:** the W1′ pre-registration is
+    `docs/preregistration/W1PRIME_PREREGISTRATION.md`, frozen when its pull request is merged.
+    Its §4 defines W1′ and reports the capsule bottleneck beside it, so both notions are measured.
 
 ## L-004 — Pure derived-edge subdivision preserves reachability, dominance and disjoint-path counts
 
@@ -301,6 +304,7 @@ that hypothesis. Record it under **evidence already seen**.
     reflexive fixed-point proofs or non-diagonal refutations) is allowed, capped at about 5
     additions. See the open task in `INVENTORY.md`.
   - **The W1′ pre-registration** (pending, `docs/preregistration/`) should state this framing.
+    - **2026-12-24:** stated in `docs/preregistration/W1PRIME_PREREGISTRATION.md` §1.
 - **Related artifacts:** `INVENTORY.md` category A and its open task; L-003; L-012 (P5 may fold
   into P6, which would change the counts).
 
