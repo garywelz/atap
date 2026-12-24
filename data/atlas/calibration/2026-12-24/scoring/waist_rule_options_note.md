@@ -12,7 +12,7 @@ scripts in the repo (atlas_profile.py, moves.py), run on a local copy that accep
      (two clean runs) gave that step its own node. ChatGPT: no waist; Claude: waist.
    - Euclid: ChatGPT drew the definition of *measurement* into DE; Claude did not. ChatGPT: waist
      at DE; Claude: none.
-3. **Arrows into assumption nodes** now appear in 4 of the 11 graphs (both encoders). The packet
+3. **Arrows into assumption nodes** now appear in 4 of the 11 graphs [erratum, PR #21 review: 5 of the 11] (both encoders). The packet
    says nothing about them. The profiler, though, was built on the view that an assumption is a
    starting point (a "structural root"): ledger entry L-014 (Nov 30) says so for the induction
    assumption. An arrow into an assumption turns it into a derived step, and that changes which
@@ -29,6 +29,8 @@ scripts in the repo (atlas_profile.py, moves.py), run on a local copy that accep
 | Euclid, the three with case assumptions (Claude 0.3.1, both 0.4.0) | waist in ChatGPT 0.4.0 only | **no waist in any** (no single step everything passes through) |
 | Euclid, ChatGPT 0.3.1 (no case assumptions) | waist | waist |
 | Banach, both | no waist | no waist |
+
+*Erratum (Codex's review of PR #21, 2026-12-24): there are five √2 encodings, not six (three Claude, two ChatGPT). As encoded, four have a waist; with arrows into assumptions ignored, all five do. The other rows are correct. The corrected figures are in ledger entry L-020.*
 
 So on the 0.4.0 graphs, the encoders would agree on every proof. In Euclid, once the case
 assumptions are starting points, the two cases are independent branches that meet only at the

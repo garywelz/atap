@@ -572,7 +572,8 @@ pre-registration is frozen. This entry says so plainly.*
       did not.
     - Euclid: ChatGPT drew the definition of measurement into the construction of DE (C=2);
       Claude did not (C=1).
-  - Edges into assumption nodes appear in 4 of the 11 graphs, from both encoders. The packet
+  - Edges into assumption nodes appear in 5 of the 11 graphs, from both encoders (corrected
+    after Codex's review of PR #21; the first count missed ChatGPT's 0.4.0-draft1 √2 graph). The packet
     said nothing about them. The pipeline already treated an assumption as a structural root
     (L-014, 2026-11-30); such an edge breaks that.
   - Banach shows no waist in either encoding, under any variant (the control).
@@ -587,8 +588,9 @@ pre-registration is frozen. This entry says so plainly.*
   - **Reporting (Gary, 2026-12-24):** every waist result is reported with definition premises
     (primary, per L-018) and with all definition premises removed.
 - **Effect on calibration (pipeline 0.2.0):**
-  - √2: waist in all six encodings (C=3 in every Claude graph; C=2 in both ChatGPT graphs, which
-    flip off without the definition of rational).
+  - √2: waist in all five encodings (three Claude, two ChatGPT; corrected from "six" after
+    Codex's review). C=3 in every Claude graph; C=2 in both ChatGPT graphs, which flip off without
+    the definition of rational.
   - Euclid: no waist in the three encodings with case assumptions (both 0.4.0 runs and Claude
     0.3.1). The cases meet only at the conclusion, the pattern L-014 recorded for induction.
     ChatGPT's 0.3.1 encoding, which had no case assumptions, keeps a waist at DE.
@@ -604,6 +606,14 @@ pre-registration is frozen. This entry says so plainly.*
     narrows what W1′ can detect.
   - In these calibration proofs every waist depends on definition premises: W1′ marks the step
     where an assumption meets the definitions that unpack it.
+  - **Retrospective deletion is not prospective re-encoding** (Codex's review of PR #21). The
+    profiler deletes an edge into an assumption; the packet tells encoders to draw it into the
+    first step that uses the assumption instead. These can differ. On ChatGPT's 0.4.0-draft1 √2
+    graph, deletion gives W1′ at n7 with C=2, which flips off without the definition of rational;
+    redirecting the edge n1→n6 to n1→n7 gives C=3, which survives that removal. The primary result
+    (waist present) is the same; the sensitivity is not. So the calibration results above show
+    how pipeline 0.2.0 reads these graphs, not how encoders following the final packet would
+    encode them. No encoder has yet been run on the final 0.4.0 packet.
   - The test set, encoded under the frozen packet, is the real test.
 - **Related artifacts:** L-014, L-017, L-018, L-019; `ENCODER_PACKET.md` §5 and §8;
   `scripts/atlas/atlas_profile.py` step 1b; `test_profile.py` `AssumptionsAreRoots`.

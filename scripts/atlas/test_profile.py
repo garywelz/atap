@@ -398,6 +398,43 @@ class AssumptionsAreRoots(unittest.TestCase):
         self.assertEqual((c["C"], c["V"]), (2, 2))
         self.assertEqual(sorted(i["root"] for i in c["C_inputs"]), ["A", "D2"])
 
+    def test_ignored_edge_is_absent_from_every_measure_even_when_its_source_survives(self):
+        # D1 feeds the assumption A and also X, so D1 stays an ancestor of t after step 1b.
+        doc = self._toy()
+        doc["encodings"][0]["graph"]["edges"].append({"from": "D1", "to": "X"})
+        prof_ = P.profile_document(doc)[0]["views"]["labeled"]
+        self.assertEqual(prof_["ignored_edges_into_assumptions"]["edges"], [["D1", "A"]])
+        self.assertEqual(prof_["roles"]["role_transition_matrix"]["premise"]["assumption"], 0)
+        self.assertEqual(prof_["input_size"]["edges"], 9)  # 10 edges in the toy, minus the ignored one
+        self.assertEqual(sum(prof_["limitations"]["dependency_types"].values()), 9)
+
+    def test_several_ignored_edges_and_a_case_split_with_a_nested_assumption(self):
+        def node(i, role, **kw):
+            return {"id": i, "role": role, "label": i, "statement": i, **kw}
+        nodes = [node("O", "construction"), node("S", "assertion"), node("A1", "assumption"), node("R1", "assertion"),
+                 node("A2", "assumption"), node("B", "assumption"), node("K", "contradiction"), node("I", "inference"),
+                 node("R2", "assertion"), node("T", "conclusion")]
+        edges = [("O", "S"), ("O", "A1"), ("O", "A2"), ("O", "B"), ("A1", "R1"), ("A2", "B"), ("B", "K"),
+                 ("A2", "K"), ("K", "I"), ("B", "I"), ("I", "R2"), ("A2", "R2"),
+                 ("S", "T"), ("A1", "T"), ("R1", "T"), ("A2", "T"), ("R2", "T")]
+        enc = {"encoding_id": "toy.cases", "argument_id": "toy.arg", "provenance": "new",
+               "encoder": {"model_family": "fixture", "model": "hand-built", "prompt_version": "n/a", "date": "2026-12-24"},
+               "blind": True, "status": "example", "pi_informed_review": None, "blinded_independent_review": None,
+               "graph": {"nodes": nodes, "edges": [{"from": a, "to": b} for a, b in edges], "capsules": [],
+                         "assumptions": [{"assumption_node_id": "A1", "scope_node_ids": ["R1"], "discharged_by_node_id": "T"},
+                                         {"assumption_node_id": "A2", "scope_node_ids": ["B", "K", "I", "R2"],
+                                          "discharged_by_node_id": "T"},
+                                         {"assumption_node_id": "B", "scope_node_ids": ["K"], "discharged_by_node_id": "I"}]}}
+        doc = {"atlas_schema_version": "0.1.0", "record_type": "bundle", "encodings": [enc],
+               "scopes": [{"scope_id": "toy.cases.scope", "encoding_id": "toy.cases", "target_node_id": "T",
+                           "target_kind": "conclusion", "description": "toy"}]}
+        p = P.prepare(enc["graph"], "T")
+        ignored = sorted(pr["removed_edge"] for pr in p.provenance if pr.get("rule") == "edge-into-assumption-ignored")
+        self.assertEqual(ignored, [["A2", "B"], ["O", "A1"], ["O", "A2"], ["O", "B"]])
+        self.assertTrue({"A1", "A2", "B", "O"} <= set(p.roots))
+        # The case assumptions reach T directly, so no derived step dominates T: no top-level waist.
+        self.assertEqual(waist(doc)["noncapsule_w1prime"], [])
+
 
 class LocalWaistProfile(unittest.TestCase):
     """Exploratory local waist profile (Gary, 2026-11-30)."""

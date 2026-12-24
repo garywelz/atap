@@ -51,11 +51,11 @@ new.
 | Role | Definition |
 |---|---|
 | Source | The theorem, proposition, or claim being proved |
-| Premise | An established mathematical fact or background requirement the argument uses (axiom, definition, imported theorem or lemma, background fact) |
+| Premise | An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, a background fact, or one of the theorem's own conditions. It is never discharged. |
 | Assumption | A temporary assumption (e.g., for contradiction or induction) |
 | Construction | An object explicitly constructed in the proof |
-| Assertion | A claim that follows from prior steps, including algebraic and computational steps |
-| Inference | A step whose main job is a rule of reasoning rather than a calculation: discharging an assumption, combining cases, or generalizing from an arbitrary object |
+| Assertion | A claim that follows from earlier steps, including algebraic and computational steps. |
+| Inference | A step whose main job is a rule of reasoning rather than a calculation: discharging an assumption, combining cases, or generalizing from an arbitrary object. |
 | Algorithm Capsule | An embedded algorithmic substructure within the proof |
 | Contradiction | A contradiction reached (in proof by contradiction) |
 | Conclusion | The final conclusion establishing the theorem |

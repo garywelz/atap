@@ -81,6 +81,10 @@ MIRRORED_RULES = [
     "The operator always names the scope target; if none is named, the default is the conclusion.",
     "Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.",
     "Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters only: it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_' or '-'.",
+    # Role descriptions that changed in 0.4.0 (Codex's review of PR #21): the role tables must match too.
+    "An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, a background fact, or one of the theorem's own conditions. It is never discharged.",
+    "A claim that follows from earlier steps, including algebraic and computational steps.",
+    "A step whose main job is a rule of reasoning rather than a calculation: discharging an assumption, combining cases, or generalizing from an arbitrary object.",
     "The theorem's own conditions (for example, \"the group G is abelian\", \"f is continuous\") are premise nodes with premise_subtype theorem_condition, grouped as the statement groups them.",
     "Objects the proof introduces as given or arbitrary (\"let a and b be the given integers\", \"pick any element s of S\") are construction nodes. A supposition made to prove a claim about every such object (\"let u and v be roots of the polynomial\", \"suppose n is odd\") is an assumption; an inference node that states the general claim discharges it.",
     "An `assumption` node has no incoming edges: it is supposed, not derived. If the assumption mentions objects introduced earlier, or a definition is needed to restate it, draw those edges into the first step that uses the assumption, not into the assumption itself.",

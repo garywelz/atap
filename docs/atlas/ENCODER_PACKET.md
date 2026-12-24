@@ -25,7 +25,7 @@ Every graph node has **exactly one** of these eight roles:
 
 | Role (JSON value) | Use it for |
 |---|---|
-| `premise` | An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, or a background fact. It is never discharged. |
+| `premise` | An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, a background fact, or one of the theorem's own conditions. It is never discharged. |
 | `assumption` | A temporary assumption, such as the one made for a proof by contradiction or the inductive assumption in a proof by induction. It has a recorded scope and is discharged. |
 | `construction` | An object explicitly constructed or introduced in the proof. |
 | `assertion` | A claim that follows from earlier steps, including algebraic and computational steps. |
