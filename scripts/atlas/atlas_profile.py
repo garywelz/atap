@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural profiles of ATAP atlas proof graphs (pipeline version 0.1.0).
+"""Structural profiles of ATAP atlas proof graphs (pipeline version 0.2.0).
 
 Computes, per encoding and scope, size / geometry / role / assumption measures and three waist
 measures, after a deterministic, traceable reduction. Definitions follow the Methods & Tools
@@ -13,6 +13,8 @@ that transformed copies made by moves.py can be profiled). Legacy records are re
 
 Preparation pipeline (fixed order; every removed or merged vertex is recorded in `provenance`):
   1. Validate the document (gen_mermaid.schema_errors + check_bundle); stop on failure.
+  1b. (0.2.0) Ignore every edge into an `assumption` node, recording each: an assumption is a
+     structural root (Gary, 2026-12-24, ledger L-020).
   2. Select the scope; t = its target node. Restrict the graph to t and its ancestors; the
      dropped nodes are recorded as a measure (count and roles).
   3. Contract each capsule (its member nodes) to one node `capsule:<capsule_id>`.
@@ -61,11 +63,11 @@ import networkx as nx
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_mermaid import check_bundle, check_graph, schema_errors  # noqa: E402
 
-PIPELINE_VERSION = "0.1.0"
+PIPELINE_VERSION = "0.2.0"
 ROLES9 = ("source", "premise", "assumption", "construction", "assertion", "inference",
           "algorithm_capsule", "contradiction", "conclusion")
 ROLES8 = ROLES9[1:]  # Source is theorem metadata and never a node, so the matrix is 8x8.
-PREMISE_SUBTYPES = ("axiom", "definition", "imported_theorem", "imported_lemma", "background_fact")
+PREMISE_SUBTYPES = ("axiom", "definition", "imported_theorem", "imported_lemma", "background_fact", "theorem_condition")
 SUPER = "__super_source__"
 
 
@@ -111,6 +113,13 @@ def _merge_into(G, keep, other, provenance, step, rule):
     a["capsule"] = a["capsule"] or b["capsule"]
 
 
+def used_edges(graph: dict) -> list:
+    """The edges every measure reads: all edges except those into an `assumption` node, which step 1b
+    ignores (pipeline 0.2.0). Raw edge counts are reported separately as `ignored_edges_into_assumptions`."""
+    roles = {n["id"]: n["role"] for n in graph["nodes"]}
+    return [e for e in graph["edges"] if roles[e["to"]] != "assumption"]
+
+
 def prepare(graph: dict, target: str, *, transitive_reduction: bool = False,
             reduce: bool = True, validate: bool = True) -> Prepared:
     """Steps 2-8 for one graph and one target node. Step 1 (document validation) is done by the
@@ -123,12 +132,19 @@ def prepare(graph: dict, target: str, *, transitive_reduction: bool = False,
     nodes = {n["id"]: n for n in graph["nodes"]}
     if target not in nodes:
         raise ValueError(f"scope target {target!r} is not a node of the graph")
-    full = nx.DiGraph()
-    full.add_nodes_from(sorted(nodes))
-    full.add_edges_from(sorted((e["from"], e["to"]) for e in graph["edges"]))
-
     provenance: list = []
     warnings: list = []
+
+    # Step 1b (pipeline 0.2.0): an assumption is a structural root. Any edge into an `assumption`
+    # node is ignored, and each one is recorded, so that a supposition is never read as a derived
+    # step (ledger L-014, L-020).
+    full = nx.DiGraph()
+    full.add_nodes_from(sorted(nodes))
+    for a, b in sorted((e["from"], e["to"]) for e in graph["edges"]):
+        if nodes[b]["role"] == "assumption":
+            provenance.append({"step": "1b", "rule": "edge-into-assumption-ignored", "removed_edge": [a, b]})
+            continue
+        full.add_edge(a, b)
 
     # Step 2: restrict to t and its ancestors.
     keep = sorted(nx.ancestors(full, target) | {target})
@@ -308,7 +324,7 @@ def role_measures(graph, restricted, roots_G0, G0):
     keep = set(restricted)
     dist = Counter(nodes[x]["role"] for x in keep)
     matrix = {a: {b: 0 for b in ROLES8} for a in ROLES8}
-    for e in graph["edges"]:
+    for e in used_edges(graph):
         if e["from"] in keep and e["to"] in keep:
             matrix[nodes[e["from"]]["role"]][nodes[e["to"]]["role"]] += 1
     subtypes = Counter(nodes[x].get("premise_subtype", "unspecified") for x in keep if nodes[x]["role"] == "premise")
@@ -522,12 +538,17 @@ def profile_graph(graph: dict, target: str) -> dict:
     p_tr = prepare(graph, target, transitive_reduction=True)
     p_w1 = prepare(graph, target, reduce=False)
     nodes = {n["id"]: n for n in graph["nodes"]}
+    kept = set(p.restricted)
+    edges = used_edges(graph)
     input_size = {"nodes": len(p.restricted),
-                  "edges": sum(1 for e in graph["edges"] if e["from"] in set(p.restricted) and e["to"] in set(p.restricted))}
-    dep = Counter(e.get("dependency_type", "AND") for e in graph["edges"]
-                  if e["from"] in set(p.restricted) and e["to"] in set(p.restricted))
+                  "edges": sum(1 for e in edges if e["from"] in kept and e["to"] in kept)}
+    dep = Counter(e.get("dependency_type", "AND") for e in edges if e["from"] in kept and e["to"] in kept)
+    ignored = [pr["removed_edge"] for pr in p.provenance if pr.get("rule") == "edge-into-assumption-ignored"]
     common = {
         "input_size": input_size,
+        "ignored_edges_into_assumptions": {"count": len(ignored), "edges": ignored,
+                                           "note": "step 1b (pipeline 0.2.0): read as absent by every measure, "
+                                                   "including input_size, the role-transition matrix and AND/OR counts"},
         "dropped_not_ancestor_of_t": {"count": len(p.dropped),
                                       "roles": dict(sorted(Counter(nodes[d]["role"] for d in p.dropped).items()))},
         "assumptions": assumption_measures(graph, p.restricted),

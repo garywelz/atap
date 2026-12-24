@@ -1,0 +1,402 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "contraction-mapping-principle",
+   "statement": "If (X,d) is a complete metric space with at least one point, and phi is a contraction from X to itself, then there is exactly one point of X that phi leaves fixed.",
+   "domain": "real analysis (metric spaces)",
+   "background_assumptions": [
+    "Classical logic",
+    "Standard facts about real numbers, finite sums, geometric series and limits of sequences"
+   ],
+   "notes": "Also called the Banach fixed point theorem in the source."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "contraction-mapping-principle.iteration",
+   "theorem_id": "contraction-mapping-principle",
+   "variant_id": null,
+   "method": "Direct proof: iterate the map from an arbitrary point, show the iterates are Cauchy by a geometric-series bound, pass to the limit, then prove uniqueness from the contraction inequality",
+   "source": {
+    "citation": "Lebl, Basic Analysis I, Section 7.6, Theorem 7.6.2",
+    "edition": "online HTML edition",
+    "pages": "Theorem 7.6.2, Section 7.6",
+    "public_domain": false,
+    "url": "https://www.jirka.org/ra/"
+   },
+   "text_policy": "citation-only",
+   "notes": ""
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "contraction-mapping-principle.iteration.enc1",
+   "argument_id": "contraction-mapping-principle.iteration",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "claude",
+    "model": "Opus 5.6 (claude.ai incognito)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": true,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "TEXT REPAIRS (1)-(7); SOURCE INDEXING; HYPOTHESES; CONSTANT k; UNSTATED BACKGROUND FACTS; INDUCTION; CAPSULES; ANNOUNCEMENT. Full text as returned is in the thread message of 2026-12-24 13:25 UTC.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "p-space",
+      "role": "premise",
+      "label": "Hypothesis on the space",
+      "statement": "(X,d) is a metric space that is complete and has at least one point."
+     },
+     {
+      "id": "p-contraction",
+      "role": "premise",
+      "label": "Hypothesis on the map",
+      "statement": "phi maps X into X and is a contraction."
+     },
+     {
+      "id": "d-metric",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of metric",
+      "statement": "A metric is nonnegative and symmetric, vanishes exactly when its two arguments coincide, and obeys the triangle inequality."
+     },
+     {
+      "id": "d-contraction",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of contraction",
+      "statement": "A map is a contraction if some constant k with 0 <= k < 1 satisfies d(phi(a),phi(b)) <= k d(a,b) for all points a and b."
+     },
+     {
+      "id": "d-cauchy",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of Cauchy sequence",
+      "statement": "A sequence is Cauchy if, for every positive tolerance, all terms sufficiently far along are within that tolerance of each other."
+     },
+     {
+      "id": "d-complete",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of completeness",
+      "statement": "A metric space is complete if each of its Cauchy sequences converges to a point of the space."
+     },
+     {
+      "id": "d-lipschitz",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of Lipschitz map",
+      "statement": "A map is Lipschitz continuous if it increases distances by at most some fixed constant factor."
+     },
+     {
+      "id": "d-fixed-point",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of fixed point",
+      "statement": "A point p is a fixed point of phi when phi(p) = p."
+     },
+     {
+      "id": "c-start",
+      "role": "construction",
+      "label": "Choose a starting point",
+      "statement": "Select an arbitrary point x_0 of X."
+     },
+     {
+      "id": "c-sequence",
+      "role": "construction",
+      "label": "Define the iterates",
+      "statement": "Form the sequence recursively by letting x_{n+1} be phi(x_n)."
+     },
+     {
+      "id": "s-one-step",
+      "role": "assertion",
+      "label": "One-step contraction bound",
+      "statement": "The distance from x_{n+1} to x_n is at most k times the distance from x_n to x_{n-1}, for n >= 1."
+     },
+     {
+      "id": "s-iterated-bound",
+      "role": "assertion",
+      "label": "Iterated bound",
+      "statement": "The distance from x_{n+1} to x_n is at most k^n d(x_1,x_0)."
+     },
+     {
+      "id": "s-tail-bound",
+      "role": "assertion",
+      "label": "Bound between distant terms",
+      "statement": "Whenever m > n, the distance from x_m to x_n is at most k^n d(x_1,x_0)/(1-k)."
+     },
+     {
+      "id": "s-cauchy",
+      "role": "assertion",
+      "label": "The iterates are Cauchy",
+      "statement": "The sequence of iterates is a Cauchy sequence."
+     },
+     {
+      "id": "c-limit",
+      "role": "construction",
+      "label": "Take the limit",
+      "statement": "Let x be the point of X to which the iterates converge."
+     },
+     {
+      "id": "s-lipschitz",
+      "role": "assertion",
+      "label": "phi is Lipschitz continuous",
+      "statement": "Being a contraction, phi is Lipschitz continuous."
+     },
+     {
+      "id": "s-limit-fixed",
+      "role": "assertion",
+      "label": "The limit is a fixed point",
+      "statement": "Moving phi inside the limit shows that phi(x) is the limit of the terms x_{n+1}, which is x, so x is a fixed point."
+     },
+     {
+      "id": "a-two-fixed",
+      "role": "assumption",
+      "label": "Take two fixed points",
+      "statement": "Suppose p and q are any two fixed points of phi."
+     },
+     {
+      "id": "s-self-bound",
+      "role": "assertion",
+      "label": "Distance bounded by k times itself",
+      "statement": "The distance d(p,q) equals d(phi(p),phi(q)), so it is at most k d(p,q)."
+     },
+     {
+      "id": "s-distance-zero",
+      "role": "assertion",
+      "label": "The distance is zero",
+      "statement": "Because k is less than 1, the inequality forces d(p,q) = 0."
+     },
+     {
+      "id": "s-points-equal",
+      "role": "assertion",
+      "label": "The two points coincide",
+      "statement": "Zero distance gives p = q."
+     },
+     {
+      "id": "i-at-most-one",
+      "role": "inference",
+      "label": "At most one fixed point",
+      "statement": "Since p and q were arbitrary fixed points, phi has no more than one fixed point."
+     },
+     {
+      "id": "conclusion",
+      "role": "conclusion",
+      "label": "Unique fixed point",
+      "statement": "phi has a fixed point, and it has only one."
+     }
+    ],
+    "edges": [
+     {
+      "from": "p-space",
+      "to": "c-start"
+     },
+     {
+      "from": "c-start",
+      "to": "c-sequence"
+     },
+     {
+      "from": "p-contraction",
+      "to": "c-sequence"
+     },
+     {
+      "from": "c-sequence",
+      "to": "s-one-step"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-one-step"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-one-step"
+     },
+     {
+      "from": "s-one-step",
+      "to": "s-iterated-bound"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-iterated-bound"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-iterated-bound"
+     },
+     {
+      "from": "s-iterated-bound",
+      "to": "s-tail-bound"
+     },
+     {
+      "from": "p-space",
+      "to": "s-tail-bound"
+     },
+     {
+      "from": "d-metric",
+      "to": "s-tail-bound"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-tail-bound"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-tail-bound"
+     },
+     {
+      "from": "s-tail-bound",
+      "to": "s-cauchy"
+     },
+     {
+      "from": "d-cauchy",
+      "to": "s-cauchy"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-cauchy"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-cauchy"
+     },
+     {
+      "from": "c-sequence",
+      "to": "c-limit"
+     },
+     {
+      "from": "s-cauchy",
+      "to": "c-limit"
+     },
+     {
+      "from": "p-space",
+      "to": "c-limit"
+     },
+     {
+      "from": "d-complete",
+      "to": "c-limit"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-lipschitz"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-lipschitz"
+     },
+     {
+      "from": "d-lipschitz",
+      "to": "s-lipschitz"
+     },
+     {
+      "from": "c-limit",
+      "to": "s-limit-fixed"
+     },
+     {
+      "from": "s-lipschitz",
+      "to": "s-limit-fixed"
+     },
+     {
+      "from": "c-sequence",
+      "to": "s-limit-fixed"
+     },
+     {
+      "from": "d-fixed-point",
+      "to": "s-limit-fixed"
+     },
+     {
+      "from": "a-two-fixed",
+      "to": "s-self-bound"
+     },
+     {
+      "from": "d-fixed-point",
+      "to": "s-self-bound"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-self-bound"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-self-bound"
+     },
+     {
+      "from": "s-self-bound",
+      "to": "s-distance-zero"
+     },
+     {
+      "from": "p-contraction",
+      "to": "s-distance-zero"
+     },
+     {
+      "from": "d-contraction",
+      "to": "s-distance-zero"
+     },
+     {
+      "from": "p-space",
+      "to": "s-distance-zero"
+     },
+     {
+      "from": "d-metric",
+      "to": "s-distance-zero"
+     },
+     {
+      "from": "s-distance-zero",
+      "to": "s-points-equal"
+     },
+     {
+      "from": "p-space",
+      "to": "s-points-equal"
+     },
+     {
+      "from": "d-metric",
+      "to": "s-points-equal"
+     },
+     {
+      "from": "s-points-equal",
+      "to": "i-at-most-one"
+     },
+     {
+      "from": "a-two-fixed",
+      "to": "i-at-most-one"
+     },
+     {
+      "from": "s-limit-fixed",
+      "to": "conclusion"
+     },
+     {
+      "from": "i-at-most-one",
+      "to": "conclusion"
+     }
+    ],
+    "capsules": [],
+    "assumptions": [
+     {
+      "assumption_node_id": "a-two-fixed",
+      "scope_node_ids": [
+       "s-self-bound",
+       "s-distance-zero",
+       "s-points-equal"
+      ],
+      "discharged_by_node_id": "i-at-most-one"
+     }
+    ]
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "contraction-mapping-principle.iteration.enc1.main",
+   "encoding_id": "contraction-mapping-principle.iteration.enc1",
+   "target_node_id": "conclusion",
+   "target_kind": "conclusion",
+   "description": "The whole proof, covering both existence and uniqueness of the fixed point, up to the theorem's conclusion."
+  }
+ ]
+}

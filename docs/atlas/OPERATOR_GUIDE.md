@@ -8,6 +8,7 @@ the source text.
 
 - **2026-12-01:** §1 moved here from `ENCODING_PROTOCOL.md` §1a, and §2 and §3 were added for
   the session rules (ledger L-016).
+- **2026-12-24:** packet 0.4.0; two operator rules added after calibration (ledger L-020).
 - **2026-12-02:** updated after dry run 1 and Codex's review of PR #13 (ledger L-017):
   - the source is never a URL alone;
   - every encoding starts in a brand-new chat, and repairs are made in that same chat;
@@ -75,6 +76,12 @@ L-015; Gary, 2026-11-30).
 
   Add nothing about the research, the other arguments, or what the results are expected to
   show.
+- **Name the citation and the edition on separate lines (2026-12-24, calibration).** An encoder
+  left `edition` empty when the message gave only a combined citation, and the record failed the
+  schema.
+- **One brand-new chat per encoding (2026-12-24, calibration).** Never reuse a chat, even for the
+  same proof, and check that the right file is pasted: in calibration, a reused chat exposed the
+  encoder to another encoding, and once the √2 file went into the chat meant for Euclid.
 - **For double encoding,** run the second encoder in a different model family, with the same
   inputs and the same setup.
 
@@ -90,7 +97,7 @@ L-015; Gary, 2026-11-30).
   - file-retrieval setting;
   - whether **account personal preferences or custom instructions** were visible to the
     encoder, and **what they contain**;
-  - packet version (`ENCODER_PACKET 0.3.1`);
+  - packet version (`ENCODER_PACKET 0.4.0`);
   - exactly what source text was given;
   - any fallback used. For example: retrieval could not be disabled, so the brief forbade
     look-ups;

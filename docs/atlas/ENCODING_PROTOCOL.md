@@ -1,4 +1,4 @@
-# ATAP atlas encoding protocol (version 0.3.1)
+# ATAP atlas encoding protocol (version 0.4.0)
 
 This protocol is the **maintainers' reference** for how one cited argument becomes one atlas
 encoding. The data format is in [`schema/SCHEMA.md`](schema/SCHEMA.md). Record the protocol (or
@@ -51,11 +51,11 @@ new.
 | Role | Definition |
 |---|---|
 | Source | The theorem, proposition, or claim being proved |
-| Premise | An established mathematical fact or background requirement the argument uses (axiom, definition, imported theorem or lemma, background fact) |
+| Premise | An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, a background fact, or one of the theorem's own conditions. It is never discharged. |
 | Assumption | A temporary assumption (e.g., for contradiction or induction) |
 | Construction | An object explicitly constructed in the proof |
-| Assertion | A claim that follows from prior steps |
-| Inference | A logical inference rule or proof step |
+| Assertion | A claim that follows from earlier steps, including algebraic and computational steps. |
+| Inference | A step whose main job is a rule of reasoning rather than a calculation: discharging an assumption, combining cases, or generalizing from an arbitrary object. |
 | Algorithm Capsule | An embedded algorithmic substructure within the proof |
 | Contradiction | A contradiction reached (in proof by contradiction) |
 | Conclusion | The final conclusion establishing the theorem |
@@ -64,15 +64,18 @@ new.
   node for the claim being proved.
 - **Premise vs Assumption.** A Premise is established and never discharged. An Assumption is
   temporary, has a recorded scope, and is discharged. Give each Premise a `premise_subtype`
-  where it is clear: `axiom`, `definition`, `imported_theorem`, `imported_lemma` or
-  `background_fact`.
+  where it is clear: `axiom`, `definition`, `imported_theorem`, `imported_lemma`,
+  `background_fact` or `theorem_condition` (added in 0.4.0).
 - **Rules added after dry run 1 (2026-12-02; ledger L-017).** These are mirrored word for word in
   `ENCODER_PACKET.md`.
-  - **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are
-    imported_theorem.**
-  - **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.**
+  - **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems, and numbered propositions or theorems cited from elsewhere (for example "by Proposition 4.2"), are imported_theorem. If the source gives only the reference, state the result as the step uses it and say so in the node's notes.** *(Revised in 0.4.0.)*
+  - **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it moves between a claim and its defining conditions, in either direction (for example, from "the matrix M is symmetric" to "M equals its transpose", or back); mere use of a defined term does not create a premise. Test: if the step would not follow without unpacking or packing the defined term, it relies on the definition. Other background facts get a premise node only if the source states them as facts or cites them; a fact that appears only inside a displayed step stays in that step; record all others in notes, never as premise nodes.** *(Revised in 0.4.0.)*
   - **A cited result used more than once is one node, with an edge to every step that uses it,
     even where the source does not re-cite it; note the uncited uses.**
+- **Rules added after calibration (2026-12-24; ledger L-020).** Also mirrored word for word in
+  `ENCODER_PACKET.md`.
+  - **The theorem's own conditions (for example, "the group G is abelian", "f is continuous") are premise nodes with premise_subtype theorem_condition, grouped as the statement groups them.**
+  - **Objects the proof introduces as given or arbitrary ("let a and b be the given integers", "pick any element s of S") are construction nodes. A supposition made to prove a claim about every such object ("let u and v be roots of the polynomial", "suppose n is odd") is an assumption; an inference node that states the general claim discharges it.**
 
 ## 3. Nodes and edges
 
@@ -137,6 +140,17 @@ The proof-level graph is acyclic. Cycles may appear only inside capsules.
   Inference ("so the assumption is false"). That step lies outside the scope.
 - **When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.** **The discharging node always has a direct edge from the assumption it discharges.**
 
+**Assumptions are starting points (2026-12-24; ledger L-020).** **An `assumption` node has no incoming edges: it is supposed, not derived. If the assumption mentions objects introduced earlier, or a definition is needed to restate it, draw those edges into the first step that uses the assumption, not into the assumption itself.** The profiler
+ignores and records any edge into an assumption node (pipeline 0.2.0, step 1b).
+
+**Implicit induction.** **A step the source gives as "applying this repeatedly", or as "by induction" with no base case or inductive step, is one assertion node; record in its notes that it is an implicit induction.**
+
+**Proof by cases (2026-12-24).**
+
+- **The step that states the cases ("either n is even or n is odd") is an assertion node.**
+- **Each case (for example "suppose n is even") is an assumption node. Its scope is every node derived in that case, including any assumption made inside the case and that assumption's scope.**
+- **The step that combines the cases discharges every case assumption: an inference, or the conclusion when the conclusion itself combines them. It has a direct edge from each case assumption, from each case's result and from the step that states the cases.**
+
 For every Assumption, `assumptions[]` records `assumption_node_id`, `scope_node_ids` and
 `discharged_by_node_id`. The checker rejects any node that uses an assumption outside its
 recorded scope without passing through the discharge.
@@ -145,7 +159,8 @@ recorded scope without passing through the discharge.
 
 - **One inference per node, at the level the source states it.** Do not split a step that the
   source treats as one, and do not merge steps that it gives separately.
-- **One node per inference, even within one sentence; a chain of equalities counts as one inference.**
+- **One node per inference, even within one sentence; a chain of equalities or inequalities displayed as one expression, or joined in one sentence by "so", "hence" or "and therefore", counts as one inference; steps in separate sentences are separate nodes.** *(Revised in 0.4.0.)*
+- **A sentence that only repeats a fact from an earlier step, or only announces what will be shown ("I say that ..."), is not a node; steps that use the fact get an edge from the step that first gave it.**
 - **Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray
   letter) and record each repair in the encoding's notes.**
 - Imported results the source cites stay as single Premise nodes. Do not expand their proofs.

@@ -138,7 +138,7 @@ encoding.
   `inference`, `algorithm_capsule`, `contradiction`, `conclusion`. These eight graph roles, plus
   Source as theorem metadata, make up the nine-role vocabulary. `source` is not a legal node role.
 - **`premise_subtype`** is optional, allowed only on Premise nodes, and takes one of `axiom`,
-  `definition`, `imported_theorem`, `imported_lemma`, `background_fact`.
+  `definition`, `imported_theorem`, `imported_lemma`, `background_fact`, `theorem_condition` (the theorem's own conditions; added with packet 0.4.0).
 - **`statement`** is the encoder's short paraphrase. It is never copied text from an
   in-copyright source.
 - **Edges.** `{from: A, to: B}` means **B depends on, follows from, or uses A**.

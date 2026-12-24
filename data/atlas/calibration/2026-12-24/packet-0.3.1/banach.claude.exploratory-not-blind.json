@@ -1,0 +1,359 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "contraction-mapping-principle",
+   "statement": "Every contraction from a nonempty complete metric space to itself has exactly one fixed point.",
+   "domain": "real analysis (metric spaces)",
+   "background_assumptions": [
+    "standard properties of the real numbers, including limits and geometric series"
+   ],
+   "notes": "Also called the Banach fixed point theorem in the source."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "contraction-mapping-principle.iteration",
+   "theorem_id": "contraction-mapping-principle",
+   "variant_id": null,
+   "method": "Direct proof: iterate the map from an arbitrary point, show the iterates are Cauchy, take the limit as the fixed point, then prove uniqueness from the contraction inequality",
+   "source": {
+    "citation": "Lebl, Basic Analysis I, Section 7.6, Theorem 7.6.2",
+    "edition": "online HTML edition",
+    "pages": "Theorem 7.6.2, Section 7.6",
+    "public_domain": false,
+    "url": "https://www.jirka.org/ra/"
+   },
+   "text_policy": "citation-only",
+   "notes": ""
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "contraction-mapping-principle.iteration.enc1",
+   "argument_id": "contraction-mapping-principle.iteration",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "claude",
+    "model": "Opus 5.6 (claude.ai incognito)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": false,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "Extraction repairs (1)-(8) and structure notes as returned; see the thread message of 2026-12-24 13:18 UTC for the full text.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "role": "premise",
+      "label": "Hypothesis on X",
+      "statement": "X, with metric d, is a metric space that is complete and has at least one point."
+     },
+     {
+      "id": "n2",
+      "role": "premise",
+      "label": "Hypothesis on phi",
+      "statement": "The map phi sends X to itself and is a contraction."
+     },
+     {
+      "id": "n3",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of contraction",
+      "statement": "A map is a contraction when some constant k with 0 <= k < 1 satisfies d(phi(p), phi(q)) <= k d(p, q) for all points p and q."
+     },
+     {
+      "id": "n4",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of metric",
+      "statement": "A metric is nonnegative and symmetric, satisfies the triangle inequality, and is zero exactly when its two points coincide."
+     },
+     {
+      "id": "n5",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of Cauchy sequence",
+      "statement": "A sequence is Cauchy when its terms are arbitrarily close to one another from some index onward."
+     },
+     {
+      "id": "n6",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of completeness",
+      "statement": "A metric space is complete when each of its Cauchy sequences converges to a point of the space."
+     },
+     {
+      "id": "n7",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of Lipschitz continuity",
+      "statement": "A map is Lipschitz continuous when distances between images are bounded by a fixed constant times the distances between the original points."
+     },
+     {
+      "id": "n8",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of fixed point",
+      "statement": "A fixed point of phi is a point p with phi(p) = p."
+     },
+     {
+      "id": "n9",
+      "role": "construction",
+      "label": "Starting point x_0",
+      "statement": "Choose any point x_0 of X."
+     },
+     {
+      "id": "n10",
+      "role": "construction",
+      "label": "Sequence of iterates",
+      "statement": "Build a sequence by applying phi repeatedly, so that x_(n+1) = phi(x_n)."
+     },
+     {
+      "id": "n11",
+      "role": "assertion",
+      "label": "One-step contraction bound",
+      "statement": "The distance between x_(n+1) and x_n is at most k times the distance between x_n and x_(n-1)."
+     },
+     {
+      "id": "n12",
+      "role": "assertion",
+      "label": "Bound by k^n",
+      "statement": "Applying the one-step bound n times gives d(x_(n+1), x_n) <= k^n d(x_1, x_0)."
+     },
+     {
+      "id": "n13",
+      "role": "assertion",
+      "label": "Distance estimate for m > n",
+      "statement": "Whenever m > n, the distance between x_m and x_n is at most k^n d(x_1, x_0) / (1 - k)."
+     },
+     {
+      "id": "n14",
+      "role": "assertion",
+      "label": "The iterates are Cauchy",
+      "statement": "The sequence of iterates is a Cauchy sequence."
+     },
+     {
+      "id": "n15",
+      "role": "construction",
+      "label": "Limit point x",
+      "statement": "Let x be the limit in X of the sequence of iterates, which completeness provides."
+     },
+     {
+      "id": "n16",
+      "role": "assertion",
+      "label": "phi is Lipschitz continuous",
+      "statement": "Because it is a contraction, phi is Lipschitz continuous."
+     },
+     {
+      "id": "n17",
+      "role": "assertion",
+      "label": "x is a fixed point",
+      "statement": "Moving phi inside the limit shows that phi(x) is the limit of the shifted sequence, which is x itself; so x is a fixed point."
+     },
+     {
+      "id": "n18",
+      "role": "assumption",
+      "label": "Suppose x and y are fixed points",
+      "statement": "Suppose that x and y are any two fixed points of phi, not presumed different."
+     },
+     {
+      "id": "n19",
+      "role": "assertion",
+      "label": "Distance bounded by k times itself",
+      "statement": "Since phi leaves both points in place and is a contraction, d(x, y) <= k d(x, y)."
+     },
+     {
+      "id": "n20",
+      "role": "assertion",
+      "label": "Distance is zero",
+      "statement": "Because k is less than 1, that inequality forces d(x, y) = 0."
+     },
+     {
+      "id": "n21",
+      "role": "assertion",
+      "label": "The fixed points coincide",
+      "statement": "Points at distance zero are equal, so x = y."
+     },
+     {
+      "id": "n22",
+      "role": "conclusion",
+      "label": "Exactly one fixed point",
+      "statement": "Therefore phi has a fixed point, and it has only one."
+     }
+    ],
+    "edges": [
+     {
+      "from": "n1",
+      "to": "n9"
+     },
+     {
+      "from": "n2",
+      "to": "n10"
+     },
+     {
+      "from": "n9",
+      "to": "n10"
+     },
+     {
+      "from": "n2",
+      "to": "n11"
+     },
+     {
+      "from": "n3",
+      "to": "n11"
+     },
+     {
+      "from": "n10",
+      "to": "n11"
+     },
+     {
+      "from": "n11",
+      "to": "n12"
+     },
+     {
+      "from": "n3",
+      "to": "n13"
+     },
+     {
+      "from": "n4",
+      "to": "n13"
+     },
+     {
+      "from": "n12",
+      "to": "n13"
+     },
+     {
+      "from": "n3",
+      "to": "n14"
+     },
+     {
+      "from": "n5",
+      "to": "n14"
+     },
+     {
+      "from": "n13",
+      "to": "n14"
+     },
+     {
+      "from": "n1",
+      "to": "n15"
+     },
+     {
+      "from": "n6",
+      "to": "n15"
+     },
+     {
+      "from": "n10",
+      "to": "n15"
+     },
+     {
+      "from": "n14",
+      "to": "n15"
+     },
+     {
+      "from": "n2",
+      "to": "n16"
+     },
+     {
+      "from": "n3",
+      "to": "n16"
+     },
+     {
+      "from": "n7",
+      "to": "n16"
+     },
+     {
+      "from": "n8",
+      "to": "n17"
+     },
+     {
+      "from": "n10",
+      "to": "n17"
+     },
+     {
+      "from": "n15",
+      "to": "n17"
+     },
+     {
+      "from": "n16",
+      "to": "n17"
+     },
+     {
+      "from": "n2",
+      "to": "n19"
+     },
+     {
+      "from": "n3",
+      "to": "n19"
+     },
+     {
+      "from": "n8",
+      "to": "n19"
+     },
+     {
+      "from": "n18",
+      "to": "n19"
+     },
+     {
+      "from": "n3",
+      "to": "n20"
+     },
+     {
+      "from": "n4",
+      "to": "n20"
+     },
+     {
+      "from": "n19",
+      "to": "n20"
+     },
+     {
+      "from": "n4",
+      "to": "n21"
+     },
+     {
+      "from": "n20",
+      "to": "n21"
+     },
+     {
+      "from": "n17",
+      "to": "n22"
+     },
+     {
+      "from": "n18",
+      "to": "n22"
+     },
+     {
+      "from": "n21",
+      "to": "n22"
+     }
+    ],
+    "capsules": [],
+    "assumptions": [
+     {
+      "assumption_node_id": "n18",
+      "scope_node_ids": [
+       "n19",
+       "n20",
+       "n21"
+      ],
+      "discharged_by_node_id": "n22"
+     }
+    ]
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "contraction-mapping-principle.iteration.enc1.main",
+   "encoding_id": "contraction-mapping-principle.iteration.enc1",
+   "target_node_id": "n22",
+   "target_kind": "conclusion",
+   "description": "The whole proof, covering both existence and uniqueness of the fixed point, up to its conclusion."
+  }
+ ]
+}

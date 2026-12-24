@@ -69,11 +69,11 @@ P_LABELS = r"\bP(?:1[01]|[1-9])[ab]?\b"
 # PR #13, 2026-12-02). Compared after collapsing whitespace and removing ** emphasis.
 MIRRORED_RULES = [
     "When the assumption is exactly the negation of the theorem, the conclusion node discharges it directly; do not add a separate inference node.",
-    'Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.',
+    "Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it moves between a claim and its defining conditions, in either direction (for example, from \"the matrix M is symmetric\" to \"M equals its transpose\", or back); mere use of a defined term does not create a premise. Test: if the step would not follow without unpacking or packing the defined term, it relies on the definition. Other background facts get a premise node only if the source states them as facts or cites them; a fact that appears only inside a displayed step stays in that step; record all others in notes, never as premise nodes.",
     "A cited result used more than once is one node, with an edge to every step that uses it, even where the source does not re-cite it; note the uncited uses.",
-    "One node per inference, even within one sentence; a chain of equalities counts as one inference.",
+    "One node per inference, even within one sentence; a chain of equalities or inequalities displayed as one expression, or joined in one sentence by \"so\", \"hence\" or \"and therefore\", counts as one inference; steps in separate sentences are separate nodes.",
     'When a step re-chooses objects (for example, "choose the smallest such n instead"), a later step has a direct edge from the re-choice node only if the step itself uses the re-chosen objects; otherwise its dependence may be transitive.',
-    "Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are imported_theorem.",
+    "Exercises and lemmas cited from elsewhere are imported_lemma; named theorems, and numbered propositions or theorems cited from elsewhere (for example \"by Proposition 4.2\"), are imported_theorem. If the source gives only the reference, state the result as the step uses it and say so in the node's notes.",
     "Omit the notes field on nodes with no judgment call.",
     "Repair text-extraction artifacts in the source (for example, a symbol rendered as a stray letter) and record each repair in the encoding's notes.",
     "Leave the encoder fields, the date, the pages, the URL, the public-domain status, the text policy and the blind field empty; the operator fills them in after the run, setting blind after reading your exposure declaration.",
@@ -81,6 +81,18 @@ MIRRORED_RULES = [
     "The operator always names the scope target; if none is named, the default is the conclusion.",
     "Record exactly one scope, targeting the node the operator names: the conclusion, or a designated lemma when the operator requests a lemma-only scope.",
     "Every id (theorem, argument, encoding, scope, node and capsule) uses ASCII characters only: it starts with an ASCII letter or digit and continues with ASCII letters, digits, '.', '_' or '-'.",
+    # Role descriptions that changed in 0.4.0 (Codex's review of PR #21): the role tables must match too.
+    "An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, a background fact, or one of the theorem's own conditions. It is never discharged.",
+    "A claim that follows from earlier steps, including algebraic and computational steps.",
+    "A step whose main job is a rule of reasoning rather than a calculation: discharging an assumption, combining cases, or generalizing from an arbitrary object.",
+    "The theorem's own conditions (for example, \"the group G is abelian\", \"f is continuous\") are premise nodes with premise_subtype theorem_condition, grouped as the statement groups them.",
+    "Objects the proof introduces as given or arbitrary (\"let a and b be the given integers\", \"pick any element s of S\") are construction nodes. A supposition made to prove a claim about every such object (\"let u and v be roots of the polynomial\", \"suppose n is odd\") is an assumption; an inference node that states the general claim discharges it.",
+    "An `assumption` node has no incoming edges: it is supposed, not derived. If the assumption mentions objects introduced earlier, or a definition is needed to restate it, draw those edges into the first step that uses the assumption, not into the assumption itself.",
+    "A step the source gives as \"applying this repeatedly\", or as \"by induction\" with no base case or inductive step, is one assertion node; record in its notes that it is an implicit induction.",
+    "The step that states the cases (\"either n is even or n is odd\") is an assertion node.",
+    "Each case (for example \"suppose n is even\") is an assumption node. Its scope is every node derived in that case, including any assumption made inside the case and that assumption's scope.",
+    "The step that combines the cases discharges every case assumption: an inference, or the conclusion when the conclusion itself combines them. It has a direct edge from each case assumption, from each case's result and from the step that states the cases.",
+    "A sentence that only repeats a fact from an earlier step, or only announces what will be shown (\"I say that ...\"), is not a node; steps that use the fact get an edge from the step that first gave it.",
 ]
 
 
@@ -96,7 +108,7 @@ def operator_fill(doc: dict) -> dict:
         a["source"].update({"pages": "1-2", "public_domain": False, "url": "https://example.org/source"})
         a["text_policy"] = "citation-only"
     for e in d["encodings"]:
-        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.3.1",
+        e["encoder"] = {"model_family": "test", "model": "test-model", "prompt_version": "ENCODER_PACKET 0.4.0",
                         "date": "2026-12-02"}
         e["blind"] = True  # set by the operator after reading the exposure declaration
     return d

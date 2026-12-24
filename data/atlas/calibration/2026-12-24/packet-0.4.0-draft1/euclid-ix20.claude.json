@@ -1,0 +1,355 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "euclid-IX-20",
+      "statement": "Given any assigned (finite) multitude of prime numbers, there exist more primes than those assigned; no assigned multitude contains all the primes.",
+      "domain": "number theory",
+      "background_assumptions": [
+        "Classical logic (a number is either prime or not prime)",
+        "Number in the Greek sense: a multitude of units, with the unit itself not counted as a number"
+      ],
+      "notes": "The word 'finite' is an interpretive gloss on 'assigned multitude'. The statement has no separate conditions, so there are no theorem_condition premises; the assigned primes enter as a construction node."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "euclid-IX-20.lcm-plus-unit",
+      "theorem_id": "euclid-IX-20",
+      "variant_id": null,
+      "method": "Direct construction of a further prime from the least common multiple plus a unit, by two cases, with a contradiction argument nested in the second case",
+      "source": {
+        "citation": "Euclid, Elements, Book IX, Proposition 20",
+        "edition": "D. E. Joyce online edition",
+        "pages": "Book IX, Prop. 20",
+        "public_domain": false,
+        "url": "https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html"
+      },
+      "text_policy": "citation-only",
+      "notes": "The overall argument is not a proof by contradiction; contradiction is used only to show that G differs from A, B and C."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "euclid-IX-20.lcm-plus-unit.enc1",
+      "argument_id": "euclid-IX-20.lcm-plus-unit",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "unknown (claude.ai incognito, default model)",
+        "prompt_version": "ENCODER_PACKET 0.4.0-draft1",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Text repair: the string 'java applet or imageVII.31' was read as an image placeholder run together with a marginal reference to Proposition VII.31. The reference was attached to the adjacent step saying that a non-prime EF is measured by some prime. Sentences not encoded as nodes: the two 'I say that' announcements; the repeated facts that A, B and C measure DE (given by n2), that G measures EF (given by n10) and that G is prime (given by n10). Steps using these facts have edges from the nodes that first gave them. Background facts used without statement or citation, recorded here rather than as premise nodes: a least number measured by A, B and C exists; what measures a whole and one part of it also measures the remainder; a greater quantity cannot measure a lesser one; EF is greater than each of A, B and C, and so is distinct from them. Edges into assumption nodes come from the nodes supplying the objects the assumption mentions; they do not mean that the assumption is derived. The proof treats three primes as representative of any assigned multitude; this generalization is placed in the conclusion. No capsule was marked: taking the least common multiple and adding a unit is a short sequence of construction steps, not a self-contained procedure.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "construction",
+            "label": "Assigned primes A, B, C",
+            "statement": "Fix A, B and C as the primes that have been assigned.",
+            "notes": "Encoded as a construction because the objects are introduced as given. Three primes stand in for an arbitrary assigned multitude."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Least common multiple DE",
+            "statement": "Let DE be the smallest number that each of A, B and C measures.",
+            "notes": "The node also supplies the property that A, B and C measure DE, which the source repeats later. The source assumes that such a least number exists, without citation."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "EF as DE plus a unit",
+            "statement": "Extend DE by a unit DF, giving the number EF."
+          },
+          {
+            "id": "n4",
+            "role": "assertion",
+            "label": "Two cases for EF",
+            "statement": "The number EF is prime or it is not prime."
+          },
+          {
+            "id": "n5",
+            "role": "assumption",
+            "label": "Case 1: EF prime",
+            "statement": "Suppose that EF is a prime number."
+          },
+          {
+            "id": "n6",
+            "role": "assertion",
+            "label": "Case 1 gives more primes",
+            "statement": "A, B, C and EF are then primes forming a larger collection than A, B and C alone.",
+            "notes": "The source does not say why EF differs from A, B and C. The edge from n3 reflects the tacit reason: EF exceeds DE, which is at least as great as each of them. Encoded as an assertion because the step claims a property of objects already constructed."
+          },
+          {
+            "id": "n7",
+            "role": "assumption",
+            "label": "Case 2: EF not prime",
+            "statement": "Suppose instead that EF is not a prime number."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Proposition VII.31",
+            "statement": "Every number that is not prime is measured by some prime number.",
+            "notes": "The source gives only the reference, so the result is stated in the form the step uses. Because it is stated for non-prime numbers, no separate definition of composite number is needed."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Some prime measures EF",
+            "statement": "There is a prime number that measures EF."
+          },
+          {
+            "id": "n10",
+            "role": "construction",
+            "label": "Prime divisor G",
+            "statement": "Choose a prime number G that measures EF.",
+            "notes": "Kept separate from n9 because the source gives the existence claim and the choice of G in separate sentences. This node supplies both that G is prime and that G measures EF."
+          },
+          {
+            "id": "n11",
+            "role": "assumption",
+            "label": "Suppose G is among A, B, C",
+            "statement": "Suppose, for contradiction, that G is identical to one of A, B and C."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "G measures DE",
+            "statement": "Since each of A, B and C measures DE and G is one of them, G measures DE."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "G measures the unit",
+            "statement": "As G measures both EF and its part DE, it measures what is left over, namely the unit DF.",
+            "notes": "Separated from the absurdity stated in the same sentence, since reaching the contradiction is a distinct inference with its own role. The rule about measuring a remainder is used tacitly."
+          },
+          {
+            "id": "n14",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of number",
+            "statement": "A number is a multitude composed of units, and is therefore greater than a single unit.",
+            "notes": "The source does not state this definition. It was added because the absurdity depends on G 'being a number', and hence greater than the unit."
+          },
+          {
+            "id": "n15",
+            "role": "contradiction",
+            "label": "A number measuring a unit",
+            "statement": "It is impossible for G, which is a number, to measure a unit.",
+            "notes": "The source places the phrase about G being a number in the clause on measuring the remainder; it is attached here because it is what makes the result absurd. The step also tacitly uses that a greater quantity cannot measure a lesser one."
+          },
+          {
+            "id": "n16",
+            "role": "inference",
+            "label": "G is a different prime",
+            "statement": "Hence G is distinct from each of A, B and C."
+          },
+          {
+            "id": "n17",
+            "role": "assertion",
+            "label": "Case 2 gives more primes",
+            "statement": "A, B, C and G are then primes forming a larger collection than the assigned A, B and C.",
+            "notes": "Encoded as an assertion because the step claims a property of objects already constructed."
+          },
+          {
+            "id": "n18",
+            "role": "conclusion",
+            "label": "More primes than any assigned multitude",
+            "statement": "In both cases a further prime is found, so the primes outnumber any assigned multitude of primes.",
+            "notes": "This one source sentence both combines the two cases and generalizes from A, B and C to any assigned multitude. The source does not mention the case combination explicitly. No separate inference node was added, since the packet lets the conclusion discharge the cases."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "notes": "Supplies the object EF that the assumption is about."
+          },
+          {
+            "from": "n1",
+            "to": "n6"
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "notes": "Tacit use: EF is greater than, and so distinct from, A, B and C."
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n3",
+            "to": "n7",
+            "notes": "Supplies the object EF that the assumption is about."
+          },
+          {
+            "from": "n7",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n1",
+            "to": "n11",
+            "notes": "Supplies the objects A, B and C that the assumption is about."
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "notes": "Supplies the object G that the assumption is about."
+          },
+          {
+            "from": "n2",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n3",
+            "to": "n13"
+          },
+          {
+            "from": "n10",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n10",
+            "to": "n15",
+            "notes": "Supplies that G is a number."
+          },
+          {
+            "from": "n13",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          },
+          {
+            "from": "n11",
+            "to": "n16"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "n1",
+            "to": "n17"
+          },
+          {
+            "from": "n10",
+            "to": "n17",
+            "notes": "Supplies that G is prime."
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          },
+          {
+            "from": "n1",
+            "to": "n18",
+            "notes": "Generalization from the representative primes A, B and C."
+          },
+          {
+            "from": "n4",
+            "to": "n18"
+          },
+          {
+            "from": "n5",
+            "to": "n18"
+          },
+          {
+            "from": "n6",
+            "to": "n18"
+          },
+          {
+            "from": "n7",
+            "to": "n18"
+          },
+          {
+            "from": "n17",
+            "to": "n18"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n5",
+            "scope_node_ids": [
+              "n6"
+            ],
+            "discharged_by_node_id": "n18"
+          },
+          {
+            "assumption_node_id": "n7",
+            "scope_node_ids": [
+              "n9",
+              "n10",
+              "n11",
+              "n12",
+              "n13",
+              "n15",
+              "n16",
+              "n17"
+            ],
+            "discharged_by_node_id": "n18"
+          },
+          {
+            "assumption_node_id": "n11",
+            "scope_node_ids": [
+              "n12",
+              "n13",
+              "n15"
+            ],
+            "discharged_by_node_id": "n16"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "euclid-IX-20.lcm-plus-unit.enc1.main",
+      "encoding_id": "euclid-IX-20.lcm-plus-unit.enc1",
+      "target_node_id": "n18",
+      "target_kind": "conclusion",
+      "description": "The whole proof of Proposition IX.20, up to its conclusion."
+    }
+  ]
+}

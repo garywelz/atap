@@ -1,0 +1,389 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "theorem-7.6.2",
+   "statement": "Every contraction from a nonempty complete metric space into itself has exactly one fixed point.",
+   "domain": "Real analysis; metric spaces; fixed point theory",
+   "background_assumptions": [
+    "The usual axioms of a metric space",
+    "Classical real-number arithmetic and convergence"
+   ],
+   "notes": "The contraction constant k satisfies 0 <= k < 1."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "theorem-7.6.2.banach-iteration",
+   "theorem_id": "theorem-7.6.2",
+   "variant_id": null,
+   "method": "Construct an iterative sequence, prove it is Cauchy using geometric decay, obtain a fixed point by completeness and continuity, and establish uniqueness using the contraction inequality.",
+   "source": {
+    "citation": "Lebl, Basic Analysis I, Section 7.6, Theorem 7.6.2.",
+    "edition": "online HTML edition.",
+    "pages": "Theorem 7.6.2, Section 7.6",
+    "public_domain": false,
+    "url": "https://www.jirka.org/ra/"
+   },
+   "text_policy": "citation-only",
+   "notes": "The proof has two logically distinct parts: existence and uniqueness. Both are required for the theorem."
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "theorem-7.6.2.banach-iteration.enc1",
+   "argument_id": "theorem-7.6.2.banach-iteration",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "gpt",
+    "model": "unknown (ChatGPT signed out, default model)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": true,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "The graph treats the theorem's stated hypotheses as premise nodes. Definitions are included when their defining conditions are explicitly used: contraction, completeness, Cauchy sequence, and fixed point. The geometric-series estimate is represented separately from the preceding telescoping estimate because it is a distinct inference. The existence of the limit follows from completeness. The continuity of a contraction and preservation of limits under continuous maps are represented explicitly. The fact that a convergent sequence and its one-step shift have the same limit is recorded as an unstated background fact rather than an imported theorem. The triangle inequality, geometric-series identity, and separation property of a metric are also used as background facts. The arbitrary fixed points introduced in the uniqueness argument are represented by a construction node, not an assumption, since the argument establishes that any two fixed points must coincide. No algorithm capsule is used: the iteration is a sequence construction, not a self-contained procedural substructure with independently specified inputs and outputs. Text-extraction repairs: interpreted the malformed recurrence as x_(n+1) := phi(x_n); restored the indexed summation limits in the estimate for d(x_m,x_n); interpreted the repeated contraction estimate as d(x_(n+1),x_n) <= k^n d(x_1,x_0); restored the geometric-series expression as sum from i=0 to infinity of k^i = 1/(1-k); and interpreted the malformed limit notation as x = lim_(n->infinity) x_n. The isolated numeral following the theorem title is treated as a footnote artifact and omitted.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "p1",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Metric space",
+      "statement": "The distance function satisfies the metric axioms, including the triangle inequality and the property that distance zero implies equality."
+     },
+     {
+      "id": "p2",
+      "role": "premise",
+      "premise_subtype": "background_fact",
+      "label": "Nonempty space",
+      "statement": "The metric space X contains at least one element."
+     },
+     {
+      "id": "p3",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Completeness",
+      "statement": "Every Cauchy sequence in X converges to an element of X."
+     },
+     {
+      "id": "p4",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Contraction",
+      "statement": "There is a constant k with 0 <= k < 1 such that d(phi(u),phi(v)) <= k d(u,v) for all u,v in X."
+     },
+     {
+      "id": "p5",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Cauchy sequence",
+      "statement": "A sequence is Cauchy when, for every positive tolerance, all sufficiently late pairs of its terms have distance smaller than that tolerance."
+     },
+     {
+      "id": "p6",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Fixed point",
+      "statement": "A fixed point of phi is an element z satisfying phi(z) = z."
+     },
+     {
+      "id": "p7",
+      "role": "premise",
+      "premise_subtype": "background_fact",
+      "label": "Geometric series",
+      "statement": "For 0 <= k < 1, the infinite geometric series with ratio k sums to 1/(1-k)."
+     },
+     {
+      "id": "p8",
+      "role": "premise",
+      "premise_subtype": "background_fact",
+      "label": "Limit of shifted sequence",
+      "statement": "If a sequence converges to x, then the sequence obtained by deleting its first term also converges to x."
+     },
+     {
+      "id": "p9",
+      "role": "premise",
+      "premise_subtype": "background_fact",
+      "label": "Lipschitz continuity",
+      "statement": "A map satisfying a Lipschitz bound is continuous and therefore preserves limits of convergent sequences."
+     },
+     {
+      "id": "n1",
+      "role": "construction",
+      "label": "Initial element",
+      "statement": "Choose an arbitrary starting element x_0 in X."
+     },
+     {
+      "id": "n2",
+      "role": "construction",
+      "label": "Iterative sequence",
+      "statement": "Define the sequence recursively by x_(n+1) = phi(x_n)."
+     },
+     {
+      "id": "n3",
+      "role": "assertion",
+      "label": "One-step contraction estimate",
+      "statement": "The distance between consecutive iterates satisfies d(x_(n+1),x_n) <= k d(x_n,x_(n-1))."
+     },
+     {
+      "id": "n4",
+      "role": "assertion",
+      "label": "Iterated distance estimate",
+      "statement": "Repeated application of the contraction inequality gives d(x_(n+1),x_n) <= k^n d(x_1,x_0).",
+      "notes": "The repeated application is kept as one node because the source presents it as a single inference."
+     },
+     {
+      "id": "n5",
+      "role": "assertion",
+      "label": "Telescoping bound",
+      "statement": "For m > n, the distance d(x_m,x_n) is bounded above by the sum of the distances between consecutive iterates, and hence by the corresponding sum of k^i d(x_1,x_0).",
+      "notes": "The triangle inequality and the iterated distance estimate are combined in this inference."
+     },
+     {
+      "id": "n6",
+      "role": "assertion",
+      "label": "Geometric tail bound",
+      "statement": "Bounding the finite geometric sum by the infinite geometric series gives d(x_m,x_n) <= k^n d(x_1,x_0)/(1-k)."
+     },
+     {
+      "id": "n7",
+      "role": "assertion",
+      "label": "Cauchy property",
+      "statement": "The geometric tail bound tends to zero as n increases, so the iterative sequence is Cauchy."
+     },
+     {
+      "id": "n8",
+      "role": "construction",
+      "label": "Limit element",
+      "statement": "By completeness, the iterative sequence converges to an element x in X.",
+      "notes": "This node is classified as a construction because the proof introduces the limit element that will serve as the fixed point."
+     },
+     {
+      "id": "n9",
+      "role": "assertion",
+      "label": "Continuity of contraction",
+      "statement": "The contraction inequality makes phi a Lipschitz continuous map."
+     },
+     {
+      "id": "n10",
+      "role": "assertion",
+      "label": "Image limit",
+      "statement": "Continuity implies that phi(x) is the limit of the sequence phi(x_n)."
+     },
+     {
+      "id": "n11",
+      "role": "assertion",
+      "label": "Iterate image identity",
+      "statement": "By the recursive definition, phi(x_n) equals x_(n+1) for every n."
+     },
+     {
+      "id": "n12",
+      "role": "assertion",
+      "label": "Shifted sequence limit",
+      "statement": "The sequence of iterates beginning with x_1 converges to the same element x."
+     },
+     {
+      "id": "n13",
+      "role": "assertion",
+      "label": "Fixed point existence",
+      "statement": "The preceding limit identities imply phi(x) = x, so x is a fixed point."
+     },
+     {
+      "id": "n14",
+      "role": "construction",
+      "label": "Two arbitrary fixed points",
+      "statement": "Consider any two fixed points x and y of phi.",
+      "notes": "These are arbitrary candidates for the uniqueness argument, not additional assumptions discharged by contradiction."
+     },
+     {
+      "id": "n15",
+      "role": "assertion",
+      "label": "Fixed point distance identity",
+      "statement": "Using the fixed point equations, d(x,y) equals d(phi(x),phi(y))."
+     },
+     {
+      "id": "n16",
+      "role": "assertion",
+      "label": "Uniqueness contraction bound",
+      "statement": "The contraction inequality gives d(x,y) <= k d(x,y)."
+     },
+     {
+      "id": "n17",
+      "role": "assertion",
+      "label": "Zero distance",
+      "statement": "Since k is strictly less than one and distance is nonnegative, the inequality forces d(x,y) = 0."
+     },
+     {
+      "id": "n18",
+      "role": "assertion",
+      "label": "Equality of fixed points",
+      "statement": "The separation property of the metric implies x = y."
+     },
+     {
+      "id": "n19",
+      "role": "conclusion",
+      "label": "Unique fixed point",
+      "statement": "The map phi has a fixed point by the existence argument, and every pair of its fixed points is equal; therefore it has exactly one fixed point."
+     }
+    ],
+    "edges": [
+     {
+      "from": "p1",
+      "to": "n5"
+     },
+     {
+      "from": "p2",
+      "to": "n1"
+     },
+     {
+      "from": "p4",
+      "to": "n3"
+     },
+     {
+      "from": "n1",
+      "to": "n2"
+     },
+     {
+      "from": "n3",
+      "to": "n4"
+     },
+     {
+      "from": "n2",
+      "to": "n3"
+     },
+     {
+      "from": "n2",
+      "to": "n4"
+     },
+     {
+      "from": "n4",
+      "to": "n5"
+     },
+     {
+      "from": "n5",
+      "to": "n6"
+     },
+     {
+      "from": "p7",
+      "to": "n6"
+     },
+     {
+      "from": "n6",
+      "to": "n7"
+     },
+     {
+      "from": "p5",
+      "to": "n7"
+     },
+     {
+      "from": "n7",
+      "to": "n8"
+     },
+     {
+      "from": "p3",
+      "to": "n8"
+     },
+     {
+      "from": "p4",
+      "to": "n9"
+     },
+     {
+      "from": "p9",
+      "to": "n9"
+     },
+     {
+      "from": "n9",
+      "to": "n10"
+     },
+     {
+      "from": "n8",
+      "to": "n10"
+     },
+     {
+      "from": "n2",
+      "to": "n11"
+     },
+     {
+      "from": "n2",
+      "to": "n12"
+     },
+     {
+      "from": "n8",
+      "to": "n12"
+     },
+     {
+      "from": "p8",
+      "to": "n12"
+     },
+     {
+      "from": "n10",
+      "to": "n13"
+     },
+     {
+      "from": "n11",
+      "to": "n13"
+     },
+     {
+      "from": "n12",
+      "to": "n13"
+     },
+     {
+      "from": "p6",
+      "to": "n13"
+     },
+     {
+      "from": "n14",
+      "to": "n15"
+     },
+     {
+      "from": "p6",
+      "to": "n15"
+     },
+     {
+      "from": "n15",
+      "to": "n16"
+     },
+     {
+      "from": "p4",
+      "to": "n16"
+     },
+     {
+      "from": "n16",
+      "to": "n17"
+     },
+     {
+      "from": "n17",
+      "to": "n18"
+     },
+     {
+      "from": "p1",
+      "to": "n18"
+     },
+     {
+      "from": "n13",
+      "to": "n19"
+     },
+     {
+      "from": "n18",
+      "to": "n19"
+     }
+    ],
+    "capsules": [],
+    "assumptions": []
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "theorem-7.6.2.banach-iteration.enc1.main",
+   "encoding_id": "theorem-7.6.2.banach-iteration.enc1",
+   "target_node_id": "n19",
+   "target_kind": "conclusion",
+   "description": "The complete proof of the contraction mapping principle, including construction and verification of existence and the separate uniqueness argument."
+  }
+ ]
+}

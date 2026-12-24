@@ -1,0 +1,308 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "euclid-ix-20",
+   "statement": "Given any finite assigned collection of prime numbers, there exist more prime numbers than the number in that collection.",
+   "domain": "Number theory",
+   "background_assumptions": [
+    "Elementary arithmetic of positive integers",
+    "Classical logic"
+   ],
+   "notes": "The proposition is interpreted in its general form: the three primes A, B, and C in the proof represent an arbitrary assigned finite collection."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "euclid-ix-20.construction-contradiction",
+   "theorem_id": "euclid-ix-20",
+   "variant_id": null,
+   "method": "Construct a number one greater than a common multiple of the assigned primes, then distinguish whether it is prime or composite and use contradiction in the composite case.",
+   "source": {
+    "citation": "Euclid, Elements, Book IX, Proposition 20, D. E. Joyce online edition",
+    "edition": "D. E. Joyce online edition (operator-filled: the operator message gave no separate edition)",
+    "pages": "Book IX, Prop. 20",
+    "public_domain": false,
+    "url": "https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html"
+   },
+   "text_policy": "citation-only",
+   "notes": "The source explicitly treats three assigned primes. The theorem's general finite-collection formulation is represented by the proposition's wording and the arbitrary nature of the assigned primes."
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "euclid-ix-20.construction-contradiction.enc1",
+   "argument_id": "euclid-ix-20.construction-contradiction",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "gpt",
+    "model": "unknown (ChatGPT signed out, default model)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": true,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "The source contains the extraction artifact 'java applet or imageVII.31'. This is treated as extraneous page or image-related material and excluded from the mathematical argument. The construction of DE as the least number measured by A, B, and C is interpreted as their least common multiple. The source does not separately state the definition of measurement, so a definition premise is included to support the divisibility reasoning. The prime-or-not-prime split is represented as two alternative branches. In the composite branch, the source states that EF is measured by some prime number G; the existence of such a prime divisor is represented as a background fact because no separate cited result is given. The contradiction uses the elementary fact that a positive integer dividing two numbers also divides their difference. This unstated arithmetic fact is recorded as a background premise. The contradiction assumption that G is one of A, B, or C is represented as a single assumption covering the entire reductio subargument. The concluding statement that the assigned collection has been extended is represented by the final conclusion node. No algorithm capsule is warranted.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Measurement",
+      "statement": "A number measures another number when it divides that number exactly."
+     },
+     {
+      "id": "n2",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Prime number",
+      "statement": "A prime number is a positive integer greater than one with no positive divisors other than one and itself."
+     },
+     {
+      "id": "n3",
+      "role": "premise",
+      "premise_subtype": "background_fact",
+      "label": "Prime divisor",
+      "statement": "Every composite positive integer has a prime divisor."
+     },
+     {
+      "id": "n4",
+      "role": "premise",
+      "premise_subtype": "background_fact",
+      "label": "Divisibility of differences",
+      "statement": "If an integer divides two integers, it also divides their difference."
+     },
+     {
+      "id": "n5",
+      "role": "construction",
+      "label": "Assigned primes",
+      "statement": "Take the assigned prime numbers A, B, and C."
+     },
+     {
+      "id": "n6",
+      "role": "construction",
+      "label": "Least common multiple",
+      "statement": "Construct DE as the least positive number measured by each of A, B, and C."
+     },
+     {
+      "id": "n7",
+      "role": "construction",
+      "label": "Add one",
+      "statement": "Add a unit DF to DE, obtaining EF = DE + 1."
+     },
+     {
+      "id": "n8",
+      "role": "assertion",
+      "label": "Prime or composite",
+      "statement": "The constructed number EF is either prime or not prime."
+     },
+     {
+      "id": "n9",
+      "role": "assertion",
+      "label": "Prime branch",
+      "statement": "If EF is prime, then A, B, C, and EF are four distinct prime numbers, exceeding the original assigned collection.",
+      "notes": "The source does not separately prove that EF differs from A, B, and C in this branch. Since each of A, B, and C divides DE, equality with EF would imply that the same prime divides two consecutive integers, which is impossible. This elementary justification is implicit in the construction."
+     },
+     {
+      "id": "n10",
+      "role": "assertion",
+      "label": "Composite branch",
+      "statement": "If EF is not prime, it has a prime divisor G."
+     },
+     {
+      "id": "n11",
+      "role": "assumption",
+      "label": "G is an assigned prime",
+      "statement": "For contradiction, suppose G is equal to one of A, B, or C."
+     },
+     {
+      "id": "n12",
+      "role": "assertion",
+      "label": "G divides DE",
+      "statement": "Since each assigned prime divides DE, the assumed equality implies that G divides DE."
+     },
+     {
+      "id": "n13",
+      "role": "assertion",
+      "label": "G divides EF",
+      "statement": "By its selection as a prime divisor, G also divides EF."
+     },
+     {
+      "id": "n14",
+      "role": "inference",
+      "label": "G divides the unit",
+      "statement": "Since G divides both DE and EF, it divides their difference DF, which equals one."
+     },
+     {
+      "id": "n15",
+      "role": "contradiction",
+      "label": "Impossible divisor",
+      "statement": "A prime number cannot divide one, contradicting the assumption that G is a prime divisor."
+     },
+     {
+      "id": "n16",
+      "role": "inference",
+      "label": "G is new",
+      "statement": "Therefore G differs from each of A, B, and C."
+     },
+     {
+      "id": "n17",
+      "role": "assertion",
+      "label": "Extended prime collection",
+      "statement": "Since G is prime and distinct from the assigned primes, A, B, C, and G form a larger collection of prime numbers."
+     },
+     {
+      "id": "n18",
+      "role": "conclusion",
+      "label": "More primes exist",
+      "statement": "In either case, the assigned collection can be enlarged by at least one distinct prime. Hence there are more prime numbers than any assigned finite collection of prime numbers."
+     }
+    ],
+    "edges": [
+     {
+      "from": "n5",
+      "to": "n6"
+     },
+     {
+      "from": "n1",
+      "to": "n6"
+     },
+     {
+      "from": "n6",
+      "to": "n7"
+     },
+     {
+      "from": "n7",
+      "to": "n8"
+     },
+     {
+      "from": "n8",
+      "to": "n9"
+     },
+     {
+      "from": "n2",
+      "to": "n9"
+     },
+     {
+      "from": "n8",
+      "to": "n10"
+     },
+     {
+      "from": "n3",
+      "to": "n10"
+     },
+     {
+      "from": "n10",
+      "to": "n11"
+     },
+     {
+      "from": "n11",
+      "to": "n12"
+     },
+     {
+      "from": "n5",
+      "to": "n12"
+     },
+     {
+      "from": "n6",
+      "to": "n12"
+     },
+     {
+      "from": "n1",
+      "to": "n12"
+     },
+     {
+      "from": "n10",
+      "to": "n13"
+     },
+     {
+      "from": "n11",
+      "to": "n13"
+     },
+     {
+      "from": "n13",
+      "to": "n14"
+     },
+     {
+      "from": "n12",
+      "to": "n14"
+     },
+     {
+      "from": "n4",
+      "to": "n14"
+     },
+     {
+      "from": "n14",
+      "to": "n15"
+     },
+     {
+      "from": "n2",
+      "to": "n15"
+     },
+     {
+      "from": "n11",
+      "to": "n15"
+     },
+     {
+      "from": "n15",
+      "to": "n16"
+     },
+     {
+      "from": "n11",
+      "to": "n16"
+     },
+     {
+      "from": "n10",
+      "to": "n17"
+     },
+     {
+      "from": "n16",
+      "to": "n17"
+     },
+     {
+      "from": "n2",
+      "to": "n17"
+     },
+     {
+      "from": "n9",
+      "to": "n18"
+     },
+     {
+      "from": "n17",
+      "to": "n18"
+     },
+     {
+      "from": "n8",
+      "to": "n18"
+     }
+    ],
+    "capsules": [],
+    "assumptions": [
+     {
+      "assumption_node_id": "n11",
+      "scope_node_ids": [
+       "n12",
+       "n13",
+       "n14",
+       "n15"
+      ],
+      "discharged_by_node_id": "n16"
+     }
+    ]
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "euclid-ix-20.construction-contradiction.enc1.main",
+   "encoding_id": "euclid-ix-20.construction-contradiction.enc1",
+   "target_node_id": "n18",
+   "target_kind": "conclusion",
+   "description": "The complete argument establishing that every assigned finite collection of prime numbers can be enlarged."
+  }
+ ]
+}
