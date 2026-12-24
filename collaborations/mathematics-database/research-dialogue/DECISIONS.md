@@ -40,3 +40,9 @@ linking the old one. Old entries are never edited away.
 | Blinding in a public repo | [LEDGER, L-015](../../../docs/atlas/DISCOVERY_LEDGER.md#l-015--a-public-repo-makes-blinding-a-retrieval-question); [OPERATOR_GUIDE §1](../../../docs/atlas/OPERATOR_GUIDE.md#1-blinding-and-exposure-formerly-protocol-1a) (formerly ENCODING_PROTOCOL §1a) |
 | Documentation-only cross-review exception | [AGENTS.md, "Partners and lanes", rule 6](../../../AGENTS.md#partners-and-lanes) |
 | Cross-review findings on PR #7 accepted | [PR #7, reply recording the acceptance](https://github.com/garywelz/atap/pull/7#issuecomment-7284182093) |
+
+## 2026-12-24
+
+| Topic | Recorded in |
+|---|---|
+| W1′ pre-registration, frozen at the merge of its pull request | [W1PRIME_PREREGISTRATION.md](../../../docs/preregistration/W1PRIME_PREREGISTRATION.md) |
