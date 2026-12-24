@@ -1,0 +1,375 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "euclid-ix-20",
+      "statement": "For every assigned finite multitude of prime numbers, there exist more prime numbers than those assigned.",
+      "domain": "Number theory",
+      "background_assumptions": [
+        "Classical Euclidean arithmetic of positive whole numbers."
+      ],
+      "notes": "The statement is interpreted in the sense established by the proof: given any finite list of prime numbers, at least one additional prime number exists."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "euclid-ix-20.euclidean-contradiction-cases",
+      "theorem_id": "euclid-ix-20",
+      "variant_id": null,
+      "method": "Euclidean construction followed by a prime-or-composite case split and contradiction.",
+      "source": {
+        "citation": "Euclid, Elements, Book IX, Proposition 20.",
+        "edition": "D. E. Joyce online edition.",
+        "pages": "Book IX, Prop. 20",
+        "public_domain": false,
+        "url": "https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html"
+      },
+      "text_policy": "citation-only",
+      "notes": "The proof establishes the result for three assigned primes A, B, and C. Its construction and reasoning extend to any finite assigned multitude."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "euclid-ix-20.euclidean-contradiction-cases.enc1",
+      "argument_id": "euclid-ix-20.euclidean-contradiction-cases",
+      "provenance": "new",
+      "status": "encoded",
+      "blind": true,
+      "encoder": {
+        "model_family": "gpt",
+        "model": "unknown (ChatGPT signed out, default model)",
+        "prompt_version": "ENCODER_PACKET 0.4.0-draft1",
+        "date": "2026-12-24"
+      },
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The source's diagram reference and applet/image placeholder are not mathematical proof steps and have been omitted. The construction is represented using the source's labels DE, DF, and EF. The least common measure is interpreted as the least positive number measured by A, B, and C. The source's statement that a composite number is measured by a prime is treated as a background arithmetic fact. The subtraction argument uses the common-divisor property of subtraction. These facts are not separately stated or cited as premises in the source, so they are recorded as implicit background rather than additional premise nodes. The two cases are represented explicitly, with their respective assumptions and a common conclusion. The extension from three assigned primes to an arbitrary finite multitude is part of the proposition's general statement; the source presents the three-prime instance as its proof pattern.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Assigned primes",
+            "statement": "A, B, and C are the assigned prime numbers."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Prime number",
+            "statement": "A prime number is a number greater than one whose only positive divisors are one and itself."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Measurement",
+            "statement": "A number measures another when the latter is an integral multiple of the former."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "Least common measure",
+            "statement": "Introduce DE as the least positive number measured by all three assigned primes.",
+            "notes": "The object is explicitly introduced by the proof. Its existence relies on the elementary arithmetic fact that a common multiple exists."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Common divisibility",
+            "statement": "Each of A, B, and C measures DE."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Add the unit",
+            "statement": "Introduce DF as one unit and EF as the number obtained by adding that unit to DE."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Prime-or-not split",
+            "statement": "EF is either prime or not prime."
+          },
+          {
+            "id": "n8",
+            "role": "assumption",
+            "label": "EF is prime",
+            "statement": "Assume that EF is prime for the first case."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Additional prime EF",
+            "statement": "A, B, C, and EF constitute four prime numbers, providing more primes than the three assigned.",
+            "notes": "This case uses the fact that EF exceeds each of A, B, and C, since it is greater than DE, which is measured by each assigned prime."
+          },
+          {
+            "id": "n10",
+            "role": "assumption",
+            "label": "EF is not prime",
+            "statement": "Assume that EF is not prime for the second case."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Prime divisor exists",
+            "statement": "Since EF is not prime, it is measured by some prime number G.",
+            "notes": "Uses the elementary arithmetic fact that every composite positive integer greater than one has a prime divisor."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "G differs from assigned primes",
+            "statement": "The prime G is different from each of A, B, and C.",
+            "notes": "This is the claim established by the contradiction subargument that follows."
+          },
+          {
+            "id": "n13",
+            "role": "assumption",
+            "label": "Suppose G is assigned",
+            "statement": "Assume, for contradiction, that G equals one of A, B, or C."
+          },
+          {
+            "id": "n14",
+            "role": "assertion",
+            "label": "G measures DE",
+            "statement": "Because G equals an assigned prime and every assigned prime measures DE, G measures DE."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "G measures EF",
+            "statement": "G measures EF by the choice of G."
+          },
+          {
+            "id": "n16",
+            "role": "assertion",
+            "label": "G measures the remainder",
+            "statement": "Since G measures both DE and EF, it also measures their difference, the unit DF."
+          },
+          {
+            "id": "n17",
+            "role": "contradiction",
+            "label": "Unit divisor contradiction",
+            "statement": "The number G cannot measure the unit DF because G is prime and therefore greater than one."
+          },
+          {
+            "id": "n18",
+            "role": "inference",
+            "label": "G is unassigned",
+            "statement": "The supposition that G equals an assigned prime is false; hence G differs from all three assigned primes."
+          },
+          {
+            "id": "n19",
+            "role": "assertion",
+            "label": "Additional prime G",
+            "statement": "G is prime and distinct from A, B, and C, so these four numbers are prime numbers exceeding the assigned multitude."
+          },
+          {
+            "id": "n20",
+            "role": "conclusion",
+            "label": "More primes than assigned",
+            "statement": "In either case, there are more prime numbers than the three assigned primes; consequently, prime numbers exceed every assigned finite multitude."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n1",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n10"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n1",
+            "to": "n9"
+          },
+          {
+            "from": "n10",
+            "to": "n11"
+          },
+          {
+            "from": "n2",
+            "to": "n11"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n10",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n13",
+            "to": "n14"
+          },
+          {
+            "from": "n5",
+            "to": "n14"
+          },
+          {
+            "from": "n11",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n16"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "n3",
+            "to": "n16"
+          },
+          {
+            "from": "n13",
+            "to": "n17"
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          },
+          {
+            "from": "n2",
+            "to": "n17"
+          },
+          {
+            "from": "n17",
+            "to": "n18"
+          },
+          {
+            "from": "n13",
+            "to": "n18"
+          },
+          {
+            "from": "n11",
+            "to": "n19"
+          },
+          {
+            "from": "n12",
+            "to": "n19"
+          },
+          {
+            "from": "n18",
+            "to": "n19"
+          },
+          {
+            "from": "n9",
+            "to": "n20"
+          },
+          {
+            "from": "n19",
+            "to": "n20"
+          },
+          {
+            "from": "n7",
+            "to": "n20"
+          },
+          {
+            "from": "n8",
+            "to": "n20"
+          },
+          {
+            "from": "n10",
+            "to": "n20"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n8",
+            "scope_node_ids": [
+              "n9"
+            ],
+            "discharged_by_node_id": "n20"
+          },
+          {
+            "assumption_node_id": "n10",
+            "scope_node_ids": [
+              "n11",
+              "n12",
+              "n13",
+              "n14",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "n19"
+            ],
+            "discharged_by_node_id": "n20"
+          },
+          {
+            "assumption_node_id": "n13",
+            "scope_node_ids": [
+              "n14",
+              "n15",
+              "n16",
+              "n17"
+            ],
+            "discharged_by_node_id": "n18"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "euclid-ix-20.euclidean-contradiction-cases.enc1.main",
+      "encoding_id": "euclid-ix-20.euclidean-contradiction-cases.enc1",
+      "target_node_id": "n20",
+      "target_kind": "conclusion",
+      "description": "The complete argument establishing that there are more prime numbers than any assigned finite multitude."
+    }
+  ]
+}

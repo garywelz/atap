@@ -1,0 +1,1039 @@
+{
+ "v031_claude": [
+  {
+   "label": "original",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n1 (Definition of irrational)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n2 (Definition of rational)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n3 (Definition of square root of 2)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n4 (Definition of fully reduced)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n5 (Definition of even)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n7"
+     ]
+    ]
+   ]
+  }
+ ],
+ "v031_chatgpt": [
+  {
+   "label": "original",
+   "dominators_of_t": [
+    "n5"
+   ],
+   "w1prime_nodes": [
+    "n5"
+   ],
+   "candidates": [
+    [
+     "n5",
+     [
+      "n5",
+      "n6"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "n4"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n1 (Rational number)",
+   "dominators_of_t": [
+    "n5"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n5",
+     [
+      "n5",
+      "n6"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n4"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n2 (Even integer)",
+   "dominators_of_t": [
+    "n5"
+   ],
+   "w1prime_nodes": [
+    "n5"
+   ],
+   "candidates": [
+    [
+     "n5",
+     [
+      "n5",
+      "n6"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "n4"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [
+    "n5"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n5",
+     [
+      "n5",
+      "n6"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n4"
+     ]
+    ]
+   ]
+  }
+ ],
+ "v031_claude_euclid": [
+  {
+   "label": "original",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without n14 (Definition of number)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  }
+ ],
+ "v031_chatgpt_euclid": [
+  {
+   "label": "original",
+   "dominators_of_t": [
+    "n6"
+   ],
+   "w1prime_nodes": [
+    "n6"
+   ],
+   "candidates": [
+    [
+     "n6",
+     [
+      "n6"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "n5"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n1 (Measurement)",
+   "dominators_of_t": [
+    "n6"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n6",
+     [
+      "n6"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n5"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n2 (Prime number)",
+   "dominators_of_t": [
+    "n6"
+   ],
+   "w1prime_nodes": [
+    "n6"
+   ],
+   "candidates": [
+    [
+     "n6",
+     [
+      "n6"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "n5"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [
+    "n6"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n6",
+     [
+      "n6"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n5"
+     ]
+    ]
+   ]
+  }
+ ],
+ "v031_claude_banach_clean": [
+  {
+   "label": "original",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without d-metric (Definition of metric)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without d-contraction (Definition of contraction)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without d-cauchy (Definition of Cauchy sequence)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without d-complete (Definition of completeness)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without d-lipschitz (Definition of Lipschitz map)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without d-fixed-point (Definition of fixed point)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  }
+ ],
+ "v031_chatgpt_banach": [
+  {
+   "label": "original",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without p1 (Metric space)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without p3 (Completeness)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without p4 (Contraction)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without p5 (Cauchy sequence)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without p6 (Fixed point)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  }
+ ],
+ "chatgpt_sqrt2_040": [
+  {
+   "label": "original",
+   "dominators_of_t": [
+    "n7"
+   ],
+   "w1prime_nodes": [
+    "n7"
+   ],
+   "candidates": [
+    [
+     "n7",
+     [
+      "n7"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n2",
+      "n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n1 (Irrational number)",
+   "dominators_of_t": [
+    "n7"
+   ],
+   "w1prime_nodes": [
+    "n7"
+   ],
+   "candidates": [
+    [
+     "n7",
+     [
+      "n7"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n2",
+      "n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n2 (Rational number)",
+   "dominators_of_t": [
+    "n7"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n7",
+     [
+      "n7"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n3 (Reduced fraction)",
+   "dominators_of_t": [
+    "n7"
+   ],
+   "w1prime_nodes": [
+    "n7"
+   ],
+   "candidates": [
+    [
+     "n7",
+     [
+      "n7"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n2",
+      "n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n4 (Even integer)",
+   "dominators_of_t": [
+    "n7"
+   ],
+   "w1prime_nodes": [
+    "n7"
+   ],
+   "candidates": [
+    [
+     "n7",
+     [
+      "n7"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n2",
+      "n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [
+    "n7"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n7",
+     [
+      "n7"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n6"
+     ]
+    ]
+   ]
+  }
+ ],
+ "claude_sqrt2_040_A": [
+  {
+   "label": "original",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [
+    "n2"
+   ],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n3",
+      "n4"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "p1",
+      "p2"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without p1 (Definition of irrational)",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [
+    "n2"
+   ],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n3",
+      "n4"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "p2"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without p2 (Definition of rational)",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [
+    "n2"
+   ],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n4"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without p3 (Definition of fully reduced)",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [
+    "n2"
+   ],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n3",
+      "n4"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "p1",
+      "p2"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without p4 (Definition of the square root of 2)",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [
+    "n2"
+   ],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n3",
+      "n4"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "p1",
+      "p2"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without p5 (Definition of even)",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [
+    "n2"
+   ],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n3",
+      "n4"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "p1",
+      "p2"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [
+    "n2"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n2",
+     [
+      "n2",
+      "n4"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "claude_sqrt2_040_B": [
+  {
+   "label": "original",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n1 (Definition of irrational)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n2 (Definition of rational)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8"
+     ],
+     2,
+     2,
+     true,
+     [
+      "n1",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n3 (Definition of the square root of 2)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n4 (Definition of fully reduced)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without n5 (Definition of even)",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [
+    "n8"
+   ],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8",
+      "n9"
+     ],
+     3,
+     2,
+     true,
+     [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [
+    "n8"
+   ],
+   "w1prime_nodes": [],
+   "candidates": [
+    [
+     "n8",
+     [
+      "n10",
+      "n8"
+     ],
+     1,
+     2,
+     false,
+     [
+      "n7"
+     ]
+    ]
+   ]
+  }
+ ],
+ "chatgpt_euclid_040": [
+  {
+   "label": "original",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without n2 (Prime number)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without n3 (Measurement)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  }
+ ],
+ "claude_euclid_040": [
+  {
+   "label": "original",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without n14 (Definition of number)",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  },
+  {
+   "label": "without all definition premises",
+   "dominators_of_t": [],
+   "w1prime_nodes": [],
+   "candidates": []
+  }
+ ]
+}

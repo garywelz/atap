@@ -1,0 +1,15 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. I saw no other project material. The theorem and its proof are well known, so I have general familiarity with them from training.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+- Proof by cases: Section 5 covers contradiction and induction only. It does not say whether case hypotheses are `assumption` nodes, or whether the conclusion may discharge several of them. I did both.
+- Edges into assumptions: The packet does not say whether an assumption should have edges from the objects it mentions, or from the disjunction that sets up the cases. I drew the former and not the latter.
+- Nested assumptions: A scope contains nodes "derived" under an assumption. It is unclear whether an assumption made inside another's scope counts. I included `n11` in the scope of `n7`.
+- Arbitrary given objects: No role clearly fits "let A, B and C be the assigned primes". I used `construction`.
+- Restated facts: The packet does not say whether a source sentence that repeats an earlier fact needs its own node. I used direct edges instead.
+- Numbered propositions: The `imported_lemma` and `imported_theorem` rule does not directly cover a cited, unnamed proposition such as VII.31. I used `imported_lemma`.
+- Cited results without content: The source gives only the number VII.31, so I had to infer its statement from how it is used.
+- Unstated definitions: The line between relying on a definition and using an unstated background fact is thin for "G, being a number". I added a definition premise.

@@ -1,0 +1,14 @@
+ChatGPT closing answers as pasted by Gary, 2026-12-24 13:50 UTC (each JSON was pasted twice; the copies match by eye, one saved).
+
+Euclid IX.20 (0.4.0 draft):
+1. Did I see any material from this project beyond this packet and the source text? No.
+2. Lookups made: None.
+3. Unclear instructions:
+   - The source proves the proposition using three assigned primes, while the theorem states the result for any assigned multitude. The encoding treats the three-prime construction as the general proof pattern.
+   - The source does not explicitly state the arithmetic facts concerning existence of common multiples, prime divisors of composite numbers, or divisibility of differences. These have therefore been recorded as implicit background rather than separate premise nodes.
+   - The precise interpretation of the phrase "least number DE measured by A, B, and C" is taken to mean the least positive common multiple of the three assigned primes.
+
+sqrt 2 (0.4.0 draft):
+1. Did I see any material from this project beyond this packet and the source text? No.
+2. List every lookup made: None.
+3. Which instructions in this packet were unclear? None.

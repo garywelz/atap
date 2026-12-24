@@ -219,7 +219,7 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "role": { "$ref": "#/$defs/role" },
-        "premise_subtype": { "enum": ["axiom", "definition", "imported_theorem", "imported_lemma", "background_fact"] },
+        "premise_subtype": { "enum": ["axiom", "definition", "imported_theorem", "imported_lemma", "background_fact", "theorem_condition"] },
         "label": { "type": "string", "minLength": 1, "description": "Short display label." },
         "statement": { "type": "string", "minLength": 1, "description": "Short statement, in the encoder's paraphrase (never copied text from an in-copyright source)." },
         "capsule_id": { "$ref": "#/$defs/id" },

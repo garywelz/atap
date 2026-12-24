@@ -1,0 +1,4 @@
+Claude Euclid IX.20 (0.4.0 draft), pasted by Gary 2026-12-24 14:10 UTC (JSON pasted twice, copies match by eye). New incognito chat.
+1. No. My session also contains general system instructions and tool listings, but I saw no project material in them. This is a famous proof that I know from training, so I am not naive to the result, although I encoded only the supplied text.
+2. None.
+3. Unclear: edges into assumptions (drew edges from object nodes only); the definition test for tacit facts (number as definition, "greater can't measure lesser" as background); splitting "which is absurd" (two nodes); conclusions that combine cases and generalize (one node); given objects vs theorem conditions (assigned primes as construction only).

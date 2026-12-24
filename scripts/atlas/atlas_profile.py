@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural profiles of ATAP atlas proof graphs (pipeline version 0.1.0).
+"""Structural profiles of ATAP atlas proof graphs (pipeline version 0.2.0).
 
 Computes, per encoding and scope, size / geometry / role / assumption measures and three waist
 measures, after a deterministic, traceable reduction. Definitions follow the Methods & Tools
@@ -13,6 +13,8 @@ that transformed copies made by moves.py can be profiled). Legacy records are re
 
 Preparation pipeline (fixed order; every removed or merged vertex is recorded in `provenance`):
   1. Validate the document (gen_mermaid.schema_errors + check_bundle); stop on failure.
+  1b. (0.2.0) Ignore every edge into an `assumption` node, recording each: an assumption is a
+     structural root (Gary, 2026-12-24, ledger L-020).
   2. Select the scope; t = its target node. Restrict the graph to t and its ancestors; the
      dropped nodes are recorded as a measure (count and roles).
   3. Contract each capsule (its member nodes) to one node `capsule:<capsule_id>`.
@@ -61,11 +63,11 @@ import networkx as nx
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_mermaid import check_bundle, check_graph, schema_errors  # noqa: E402
 
-PIPELINE_VERSION = "0.1.0"
+PIPELINE_VERSION = "0.2.0"
 ROLES9 = ("source", "premise", "assumption", "construction", "assertion", "inference",
           "algorithm_capsule", "contradiction", "conclusion")
 ROLES8 = ROLES9[1:]  # Source is theorem metadata and never a node, so the matrix is 8x8.
-PREMISE_SUBTYPES = ("axiom", "definition", "imported_theorem", "imported_lemma", "background_fact")
+PREMISE_SUBTYPES = ("axiom", "definition", "imported_theorem", "imported_lemma", "background_fact", "theorem_condition")
 SUPER = "__super_source__"
 
 
@@ -123,12 +125,19 @@ def prepare(graph: dict, target: str, *, transitive_reduction: bool = False,
     nodes = {n["id"]: n for n in graph["nodes"]}
     if target not in nodes:
         raise ValueError(f"scope target {target!r} is not a node of the graph")
-    full = nx.DiGraph()
-    full.add_nodes_from(sorted(nodes))
-    full.add_edges_from(sorted((e["from"], e["to"]) for e in graph["edges"]))
-
     provenance: list = []
     warnings: list = []
+
+    # Step 1b (pipeline 0.2.0): an assumption is a structural root. Any edge into an `assumption`
+    # node is ignored, and each one is recorded, so that a supposition is never read as a derived
+    # step (ledger L-014, L-020).
+    full = nx.DiGraph()
+    full.add_nodes_from(sorted(nodes))
+    for a, b in sorted((e["from"], e["to"]) for e in graph["edges"]):
+        if nodes[b]["role"] == "assumption":
+            provenance.append({"step": "1b", "rule": "edge-into-assumption-ignored", "removed_edge": [a, b]})
+            continue
+        full.add_edge(a, b)
 
     # Step 2: restrict to t and its ancestors.
     keep = sorted(nx.ancestors(full, target) | {target})

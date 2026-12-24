@@ -1,4 +1,4 @@
-# Encoder packet (version 0.3.1)
+# Encoder packet (version 0.4.0)
 
 You will be given this packet and **one source text** containing a proof, in the same message.
 Your task is to turn that proof into a **dependency graph** in the JSON format below. Everything
@@ -28,19 +28,21 @@ Every graph node has **exactly one** of these eight roles:
 | `premise` | An established fact or background requirement the proof uses: an axiom, a definition, an imported theorem or lemma, or a background fact. It is never discharged. |
 | `assumption` | A temporary assumption, such as the one made for a proof by contradiction or the inductive assumption in a proof by induction. It has a recorded scope and is discharged. |
 | `construction` | An object explicitly constructed or introduced in the proof. |
-| `assertion` | A claim that follows from earlier steps. |
-| `inference` | A step that applies a rule of reasoning, for example discharging an assumption. |
+| `assertion` | A claim that follows from earlier steps, including algebraic and computational steps. |
+| `inference` | A step whose main job is a rule of reasoning rather than a calculation: discharging an assumption, combining cases, or generalizing from an arbitrary object. |
 | `algorithm_capsule` | An embedded procedure: a self-contained procedural substructure with its own inputs and outputs, not merely a sequence of construction steps. |
 | `contradiction` | The point where a contradiction is reached. |
 | `conclusion` | The final conclusion that establishes the theorem. |
 
 **Premise subtypes.** Give each premise a `premise_subtype` where it is clear: `axiom`,
-`definition`, `imported_theorem`, `imported_lemma` or `background_fact`. Use it only on premise
-nodes.
+`definition`, `imported_theorem`, `imported_lemma`, `background_fact` or `theorem_condition`. Use it
+only on premise nodes.
 
-- **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems are
-  imported_theorem.**
-- **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it uses the definition to move from a claim to its defining conditions (for example, from "the matrix M is symmetric" to "M equals its transpose"); mere use of a defined term does not create a premise. Other unstated background facts get a premise node only if the source states or cites them; otherwise record them in notes.**
+- **The theorem's own conditions (for example, "the group G is abelian", "f is continuous") are premise
+  nodes with premise_subtype theorem_condition, grouped as the statement groups them.**
+
+- **Exercises and lemmas cited from elsewhere are imported_lemma; named theorems, and numbered propositions or theorems cited from elsewhere (for example "by Proposition 4.2"), are imported_theorem. If the source gives only the reference, state the result as the step uses it and say so in the node's notes.**
+- **Every definition a step relies on gets a premise node (premise_subtype definition), even when the source does not state the definition. A step relies on a definition when it moves between a claim and its defining conditions, in either direction (for example, from "the matrix M is symmetric" to "M equals its transpose", or back); mere use of a defined term does not create a premise. Test: if the step would not follow without unpacking or packing the defined term, it relies on the definition. Other background facts get a premise node only if the source states them as facts or cites them; a fact that appears only inside a displayed step stays in that step; record all others in notes, never as premise nodes.**
 - **A cited result used more than once is one node, with an edge to every step that uses it,
   even where the source does not re-cite it; note the uncited uses.**
 
@@ -50,6 +52,7 @@ nodes.
   proof needs the object to exist, and an `assertion` if the proof needs the property.
 - A step that draws the final inference establishing the theorem is the `conclusion`, not an
   `inference`.
+- **Objects the proof introduces as given or arbitrary ("let a and b be the given integers", "pick any element s of S") are construction nodes. A supposition made to prove a claim about every such object ("let u and v be roots of the polynomial", "suppose n is odd") is an assumption; an inference node that states the general claim discharges it.**
 - Record each such choice in that node's `notes`.
 
 ## 3. Edges
@@ -84,6 +87,10 @@ For **every** `assumption` node, add a record to `assumptions` with:
 
 No node outside the scope may depend on the assumption except through the discharging node.
 
+**An `assumption` node has no incoming edges: it is supposed, not derived. If the assumption mentions
+objects introduced earlier, or a definition is needed to restate it, draw those edges into the first
+step that uses the assumption, not into the assumption itself.**
+
 **Proof by contradiction:**
 
 - The assumption made for contradiction is an `assumption` node.
@@ -105,11 +112,19 @@ No node outside the scope may depend on the assumption except through the discha
 - The `conclusion` depends on the base case, the discharging node and the induction-principle
   premise.
 - Do **not** draw an edge from the inductive step back to the inductive assumption.
+- **A step the source gives as "applying this repeatedly", or as "by induction" with no base case or inductive step, is one assertion node; record in its notes that it is an implicit induction.**
+
+**Proof by cases:**
+
+- **The step that states the cases ("either n is even or n is odd") is an assertion node.**
+- **Each case (for example "suppose n is even") is an assumption node. Its scope is every node derived in that case, including any assumption made inside the case and that assumption's scope.**
+- **The step that combines the cases discharges every case assumption: an inference, or the conclusion when the conclusion itself combines them. It has a direct edge from each case assumption, from each case's result and from the step that states the cases.**
 
 ## 6. Level of detail
 
-- **One node per inference, even within one sentence; a chain of equalities counts as one inference.** Do not split a step the source gives as one, and do not merge steps it gives
+- **One node per inference, even within one sentence; a chain of equalities or inequalities displayed as one expression, or joined in one sentence by "so", "hence" or "and therefore", counts as one inference; steps in separate sentences are separate nodes.** Do not split a step the source gives as one, and do not merge steps it gives
   separately.
+- **A sentence that only repeats a fact from an earlier step, or only announces what will be shown ("I say that ..."), is not a node; steps that use the fact get an edge from the step that first gave it.**
 - A result the source cites without proving it (for example "as shown earlier" or "by Exercise
   1") is a single `premise` node. Do not expand its proof.
 - Where the level of a step is unclear, choose, and record the choice in `notes`.
@@ -288,6 +303,7 @@ roles your proof does not use.
   outside its scope and has a direct edge from it.
 - No node outside an assumption's scope uses that assumption except through its discharging
   node.
+- **No edge points into an `assumption` node.**
 - Exactly one node is the `conclusion`.
 - There is exactly one scope. It targets the node the operator named: the `conclusion`, or the
   designated lemma if the operator asked for a lemma-only scope. If the operator named none,

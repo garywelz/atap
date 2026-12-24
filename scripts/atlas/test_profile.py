@@ -361,6 +361,44 @@ class QualificationReport(unittest.TestCase):
         self.assertEqual(paired["noncapsule_w1prime"], [])
 
 
+class AssumptionsAreRoots(unittest.TestCase):
+    """Pipeline 0.2.0: an edge into an assumption node is ignored and recorded (Gary, 2026-12-24, L-020)."""
+
+    def _toy(self):
+        def node(i, role, **kw):
+            return {"id": i, "role": role, "label": i, "statement": i, **kw}
+        nodes = [node("D1", "premise", premise_subtype="definition"), node("D2", "premise", premise_subtype="definition"),
+                 node("A", "assumption"), node("X", "assertion"), node("Y1", "assertion"), node("Y2", "assertion"),
+                 node("K", "contradiction"), node("T", "conclusion")]
+        edges = [("D1", "A"), ("A", "X"), ("D2", "X"), ("X", "Y1"), ("X", "Y2"), ("Y1", "K"), ("Y2", "K"),
+                 ("K", "T"), ("A", "T")]
+        enc = {"encoding_id": "toy.intoassumption", "argument_id": "toy.arg", "provenance": "new",
+               "encoder": {"model_family": "fixture", "model": "hand-built", "prompt_version": "n/a", "date": "2026-12-24"},
+               "blind": True, "status": "example", "pi_informed_review": None, "blinded_independent_review": None,
+               "graph": {"nodes": nodes, "edges": [{"from": a, "to": b} for a, b in edges], "capsules": [],
+                         "assumptions": [{"assumption_node_id": "A", "scope_node_ids": ["X", "Y1", "Y2", "K"],
+                                          "discharged_by_node_id": "T"}]}}
+        return {"atlas_schema_version": "0.1.0", "record_type": "bundle", "encodings": [enc],
+                "scopes": [{"scope_id": "toy.intoassumption.scope", "encoding_id": "toy.intoassumption",
+                            "target_node_id": "T", "target_kind": "conclusion", "description": "toy"}]}
+
+    def test_edge_into_assumption_is_ignored_and_recorded(self):
+        doc = self._toy()
+        p = P.prepare(doc["encodings"][0]["graph"], "T")
+        self.assertIn("A", p.roots)
+        self.assertNotIn(("D1", "A"), set(p.G0.edges()))
+        self.assertIn({"step": "1b", "rule": "edge-into-assumption-ignored", "removed_edge": ["D1", "A"]}, p.provenance)
+        # D1 feeds only the assumption, so it is no longer an ancestor of t and step 2 drops it
+        self.assertIn("D1", p.dropped)
+
+    def test_assumption_as_root_moves_the_waist_to_where_it_meets_a_definition(self):
+        w = waist(self._toy())
+        self.assertEqual(w["noncapsule_w1prime"], ["X"])
+        (c,) = [c for c in w["candidates"] if c["node"] == "X"]
+        self.assertEqual((c["C"], c["V"]), (2, 2))
+        self.assertEqual(sorted(i["root"] for i in c["C_inputs"]), ["A", "D2"])
+
+
 class LocalWaistProfile(unittest.TestCase):
     """Exploratory local waist profile (Gary, 2026-11-30)."""
 

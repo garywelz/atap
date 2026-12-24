@@ -1,0 +1,356 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "euclid-ix-20",
+   "statement": "Given any assigned (finite) collection of prime numbers, there exist more prime numbers than those in the collection.",
+   "domain": "number theory",
+   "background_assumptions": [
+    "classical logic (a number is either prime or not prime)",
+    "an assigned multitude is finite"
+   ],
+   "notes": "The finiteness of an assigned multitude is implicit in the source."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "euclid-ix-20.lcm-plus-unit",
+   "theorem_id": "euclid-ix-20",
+   "variant_id": null,
+   "method": "Direct construction of a further prime from the least common multiple plus a unit, by cases, with a nested proof by contradiction in the second case",
+   "source": {
+    "citation": "Euclid, Elements, Book IX, Proposition 20",
+    "edition": "D. E. Joyce online edition",
+    "pages": "Book IX, Prop. 20",
+    "public_domain": false,
+    "url": "https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html"
+   },
+   "text_policy": "citation-only",
+   "notes": "The operator gave the citation and edition as one phrase; it was split between the two fields at the comma before the editor's name."
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "euclid-ix-20.lcm-plus-unit.enc1",
+   "argument_id": "euclid-ix-20.lcm-plus-unit",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "claude",
+    "model": "Opus 5.6 (claude.ai incognito; shown in picker)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": true,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "Extraction repair: the string 'java applet or imageVII.31' was read as an image placeholder fused with a marginal citation of Proposition VII.31; the placeholder was dropped and the citation kept, attached to the step saying that a non-prime EF is measured by some prime. Overall structure: the proof is encoded as a direct construction with two cases, not as a proof by contradiction, because the source never assumes the negation of the theorem; the only contradiction is the nested one showing that G is new. Case hypotheses are encoded as assumption nodes, both discharged by the conclusion, because the source states no separate step combining the cases. Edges into assumption nodes come only from the objects those assumptions mention; the statement that EF is prime or not feeds the conclusion, where the cases are combined, rather than the case hypotheses. Announcements of what is about to be proved ('I say that...') are not nodes. Restatements of facts already contained in a construction (A, B and C measure DE; G measures EF; G is prime) are not separate nodes; the steps using them have direct edges from the construction. Unstated background facts recorded here and not as nodes: a least number measured by A, B and C exists; a number measuring a whole and a part of it measures the remainder; EF is greater than each of A, B and C. No capsule is recorded: taking the least common multiple is stated as a single construction, with no procedure given.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "role": "construction",
+      "label": "Assigned primes A, B, C",
+      "statement": "Fix prime numbers A, B and C as the assigned collection.",
+      "notes": "Encoded as a construction (objects introduced) rather than an assumption, since they are arbitrary given objects and nothing is later discharged. Three primes stand for an arbitrary assigned multitude."
+     },
+     {
+      "id": "n2",
+      "role": "construction",
+      "label": "Least common multiple DE",
+      "statement": "Let DE be the smallest number that each of A, B and C measures.",
+      "notes": "The existence of such a number is not justified or cited in the source. That A, B and C measure DE is part of this node; the source's later restatement of it is not a separate node."
+     },
+     {
+      "id": "n3",
+      "role": "construction",
+      "label": "EF, one unit more than DE",
+      "statement": "Adjoin a unit DF to DE, producing the number EF."
+     },
+     {
+      "id": "n4",
+      "role": "assertion",
+      "label": "EF is prime or not",
+      "statement": "The number EF either is prime or is not prime.",
+      "notes": "An instance of excluded middle, which the source does not cite; it sets up the case division."
+     },
+     {
+      "id": "n5",
+      "role": "assumption",
+      "label": "Case 1: EF is prime",
+      "statement": "Suppose first that EF is prime.",
+      "notes": "A case hypothesis, treated as a temporary assumption discharged when the cases are combined in the conclusion."
+     },
+     {
+      "id": "n6",
+      "role": "assertion",
+      "label": "Case 1 gives a further prime",
+      "statement": "In this case A, B, C together with EF are primes that outnumber A, B and C.",
+      "notes": "The source leaves unstated why EF differs from A, B and C: it exceeds DE, which each of them measures. Encoded as an assertion rather than a construction because the proof needs the property that there are more primes; EF is already constructed."
+     },
+     {
+      "id": "n7",
+      "role": "assumption",
+      "label": "Case 2: EF is not prime",
+      "statement": "Suppose instead that EF is not prime.",
+      "notes": "A case hypothesis, treated as a temporary assumption discharged when the cases are combined in the conclusion."
+     },
+     {
+      "id": "n8",
+      "role": "premise",
+      "premise_subtype": "imported_lemma",
+      "label": "Proposition VII.31",
+      "statement": "A number that is not prime is measured by some prime number.",
+      "notes": "The source gives only the reference VII.31, not its content; the statement is inferred from the step it supports. Classed as an imported lemma because it is a numbered result cited from elsewhere, not a named theorem."
+     },
+     {
+      "id": "n9",
+      "role": "assertion",
+      "label": "Some prime measures EF",
+      "statement": "There is a prime number that measures EF."
+     },
+     {
+      "id": "n10",
+      "role": "construction",
+      "label": "Prime divisor G",
+      "statement": "Let G be a prime number that measures EF.",
+      "notes": "Kept separate from the existence claim because the source states the two in separate sentences."
+     },
+     {
+      "id": "n11",
+      "role": "assumption",
+      "label": "Suppose G is among A, B, C",
+      "statement": "Suppose, for contradiction, that G equals one of A, B and C."
+     },
+     {
+      "id": "n12",
+      "role": "assertion",
+      "label": "G measures DE",
+      "statement": "Since each of A, B and C measures DE, G measures DE as well."
+     },
+     {
+      "id": "n13",
+      "role": "assertion",
+      "label": "G measures the unit DF",
+      "statement": "As G measures both EF and DE, it measures what is left over, namely the unit DF.",
+      "notes": "Uses the unstated and uncited fact that a number measuring a whole and a part of it measures the remainder."
+     },
+     {
+      "id": "n14",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of number",
+      "statement": "A number is a multitude made up of units, so it is greater than a single unit.",
+      "notes": "Not stated in the source. Added because the absurdity rests on G 'being a number', which moves from that claim to the defining condition."
+     },
+     {
+      "id": "n15",
+      "role": "contradiction",
+      "label": "A number measures a unit",
+      "statement": "It is absurd for G, which is a number, to measure a unit.",
+      "notes": "The source gives the measuring of the unit and its absurdity in one sentence; they are split because the first is an inference and the second is the contradiction."
+     },
+     {
+      "id": "n16",
+      "role": "inference",
+      "label": "G is not among A, B, C",
+      "statement": "Hence G is different from each of A, B and C.",
+      "notes": "Discharges the assumption made for contradiction. Encoded as an inference rather than an assertion because discharging is its main job."
+     },
+     {
+      "id": "n17",
+      "role": "assertion",
+      "label": "Case 2 gives a further prime",
+      "statement": "In this case A, B, C together with G are primes that outnumber the assigned ones.",
+      "notes": "Encoded as an assertion rather than a construction because the proof needs the property that there are more primes; G is already constructed."
+     },
+     {
+      "id": "n18",
+      "role": "conclusion",
+      "label": "More primes than any assigned collection",
+      "statement": "Whatever prime numbers are assigned, there are more prime numbers than those.",
+      "notes": "Combines the two cases and discharges both case hypotheses; the source leaves the combination implicit. It also generalizes from three assigned primes to any assigned multitude, which the source does without comment."
+     }
+    ],
+    "edges": [
+     {
+      "from": "n1",
+      "to": "n2"
+     },
+     {
+      "from": "n2",
+      "to": "n3"
+     },
+     {
+      "from": "n3",
+      "to": "n4"
+     },
+     {
+      "from": "n3",
+      "to": "n5",
+      "notes": "The case hypothesis is about EF."
+     },
+     {
+      "from": "n1",
+      "to": "n6"
+     },
+     {
+      "from": "n3",
+      "to": "n6"
+     },
+     {
+      "from": "n5",
+      "to": "n6"
+     },
+     {
+      "from": "n3",
+      "to": "n7",
+      "notes": "The case hypothesis is about EF."
+     },
+     {
+      "from": "n7",
+      "to": "n9"
+     },
+     {
+      "from": "n8",
+      "to": "n9"
+     },
+     {
+      "from": "n9",
+      "to": "n10"
+     },
+     {
+      "from": "n1",
+      "to": "n11",
+      "notes": "The assumption mentions A, B and C."
+     },
+     {
+      "from": "n10",
+      "to": "n11",
+      "notes": "The assumption is about G."
+     },
+     {
+      "from": "n2",
+      "to": "n12"
+     },
+     {
+      "from": "n11",
+      "to": "n12"
+     },
+     {
+      "from": "n3",
+      "to": "n13"
+     },
+     {
+      "from": "n10",
+      "to": "n13",
+      "notes": "Supplies that G measures EF."
+     },
+     {
+      "from": "n12",
+      "to": "n13"
+     },
+     {
+      "from": "n10",
+      "to": "n15",
+      "notes": "Supplies that G is a number."
+     },
+     {
+      "from": "n13",
+      "to": "n15"
+     },
+     {
+      "from": "n14",
+      "to": "n15"
+     },
+     {
+      "from": "n11",
+      "to": "n16"
+     },
+     {
+      "from": "n15",
+      "to": "n16"
+     },
+     {
+      "from": "n1",
+      "to": "n17"
+     },
+     {
+      "from": "n10",
+      "to": "n17",
+      "notes": "Supplies that G is prime."
+     },
+     {
+      "from": "n16",
+      "to": "n17"
+     },
+     {
+      "from": "n4",
+      "to": "n18"
+     },
+     {
+      "from": "n5",
+      "to": "n18",
+      "notes": "Discharge of the first case hypothesis."
+     },
+     {
+      "from": "n6",
+      "to": "n18"
+     },
+     {
+      "from": "n7",
+      "to": "n18",
+      "notes": "Discharge of the second case hypothesis."
+     },
+     {
+      "from": "n17",
+      "to": "n18"
+     }
+    ],
+    "capsules": [],
+    "assumptions": [
+     {
+      "assumption_node_id": "n5",
+      "scope_node_ids": [
+       "n6"
+      ],
+      "discharged_by_node_id": "n18"
+     },
+     {
+      "assumption_node_id": "n7",
+      "scope_node_ids": [
+       "n9",
+       "n10",
+       "n11",
+       "n12",
+       "n13",
+       "n15",
+       "n16",
+       "n17"
+      ],
+      "discharged_by_node_id": "n18"
+     },
+     {
+      "assumption_node_id": "n11",
+      "scope_node_ids": [
+       "n12",
+       "n13",
+       "n15"
+      ],
+      "discharged_by_node_id": "n16"
+     }
+    ]
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "euclid-ix-20.lcm-plus-unit.enc1.main",
+   "encoding_id": "euclid-ix-20.lcm-plus-unit.enc1",
+   "target_node_id": "n18",
+   "target_kind": "conclusion",
+   "description": "The whole proof, up to its conclusion that the primes outnumber any assigned collection of primes."
+  }
+ ]
+}

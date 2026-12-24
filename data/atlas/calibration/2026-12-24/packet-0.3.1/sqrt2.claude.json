@@ -1,0 +1,386 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "sqrt2-irrational",
+   "statement": "The square root of 2 is an irrational number.",
+   "domain": "number theory",
+   "background_assumptions": [
+    "classical logic",
+    "elementary arithmetic and algebra of the integers and real numbers"
+   ],
+   "notes": "The source text gives only the proof. The statement is taken from the operator's description of the proposition and from the assumption that opens the proof."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "sqrt2-irrational.parity-contradiction",
+   "theorem_id": "sqrt2-irrational",
+   "variant_id": null,
+   "method": "Proof by contradiction: a fully reduced fraction equal to sqrt(2) would have a denominator that is both odd and even.",
+   "source": {
+    "citation": "Hammack, Book of Proof, Edition 3.4, Section 6.1",
+    "edition": "Edition 3.4",
+    "pages": "printed p. 139 / PDF p. 151",
+    "public_domain": false,
+    "url": ""
+   },
+   "text_policy": "citation-only",
+   "notes": "The operator gave citation and edition as one string. It is copied whole into citation, and its edition part is repeated in edition."
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "sqrt2-irrational.parity-contradiction.enc1",
+   "argument_id": "sqrt2-irrational.parity-contradiction",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "claude",
+    "model": "Opus 5.6 (claude.ai incognito; shown in picker)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": true,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "EXTRACTION REPAIRS. (1) The letter 'p' followed by '2' on the next line, in all three places it occurs, was read as the square root of 2. (2) In Equation 6.1, 'a' and 'b' on separate lines were read as the fraction a/b. (3) In the squared equation, 'a', '2', 'b', '2' on separate lines were read as a^2/b^2. (4) In Equation 6.2 and all later formulas and prose, a '2' on its own line after a letter or a closing parenthesis was read as an exponent, giving a^2 = 2b^2, (2c)^2 = 2b^2, 4c^2 = 2b^2 and b^2 = 2c^2. JUDGMENT CALLS. (5) The source states none of the five definitions used (irrational, rational, square root, fully reduced, even). Each has a premise node because some step moves between the defined term and its defining condition. (6) Background facts that the source neither states nor cites have no node: every fraction of integers can be fully reduced; the denominator b is nonzero; squares of integers are integers; an integer that is not even is odd; no integer is both even and odd; and routine algebra. The nodes concerned mention them. (7) No definition node is given for 'odd': the source moves between 'odd' and 'not even', which is a parity fact, and never uses the form 2k+1. (8) There is no algorithm capsule: reducing the fraction is stipulated, not carried out as a procedure. (9) The source ends at the contradiction, so the conclusion node was supplied.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of irrational",
+      "statement": "A real number is irrational exactly when it is not rational.",
+      "notes": "Not stated in the source; needed to pass from 'not irrational' to 'rational'."
+     },
+     {
+      "id": "n2",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of rational",
+      "statement": "A real number is rational exactly when it equals a quotient of two integers with nonzero denominator.",
+      "notes": "Not stated in the source; needed to obtain the integers a and b."
+     },
+     {
+      "id": "n3",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of square root of 2",
+      "statement": "The square root of 2 is the nonnegative real number whose square is 2.",
+      "notes": "Not stated in the source. Included because replacing the square of sqrt(2) by 2 uses the defining condition of the square root."
+     },
+     {
+      "id": "n4",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of fully reduced",
+      "statement": "A fraction is fully reduced when its numerator and denominator have no common factor greater than 1.",
+      "notes": "Not stated as a definition in the source, whose parenthetical remark only illustrates it for the factor 2."
+     },
+     {
+      "id": "n5",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Definition of even",
+      "statement": "An integer is even exactly when it is twice some integer.",
+      "notes": "Not stated in the source. Used in both directions: to recognize an even number and to extract a factor of 2."
+     },
+     {
+      "id": "n6",
+      "role": "premise",
+      "premise_subtype": "imported_lemma",
+      "label": "Even square implies even",
+      "statement": "If the square of an integer is even, then the integer itself is even.",
+      "notes": "Cited in the source as Exercise 1 on page 136, for a. It is used again for b without being cited again; that uncited use is the edge to n22. Stated here for an arbitrary integer to cover both uses."
+     },
+     {
+      "id": "n7",
+      "role": "assumption",
+      "label": "Assume the theorem fails",
+      "statement": "Suppose, for contradiction, that sqrt(2) is not irrational."
+     },
+     {
+      "id": "n8",
+      "role": "assertion",
+      "label": "sqrt(2) is rational",
+      "statement": "Under the assumption, sqrt(2) is a rational number."
+     },
+     {
+      "id": "n9",
+      "role": "construction",
+      "label": "Integers a and b",
+      "statement": "Take integers a and b whose quotient a/b equals sqrt(2).",
+      "notes": "Could be an assertion of existence; encoded as a construction because the proof needs the objects a and b. That b is nonzero is left implicit in the source."
+     },
+     {
+      "id": "n10",
+      "role": "construction",
+      "label": "Choose a/b fully reduced",
+      "statement": "Take the fraction a/b representing sqrt(2) to be in lowest terms.",
+      "notes": "Treated as a re-choice of a and b, separate from n9. From here on, a and b denote the reduced pair, still satisfying sqrt(2) = a/b. That such a reduced form exists is an unstated background fact."
+     },
+     {
+      "id": "n11",
+      "role": "assertion",
+      "label": "a and b not both even",
+      "statement": "At least one of a and b fails to be even.",
+      "notes": "The source's parenthetical justification (two even terms would allow a factor of 2 to be cancelled) is folded into this node rather than encoded as a nested proof by contradiction."
+     },
+     {
+      "id": "n12",
+      "role": "assertion",
+      "label": "Square Equation 6.1",
+      "statement": "Squaring sqrt(2) = a/b yields 2 = a^2/b^2.",
+      "notes": "The direct edge comes from the re-choice n10, not n9, because the a and b squared here are the reduced pair; dependence on n9 is transitive."
+     },
+     {
+      "id": "n13",
+      "role": "assertion",
+      "label": "Equation 6.2",
+      "statement": "Clearing the denominator gives a^2 = 2b^2."
+     },
+     {
+      "id": "n14",
+      "role": "assertion",
+      "label": "a^2 is even",
+      "statement": "The integer a^2 is even, being twice b^2.",
+      "notes": "Uses the unstated fact that b^2 is an integer."
+     },
+     {
+      "id": "n15",
+      "role": "assertion",
+      "label": "a is even",
+      "statement": "The integer a is even."
+     },
+     {
+      "id": "n16",
+      "role": "assertion",
+      "label": "b is odd",
+      "statement": "Since a is even and the two are not both even, b must be odd.",
+      "notes": "Uses the unstated parity fact that an integer that is not even is odd. The source gives this as one step."
+     },
+     {
+      "id": "n17",
+      "role": "construction",
+      "label": "Integer c with a = 2c",
+      "statement": "Take an integer c such that a equals 2c.",
+      "notes": "Could be an assertion of existence; encoded as a construction because the later steps need the object c."
+     },
+     {
+      "id": "n18",
+      "role": "assertion",
+      "label": "Substitute a = 2c",
+      "statement": "Putting 2c in place of a in Equation 6.2 gives (2c)^2 = 2b^2.",
+      "notes": "The source links the three equations in n18, n19 and n20 with separate inference words, so they are encoded as three steps rather than as one chain of equalities."
+     },
+     {
+      "id": "n19",
+      "role": "assertion",
+      "label": "Expand the square",
+      "statement": "Expanding the left side gives 4c^2 = 2b^2."
+     },
+     {
+      "id": "n20",
+      "role": "assertion",
+      "label": "Halve both sides",
+      "statement": "Dividing by 2 gives b^2 = 2c^2."
+     },
+     {
+      "id": "n21",
+      "role": "assertion",
+      "label": "b^2 is even",
+      "statement": "The integer b^2 is even, being twice c^2.",
+      "notes": "Uses the unstated fact that c^2 is an integer."
+     },
+     {
+      "id": "n22",
+      "role": "assertion",
+      "label": "b is even",
+      "statement": "The integer b is even.",
+      "notes": "The source does not cite a reason here; the step reuses the lemma n6."
+     },
+     {
+      "id": "n23",
+      "role": "contradiction",
+      "label": "b both even and odd",
+      "statement": "The integer b would be even and odd at once, which is impossible.",
+      "notes": "Uses the unstated parity fact that no integer is both even and odd."
+     },
+     {
+      "id": "n24",
+      "role": "conclusion",
+      "label": "sqrt(2) is irrational",
+      "statement": "The assumption is therefore false, so sqrt(2) is irrational.",
+      "notes": "Supplied by the encoder: the source stops at the contradiction. The assumption is exactly the negation of the theorem, so this node discharges it directly, with no separate inference node."
+     }
+    ],
+    "edges": [
+     {
+      "from": "n7",
+      "to": "n8"
+     },
+     {
+      "from": "n1",
+      "to": "n8"
+     },
+     {
+      "from": "n8",
+      "to": "n9"
+     },
+     {
+      "from": "n2",
+      "to": "n9"
+     },
+     {
+      "from": "n9",
+      "to": "n10"
+     },
+     {
+      "from": "n10",
+      "to": "n11"
+     },
+     {
+      "from": "n4",
+      "to": "n11"
+     },
+     {
+      "from": "n5",
+      "to": "n11",
+      "notes": "The parenthetical justification takes a factor of 2 out of an even numerator and an even denominator."
+     },
+     {
+      "from": "n10",
+      "to": "n12"
+     },
+     {
+      "from": "n3",
+      "to": "n12"
+     },
+     {
+      "from": "n12",
+      "to": "n13"
+     },
+     {
+      "from": "n13",
+      "to": "n14"
+     },
+     {
+      "from": "n5",
+      "to": "n14"
+     },
+     {
+      "from": "n14",
+      "to": "n15"
+     },
+     {
+      "from": "n6",
+      "to": "n15"
+     },
+     {
+      "from": "n11",
+      "to": "n16"
+     },
+     {
+      "from": "n15",
+      "to": "n16"
+     },
+     {
+      "from": "n15",
+      "to": "n17"
+     },
+     {
+      "from": "n5",
+      "to": "n17"
+     },
+     {
+      "from": "n17",
+      "to": "n18"
+     },
+     {
+      "from": "n13",
+      "to": "n18"
+     },
+     {
+      "from": "n18",
+      "to": "n19"
+     },
+     {
+      "from": "n19",
+      "to": "n20"
+     },
+     {
+      "from": "n20",
+      "to": "n21"
+     },
+     {
+      "from": "n5",
+      "to": "n21"
+     },
+     {
+      "from": "n21",
+      "to": "n22"
+     },
+     {
+      "from": "n6",
+      "to": "n22",
+      "notes": "Uncited second use of the exercise, now applied to b."
+     },
+     {
+      "from": "n16",
+      "to": "n23"
+     },
+     {
+      "from": "n22",
+      "to": "n23"
+     },
+     {
+      "from": "n23",
+      "to": "n24"
+     },
+     {
+      "from": "n7",
+      "to": "n24",
+      "notes": "Discharge of the assumption."
+     }
+    ],
+    "capsules": [],
+    "assumptions": [
+     {
+      "assumption_node_id": "n7",
+      "scope_node_ids": [
+       "n8",
+       "n9",
+       "n10",
+       "n11",
+       "n12",
+       "n13",
+       "n14",
+       "n15",
+       "n16",
+       "n17",
+       "n18",
+       "n19",
+       "n20",
+       "n21",
+       "n22",
+       "n23"
+      ],
+      "discharged_by_node_id": "n24"
+     }
+    ]
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "sqrt2-irrational.parity-contradiction.enc1.main",
+   "encoding_id": "sqrt2-irrational.parity-contradiction.enc1",
+   "target_node_id": "n24",
+   "target_kind": "conclusion",
+   "description": "The whole proof, up to its conclusion that sqrt(2) is irrational."
+  }
+ ]
+}

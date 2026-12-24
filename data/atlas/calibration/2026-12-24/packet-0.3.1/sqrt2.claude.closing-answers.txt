@@ -1,0 +1,12 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. The session also contained general system instructions and tool listings, none of it from this project as far as I can tell. This is a very well-known proof, so I have general knowledge of it from training. I encoded only what the supplied text says.
+
+**2. List every lookup you made.**
+None. The attached file holding the packet and source was already loaded into the conversation. I went through the section 8 checks by reading and did not run a validator.
+
+**3. Which instructions in this packet were unclear?**
+- **Definitions versus background facts (section 2):** It is unclear whether "not even, so odd" relies on a definition of "odd" or on a parity fact. I treated it as a fact and recorded it in the notes. It is also not explicit whether the rule covers notation such as √2; I assumed it does and added a definition node.
+- **Chains of equalities (section 6):** The rule does not say whether successive equations joined by "so" and "hence" count as one chain. I encoded them as three steps.
+- **Re-choice (section 3):** "Let this fraction be fully reduced" keeps the same letters, so it could be a re-choice or just an added condition. I treated it as a re-choice, which is why the squaring step depends on n10 and not directly on n9.
+- **Parenthetical justifications:** The packet does not say whether a short "if they were both even…" remark needs its own nested assumption. I folded it into n11.
+- **Citation and edition (section 7):** The operator gave these as one string, and the packet does not say how to split it.

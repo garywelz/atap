@@ -1,0 +1,268 @@
+{
+ "atlas_schema_version": "0.1.0",
+ "record_type": "bundle",
+ "theorems": [
+  {
+   "theorem_id": "sqrt2-irrational",
+   "statement": "The square root of 2 is irrational.",
+   "domain": "Number theory",
+   "background_assumptions": [
+    "Classical logic",
+    "Elementary integer arithmetic and parity"
+   ],
+   "notes": "The source uses elementary parity facts without separately citing or proving all of them."
+  }
+ ],
+ "arguments": [
+  {
+   "argument_id": "sqrt2-irrational.contradiction",
+   "theorem_id": "sqrt2-irrational",
+   "variant_id": null,
+   "method": "Proof by contradiction using a reduced fraction and parity.",
+   "source": {
+    "citation": "Hammack, Book of Proof, Section 6.1",
+    "edition": "3.4",
+    "pages": "printed p. 139 / PDF p. 151",
+    "public_domain": false,
+    "url": ""
+   },
+   "text_policy": "citation-only",
+   "notes": "The source concludes by exhibiting a parity contradiction. The conclusion node explicitly discharges the assumption that the square root of 2 is rational."
+  }
+ ],
+ "encodings": [
+  {
+   "encoding_id": "sqrt2-irrational.contradiction.enc1",
+   "argument_id": "sqrt2-irrational.contradiction",
+   "provenance": "new",
+   "encoder": {
+    "model_family": "gpt",
+    "model": "unknown (ChatGPT signed out, default model)",
+    "prompt_version": "ENCODER_PACKET 0.3.1",
+    "date": "2026-12-24"
+   },
+   "blind": true,
+   "status": "encoded",
+   "pi_informed_review": null,
+   "blinded_independent_review": null,
+   "notes": "Text-extraction repairs: every occurrence of the stray letter 'p' immediately preceding 2 in the source's opening statement and displayed equation has been interpreted as the square-root symbol, giving √2. Superscript formatting in the extracted equations has also been normalized. The rational-number definition is represented as a premise because it is used to express the assumed rational number as a quotient of integers. The definition of even is represented because it is used to introduce the integer c satisfying a = 2c. The parity implication from a being even and a and b not both being even to b being odd is represented as one inference, relying on elementary parity facts. Those elementary facts are not separately stated or cited in the source, so they are recorded as background assumptions rather than additional premise nodes. The cited Exercise 1 on page 136 is represented by one imported-lemma node and reused for both parity deductions. Its second use is not explicitly cited again in the source. The choice of a reduced fraction is represented as a construction, with the property that its numerator and denominator are not both even recorded in the same node. The substitution and simplification following the introduction of c are kept together as one inference, following the source's presentation. No algorithm capsule is warranted.",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Rational number",
+      "statement": "A rational number can be expressed as a quotient a/b of integers, with b nonzero."
+     },
+     {
+      "id": "n2",
+      "role": "premise",
+      "premise_subtype": "definition",
+      "label": "Even integer",
+      "statement": "An integer is even precisely when it is twice an integer."
+     },
+     {
+      "id": "n3",
+      "role": "premise",
+      "premise_subtype": "imported_lemma",
+      "label": "Even square lemma",
+      "statement": "If the square of an integer is even, then the integer itself is even. This is cited as Exercise 1 on page 136."
+     },
+     {
+      "id": "n4",
+      "role": "assumption",
+      "label": "Assume rationality",
+      "statement": "For contradiction, suppose that the square root of 2 is rational."
+     },
+     {
+      "id": "n5",
+      "role": "assertion",
+      "label": "Fraction representation",
+      "statement": "There exist integers a and b, with b nonzero, such that √2 = a/b."
+     },
+     {
+      "id": "n6",
+      "role": "construction",
+      "label": "Reduced fraction",
+      "statement": "Choose the representation a/b in fully reduced form, so that a and b are not both even.",
+      "notes": "The reduced representation is treated as a construction because the proof requires a particular choice of numerator and denominator. Its non-simultaneous-evenness property is included in the construction statement."
+     },
+     {
+      "id": "n7",
+      "role": "inference",
+      "label": "Square the equation",
+      "statement": "Squaring √2 = a/b and rearranging gives a² = 2b²."
+     },
+     {
+      "id": "n8",
+      "role": "assertion",
+      "label": "Numerator square even",
+      "statement": "Since a² = 2b² and b is an integer, a² is even."
+     },
+     {
+      "id": "n9",
+      "role": "assertion",
+      "label": "Numerator even",
+      "statement": "The even-square lemma implies that a is even."
+     },
+     {
+      "id": "n10",
+      "role": "inference",
+      "label": "Denominator odd",
+      "statement": "Because a and b are not both even and a is even, b must be odd.",
+      "notes": "Uses the elementary parity dichotomy for integers. This background fact is not separately stated or cited in the source."
+     },
+     {
+      "id": "n11",
+      "role": "construction",
+      "label": "Introduce integer c",
+      "statement": "Since a is even, choose an integer c such that a = 2c."
+     },
+     {
+      "id": "n12",
+      "role": "inference",
+      "label": "Substitute and simplify",
+      "statement": "Substituting a = 2c into a² = 2b² gives 4c² = 2b², hence b² = 2c²."
+     },
+     {
+      "id": "n13",
+      "role": "assertion",
+      "label": "Denominator square even",
+      "statement": "The equation b² = 2c² implies that b² is even."
+     },
+     {
+      "id": "n14",
+      "role": "assertion",
+      "label": "Denominator even",
+      "statement": "Applying the even-square lemma again shows that b is even."
+     },
+     {
+      "id": "n15",
+      "role": "contradiction",
+      "label": "Opposite parities",
+      "statement": "The denominator b has been shown to be both odd and even, which is impossible."
+     },
+     {
+      "id": "n16",
+      "role": "conclusion",
+      "label": "Square root irrational",
+      "statement": "The assumption that √2 is rational is false. Therefore √2 is irrational."
+     }
+    ],
+    "edges": [
+     {
+      "from": "n1",
+      "to": "n5"
+     },
+     {
+      "from": "n4",
+      "to": "n5"
+     },
+     {
+      "from": "n5",
+      "to": "n6"
+     },
+     {
+      "from": "n6",
+      "to": "n7"
+     },
+     {
+      "from": "n7",
+      "to": "n8"
+     },
+     {
+      "from": "n8",
+      "to": "n9"
+     },
+     {
+      "from": "n3",
+      "to": "n9"
+     },
+     {
+      "from": "n9",
+      "to": "n10"
+     },
+     {
+      "from": "n6",
+      "to": "n10"
+     },
+     {
+      "from": "n10",
+      "to": "n11"
+     },
+     {
+      "from": "n2",
+      "to": "n11"
+     },
+     {
+      "from": "n11",
+      "to": "n12"
+     },
+     {
+      "from": "n7",
+      "to": "n12"
+     },
+     {
+      "from": "n12",
+      "to": "n13"
+     },
+     {
+      "from": "n13",
+      "to": "n14"
+     },
+     {
+      "from": "n3",
+      "to": "n14",
+      "notes": "This is the second use of the same imported lemma; the source does not cite it again explicitly."
+     },
+     {
+      "from": "n10",
+      "to": "n15"
+     },
+     {
+      "from": "n14",
+      "to": "n15"
+     },
+     {
+      "from": "n15",
+      "to": "n16"
+     },
+     {
+      "from": "n4",
+      "to": "n16"
+     }
+    ],
+    "capsules": [],
+    "assumptions": [
+     {
+      "assumption_node_id": "n4",
+      "scope_node_ids": [
+       "n5",
+       "n6",
+       "n7",
+       "n8",
+       "n9",
+       "n10",
+       "n11",
+       "n12",
+       "n13",
+       "n14",
+       "n15"
+      ],
+      "discharged_by_node_id": "n16"
+     }
+    ]
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "scope_id": "sqrt2-irrational.contradiction.enc1.main",
+   "encoding_id": "sqrt2-irrational.contradiction.enc1",
+   "target_node_id": "n16",
+   "target_kind": "conclusion",
+   "description": "The complete argument establishing the irrationality of the square root of 2."
+  }
+ ]
+}
