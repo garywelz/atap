@@ -54,17 +54,18 @@ predicts a W1′ waist in its own column of the grid and none outside it:
 | P2 nested intervals | refutes, not diagonal | implied: P2 is recorded as discriminating (L-013) and refutes a correspondence |
 | P8 outer measure | refutes, not diagonal | implied: as P2 |
 | P9 diagonal lemma | constructs, diagonal | implied: recorded as discriminating, and constructs a fixed point |
-| P1 Cantor's theorem | refutes, diagonal | **proposed in this draft; Gary to confirm before merge** |
-| P7a two-symbol sequences | refutes, diagonal | **proposed; Gary to confirm** |
-| P7b decimal diagonal | refutes, diagonal | **proposed; Gary to confirm** |
-| P4-lemma, Cohen generic real | refutes, diagonal | **proposed; Gary to confirm** |
-| P6 algebraic numbers by height | constructs, not diagonal | **proposed; Gary to confirm** |
-| P5 rationals, zigzag | constructs, diagonal | **proposed; Gary to confirm** (legacy, so not counted as discriminating) |
-| P10 Lawvere | constructs, diagonal | **proposed; Gary to confirm** (legacy) |
-| P11 Kleene recursion | constructs, diagonal | **proposed; Gary to confirm** (legacy) |
+| P1 Cantor's theorem | refutes, diagonal | Gary, 2026-12-24 (PR #22) |
+| P7a two-symbol sequences | refutes, diagonal | Gary, 2026-12-24 (PR #22) |
+| P7b decimal diagonal | refutes, diagonal | Gary, 2026-12-24 (PR #22) |
+| P4-lemma, Cohen generic real | refutes, diagonal | Gary, 2026-12-24 (PR #22) |
+| P6 algebraic numbers by height | constructs, not diagonal | Gary, 2026-12-24 (PR #22) |
+| P5 rationals, zigzag | constructs, diagonal | Gary, 2026-12-24 (PR #22) (legacy, so not counted as discriminating) |
+| P10 Lawvere | constructs, diagonal | Gary, 2026-12-24 (PR #22) (legacy) |
+| P11 Kleene recursion | constructs, diagonal | Gary, 2026-12-24 (PR #22) (legacy) |
 
-The proposed rows are consistent with the recorded counts: of the 10 independent arguments,
-exactly the 7 named in L-013 fall in a discriminating cell.
+These eight placements were proposed in this pull request and confirmed by Gary on 2026-12-24.
+They agree with the recorded counts: of the 10 independent arguments, exactly the 7 named in
+L-013 fall in a discriminating cell.
 
 **Encoders are never told the hypotheses, the grid or the measure.** `ENCODER_PACKET.md` contains
 none of them, and `scripts/atlas/test_encoder_packet.py` checks that.
@@ -132,6 +133,9 @@ Decided by Gary on 2026-12-24 (L-020), building on the reporting rule of 2026-12
   that unpack it (L-020).
 
 ## 6. How the waist test is read
+
+The reading rules below (no graph edited by review; a split stays a split; when a pattern
+"favors" a hypothesis) were proposed in this pull request and accepted by Gary on 2026-12-24.
 
 - **Each category A argument is encoded twice,** once by a Claude encoder and once by a ChatGPT
   encoder, each blind under `AGENTS.md` "Blinding (hard rule)" and `OPERATOR_GUIDE.md`.
