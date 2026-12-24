@@ -7,8 +7,8 @@ edited, and §10 is append-only (dated amendments, each with a ledger entry).
 **Written:** 2026-12-24, after calibration (ledger L-020) and **before any new category A test
 encoding**. At the time of writing the repo holds no new encoding of a category A argument
 (`docs/atlas/INVENTORY.md`); five category A arguments have legacy graphs, which are archived
-records and never analysed (§1). Whether any test run was made outside the repo is confirmed by
-Gary at the merge.
+records and never analysed (§1). Gary confirmed on 2026-12-24 that no category A test encoding
+and no run on the final 0.4.0 packet had been made outside the repo.
 
 **What it governs:** every W1′ waist result reported from the atlas, in the methods paper and in
 the diagonal-arguments paper. It fixes the measure, the instruments, how each result is reported,
@@ -198,8 +198,8 @@ Decided by Gary on 2026-12-24 (L-020), building on the reporting rule of 2026-12
 The reading rules in 6d (agreement on presence; a split stays a split; when a pattern "favors" a
 hypothesis) were proposed in this pull request and accepted by Gary on 2026-12-24; Codex's
 review then asked for agreement to be defined on the presence of a waist alone, and for "most"
-to be spelled out as four or more of seven. The rules in 6c and 6e marked **"proposed"** also
-come from that review and wait for Gary's decision before the merge.
+to be spelled out as four or more of seven. The rules in 6c and 6e also come from that review;
+Gary accepted them on 2026-12-24.
 
 ### 6a. Encodings
 
@@ -218,7 +218,7 @@ come from that review and wait for Gary's decision before the merge.
 - **A clean declaration does not override contrary evidence** from the session log or the
   output.
 
-### 6c. Failed runs, repairs and restarts (proposed)
+### 6c. Failed runs, repairs and restarts
 
 - **Repairs are only for validation failures** (schema, graph or bundle checks, or the one-target
   rule in 3b). A repair request is made in the same chat and logged; every raw response is saved
@@ -255,7 +255,7 @@ come from that review and wait for Gary's decision before the merge.
 - **The eight other arguments** are reported case by case in the same form. Matches in the cells
   where the hypotheses agree, and in the legacy arguments, are not counted for either hypothesis.
 
-### 6e. An incomplete series (proposed)
+### 6e. An incomplete series
 
 - **A missing case is neither a split nor a negative.** A case is missing when a family yields no
   eligible encoding, or a primary result cannot be profiled.
@@ -293,10 +293,10 @@ come from that review and wait for Gary's decision before the merge.
   in Codex's review of PR #22).
 - **So calibration shows how pipeline 0.2.0 reads those graphs, not how encoders following the
   final 0.4.0 packet behave.**
-- **No encoder has yet been run on the final 0.4.0 packet** (blob in §3a), as far as the repo
-  records; Gary confirms at the merge. The first test-set encodings are its first prospective
-  use. Any packet problem they reveal is handled under §9, not by changing this document in
-  place.
+- **No encoder has yet been run on the final 0.4.0 packet** (blob in §3a): the repo records
+  none, and Gary confirmed on 2026-12-24 that none was made outside it. The first test-set
+  encodings are its first prospective use. Any packet problem they reveal is handled under §9,
+  not by changing this document in place.
 
 ## 9. Deviations
 
