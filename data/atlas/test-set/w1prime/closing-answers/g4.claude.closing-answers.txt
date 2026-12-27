@@ -1,0 +1,14 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. The result itself is a standard one that I know from general training, but I saw no other encodings or project files.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Material after the proof:** The packet does not say what to do when the source continues with related results that do not support the conclusion. I left out the Curry and Turing combinator passages and noted this.
+- **Rewordings within a sentence:** Section 6 excludes sentences that only repeat a fact, but it does not cover an "in other words" clause that also unpacks a definition or convention. I made it a separate assertion (n5).
+- **Notational conventions:** It is unclear whether a convention the source mentions but does not state counts as a definition premise. I treated it as one (n4).
+- **"Suppose you have" an object:** The wording resembles an assumption, but section 2 points to a construction for a given object. I used a construction (n1).
+- **Missing final step outside a contradiction proof:** Section 5 covers supplying an unstated step only for proofs by contradiction. I applied the same approach to this direct proof (n10).
+- **Generalizing over an arbitrary object:** The packet does not say whether this needs its own inference node when the source leaves it unstated. I included it in the conclusion.

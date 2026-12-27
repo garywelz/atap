@@ -1,0 +1,14 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. The theorem is a standard result, so I have general background knowledge of it from training. I did not use that knowledge to add steps. Where the source leaves a definition unstated, I worded it as the proof uses it and said so in the node's notes.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Grouping theorem conditions:** "Grouped as the statement groups them" does not settle a single if-clause that joins two conditions with "and". I used two nodes.
+- **Objects given by the theorem:** The packet covers arbitrary objects introduced by the proof, but not those introduced by the theorem statement, such as φ here. I treated φ as a theorem condition.
+- **References to a section:** The rules cover cited exercises, lemmas, propositions and theorems, but not a pointer such as "See Section 16.1(b)" attached to a named definition. I merged it into the definition node.
+- **Reasons inside a sentence:** For "since A and B, it follows that C", it is unclear whether a newly stated reason A gets its own node. "One node per inference, even within one sentence" suggests yes, but the rule on clauses joined by "so" or "hence" could suggest no. I gave it a node.
+- **Constructions that use a defined term:** It is unclear whether building an object described by a defined term ("the diagonalization of ψ") counts as relying on the definition. I drew the edge only to the step that unpacks it.
+- **Unstated logic:** The packet does not say whether a bare appeal to "logic" counts as citing a background fact. I recorded it in the encoding's notes.

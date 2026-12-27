@@ -1,0 +1,333 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "loeb",
+      "statement": "For any nice theory T satisfying the derivability conditions and any sentence φ, if T ⊢ □φ → φ, then T ⊢ φ.",
+      "domain": "Mathematical logic and provability theory",
+      "background_assumptions": [],
+      "notes": "The universal quantification over sentences follows the operator's statement."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "loeb.diagonalization",
+      "theorem_id": "loeb",
+      "variant_id": null,
+      "method": "Apply diagonalization to a provability implication and use the three derivability conditions to establish the desired sentence.",
+      "source": {
+        "citation": "Peter Smith, An Introduction to Goedel's Theorems, Chapter 34 \"Loeb's Theorem and other matters\", Section 34.4, Theorem 34.4 and the proof headed \"Proof for Loeb's Theorem\"",
+        "edition": "Second edition (Cambridge University Press, 2013), reprinted with corrections, Logic Matters, August 2020",
+        "pages": "printed pp. 255-256",
+        "public_domain": false,
+        "url": "https://logicmatters.net/igt/pdfs/GodelBookLM.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "loeb.diagonalization.enc1",
+      "argument_id": "loeb.diagonalization",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "ChatGPT 6.3 Astra Light (chatgpt.com, signed in, temporary chat, browser incognito window, personalization off)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "I read the extracted updownarrow symbol as the biconditional ↔, as required by the uses of line 2 in lines 3 and 10. I joined the separately extracted sans-serif letters into Prov and rendered the sans-serif variable as x. I treated the isolated 4 preceding the restatement of the fixed point as a footnote marker and omitted it. I rendered the escaped umlaut in the proof heading as ö. I normalized the remaining mathematical commands to Unicode notation. The two standing requirements on T are theorem conditions. The three individually cited derivability conditions are represented together in one premise, following the grouping in the theorem statement, with their individual applications identified on the relevant nodes. The supposition in line 1 is temporary because the proof establishes a conditional for an arbitrary sentence. Ordinary propositional reasoning is recorded in node notes without additional premises because the source does not separately cite those principles. The numbered derivations are assertions except for the final conclusion. No self-contained algorithm occurs.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Niceness of T",
+            "statement": "T is a nice theory.",
+            "notes": "The proof uses niceness to license diagonalization without unpacking its definition."
+          },
+          {
+            "id": "p2",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Derivability conditions",
+            "statement": "T satisfies C1, C2 and C3. C1 takes T ⊢ A to T ⊢ □A. C2 supplies T ⊢ □(A → B) → (□A → □B). C3 supplies T ⊢ □A → □□A.",
+            "notes": "The source identifies the conditions by reference only. Their content is expressed at the level needed for the displayed applications. They form a single grouped theorem condition."
+          },
+          {
+            "id": "p3",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "General Diagonalization Lemma",
+            "statement": "For a suitable formula F(x) in a nice theory T, there is a sentence γ satisfying T ⊢ γ ↔ F(⌜γ⌝).",
+            "notes": "The source cites the lemma without stating it separately. Its formulation here is limited to the application in the proof."
+          },
+          {
+            "id": "p4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Provability abbreviation",
+            "statement": "For a sentence A, □A abbreviates Prov(⌜A⌝).",
+            "notes": "The equivalence of the two notations is supplied by the source's restatement of the fixed point. The proof explicitly packs the expanded expression into the abbreviated notation."
+          },
+          {
+            "id": "n0",
+            "role": "construction",
+            "label": "Arbitrary sentence",
+            "statement": "Fix an arbitrary sentence φ.",
+            "notes": "The source introduces φ as given. Its arbitrariness is understood from the operator's quantified statement."
+          },
+          {
+            "id": "n1",
+            "role": "assumption",
+            "label": "Provable reflection instance",
+            "statement": "Suppose T ⊢ □φ → φ.",
+            "notes": "Line 1 supplies the temporary antecedent of the conditional to be proved for the chosen φ. Its dependence on the choice of φ is recorded at its first use, in line 9."
+          },
+          {
+            "id": "f1",
+            "role": "construction",
+            "label": "Diagonalization formula",
+            "statement": "Form the expression Prov(x) → φ with free variable x.",
+            "notes": "The proof explicitly introduces this formula as the object to which the lemma will be applied."
+          },
+          {
+            "id": "d1",
+            "role": "inference",
+            "label": "Apply diagonalization",
+            "statement": "The general Diagonalization Lemma applies in T to Prov(x) → φ.",
+            "notes": "The source separately licenses and invokes the lemma before giving its result. The repeated assertion of niceness is represented by the incoming premise edge."
+          },
+          {
+            "id": "n2",
+            "role": "assertion",
+            "label": "Fixed-point equivalence",
+            "statement": "There is a sentence γ for which T ⊢ γ ↔ (□γ → φ).",
+            "notes": "The proof needs the displayed equivalence in both directions. I therefore classify this as an assertion despite the introduction of γ. The expanded fixed point and numbered line 2 express the same fact, so they share one node. The definition edge records the change of notation."
+          },
+          {
+            "id": "n3",
+            "role": "assertion",
+            "label": "Forward fixed-point implication",
+            "statement": "T ⊢ γ → (□γ → φ).",
+            "notes": "Line 3 extracts the forward implication of the biconditional by ordinary propositional reasoning."
+          },
+          {
+            "id": "n4",
+            "role": "assertion",
+            "label": "Prove the boxed implication",
+            "statement": "T ⊢ □(γ → (□γ → φ)).",
+            "notes": "Line 4 applies C1 to line 3."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "First distribution",
+            "statement": "T ⊢ □γ → □(□γ → φ).",
+            "notes": "Line 5 uses C2 on the outer implication boxed in line 4, followed by propositional detachment."
+          },
+          {
+            "id": "n6",
+            "role": "assertion",
+            "label": "Second distribution",
+            "statement": "T ⊢ □γ → (□□γ → □φ).",
+            "notes": "Line 6 applies C2 to the boxed implication in the consequent of line 5 and composes the implications."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Iterated provability",
+            "statement": "T ⊢ □γ → □□γ.",
+            "notes": "Line 7 instantiates C3 at γ. The edge from the fixed-point node supplies the introduced sentence γ. Its equivalence is unnecessary for this particular application."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Transfer provability",
+            "statement": "T ⊢ □γ → □φ.",
+            "notes": "Line 8 combines lines 6 and 7 by propositional reasoning under their common antecedent."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Obtain the fixed-point consequent",
+            "statement": "T ⊢ □γ → φ.",
+            "notes": "Line 9 composes the implication in line 8 with the supposition in line 1. The direct edge from the arbitrary sentence records the deferred object dependency of that supposition."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Establish the fixed point",
+            "statement": "T ⊢ γ.",
+            "notes": "Line 10 uses the reverse implication of the biconditional in line 2 and detaches its consequent using line 9."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Establish fixed-point provability",
+            "statement": "T ⊢ □γ.",
+            "notes": "Line 11 applies C1 to line 10."
+          },
+          {
+            "id": "n12",
+            "role": "conclusion",
+            "label": "Conclude provability of φ",
+            "statement": "Lines 9 and 11 yield T ⊢ φ. Thus, for every sentence φ, if T ⊢ □φ → φ, then T ⊢ φ.",
+            "notes": "Line 12 concludes by propositional detachment. The source ends there. I include the implicit discharge of line 1 and generalization over the arbitrary sentence in this final node because these establish the operator's stated conclusion. The direct assumption edge records discharge."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "f1"
+          },
+          {
+            "from": "p1",
+            "to": "d1"
+          },
+          {
+            "from": "p3",
+            "to": "d1"
+          },
+          {
+            "from": "f1",
+            "to": "d1"
+          },
+          {
+            "from": "d1",
+            "to": "n2"
+          },
+          {
+            "from": "p4",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "p2",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "p2",
+            "to": "n5"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "p2",
+            "to": "n6"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "p2",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n1",
+            "to": "n9"
+          },
+          {
+            "from": "n0",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n2",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n10",
+            "to": "n11"
+          },
+          {
+            "from": "p2",
+            "to": "n11"
+          },
+          {
+            "from": "n9",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n1",
+            "to": "n12"
+          },
+          {
+            "from": "n0",
+            "to": "n12"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n1",
+            "scope_node_ids": [
+              "f1",
+              "d1",
+              "n2",
+              "n3",
+              "n4",
+              "n5",
+              "n6",
+              "n7",
+              "n8",
+              "n9",
+              "n10",
+              "n11"
+            ],
+            "discharged_by_node_id": "n12"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "loeb.diagonalization.enc1.main",
+      "encoding_id": "loeb.diagonalization.enc1",
+      "target_node_id": "n12",
+      "target_kind": "conclusion",
+      "description": "The entire proof through the conclusion of Löb's theorem."
+    }
+  ]
+}

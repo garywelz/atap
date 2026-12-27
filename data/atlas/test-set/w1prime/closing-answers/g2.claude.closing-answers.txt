@@ -1,0 +1,14 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. This is a well-known proof, so I have general familiarity with it from training. I worked from the supplied text and have seen no other encoding of it.
+
+**2. List every lookup you made.**
+None. I checked the graph against section 8 by reading it through, not by running a validator.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Joined claims (section 6).** The rule merges a chain of equalities or inequalities joined by "so", "hence" or "and therefore". It does not say whether this covers "and thus", or a last claim that is not an equality or inequality. This affected "0 < B < 1 and thus B cannot be an integer", which I split into two nodes.
+- **An assumption and a choice in one sentence.** "Assume e is rational so we can write it as a/b" is also joined by "so". I split it because the two parts have different roles, but the packet does not say that a difference in role overrides the merging rule.
+- **Cited examples.** The packet covers cited exercises, lemmas, theorems and propositions, but not a worked example such as "Example 3.2.4". I used `imported_lemma`.
+- **Named standard facts.** It is unclear whether "the Maclaurin series for e^x" is a `background_fact` or an `imported_theorem`. I used `background_fact`.
+- **The definition of "irrational".** The assumption counts as exactly the negation of the theorem, yet the definitions rule seems to require a premise for moving from "not rational" to "irrational". I included one.
+- **Edges for objects used throughout.** The packet does not say whether every step mentioning b needs a direct edge from the node that introduces it. My rule is in the encoding's notes.

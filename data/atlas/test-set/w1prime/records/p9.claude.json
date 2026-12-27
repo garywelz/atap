@@ -1,0 +1,238 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "diagonalization-lemma",
+      "statement": "Let T be a nice theory and let φ(x) be any wff of T's language with exactly one free variable. Then some sentence γ is such that T proves γ ↔ φ(⌜γ⌝), where ⌜γ⌝ inside the formula stands for the numeral of γ's Gödel number.",
+      "domain": "mathematical logic",
+      "background_assumptions": [
+        "T's deductive system includes standard first-order logic with identity",
+        "a fixed Gödel numbering of the expressions of T's language"
+      ],
+      "notes": "The source does not define 'nice' in the supplied passage; the term is kept as given. The background assumptions are implicit in the source, not stated there."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "diagonalization-lemma.direct-construction",
+      "theorem_id": "diagonalization-lemma",
+      "variant_id": null,
+      "method": "direct construction: diagonalize a wff built from φ and a wff capturing the diagonalization function",
+      "source": {
+        "citation": "Peter Smith, An Introduction to Goedel's Theorems, Chapter 24 \"The Diagonalization Lemma\", Section 24.4, Theorem 24.4 and the proof headed \"Proof\"",
+        "edition": "Second edition (Cambridge University Press, 2013), reprinted with corrections, Logic Matters, August 2020",
+        "pages": "printed p. 181",
+        "public_domain": false,
+        "url": "https://logicmatters.net/igt/pdfs/GodelBookLM.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "diagonalization-lemma.direct-construction.enc1",
+      "argument_id": "diagonalization-lemma.direct-construction",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Global judgment calls. (1) The opening remark comparing the proof with the previous section's construction only announces the strategy, so it is not a node. (2) The proof is direct: there are no temporary assumptions, contradictions, inductions or case splits, so 'assumptions' is empty. (3) Forming the diagonalization of a wff is treated as a construction step, not as a self-contained procedure, so 'capsules' is empty. (4) First-order logic with identity is used in steps n10, n12, n13 and n14. The source mentions it only as 'logic' or leaves it implicit, and does not state it as a fact, so it is recorded here and not as a premise node. That T has this logic is likewise not linked to the niceness condition by an edge. (5) The pointer to Section 16.1(b) is folded into the definition of capturing (n5); see that node. (6) Dependence on the theorem's conditions is drawn only where a step uses them directly; elsewhere it is transitive. Repairs of text-extraction artifacts: (a) '\\updownarrow' read as the biconditional ↔; (b) '\\sansx', '\\sansy', '\\sansz' read as the variables x, y, z; (c) '\\sansD \\sansi \\sansa \\sansg \\itT' read as the wff Diag_T, with T a subscript; (d) 'diagT' and 'diag\\itT' read as the function diag_T, with T a subscript; (e) '=\\mathrm{d}\\mathrm{e}\\mathrm{f}' read as 'equals by definition'; (f) '\\neg \\sansP \\sansr \\sanso \\sansv' read as ¬Prov; (g) '\\ulcorner ... \\urcorner' read as Gödel corner quotes, denoting the Gödel number, or its numeral when inside a wff; (h) 'G\\\"odelian' read as 'Gödelian'; (i) the final '\\boxtimes' read as the end-of-proof mark.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "T is nice",
+            "statement": "T is a nice theory.",
+            "notes": "The theorem's if-clause joins two conditions about different objects; they are recorded as two nodes (n1 and n2)."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "φ is a one-variable wff",
+            "statement": "φ(x) is an arbitrary wff of T's language with one free variable.",
+            "notes": "φ is introduced by the theorem statement and not by the proof, so it is a theorem condition and not a construction."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Nice theories capture diag_T",
+            "statement": "Whenever T is nice, some wff captures in T the diagonalization function diag_T for T's language.",
+            "notes": "The source states this as already known, without a specific reference, so it is a background_fact and not an imported lemma or theorem."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of diagonalization",
+            "statement": "The diagonalization of a wff with one free variable is the sentence that applies the wff to the numeral for the wff's own Gödel number.",
+            "notes": "Not stated in the source, which only refers back to an earlier construction. It is worded as step n10 uses it; the exact syntactic form (direct substitution or a logically equivalent sentence) cannot be determined from the supplied text."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of capturing",
+            "statement": "If a wff F captures a one-place function f in T and f(m) = n, then T proves that, for every z, F holds of the numeral of m and z exactly when z equals the numeral of n.",
+            "notes": "The source names this definition without stating it, so it is worded as step n12 uses it. The source's parenthetical pointer to Section 16.1(b) is read as saying where this is explained, not as citing a separate result, so it has no node of its own."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of diag_T",
+            "statement": "diag_T is the function that takes the Gödel number of a wff to the Gödel number of that wff's diagonalization.",
+            "notes": "The source names the function but does not state its definition. Step n11 unpacks it, so a definition premise is supplied."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "Choose Diag_T",
+            "statement": "Take Diag_T to be any wff that captures diag_T in T.",
+            "notes": "The source gives this in a clause attached to the definition of ψ. It is a separate node because choosing the capturing wff is a distinct step with its own justification."
+          },
+          {
+            "id": "n8",
+            "role": "construction",
+            "label": "Define ψ",
+            "statement": "Let ψ(y) be the wff ∀z(Diag_T(y, z) → φ(z))."
+          },
+          {
+            "id": "n9",
+            "role": "construction",
+            "label": "Construct γ",
+            "statement": "Let γ be the diagonalization of ψ.",
+            "notes": "This step only names γ as a diagonalization. The definition is unpacked in n10, so the edge from n4 goes there and not here."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "(i) γ unpacked in T",
+            "statement": "T proves γ ↔ ∀z(Diag_T(⌜ψ⌝, z) → φ(z)).",
+            "notes": "The source justifies this by logic alone. The definitions of diagonalization and of ψ are also needed, so edges from n4 and n8 are drawn."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Value of diag_T at ⌜ψ⌝",
+            "statement": "diag_T maps the Gödel number of ψ to the Gödel number of γ.",
+            "notes": "The source gives this as a reason inside the sentence that derives (ii). It is a separate node because it is a distinct inference with its own grounds. The other reason in that sentence, that Diag_T captures diag_T, repeats n7 and is an edge."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "(ii) Diag_T pins down ⌜γ⌝",
+            "statement": "T proves ∀z(Diag_T(⌜ψ⌝, z) ↔ z = ⌜γ⌝)."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "Replace Diag_T by identity",
+            "statement": "T proves γ ↔ ∀z(z = ⌜γ⌝ → φ(z))."
+          },
+          {
+            "id": "n14",
+            "role": "conclusion",
+            "label": "(iii) Diagonal sentence for φ",
+            "statement": "T proves γ ↔ φ(⌜γ⌝), so γ is a sentence of the kind the theorem requires for φ.",
+            "notes": "The source ends at the displayed biconditional (iii). The step to 'there is such a sentence' is left implicit there and is included in this node, not added as a separate one."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n7"
+          },
+          {
+            "from": "n3",
+            "to": "n7"
+          },
+          {
+            "from": "n2",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n4",
+            "to": "n10"
+          },
+          {
+            "from": "n8",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n9",
+            "to": "n11"
+          },
+          {
+            "from": "n5",
+            "to": "n12"
+          },
+          {
+            "from": "n7",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n10",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n13",
+            "to": "n14"
+          },
+          {
+            "from": "n9",
+            "to": "n14",
+            "notes": "γ is the witness for the theorem's existence claim; the source leaves this use implicit."
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "diagonalization-lemma.direct-construction.enc1.main",
+      "encoding_id": "diagonalization-lemma.direct-construction.enc1",
+      "target_node_id": "n14",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to the theorem's conclusion that T proves the biconditional between γ and φ(⌜γ⌝)."
+    }
+  ]
+}

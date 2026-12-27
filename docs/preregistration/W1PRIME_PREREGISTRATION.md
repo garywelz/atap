@@ -317,7 +317,106 @@ Gary accepted them on 2026-12-24.
 
 ## 10. Amendments
 
-None.
+### Amendment 1 (2026-12-27): departures during the test-set runs of the seven counting cases
+
+*Written after all seven counting cases had been profiled and their results read, and revised
+the same day after a second review (Dot, ChatGPT, on the liaison thread).* It changes no rule. It
+records, as §9 requires, the ways the runs departed from §§3–6 and from `OPERATOR_GUIDE.md` §2.
+For each departure it says when it was decided and which results of the series had been read by
+then. Ledger entry: L-021. Records, session logs, results and file hashes:
+`data/atlas/test-set/w1prime/`.
+
+**When results were read.** Read times were not logged. The closest evidence is the time each
+working profile file was written (its file timestamp), since each result was computed and printed
+in the same step; the result was then reported to Gary in the chat. Profile written, UTC: G2
+2026-12-24 23:30:07; G4 2026-12-25 01:47:35–36; P9 02:07:13–14; G3 02:20:50; P8 2026-12-27
+22:14:50–51 (reported to Gary at 22:16:15); G1 22:27:56–58; P2 22:48:13–14. Times written in
+the session logs are approximate where they differ from these; P8's log gives 22:16 for the
+profiling, which is the time it was reported, not computed.
+
+**Instruments.** Every run used the frozen packet (`ENCODER_PACKET.md` 0.4.0, blob `caec2149…`),
+and every profile used the frozen pipeline 0.2.0 blobs of §3a; each profile records them. No
+instrument was changed. No encoding needed a repair under §6c.
+
+1. **G4, ChatGPT: which run counts.** The first ChatGPT run of G4 (about 01:30 UTC, 2026-12-25)
+   was made signed out in a private browser window, not in the non-personalized temporary chat
+   that the guide names, and the model was not shown. It declared no exposure and no look-ups,
+   and it is valid.
+   - **During the runs:** Gary excluded it at 01:42 UTC, after G2's result had been read and
+     before any G4 result, and a rerun in a signed-in chat was counted instead. The session log
+     records the rerun as a temporary chat because that is what was asked for; Gary did not
+     restate it and no screenshot was kept.
+   - **After the series:** the exclusion rested on a ground that §6b and §6c do not list, while
+     §6c counts the first eligible (blind and valid) encoding per family. On 2026-12-27 at 23:05
+     UTC, **after every counting result had been read**, including both G4 ChatGPT results,
+     Gary chose to apply §6c as frozen: the first run counts, and the rerun does not.
+   - **Effect:** G4 is an agreed waist, and the verdict is H-D 5, H-R 2, with no splits. With the
+     rerun counted instead (the series as conducted), G4 is a split and the totals are H-D 4,
+     H-R 2. Both are reported; the as-conducted result is never put in place of the verdict.
+     Both favor H-D.
+2. **P8, ChatGPT: a personalized run, excluded.** The first ChatGPT run of P8 (about 21:54 UTC,
+   2026-12-27) was in a temporary chat whose page read "Personalized" and said that it could
+   reference memory, plugins and custom instructions; the model menu showed GPT-6.2 under
+   "Instant", which may not be the model that ran. Gary excluded it at 21:59 UTC, **after G2,
+   G4, P9 and G3 had been read and before any P8 result**, and the rerun counts. Under §6b,
+   exposure that cannot be ruled out makes an encoding `blind: false`; its record now says so,
+   with an operator note, so the exclusion is one that §6b provides for. The encoder's
+   declaration is kept unchanged. The run was not profiled.
+3. **ChatGPT session types.** The guide names a non-personalized temporary chat.
+   - **Temporary chats:** G2 (Gary's word at the time) and G3 (shown by a screenshot), and the G4
+     rerun (see item 1).
+   - **Signed out:** the counting G4 run (item 1).
+   - **Ordinary signed-in chats, which ChatGPT saves:** P9 (2026-12-24), found to be one only
+     at 02:11 UTC, **after P9's own result and those of G2 and G4 had been read**. Its memory
+     setting was not checked in that session. The evidence that exposure is ruled out is what was
+     recorded at the time, not its result: in reporting the G2 ChatGPT run that evening (sent
+     23:19 UTC), Gary said that memory and personalization were turned off; P9's session log records, for the run itself, "personalization off as before" (whether that line was saved before the result was read cannot be told from the files); its screenshot
+     (02:04 UTC) shows only the new chat with the pasted message and the model name, with no
+     personalization notice. G2 and G3 count on the same kind of evidence, Gary's word at the
+     time. On 2026-12-27 at 23:21 UTC, after all results had been read, Gary decided that P9
+     counts on this evidence rather than being replaced under §6b. Then the P8 rerun, G1 and P2
+     (2026-12-27): Gary chose this at 22:05 UTC, **after G2, G4, P9 and G3 had
+     been read and before any P8 result**, because the temporary chat then offered only GPT-6.2.
+     For these three runs, screenshots of ChatGPT's settings that day show memory off, the
+     reference to writing style off and custom instructions empty, and each chat was new. For the
+     P8 rerun, Gary sent those screenshots at 22:14:36 UTC, before its profile was written
+     (22:14:50); whether the session log's line recording that the rerun counts was saved before
+     or after the profile cannot be told from the files, whose timestamps show only the last
+     write.
+4. **Sources, editions and excerpts** (§3b names INVENTORY's sources). Each choice below was made
+   before the case's own runs.
+   - **G4:** the Open Logic text came from Gary's build of revision `8d13b50` (Release 26.12), not
+     the `2e19d09` that INVENTORY names; the section's source file is the same git blob at both
+     revisions. The message named `2e19d09`, by Gary's decision at 23:51 UTC on 2026-12-24,
+     after G2's result had been read.
+   - **P9:** INVENTORY does not say which of Smith's two proofs to use. Gary chose the main proof,
+     not the "Alternative proof", at 01:54 UTC on 2026-12-25, after G2 and G4 had been read.
+   - **P8 and G1:** Axler's open-access PDF was the version dated 14 December 2026; INVENTORY
+     verified the version of 12 June 2026. The numbers and statements of the results used match;
+     the full texts were not compared. Gary chose the P8 excerpt at 20:14 UTC on 2026-12-27 (after
+     G2, G4, P9 and G3 had been read). The G1 excerpt was proposed in the message that reported
+     P8's result (22:16:15) and approved by Gary at 22:16:48, so after P8 had been read.
+   - **P2:** Gary sent the German original at 22:35 UTC on 2026-12-27 and chose the excerpt at
+     22:36 UTC, after six cases had been read. It was transcribed by hand from a scan of the
+     printed pages, because the scan's text layer was unusable; English translations were not
+     used.
+   - **G2 and G3:** the excerpts were chosen on 2026-12-24, G2's before any result, and G3's
+     after G2 and G4 had been read; whether P9's result had been read by then was not logged.
+5. **Intended identical input, not always identical as received.** Each pair was sent the same
+   message. In P8 and G1, claude.ai removed invisible Unicode variation selectors (6 and 10) that
+   the PDF text extraction had attached to some symbols, so the Claude encoder's copy lacked them
+   and the ChatGPT encoder's did not. Separately, encoders repaired text-extraction damage in the
+   sources under the packet's repair rule (G1, G2, G4, P8, P9); each repair is listed in the
+   encoding's notes. The excerpts are not stored in the repository, so these repairs can be
+   checked only against the working files, whose hashes are in `PROVENANCE.md`.
+6. **Records are transcriptions.** The replies were pasted by Gary and transcribed, so the saved
+   files are not byte-for-byte raw output (`data/atlas/raw/README.md`). They are kept with the
+   test-set records, as the calibration records were. The profiles were regenerated from the
+   stored copies on 2026-12-27; every result and count is unchanged.
+
+**Effect.** No saved graph was edited, and nothing was rescored under a changed instrument.
+Item 1 changes which G4 ChatGPT encoding counts, and so the tally; item 2 changes only the
+excluded P8 record's `blind` flag and adds a note to it.
 
 ## Related records
 

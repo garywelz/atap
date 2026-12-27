@@ -1,0 +1,874 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "reals-uncountable",
+      "statement": "The set R of real numbers is uncountable: for any sequence of real numbers, some real number does not appear in it.",
+      "domain": "real analysis (measure theory; cardinality)",
+      "background_assumptions": [
+        "classical logic"
+      ],
+      "notes": "The source's last stated result is that every interval with at least two points is uncountable. The operator's theorem is the special case where the interval is R."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "reals-uncountable.outer-measure",
+      "theorem_id": "reals-uncountable",
+      "variant_id": null,
+      "method": "Outer measure: countable sets have outer measure 0, but a closed interval [a, b] has outer measure b - a > 0 (Heine-Borel plus induction on the number of covering intervals)",
+      "source": {
+        "citation": "Sheldon Axler, Measure, Integration & Real Analysis, Chapter 2, Section 2A \"Outer Measure on R\": Definitions 2.1 and 2.2; results 2.4, 2.5, 2.12, 2.14 and 2.17, with the proofs of 2.4, 2.14 and 2.17",
+        "edition": "Open access electronic version dated 14 December 2026 (© Sheldon Axler 2020; print version in Springer's Graduate Texts in Mathematics)",
+        "pages": "printed pp. 14-21",
+        "public_domain": false,
+        "url": "https://measure.axler.net/MIRA.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "reals-uncountable.outer-measure.enc1",
+      "argument_id": "reals-uncountable.outer-measure",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-27"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "GLOBAL JUDGMENT CALLS. (1) Results 2.4, 2.14 and 2.17 are proved in the source, so their proofs are encoded in full, each ending in an inference node that states the general result. Results 2.5 and 2.12 are stated without proof and are premises. (2) The source stops at 2.17. The specialization to R is supplied in the conclusion node. (3) 'Suppose' clauses that introduce objects in order to prove a claim about all such objects are assumptions. 'Let epsilon > 0' and 'if epsilon > 0' are treated as introducing an arbitrary object and are constructions. These constructions are listed in the scope of the assumption in force when they are introduced, although they do not depend on it. (4) The induction inside the proof of 2.14 proves a claim quantified over all a < b and all lists of n open intervals. It is therefore encoded as a self-contained subproof outside the scopes of asm_ab and asm_cover, although it appears in the text while they are in force. (5) The induction uses its own a, b and intervals, distinct from those in asm_ab and asm_cover, although the source reuses the letters. (6) Definitions relied on but not stated in the source have definition premises: countable/uncountable, intervals, infimum, open cover. Elementary set notions (subset, union) are not given nodes. (7) No capsule: the proof contains no self-contained procedure. BACKGROUND FACTS USED WITHOUT NODES. Outer measure is nonnegative (inf_A_zero). The geometric series of 1/2^k sums to 1 (as_sum_A). Partial sums of a series of nonnegative terms do not exceed its sum (as_sum_lower). Closed intervals [a, b] are closed and bounded, and open intervals are open sets (as_finite). The real numbers are totally ordered (as_cases). A number at most t + 2*epsilon for every epsilon > 0 is at most t (inf_A_zero, inf_upper). SOURCE GAPS. The induction step is announced for n > 1, although the base case n = 1 requires it for n >= 1 (see asm_IH). The step treats I_(n+1) only as a bounded interval (c, d) (see con_cd). TEXT-EXTRACTION REPAIRS. The scattered brace pieces in 2.1 were read as one four-case definition. Sum and union signs with detached limits were read as sums and unions over k from 1 to infinity, or to n or n+1. 'Ik', 'In', 'In+1', 'ak' were read as subscripted symbols. 'Z' with a detached '+' was read as the positive integers. The broken fraction in the proof of 2.4 was read as epsilon/2^k, which agrees with the stated total 2*epsilon. The omitted figure only illustrates the order a < c < b < d and nothing was taken from it.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "def_length",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Length of an open interval",
+            "statement": "The length of (a, b) with a < b is b - a, the length of the empty set is 0, and every unbounded open interval has infinite length."
+          },
+          {
+            "id": "def_outer",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Outer measure",
+            "statement": "The outer measure |A| of a set A of reals is the infimum of the total lengths of all sequences of open intervals whose union contains A."
+          },
+          {
+            "id": "def_inf",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Infimum",
+            "statement": "The infimum of a set is its greatest lower bound: it is at most every member, and at least any number that is a lower bound for all members.",
+            "notes": "Not stated in the source. Added because the bounds on outer measure rely on unpacking the infimum."
+          },
+          {
+            "id": "def_countable",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countable and uncountable",
+            "statement": "A set is countable when its elements can be listed in a sequence, and uncountable when it is not countable.",
+            "notes": "Not stated in the source, which uses it by writing a countable set as {a1, a2, ...}. A nonempty finite set is covered by allowing repetitions in the list; the empty set is not treated separately."
+          },
+          {
+            "id": "def_interval",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Intervals",
+            "statement": "An interval is a set of reals containing every real between any two of its points; [a, b] consists of the x with a <= x <= b, and (c, d) of the x with c < x < d.",
+            "notes": "Not stated in the source. The general, closed and open notions are combined in one node as a single family of definitions."
+          },
+          {
+            "id": "def_open_cover",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Open cover and finite subcover",
+            "statement": "An open cover of a set is a collection of open sets whose union contains it; a finite subcover is a finite subcollection that still covers it.",
+            "notes": "Not stated in the source excerpt. Added because applying Heine-Borel moves between a covering sequence of intervals and the notion of an open cover."
+          },
+          {
+            "id": "prem_order",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Outer measure preserves order (2.5)",
+            "statement": "If A is a subset of B, both sets of reals, then |A| <= |B|.",
+            "notes": "The source states this numbered result without proof in the excerpt."
+          },
+          {
+            "id": "prem_heine_borel",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Heine-Borel Theorem (2.12)",
+            "statement": "Any open cover of a closed and bounded set of reals has a finite subcover."
+          },
+          {
+            "id": "prem_induction",
+            "role": "premise",
+            "premise_subtype": "axiom",
+            "label": "Principle of induction",
+            "statement": "If a statement holds for n = 1, and its truth for n implies its truth for n + 1 for every n >= 1, then it holds for every positive integer n.",
+            "notes": "The source invokes induction by name without stating the principle."
+          },
+          {
+            "id": "asm_A",
+            "role": "assumption",
+            "label": "Let A be countable",
+            "statement": "Suppose A is a countable set of real numbers, listed as a1, a2, and so on.",
+            "notes": "A supposition made to prove a claim about every countable set, so an assumption. The definition of countable is attached to con_Ik, the first step that uses it."
+          },
+          {
+            "id": "con_eps_A",
+            "role": "construction",
+            "label": "Arbitrary epsilon (countable sets)",
+            "statement": "Take an arbitrary positive number epsilon.",
+            "notes": "Treated as an arbitrary object, hence a construction rather than an assumption."
+          },
+          {
+            "id": "con_Ik",
+            "role": "construction",
+            "label": "Small interval around each point",
+            "statement": "For each positive integer k, let I_k be the open interval centred at a_k with radius epsilon/2^k."
+          },
+          {
+            "id": "as_cover_A",
+            "role": "assertion",
+            "label": "The I_k cover A",
+            "statement": "The I_k form a sequence of open intervals, and their union contains A."
+          },
+          {
+            "id": "as_sum_A",
+            "role": "assertion",
+            "label": "Total length is 2 epsilon",
+            "statement": "The lengths of all the I_k add up to 2*epsilon.",
+            "notes": "Given in the same sentence as the bound on |A|, but kept separate because the computation and the bound are different inferences. Uses the geometric series without comment."
+          },
+          {
+            "id": "as_bound_A",
+            "role": "assertion",
+            "label": "|A| <= 2 epsilon",
+            "statement": "The outer measure of A is at most 2*epsilon."
+          },
+          {
+            "id": "inf_A_zero",
+            "role": "inference",
+            "label": "|A| = 0",
+            "statement": "Since epsilon was an arbitrary positive number, the outer measure of A is 0.",
+            "notes": "An inference because its main job is to generalize over epsilon. It also uses the nonnegativity of outer measure, which the source does not mention."
+          },
+          {
+            "id": "inf_24",
+            "role": "inference",
+            "label": "Countable sets have outer measure 0 (2.4)",
+            "statement": "Every countable set of real numbers has outer measure 0.",
+            "notes": "Stated in the source as the heading result 2.4, not repeated at the end of its proof. Placed here to discharge the assumption about A."
+          },
+          {
+            "id": "asm_ab",
+            "role": "assumption",
+            "label": "Let a < b",
+            "statement": "Suppose a and b are real numbers with a < b.",
+            "notes": "A supposition made to prove a claim about all such a and b. The source makes it once in the paragraph giving the upper bound and again in 2.14; it is one node because the proof of 2.14 refers back to that paragraph."
+          },
+          {
+            "id": "con_eps_ab",
+            "role": "construction",
+            "label": "Arbitrary epsilon (closed interval)",
+            "statement": "Take an arbitrary positive number epsilon.",
+            "notes": "The source writes 'if epsilon > 0'. Treated as an arbitrary object, as in con_eps_A. A separate node because it is a separate choice in a separate argument."
+          },
+          {
+            "id": "con_cover_ab",
+            "role": "construction",
+            "label": "A cover of [a, b]",
+            "statement": "The sequence made of (a - epsilon, b + epsilon) followed by empty sets consists of open intervals whose union contains [a, b].",
+            "notes": "Both builds an object and states a property. Marked a construction because the proof needs such a covering sequence to exist."
+          },
+          {
+            "id": "as_upper_eps",
+            "role": "assertion",
+            "label": "|[a, b]| <= b - a + 2 epsilon",
+            "statement": "The outer measure of [a, b] is at most b - a + 2*epsilon.",
+            "notes": "The total length of the cover is computed inside this step, as in the source."
+          },
+          {
+            "id": "inf_upper",
+            "role": "inference",
+            "label": "Upper bound",
+            "statement": "As the previous bound holds for every positive epsilon, the outer measure of [a, b] is at most b - a.",
+            "notes": "An inference because its main job is to generalize over epsilon."
+          },
+          {
+            "id": "asm_cover",
+            "role": "assumption",
+            "label": "Arbitrary cover of [a, b]",
+            "statement": "Suppose I_1, I_2, ... is any sequence of open intervals whose union contains [a, b].",
+            "notes": "A supposition made to prove a claim about every such sequence, discharged when the lower bound on the infimum is drawn. Its mention of a and b is recorded by the edge from asm_ab to as_finite."
+          },
+          {
+            "id": "as_finite",
+            "role": "assertion",
+            "label": "Finitely many intervals suffice (2.15)",
+            "statement": "For some positive integer n, the first n intervals I_1, ..., I_n already cover [a, b].",
+            "notes": "Could be a construction since n is used later; marked an assertion because the source gives it as an existence claim. The passage from a finite subcover to the first n intervals is left implicit in the source."
+          },
+          {
+            "id": "base",
+            "role": "assertion",
+            "label": "Base case n = 1",
+            "statement": "If a single open interval contains [a, b], where a < b, then its length is at least b - a.",
+            "notes": "The source says only that this is clear."
+          },
+          {
+            "id": "asm_IH",
+            "role": "assumption",
+            "label": "Induction hypothesis",
+            "statement": "Suppose, for a given n, that whenever n open intervals cover a closed interval [a, b] with a < b, their lengths add up to at least b - a.",
+            "notes": "The source introduces this with 'n > 1', which read literally omits the step from 1 to 2. The step's argument works for n >= 1 and is encoded that way. The source quantifies explicitly only over a and b; quantification over the n intervals is implicit."
+          },
+          {
+            "id": "asm_cov_n1",
+            "role": "assumption",
+            "label": "Cover by n + 1 intervals",
+            "statement": "Suppose I_1, ..., I_(n+1) are open intervals whose union contains [a, b], where a < b.",
+            "notes": "A supposition made to prove a claim about every such list. The arbitrary a < b of the induction step is included here because the source does not introduce it separately."
+          },
+          {
+            "id": "as_b_in",
+            "role": "assertion",
+            "label": "b lies in some interval",
+            "statement": "The endpoint b belongs to at least one of the n + 1 intervals."
+          },
+          {
+            "id": "con_relabel",
+            "role": "construction",
+            "label": "Relabel so b is in the last interval",
+            "statement": "Reorder the intervals so that b belongs to I_(n+1); they still cover [a, b].",
+            "notes": "The source says 'we can assume', but this is a justified re-indexing, not a temporary assumption, so it is a construction. Reordering does not change the sum of the lengths."
+          },
+          {
+            "id": "con_cd",
+            "role": "construction",
+            "label": "Name the endpoints c, d",
+            "statement": "Write the last interval I_(n+1) as (c, d).",
+            "notes": "The source says 'Suppose', but this only names endpoints, so it is a construction. The source does not treat an unbounded I_(n+1), where the length is infinite and the desired inequality is immediate."
+          },
+          {
+            "id": "as_cases",
+            "role": "assertion",
+            "label": "Two cases for c",
+            "statement": "Either c <= a or a < c.",
+            "notes": "Supplied. The source handles c <= a and then says one may assume otherwise, so the case split is implicit."
+          },
+          {
+            "id": "asm_case1",
+            "role": "assumption",
+            "label": "Case c <= a",
+            "statement": "Suppose c <= a."
+          },
+          {
+            "id": "as_case1",
+            "role": "assertion",
+            "label": "Last interval is long enough",
+            "statement": "The length of I_(n+1) alone is at least b - a, so the n + 1 lengths together are at least b - a.",
+            "notes": "The source gives the bound on the last interval and says nothing further needs proving. The consequence for the full sum is made explicit here."
+          },
+          {
+            "id": "asm_case2",
+            "role": "assumption",
+            "label": "Case a < c",
+            "statement": "Suppose a < c.",
+            "notes": "The source writes the assumption as a < c < b < d. Only a < c is supposed; the rest follows from b lying in (c, d) and is in as_order."
+          },
+          {
+            "id": "as_order",
+            "role": "assertion",
+            "label": "a < c < b < d",
+            "statement": "The four numbers satisfy a < c < b < d.",
+            "notes": "Separated from the case assumption because c < b < d is derived, not supposed."
+          },
+          {
+            "id": "as_sub",
+            "role": "assertion",
+            "label": "First n intervals cover [a, c]",
+            "statement": "The closed interval [a, c] is contained in the union of I_1, ..., I_n.",
+            "notes": "The reason, that [a, c] lies in [a, b] and does not meet (c, d), is left implicit in the source."
+          },
+          {
+            "id": "as_apply_IH",
+            "role": "assertion",
+            "label": "Apply the induction hypothesis",
+            "statement": "The lengths of I_1, ..., I_n add up to at least c - a."
+          },
+          {
+            "id": "as_chain",
+            "role": "assertion",
+            "label": "Sum of n + 1 lengths",
+            "statement": "The n + 1 lengths add up to at least (c - a) + (d - c) = d - a, which is at least b - a.",
+            "notes": "The displayed chain is kept as one step."
+          },
+          {
+            "id": "inf_cases",
+            "role": "inference",
+            "label": "Combine the cases",
+            "statement": "In either case the lengths of I_1, ..., I_(n+1) add up to at least b - a.",
+            "notes": "Supplied to combine the source's implicit cases."
+          },
+          {
+            "id": "inf_step",
+            "role": "inference",
+            "label": "Inductive step",
+            "statement": "For every n >= 1, if the covering claim holds for n intervals then it holds for n + 1 intervals.",
+            "notes": "The source says only that the proof is complete. This one node discharges both the arbitrary cover by n + 1 intervals and the induction hypothesis."
+          },
+          {
+            "id": "inf_induction",
+            "role": "inference",
+            "label": "Finite covering claim (2.15 implies 2.16)",
+            "statement": "For every positive integer n and all a < b, any n open intervals covering [a, b] have lengths adding up to at least b - a.",
+            "notes": "The source announces this claim before proving it. The node records the result of the induction."
+          },
+          {
+            "id": "as_sum_lower",
+            "role": "assertion",
+            "label": "Any cover has total length >= b - a",
+            "statement": "The total length of the whole sequence I_1, I_2, ... is at least that of its first n intervals, which is at least b - a.",
+            "notes": "The source gives this chain before the induction, as what the induction will imply. It is placed after the induction in the graph."
+          },
+          {
+            "id": "inf_lower",
+            "role": "inference",
+            "label": "Lower bound",
+            "statement": "Since every covering sequence of open intervals has total length at least b - a, the outer measure of [a, b] is at least b - a.",
+            "notes": "Given in the same sentence as the preceding chain, but separate because it generalizes over all covers and discharges asm_cover."
+          },
+          {
+            "id": "inf_214",
+            "role": "inference",
+            "label": "Outer measure of [a, b] (2.14)",
+            "statement": "For all real a < b, the outer measure of [a, b] equals b - a.",
+            "notes": "Stated in the source as the heading result 2.14. One node both combines the two inequalities and generalizes over a and b."
+          },
+          {
+            "id": "asm_I",
+            "role": "assumption",
+            "label": "Let I be a nontrivial interval",
+            "statement": "Suppose I is an interval containing real numbers a and b with a < b.",
+            "notes": "A supposition made to prove a claim about every such interval."
+          },
+          {
+            "id": "as_pos",
+            "role": "assertion",
+            "label": "I has positive outer measure",
+            "statement": "The outer measure of I is at least that of [a, b], which equals b - a and is positive.",
+            "notes": "The displayed chain is kept as one step. That [a, b] lies inside I is implicit in the source."
+          },
+          {
+            "id": "as_I_uncountable",
+            "role": "assertion",
+            "label": "I is uncountable",
+            "statement": "Because countable sets have outer measure 0 and I does not, I is uncountable.",
+            "notes": "The reasoning is contrapositive. The source sets up no explicit assumption that I is countable, so no assumption or contradiction node is added."
+          },
+          {
+            "id": "inf_217",
+            "role": "inference",
+            "label": "Nontrivial intervals are uncountable (2.17)",
+            "statement": "Every interval of real numbers with at least two distinct points is uncountable.",
+            "notes": "Stated in the source as the heading result 2.17. Placed here to discharge the assumption about I."
+          },
+          {
+            "id": "concl",
+            "role": "conclusion",
+            "label": "R is uncountable",
+            "statement": "R is itself an interval with two distinct points, such as 0 and 1, so it is uncountable: no sequence of real numbers lists every real number.",
+            "notes": "Supplied. The source excerpt stops at 2.17 and does not state this special case."
+          }
+        ],
+        "edges": [
+          {
+            "from": "asm_A",
+            "to": "con_Ik"
+          },
+          {
+            "from": "def_countable",
+            "to": "con_Ik"
+          },
+          {
+            "from": "con_eps_A",
+            "to": "con_Ik"
+          },
+          {
+            "from": "con_Ik",
+            "to": "as_cover_A"
+          },
+          {
+            "from": "asm_A",
+            "to": "as_cover_A"
+          },
+          {
+            "from": "def_interval",
+            "to": "as_cover_A"
+          },
+          {
+            "from": "con_Ik",
+            "to": "as_sum_A"
+          },
+          {
+            "from": "def_length",
+            "to": "as_sum_A"
+          },
+          {
+            "from": "as_cover_A",
+            "to": "as_bound_A"
+          },
+          {
+            "from": "as_sum_A",
+            "to": "as_bound_A"
+          },
+          {
+            "from": "def_outer",
+            "to": "as_bound_A"
+          },
+          {
+            "from": "def_inf",
+            "to": "as_bound_A"
+          },
+          {
+            "from": "as_bound_A",
+            "to": "inf_A_zero"
+          },
+          {
+            "from": "con_eps_A",
+            "to": "inf_A_zero"
+          },
+          {
+            "from": "inf_A_zero",
+            "to": "inf_24"
+          },
+          {
+            "from": "asm_A",
+            "to": "inf_24"
+          },
+          {
+            "from": "asm_ab",
+            "to": "con_cover_ab"
+          },
+          {
+            "from": "con_eps_ab",
+            "to": "con_cover_ab"
+          },
+          {
+            "from": "def_interval",
+            "to": "con_cover_ab"
+          },
+          {
+            "from": "con_cover_ab",
+            "to": "as_upper_eps"
+          },
+          {
+            "from": "def_length",
+            "to": "as_upper_eps"
+          },
+          {
+            "from": "def_outer",
+            "to": "as_upper_eps"
+          },
+          {
+            "from": "def_inf",
+            "to": "as_upper_eps"
+          },
+          {
+            "from": "as_upper_eps",
+            "to": "inf_upper"
+          },
+          {
+            "from": "con_eps_ab",
+            "to": "inf_upper"
+          },
+          {
+            "from": "asm_cover",
+            "to": "as_finite"
+          },
+          {
+            "from": "asm_ab",
+            "to": "as_finite"
+          },
+          {
+            "from": "prem_heine_borel",
+            "to": "as_finite"
+          },
+          {
+            "from": "def_open_cover",
+            "to": "as_finite"
+          },
+          {
+            "from": "def_length",
+            "to": "base"
+          },
+          {
+            "from": "def_interval",
+            "to": "base"
+          },
+          {
+            "from": "asm_cov_n1",
+            "to": "as_b_in"
+          },
+          {
+            "from": "def_interval",
+            "to": "as_b_in"
+          },
+          {
+            "from": "as_b_in",
+            "to": "con_relabel"
+          },
+          {
+            "from": "asm_cov_n1",
+            "to": "con_relabel"
+          },
+          {
+            "from": "con_relabel",
+            "to": "con_cd"
+          },
+          {
+            "from": "con_cd",
+            "to": "as_cases"
+          },
+          {
+            "from": "asm_case1",
+            "to": "as_case1"
+          },
+          {
+            "from": "con_cd",
+            "to": "as_case1"
+          },
+          {
+            "from": "con_relabel",
+            "to": "as_case1"
+          },
+          {
+            "from": "def_interval",
+            "to": "as_case1"
+          },
+          {
+            "from": "def_length",
+            "to": "as_case1"
+          },
+          {
+            "from": "asm_case2",
+            "to": "as_order"
+          },
+          {
+            "from": "con_cd",
+            "to": "as_order"
+          },
+          {
+            "from": "con_relabel",
+            "to": "as_order"
+          },
+          {
+            "from": "def_interval",
+            "to": "as_order"
+          },
+          {
+            "from": "as_order",
+            "to": "as_sub"
+          },
+          {
+            "from": "con_relabel",
+            "to": "as_sub"
+          },
+          {
+            "from": "con_cd",
+            "to": "as_sub"
+          },
+          {
+            "from": "def_interval",
+            "to": "as_sub"
+          },
+          {
+            "from": "as_sub",
+            "to": "as_apply_IH"
+          },
+          {
+            "from": "asm_IH",
+            "to": "as_apply_IH"
+          },
+          {
+            "from": "as_order",
+            "to": "as_apply_IH",
+            "notes": "The induction hypothesis is applied to [a, c], which requires a < c."
+          },
+          {
+            "from": "as_apply_IH",
+            "to": "as_chain"
+          },
+          {
+            "from": "con_cd",
+            "to": "as_chain"
+          },
+          {
+            "from": "def_length",
+            "to": "as_chain"
+          },
+          {
+            "from": "as_order",
+            "to": "as_chain",
+            "notes": "The last inequality uses b < d."
+          },
+          {
+            "from": "as_cases",
+            "to": "inf_cases"
+          },
+          {
+            "from": "asm_case1",
+            "to": "inf_cases"
+          },
+          {
+            "from": "as_case1",
+            "to": "inf_cases"
+          },
+          {
+            "from": "asm_case2",
+            "to": "inf_cases"
+          },
+          {
+            "from": "as_chain",
+            "to": "inf_cases"
+          },
+          {
+            "from": "inf_cases",
+            "to": "inf_step"
+          },
+          {
+            "from": "asm_cov_n1",
+            "to": "inf_step"
+          },
+          {
+            "from": "asm_IH",
+            "to": "inf_step"
+          },
+          {
+            "from": "base",
+            "to": "inf_induction"
+          },
+          {
+            "from": "inf_step",
+            "to": "inf_induction"
+          },
+          {
+            "from": "prem_induction",
+            "to": "inf_induction"
+          },
+          {
+            "from": "as_finite",
+            "to": "as_sum_lower"
+          },
+          {
+            "from": "inf_induction",
+            "to": "as_sum_lower"
+          },
+          {
+            "from": "asm_ab",
+            "to": "as_sum_lower"
+          },
+          {
+            "from": "def_length",
+            "to": "as_sum_lower",
+            "notes": "Lengths are nonnegative, so the full sum is at least the finite sum."
+          },
+          {
+            "from": "as_sum_lower",
+            "to": "inf_lower"
+          },
+          {
+            "from": "asm_cover",
+            "to": "inf_lower"
+          },
+          {
+            "from": "def_outer",
+            "to": "inf_lower"
+          },
+          {
+            "from": "def_inf",
+            "to": "inf_lower"
+          },
+          {
+            "from": "inf_upper",
+            "to": "inf_214"
+          },
+          {
+            "from": "inf_lower",
+            "to": "inf_214"
+          },
+          {
+            "from": "asm_ab",
+            "to": "inf_214"
+          },
+          {
+            "from": "asm_I",
+            "to": "as_pos"
+          },
+          {
+            "from": "def_interval",
+            "to": "as_pos"
+          },
+          {
+            "from": "prem_order",
+            "to": "as_pos"
+          },
+          {
+            "from": "inf_214",
+            "to": "as_pos"
+          },
+          {
+            "from": "as_pos",
+            "to": "as_I_uncountable"
+          },
+          {
+            "from": "inf_24",
+            "to": "as_I_uncountable"
+          },
+          {
+            "from": "def_countable",
+            "to": "as_I_uncountable"
+          },
+          {
+            "from": "as_I_uncountable",
+            "to": "inf_217"
+          },
+          {
+            "from": "asm_I",
+            "to": "inf_217"
+          },
+          {
+            "from": "inf_217",
+            "to": "concl"
+          },
+          {
+            "from": "def_interval",
+            "to": "concl"
+          },
+          {
+            "from": "def_countable",
+            "to": "concl"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "asm_A",
+            "scope_node_ids": [
+              "con_eps_A",
+              "con_Ik",
+              "as_cover_A",
+              "as_sum_A",
+              "as_bound_A",
+              "inf_A_zero"
+            ],
+            "discharged_by_node_id": "inf_24"
+          },
+          {
+            "assumption_node_id": "asm_ab",
+            "scope_node_ids": [
+              "con_eps_ab",
+              "con_cover_ab",
+              "as_upper_eps",
+              "inf_upper",
+              "asm_cover",
+              "as_finite",
+              "as_sum_lower",
+              "inf_lower"
+            ],
+            "discharged_by_node_id": "inf_214"
+          },
+          {
+            "assumption_node_id": "asm_cover",
+            "scope_node_ids": [
+              "as_finite",
+              "as_sum_lower"
+            ],
+            "discharged_by_node_id": "inf_lower"
+          },
+          {
+            "assumption_node_id": "asm_IH",
+            "scope_node_ids": [
+              "asm_cov_n1",
+              "as_b_in",
+              "con_relabel",
+              "con_cd",
+              "as_cases",
+              "asm_case1",
+              "as_case1",
+              "asm_case2",
+              "as_order",
+              "as_sub",
+              "as_apply_IH",
+              "as_chain",
+              "inf_cases"
+            ],
+            "discharged_by_node_id": "inf_step"
+          },
+          {
+            "assumption_node_id": "asm_cov_n1",
+            "scope_node_ids": [
+              "as_b_in",
+              "con_relabel",
+              "con_cd",
+              "as_cases",
+              "asm_case1",
+              "as_case1",
+              "asm_case2",
+              "as_order",
+              "as_sub",
+              "as_apply_IH",
+              "as_chain",
+              "inf_cases"
+            ],
+            "discharged_by_node_id": "inf_step"
+          },
+          {
+            "assumption_node_id": "asm_case1",
+            "scope_node_ids": [
+              "as_case1"
+            ],
+            "discharged_by_node_id": "inf_cases"
+          },
+          {
+            "assumption_node_id": "asm_case2",
+            "scope_node_ids": [
+              "as_order",
+              "as_sub",
+              "as_apply_IH",
+              "as_chain"
+            ],
+            "discharged_by_node_id": "inf_cases"
+          },
+          {
+            "assumption_node_id": "asm_I",
+            "scope_node_ids": [
+              "as_pos",
+              "as_I_uncountable"
+            ],
+            "discharged_by_node_id": "inf_217"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "reals-uncountable.outer-measure.enc1.main",
+      "encoding_id": "reals-uncountable.outer-measure.enc1",
+      "target_node_id": "concl",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to the conclusion that the set of real numbers is uncountable."
+    }
+  ]
+}

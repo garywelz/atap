@@ -1,0 +1,20 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+
+No.
+
+**2. List every lookup you made (searches, pages, files).**
+
+None. Only the supplied packet and source text were used.
+
+**3. Which instructions in this packet were unclear?**
+
+The packet was sufficiently clear to complete the encoding. The following points required interpretation:
+
+- **Classification of a cited example:** The packet explicitly classifies cited exercises, lemmas, propositions and theorems, but does not explicitly classify cited examples. I treated Example 3.2.4 as an imported lemma.
+- **Unnumbered established results:** I classified the exponential Maclaurin expansion as a background fact because the source invokes it without a specific citation.
+- **Retrospective justification:** The source explains the factorial cancellation after using it. I placed the justification before its application in dependency order.
+- **Implicit intermediate facts:** I retained elementary arithmetic and series properties within the relevant assertions and notes rather than creating additional premise nodes.
+- **Granularity of the final contradiction:** I distinguished the final annotated equality from the contradiction it establishes, while allowing the conclusion to discharge the original assumption directly.
+- **Edge granularity:** The packet does not require a transitively reduced graph. I retained direct dependencies where a step explicitly uses an earlier object or property, even when a transitive path also exists.
+
+These judgment calls and the extraction repairs are documented in the encoding. No external verification or automated schema validation was performed.

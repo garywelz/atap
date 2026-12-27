@@ -1,0 +1,4065 @@
+{
+  "record": "records/p8.claude.json",
+  "encoding_id": "reals-uncountable.outer-measure.enc1",
+  "scope_id": "reals-uncountable.outer-measure.enc1.main",
+  "environment": {
+    "blobs_used": {
+      "docs/atlas/ENCODER_PACKET.md": "caec21490eafac139e01f5d452712ba0563f2a15",
+      "docs/atlas/ENCODING_PROTOCOL.md": "54431c4861f66a77b88f31a3a31782757cca45cb",
+      "docs/atlas/OPERATOR_GUIDE.md": "ae40893ccc6bfe01108f4f2670ef744b4e0d353f",
+      "docs/atlas/schema/atlas.schema.json": "2faee5575253310907e249a9f26015c8dfd1c5ca",
+      "scripts/atlas/atlas_profile.py": "39a5da2c6b5744c2d403ef234a67560c64ebe01e",
+      "scripts/atlas/moves.py": "3ad8ddb675941e50bc077af6356d5de2dd1ccf29",
+      "scripts/atlas/gen_mermaid.py": "5068fcbfde117edb06620b6207997da5c189c962"
+    },
+    "pipeline_version": "0.2.0",
+    "moves_version": "0.1.0",
+    "python": "3.13.18",
+    "networkx": "3.7",
+    "jsonschema": "4.26.0"
+  },
+  "primary": {
+    "waist": false,
+    "status": "no derived dominator of t",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": []
+  },
+  "primary_sensitivity": {
+    "transitive_reduction_waist": [],
+    "original_w1": {
+      "status": "no dominator of t",
+      "dominators_of_t": []
+    }
+  },
+  "definition_premises": [
+    "def_countable",
+    "def_inf",
+    "def_interval",
+    "def_length",
+    "def_open_cover",
+    "def_outer"
+  ],
+  "without_definitions": {
+    "chain": [
+      "def_countable",
+      "def_inf",
+      "def_interval",
+      "def_length",
+      "def_open_cover",
+      "def_outer"
+    ],
+    "waist": false,
+    "status": "no derived dominator of t",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": []
+  },
+  "single_removals": {
+    "def_countable": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def_inf": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def_interval": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def_length": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def_open_cover": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def_outer": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    }
+  },
+  "full_profile_primary": {
+    "pipeline_version": "0.2.0",
+    "record_id": "reals-uncountable.outer-measure.enc1",
+    "source_encoding_id": "reals-uncountable.outer-measure.enc1",
+    "transform": null,
+    "transform_version": null,
+    "scope_id": "reals-uncountable.outer-measure.enc1.main",
+    "target_node_id": "concl",
+    "target_kind": "conclusion",
+    "views": {
+      "labeled": {
+        "input_size": {
+          "nodes": 49,
+          "edges": 91
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 0,
+          "roles": {}
+        },
+        "assumptions": {
+          "introduced": 8,
+          "discharged": 8,
+          "max_nesting_depth": 3
+        },
+        "provenance": [
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "as_cases",
+            "removed_members": [
+              "as_cases"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "con_cd",
+              "inf_cases"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_I_uncountable",
+            "absorbed": "inf_217",
+            "absorbed_members": [
+              "inf_217"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_I_uncountable",
+              "inf_217"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "concl",
+            "absorbed": "as_I_uncountable",
+            "absorbed_members": [
+              "as_I_uncountable",
+              "inf_217"
+            ],
+            "absorbed_roles": [
+              "assertion",
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_I_uncountable",
+              "concl"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_b_in",
+            "absorbed": "con_relabel",
+            "absorbed_members": [
+              "con_relabel"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "as_b_in",
+              "con_relabel"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_bound_A",
+            "absorbed": "inf_A_zero",
+            "absorbed_members": [
+              "inf_A_zero"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_bound_A",
+              "inf_A_zero"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_bound_A",
+            "absorbed": "inf_24",
+            "absorbed_members": [
+              "inf_24"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_bound_A",
+              "inf_24"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_sum_lower",
+            "absorbed": "inf_lower",
+            "absorbed_members": [
+              "inf_lower"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_sum_lower",
+              "inf_lower"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_upper_eps",
+            "absorbed": "inf_upper",
+            "absorbed_members": [
+              "inf_upper"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_upper_eps",
+              "inf_upper"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "con_cover_ab",
+            "absorbed": "as_upper_eps",
+            "absorbed_members": [
+              "as_upper_eps",
+              "inf_upper"
+            ],
+            "absorbed_roles": [
+              "assertion",
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "con_cover_ab",
+              "as_upper_eps"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "inf_214",
+            "absorbed": "as_pos",
+            "absorbed_members": [
+              "as_pos"
+            ],
+            "absorbed_roles": [
+              "assertion"
+            ],
+            "round": 1,
+            "edge": [
+              "inf_214",
+              "as_pos"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "inf_cases",
+            "absorbed": "inf_step",
+            "absorbed_members": [
+              "inf_step"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "inf_cases",
+              "inf_step"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 91,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 49,
+              "edges": 91,
+              "roots": 19,
+              "derived": 30,
+              "depth": 17,
+              "width_by_level": [
+                19,
+                5,
+                4,
+                3,
+                4,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 19,
+              "in_degree": {
+                "0": 19,
+                "1": 2,
+                "2": 8,
+                "3": 9,
+                "4": 9,
+                "5": 2
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 29,
+                "2": 8,
+                "3": 6,
+                "4": 2,
+                "5": 1,
+                "6": 1,
+                "9": 1
+              },
+              "branching_nodes": 19,
+              "merging_nodes": 28,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.3541666666666667,
+              "max_width": 0.3877551020408163,
+              "width_by_level": [
+                0.3877551020408163,
+                0.10204081632653061,
+                0.08163265306122448,
+                0.061224489795918366,
+                0.08163265306122448,
+                0.04081632653061224,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612
+              ],
+              "branching_nodes": 0.3877551020408163,
+              "merging_nodes": 0.5714285714285714,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 38,
+              "edges": 77,
+              "roots": 19,
+              "derived": 19,
+              "depth": 11,
+              "width_by_level": [
+                19,
+                5,
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 19,
+              "in_degree": {
+                "0": 19,
+                "1": 1,
+                "2": 3,
+                "3": 4,
+                "4": 4,
+                "5": 2,
+                "6": 3,
+                "7": 2
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 19,
+                "2": 9,
+                "3": 4,
+                "4": 2,
+                "5": 1,
+                "6": 1,
+                "9": 1
+              },
+              "branching_nodes": 18,
+              "merging_nodes": 18,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.2972972972972973,
+              "max_width": 0.5,
+              "width_by_level": [
+                0.5,
+                0.13157894736842105,
+                0.07894736842105263,
+                0.07894736842105263,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421
+              ],
+              "branching_nodes": 0.47368421052631576,
+              "merging_nodes": 0.47368421052631576,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.22448979591836735,
+          "absorbed_into_t": {
+            "count": 2,
+            "members": [
+              "as_I_uncountable",
+              "inf_217"
+            ],
+            "roles": [
+              "assertion",
+              "inference"
+            ]
+          },
+          "waist": {
+            "status": "no derived dominator of t",
+            "target": "concl",
+            "dominator_tree": {
+              "as_apply_IH": "as_b_in",
+              "as_b_in": "super-source",
+              "as_bound_A": "con_Ik",
+              "as_case1": "as_b_in",
+              "as_chain": "as_b_in",
+              "as_cover_A": "con_Ik",
+              "as_finite": "super-source",
+              "as_order": "as_b_in",
+              "as_sub": "as_b_in",
+              "as_sum_A": "con_Ik",
+              "as_sum_lower": "super-source",
+              "base": "super-source",
+              "con_Ik": "super-source",
+              "con_cd": "as_b_in",
+              "con_cover_ab": "super-source",
+              "concl": "super-source",
+              "inf_214": "super-source",
+              "inf_cases": "as_b_in",
+              "inf_induction": "super-source"
+            },
+            "dominators_of_t": [],
+            "candidates": [],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": []
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "as_apply_IH",
+                "capsule": false,
+                "members": [
+                  "as_apply_IH"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_b_in",
+                "capsule": false,
+                "members": [
+                  "as_b_in",
+                  "con_relabel"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction"
+                ]
+              },
+              {
+                "id": "as_bound_A",
+                "capsule": false,
+                "members": [
+                  "as_bound_A",
+                  "inf_24",
+                  "inf_A_zero"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference",
+                  "inference"
+                ]
+              },
+              {
+                "id": "as_case1",
+                "capsule": false,
+                "members": [
+                  "as_case1"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_chain",
+                "capsule": false,
+                "members": [
+                  "as_chain"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_cover_A",
+                "capsule": false,
+                "members": [
+                  "as_cover_A"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_finite",
+                "capsule": false,
+                "members": [
+                  "as_finite"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_order",
+                "capsule": false,
+                "members": [
+                  "as_order"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_sub",
+                "capsule": false,
+                "members": [
+                  "as_sub"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_sum_A",
+                "capsule": false,
+                "members": [
+                  "as_sum_A"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_sum_lower",
+                "capsule": false,
+                "members": [
+                  "as_sum_lower",
+                  "inf_lower"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "asm_A",
+                "capsule": false,
+                "members": [
+                  "asm_A"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_I",
+                "capsule": false,
+                "members": [
+                  "asm_I"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_IH",
+                "capsule": false,
+                "members": [
+                  "asm_IH"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_ab",
+                "capsule": false,
+                "members": [
+                  "asm_ab"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_case1",
+                "capsule": false,
+                "members": [
+                  "asm_case1"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_case2",
+                "capsule": false,
+                "members": [
+                  "asm_case2"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_cov_n1",
+                "capsule": false,
+                "members": [
+                  "asm_cov_n1"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_cover",
+                "capsule": false,
+                "members": [
+                  "asm_cover"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "base",
+                "capsule": false,
+                "members": [
+                  "base"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "con_Ik",
+                "capsule": false,
+                "members": [
+                  "con_Ik"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "con_cd",
+                "capsule": false,
+                "members": [
+                  "con_cd"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "con_cover_ab",
+                "capsule": false,
+                "members": [
+                  "as_upper_eps",
+                  "con_cover_ab",
+                  "inf_upper"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction",
+                  "inference"
+                ]
+              },
+              {
+                "id": "con_eps_A",
+                "capsule": false,
+                "members": [
+                  "con_eps_A"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "con_eps_ab",
+                "capsule": false,
+                "members": [
+                  "con_eps_ab"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "concl",
+                "capsule": false,
+                "members": [
+                  "as_I_uncountable",
+                  "concl",
+                  "inf_217"
+                ],
+                "roles": [
+                  "assertion",
+                  "conclusion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "def_countable",
+                "capsule": false,
+                "members": [
+                  "def_countable"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_inf",
+                "capsule": false,
+                "members": [
+                  "def_inf"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_interval",
+                "capsule": false,
+                "members": [
+                  "def_interval"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_length",
+                "capsule": false,
+                "members": [
+                  "def_length"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_open_cover",
+                "capsule": false,
+                "members": [
+                  "def_open_cover"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_outer",
+                "capsule": false,
+                "members": [
+                  "def_outer"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "inf_214",
+                "capsule": false,
+                "members": [
+                  "as_pos",
+                  "inf_214"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "inf_cases",
+                "capsule": false,
+                "members": [
+                  "inf_cases",
+                  "inf_step"
+                ],
+                "roles": [
+                  "inference",
+                  "inference"
+                ]
+              },
+              {
+                "id": "inf_induction",
+                "capsule": false,
+                "members": [
+                  "inf_induction"
+                ],
+                "roles": [
+                  "inference"
+                ]
+              },
+              {
+                "id": "prem_heine_borel",
+                "capsule": false,
+                "members": [
+                  "prem_heine_borel"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "prem_induction",
+                "capsule": false,
+                "members": [
+                  "prem_induction"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "prem_order",
+                "capsule": false,
+                "members": [
+                  "prem_order"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "as_apply_IH",
+                "as_chain"
+              ],
+              [
+                "as_b_in",
+                "as_case1"
+              ],
+              [
+                "as_b_in",
+                "as_order"
+              ],
+              [
+                "as_b_in",
+                "as_sub"
+              ],
+              [
+                "as_b_in",
+                "con_cd"
+              ],
+              [
+                "as_bound_A",
+                "concl"
+              ],
+              [
+                "as_case1",
+                "inf_cases"
+              ],
+              [
+                "as_chain",
+                "inf_cases"
+              ],
+              [
+                "as_cover_A",
+                "as_bound_A"
+              ],
+              [
+                "as_finite",
+                "as_sum_lower"
+              ],
+              [
+                "as_order",
+                "as_apply_IH"
+              ],
+              [
+                "as_order",
+                "as_chain"
+              ],
+              [
+                "as_order",
+                "as_sub"
+              ],
+              [
+                "as_sub",
+                "as_apply_IH"
+              ],
+              [
+                "as_sum_A",
+                "as_bound_A"
+              ],
+              [
+                "as_sum_lower",
+                "inf_214"
+              ],
+              [
+                "asm_A",
+                "as_bound_A"
+              ],
+              [
+                "asm_A",
+                "as_cover_A"
+              ],
+              [
+                "asm_A",
+                "con_Ik"
+              ],
+              [
+                "asm_I",
+                "concl"
+              ],
+              [
+                "asm_I",
+                "inf_214"
+              ],
+              [
+                "asm_IH",
+                "as_apply_IH"
+              ],
+              [
+                "asm_IH",
+                "inf_cases"
+              ],
+              [
+                "asm_ab",
+                "as_finite"
+              ],
+              [
+                "asm_ab",
+                "as_sum_lower"
+              ],
+              [
+                "asm_ab",
+                "con_cover_ab"
+              ],
+              [
+                "asm_ab",
+                "inf_214"
+              ],
+              [
+                "asm_case1",
+                "as_case1"
+              ],
+              [
+                "asm_case1",
+                "inf_cases"
+              ],
+              [
+                "asm_case2",
+                "as_order"
+              ],
+              [
+                "asm_case2",
+                "inf_cases"
+              ],
+              [
+                "asm_cov_n1",
+                "as_b_in"
+              ],
+              [
+                "asm_cov_n1",
+                "inf_cases"
+              ],
+              [
+                "asm_cover",
+                "as_finite"
+              ],
+              [
+                "asm_cover",
+                "as_sum_lower"
+              ],
+              [
+                "base",
+                "inf_induction"
+              ],
+              [
+                "con_Ik",
+                "as_cover_A"
+              ],
+              [
+                "con_Ik",
+                "as_sum_A"
+              ],
+              [
+                "con_cd",
+                "as_case1"
+              ],
+              [
+                "con_cd",
+                "as_chain"
+              ],
+              [
+                "con_cd",
+                "as_order"
+              ],
+              [
+                "con_cd",
+                "as_sub"
+              ],
+              [
+                "con_cd",
+                "inf_cases"
+              ],
+              [
+                "con_cover_ab",
+                "inf_214"
+              ],
+              [
+                "con_eps_A",
+                "as_bound_A"
+              ],
+              [
+                "con_eps_A",
+                "con_Ik"
+              ],
+              [
+                "con_eps_ab",
+                "con_cover_ab"
+              ],
+              [
+                "def_countable",
+                "con_Ik"
+              ],
+              [
+                "def_countable",
+                "concl"
+              ],
+              [
+                "def_inf",
+                "as_bound_A"
+              ],
+              [
+                "def_inf",
+                "as_sum_lower"
+              ],
+              [
+                "def_inf",
+                "con_cover_ab"
+              ],
+              [
+                "def_interval",
+                "as_b_in"
+              ],
+              [
+                "def_interval",
+                "as_case1"
+              ],
+              [
+                "def_interval",
+                "as_cover_A"
+              ],
+              [
+                "def_interval",
+                "as_order"
+              ],
+              [
+                "def_interval",
+                "as_sub"
+              ],
+              [
+                "def_interval",
+                "base"
+              ],
+              [
+                "def_interval",
+                "con_cover_ab"
+              ],
+              [
+                "def_interval",
+                "concl"
+              ],
+              [
+                "def_interval",
+                "inf_214"
+              ],
+              [
+                "def_length",
+                "as_case1"
+              ],
+              [
+                "def_length",
+                "as_chain"
+              ],
+              [
+                "def_length",
+                "as_sum_A"
+              ],
+              [
+                "def_length",
+                "as_sum_lower"
+              ],
+              [
+                "def_length",
+                "base"
+              ],
+              [
+                "def_length",
+                "con_cover_ab"
+              ],
+              [
+                "def_open_cover",
+                "as_finite"
+              ],
+              [
+                "def_outer",
+                "as_bound_A"
+              ],
+              [
+                "def_outer",
+                "as_sum_lower"
+              ],
+              [
+                "def_outer",
+                "con_cover_ab"
+              ],
+              [
+                "inf_214",
+                "concl"
+              ],
+              [
+                "inf_cases",
+                "inf_induction"
+              ],
+              [
+                "inf_induction",
+                "as_sum_lower"
+              ],
+              [
+                "prem_heine_borel",
+                "as_finite"
+              ],
+              [
+                "prem_induction",
+                "inf_induction"
+              ],
+              [
+                "prem_order",
+                "inf_214"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 49,
+                "edges": 63,
+                "roots": 19,
+                "derived": 30,
+                "depth": 17,
+                "width_by_level": [
+                  19,
+                  5,
+                  4,
+                  3,
+                  4,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 19,
+                "in_degree": {
+                  "0": 19,
+                  "1": 10,
+                  "2": 10,
+                  "3": 7,
+                  "4": 3
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 41,
+                  "2": 2,
+                  "3": 3,
+                  "4": 1,
+                  "5": 1
+                },
+                "branching_nodes": 7,
+                "merging_nodes": 20,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.3541666666666667,
+                "max_width": 0.3877551020408163,
+                "width_by_level": [
+                  0.3877551020408163,
+                  0.10204081632653061,
+                  0.08163265306122448,
+                  0.061224489795918366,
+                  0.08163265306122448,
+                  0.04081632653061224,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612
+                ],
+                "branching_nodes": 0.14285714285714285,
+                "merging_nodes": 0.40816326530612246,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 34,
+                "edges": 48,
+                "roots": 19,
+                "derived": 15,
+                "depth": 7,
+                "width_by_level": [
+                  19,
+                  5,
+                  4,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 19,
+                "in_degree": {
+                  "0": 19,
+                  "2": 5,
+                  "3": 4,
+                  "4": 5,
+                  "6": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 26,
+                  "2": 2,
+                  "3": 3,
+                  "4": 1,
+                  "5": 1
+                },
+                "branching_nodes": 7,
+                "merging_nodes": 15,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.21212121212121213,
+                "max_width": 0.5588235294117647,
+                "width_by_level": [
+                  0.5588235294117647,
+                  0.14705882352941177,
+                  0.11764705882352941,
+                  0.058823529411764705,
+                  0.029411764705882353,
+                  0.029411764705882353,
+                  0.029411764705882353,
+                  0.029411764705882353
+                ],
+                "branching_nodes": 0.20588235294117646,
+                "merging_nodes": 0.4411764705882353,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.30612244897959184,
+            "absorbed_into_t": {
+              "count": 1,
+              "members": [
+                "as_I_uncountable"
+              ],
+              "roles": [
+                "assertion"
+              ]
+            },
+            "waist": {
+              "status": "no derived dominator of t",
+              "target": "concl",
+              "dominator_tree": {
+                "as_b_in": "super-source",
+                "as_bound_A": "con_Ik",
+                "as_case1": "as_b_in",
+                "as_cover_A": "con_Ik",
+                "as_finite": "super-source",
+                "as_order": "as_b_in",
+                "as_sum_A": "con_Ik",
+                "as_sum_lower": "super-source",
+                "base": "super-source",
+                "con_Ik": "super-source",
+                "con_cover_ab": "super-source",
+                "concl": "super-source",
+                "inf_214": "super-source",
+                "inf_cases": "as_b_in",
+                "inf_induction": "super-source"
+              },
+              "dominators_of_t": [],
+              "candidates": [],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": []
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "as_b_in",
+                  "capsule": false,
+                  "members": [
+                    "as_b_in",
+                    "con_cd"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "as_bound_A",
+                  "capsule": false,
+                  "members": [
+                    "as_bound_A"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_case1",
+                  "capsule": false,
+                  "members": [
+                    "as_case1"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_cover_A",
+                  "capsule": false,
+                  "members": [
+                    "as_cover_A"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_finite",
+                  "capsule": false,
+                  "members": [
+                    "as_finite"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_order",
+                  "capsule": false,
+                  "members": [
+                    "as_apply_IH",
+                    "as_chain",
+                    "as_order"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion",
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_sum_A",
+                  "capsule": false,
+                  "members": [
+                    "as_sum_A"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_sum_lower",
+                  "capsule": false,
+                  "members": [
+                    "as_sum_lower",
+                    "inf_lower"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "asm_A",
+                  "capsule": false,
+                  "members": [
+                    "asm_A"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_I",
+                  "capsule": false,
+                  "members": [
+                    "asm_I"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_IH",
+                  "capsule": false,
+                  "members": [
+                    "asm_IH"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_ab",
+                  "capsule": false,
+                  "members": [
+                    "asm_ab"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_case1",
+                  "capsule": false,
+                  "members": [
+                    "asm_case1"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_case2",
+                  "capsule": false,
+                  "members": [
+                    "asm_case2"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_cov_n1",
+                  "capsule": false,
+                  "members": [
+                    "asm_cov_n1"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_cover",
+                  "capsule": false,
+                  "members": [
+                    "asm_cover"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "base",
+                  "capsule": false,
+                  "members": [
+                    "base"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "con_Ik",
+                  "capsule": false,
+                  "members": [
+                    "con_Ik"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "con_cover_ab",
+                  "capsule": false,
+                  "members": [
+                    "as_upper_eps",
+                    "con_cover_ab"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "con_eps_A",
+                  "capsule": false,
+                  "members": [
+                    "con_eps_A"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "con_eps_ab",
+                  "capsule": false,
+                  "members": [
+                    "con_eps_ab"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "concl",
+                  "capsule": false,
+                  "members": [
+                    "as_I_uncountable",
+                    "concl"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "conclusion"
+                  ]
+                },
+                {
+                  "id": "def_countable",
+                  "capsule": false,
+                  "members": [
+                    "def_countable"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_inf",
+                  "capsule": false,
+                  "members": [
+                    "def_inf"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_interval",
+                  "capsule": false,
+                  "members": [
+                    "def_interval"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_length",
+                  "capsule": false,
+                  "members": [
+                    "def_length"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_open_cover",
+                  "capsule": false,
+                  "members": [
+                    "def_open_cover"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_outer",
+                  "capsule": false,
+                  "members": [
+                    "def_outer"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "inf_214",
+                  "capsule": false,
+                  "members": [
+                    "as_pos",
+                    "inf_214"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "inf_cases",
+                  "capsule": false,
+                  "members": [
+                    "inf_cases"
+                  ],
+                  "roles": [
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "inf_induction",
+                  "capsule": false,
+                  "members": [
+                    "inf_induction"
+                  ],
+                  "roles": [
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "prem_heine_borel",
+                  "capsule": false,
+                  "members": [
+                    "prem_heine_borel"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "prem_induction",
+                  "capsule": false,
+                  "members": [
+                    "prem_induction"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "prem_order",
+                  "capsule": false,
+                  "members": [
+                    "prem_order"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "as_b_in",
+                  "as_case1"
+                ],
+                [
+                  "as_b_in",
+                  "as_order"
+                ],
+                [
+                  "as_b_in",
+                  "inf_cases"
+                ],
+                [
+                  "as_bound_A",
+                  "concl"
+                ],
+                [
+                  "as_case1",
+                  "inf_cases"
+                ],
+                [
+                  "as_cover_A",
+                  "as_bound_A"
+                ],
+                [
+                  "as_finite",
+                  "as_sum_lower"
+                ],
+                [
+                  "as_order",
+                  "inf_cases"
+                ],
+                [
+                  "as_sum_A",
+                  "as_bound_A"
+                ],
+                [
+                  "as_sum_lower",
+                  "inf_214"
+                ],
+                [
+                  "asm_A",
+                  "con_Ik"
+                ],
+                [
+                  "asm_I",
+                  "inf_214"
+                ],
+                [
+                  "asm_IH",
+                  "as_order"
+                ],
+                [
+                  "asm_ab",
+                  "as_finite"
+                ],
+                [
+                  "asm_ab",
+                  "con_cover_ab"
+                ],
+                [
+                  "asm_case1",
+                  "as_case1"
+                ],
+                [
+                  "asm_case2",
+                  "as_order"
+                ],
+                [
+                  "asm_cov_n1",
+                  "as_b_in"
+                ],
+                [
+                  "asm_cover",
+                  "as_finite"
+                ],
+                [
+                  "base",
+                  "inf_induction"
+                ],
+                [
+                  "con_Ik",
+                  "as_cover_A"
+                ],
+                [
+                  "con_Ik",
+                  "as_sum_A"
+                ],
+                [
+                  "con_cover_ab",
+                  "inf_214"
+                ],
+                [
+                  "con_eps_A",
+                  "con_Ik"
+                ],
+                [
+                  "con_eps_ab",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_countable",
+                  "con_Ik"
+                ],
+                [
+                  "def_inf",
+                  "as_bound_A"
+                ],
+                [
+                  "def_inf",
+                  "as_sum_lower"
+                ],
+                [
+                  "def_inf",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_interval",
+                  "as_b_in"
+                ],
+                [
+                  "def_interval",
+                  "as_cover_A"
+                ],
+                [
+                  "def_interval",
+                  "base"
+                ],
+                [
+                  "def_interval",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_length",
+                  "as_case1"
+                ],
+                [
+                  "def_length",
+                  "as_order"
+                ],
+                [
+                  "def_length",
+                  "as_sum_A"
+                ],
+                [
+                  "def_length",
+                  "base"
+                ],
+                [
+                  "def_length",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_open_cover",
+                  "as_finite"
+                ],
+                [
+                  "def_outer",
+                  "as_bound_A"
+                ],
+                [
+                  "def_outer",
+                  "as_sum_lower"
+                ],
+                [
+                  "def_outer",
+                  "con_cover_ab"
+                ],
+                [
+                  "inf_214",
+                  "concl"
+                ],
+                [
+                  "inf_cases",
+                  "inf_induction"
+                ],
+                [
+                  "inf_induction",
+                  "as_sum_lower"
+                ],
+                [
+                  "prem_heine_borel",
+                  "as_finite"
+                ],
+                [
+                  "prem_induction",
+                  "inf_induction"
+                ],
+                [
+                  "prem_order",
+                  "inf_214"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.3076923076923077,
+            "edges_removed_by_transitive_reduction": 28
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 30,
+            "waists": [
+              {
+                "node": "as_b_in",
+                "capsule": false,
+                "members": [
+                  "as_b_in",
+                  "con_relabel"
+                ],
+                "targets": [
+                  "as_apply_IH",
+                  "as_case1",
+                  "as_chain",
+                  "as_order",
+                  "as_sub",
+                  "inf_cases",
+                  "inf_step"
+                ]
+              },
+              {
+                "node": "con_Ik",
+                "capsule": false,
+                "members": [
+                  "con_Ik"
+                ],
+                "targets": [
+                  "as_bound_A",
+                  "inf_24",
+                  "inf_A_zero"
+                ]
+              }
+            ],
+            "count": 2
+          }
+        },
+        "roles": {
+          "role_distribution": {
+            "source": 0,
+            "premise": 9,
+            "assumption": 8,
+            "construction": 6,
+            "assertion": 16,
+            "inference": 9,
+            "algorithm_capsule": 0,
+            "contradiction": 0,
+            "conclusion": 1
+          },
+          "role_distribution_note": "source is always 0: Source is theorem metadata, never a node",
+          "role_transition_matrix": {
+            "premise": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 2,
+              "assertion": 21,
+              "inference": 3,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 2
+            },
+            "assumption": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 3,
+              "assertion": 9,
+              "inference": 8,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "construction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 3,
+              "assertion": 11,
+              "inference": 2,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "assertion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 9,
+              "inference": 8,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "inference": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 3,
+              "inference": 5,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 1
+            },
+            "algorithm_capsule": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "contradiction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "conclusion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            }
+          },
+          "role_transition_matrix_note": "8x8 over the roles that occur as nodes (Source is never a node); computed on the graph before capsule contraction and reduction; rows = from-role, columns = to-role; recorded only, not interpreted",
+          "premise_subtypes": {
+            "axiom": 1,
+            "definition": 6,
+            "imported_theorem": 2,
+            "imported_lemma": 0,
+            "background_fact": 0,
+            "theorem_condition": 0,
+            "unspecified": 0
+          },
+          "roots_by_role": {
+            "assumption": [
+              "asm_A",
+              "asm_I",
+              "asm_IH",
+              "asm_ab",
+              "asm_case1",
+              "asm_case2",
+              "asm_cov_n1",
+              "asm_cover"
+            ],
+            "construction": [
+              "con_eps_A",
+              "con_eps_ab"
+            ],
+            "premise": [
+              "def_countable",
+              "def_inf",
+              "def_interval",
+              "def_length",
+              "def_open_cover",
+              "def_outer",
+              "prem_heine_borel",
+              "prem_induction",
+              "prem_order"
+            ]
+          }
+        }
+      },
+      "unlabeled": {
+        "input_size": {
+          "nodes": 49,
+          "edges": 91
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 0,
+          "roles": {}
+        },
+        "assumptions": {
+          "introduced": 8,
+          "discharged": 8,
+          "max_nesting_depth": 3
+        },
+        "provenance": [
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "as_cases",
+            "removed_members": [
+              "as_cases"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "con_cd",
+              "inf_cases"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_I_uncountable",
+            "absorbed": "inf_217",
+            "absorbed_members": [
+              "inf_217"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_I_uncountable",
+              "inf_217"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "concl",
+            "absorbed": "as_I_uncountable",
+            "absorbed_members": [
+              "as_I_uncountable",
+              "inf_217"
+            ],
+            "absorbed_roles": [
+              "assertion",
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_I_uncountable",
+              "concl"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_b_in",
+            "absorbed": "con_relabel",
+            "absorbed_members": [
+              "con_relabel"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "as_b_in",
+              "con_relabel"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_bound_A",
+            "absorbed": "inf_A_zero",
+            "absorbed_members": [
+              "inf_A_zero"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_bound_A",
+              "inf_A_zero"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_bound_A",
+            "absorbed": "inf_24",
+            "absorbed_members": [
+              "inf_24"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_bound_A",
+              "inf_24"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_sum_lower",
+            "absorbed": "inf_lower",
+            "absorbed_members": [
+              "inf_lower"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_sum_lower",
+              "inf_lower"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "as_upper_eps",
+            "absorbed": "inf_upper",
+            "absorbed_members": [
+              "inf_upper"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "as_upper_eps",
+              "inf_upper"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "con_cover_ab",
+            "absorbed": "as_upper_eps",
+            "absorbed_members": [
+              "as_upper_eps",
+              "inf_upper"
+            ],
+            "absorbed_roles": [
+              "assertion",
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "con_cover_ab",
+              "as_upper_eps"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "inf_214",
+            "absorbed": "as_pos",
+            "absorbed_members": [
+              "as_pos"
+            ],
+            "absorbed_roles": [
+              "assertion"
+            ],
+            "round": 1,
+            "edge": [
+              "inf_214",
+              "as_pos"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "inf_cases",
+            "absorbed": "inf_step",
+            "absorbed_members": [
+              "inf_step"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "inf_cases",
+              "inf_step"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 91,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 49,
+              "edges": 91,
+              "roots": 19,
+              "derived": 30,
+              "depth": 17,
+              "width_by_level": [
+                19,
+                5,
+                4,
+                3,
+                4,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 19,
+              "in_degree": {
+                "0": 19,
+                "1": 2,
+                "2": 8,
+                "3": 9,
+                "4": 9,
+                "5": 2
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 29,
+                "2": 8,
+                "3": 6,
+                "4": 2,
+                "5": 1,
+                "6": 1,
+                "9": 1
+              },
+              "branching_nodes": 19,
+              "merging_nodes": 28,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.3541666666666667,
+              "max_width": 0.3877551020408163,
+              "width_by_level": [
+                0.3877551020408163,
+                0.10204081632653061,
+                0.08163265306122448,
+                0.061224489795918366,
+                0.08163265306122448,
+                0.04081632653061224,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612,
+                0.02040816326530612
+              ],
+              "branching_nodes": 0.3877551020408163,
+              "merging_nodes": 0.5714285714285714,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 38,
+              "edges": 77,
+              "roots": 19,
+              "derived": 19,
+              "depth": 11,
+              "width_by_level": [
+                19,
+                5,
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 19,
+              "in_degree": {
+                "0": 19,
+                "1": 1,
+                "2": 3,
+                "3": 4,
+                "4": 4,
+                "5": 2,
+                "6": 3,
+                "7": 2
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 19,
+                "2": 9,
+                "3": 4,
+                "4": 2,
+                "5": 1,
+                "6": 1,
+                "9": 1
+              },
+              "branching_nodes": 18,
+              "merging_nodes": 18,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.2972972972972973,
+              "max_width": 0.5,
+              "width_by_level": [
+                0.5,
+                0.13157894736842105,
+                0.07894736842105263,
+                0.07894736842105263,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421,
+                0.02631578947368421
+              ],
+              "branching_nodes": 0.47368421052631576,
+              "merging_nodes": 0.47368421052631576,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.22448979591836735,
+          "absorbed_into_t": {
+            "count": 2,
+            "members": [
+              "as_I_uncountable",
+              "inf_217"
+            ],
+            "roles": [
+              "assertion",
+              "inference"
+            ]
+          },
+          "waist": {
+            "status": "no derived dominator of t",
+            "target": "concl",
+            "dominator_tree": {
+              "as_apply_IH": "as_b_in",
+              "as_b_in": "super-source",
+              "as_bound_A": "con_Ik",
+              "as_case1": "as_b_in",
+              "as_chain": "as_b_in",
+              "as_cover_A": "con_Ik",
+              "as_finite": "super-source",
+              "as_order": "as_b_in",
+              "as_sub": "as_b_in",
+              "as_sum_A": "con_Ik",
+              "as_sum_lower": "super-source",
+              "base": "super-source",
+              "con_Ik": "super-source",
+              "con_cd": "as_b_in",
+              "con_cover_ab": "super-source",
+              "concl": "super-source",
+              "inf_214": "super-source",
+              "inf_cases": "as_b_in",
+              "inf_induction": "super-source"
+            },
+            "dominators_of_t": [],
+            "candidates": [],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": []
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "as_apply_IH",
+                "capsule": false,
+                "members": [
+                  "as_apply_IH"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_b_in",
+                "capsule": false,
+                "members": [
+                  "as_b_in",
+                  "con_relabel"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction"
+                ]
+              },
+              {
+                "id": "as_bound_A",
+                "capsule": false,
+                "members": [
+                  "as_bound_A",
+                  "inf_24",
+                  "inf_A_zero"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference",
+                  "inference"
+                ]
+              },
+              {
+                "id": "as_case1",
+                "capsule": false,
+                "members": [
+                  "as_case1"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_chain",
+                "capsule": false,
+                "members": [
+                  "as_chain"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_cover_A",
+                "capsule": false,
+                "members": [
+                  "as_cover_A"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_finite",
+                "capsule": false,
+                "members": [
+                  "as_finite"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_order",
+                "capsule": false,
+                "members": [
+                  "as_order"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_sub",
+                "capsule": false,
+                "members": [
+                  "as_sub"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_sum_A",
+                "capsule": false,
+                "members": [
+                  "as_sum_A"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "as_sum_lower",
+                "capsule": false,
+                "members": [
+                  "as_sum_lower",
+                  "inf_lower"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "asm_A",
+                "capsule": false,
+                "members": [
+                  "asm_A"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_I",
+                "capsule": false,
+                "members": [
+                  "asm_I"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_IH",
+                "capsule": false,
+                "members": [
+                  "asm_IH"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_ab",
+                "capsule": false,
+                "members": [
+                  "asm_ab"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_case1",
+                "capsule": false,
+                "members": [
+                  "asm_case1"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_case2",
+                "capsule": false,
+                "members": [
+                  "asm_case2"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_cov_n1",
+                "capsule": false,
+                "members": [
+                  "asm_cov_n1"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "asm_cover",
+                "capsule": false,
+                "members": [
+                  "asm_cover"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "base",
+                "capsule": false,
+                "members": [
+                  "base"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "con_Ik",
+                "capsule": false,
+                "members": [
+                  "con_Ik"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "con_cd",
+                "capsule": false,
+                "members": [
+                  "con_cd"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "con_cover_ab",
+                "capsule": false,
+                "members": [
+                  "as_upper_eps",
+                  "con_cover_ab",
+                  "inf_upper"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction",
+                  "inference"
+                ]
+              },
+              {
+                "id": "con_eps_A",
+                "capsule": false,
+                "members": [
+                  "con_eps_A"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "con_eps_ab",
+                "capsule": false,
+                "members": [
+                  "con_eps_ab"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "concl",
+                "capsule": false,
+                "members": [
+                  "as_I_uncountable",
+                  "concl",
+                  "inf_217"
+                ],
+                "roles": [
+                  "assertion",
+                  "conclusion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "def_countable",
+                "capsule": false,
+                "members": [
+                  "def_countable"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_inf",
+                "capsule": false,
+                "members": [
+                  "def_inf"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_interval",
+                "capsule": false,
+                "members": [
+                  "def_interval"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_length",
+                "capsule": false,
+                "members": [
+                  "def_length"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_open_cover",
+                "capsule": false,
+                "members": [
+                  "def_open_cover"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def_outer",
+                "capsule": false,
+                "members": [
+                  "def_outer"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "inf_214",
+                "capsule": false,
+                "members": [
+                  "as_pos",
+                  "inf_214"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "inf_cases",
+                "capsule": false,
+                "members": [
+                  "inf_cases",
+                  "inf_step"
+                ],
+                "roles": [
+                  "inference",
+                  "inference"
+                ]
+              },
+              {
+                "id": "inf_induction",
+                "capsule": false,
+                "members": [
+                  "inf_induction"
+                ],
+                "roles": [
+                  "inference"
+                ]
+              },
+              {
+                "id": "prem_heine_borel",
+                "capsule": false,
+                "members": [
+                  "prem_heine_borel"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "prem_induction",
+                "capsule": false,
+                "members": [
+                  "prem_induction"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "prem_order",
+                "capsule": false,
+                "members": [
+                  "prem_order"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "as_apply_IH",
+                "as_chain"
+              ],
+              [
+                "as_b_in",
+                "as_case1"
+              ],
+              [
+                "as_b_in",
+                "as_order"
+              ],
+              [
+                "as_b_in",
+                "as_sub"
+              ],
+              [
+                "as_b_in",
+                "con_cd"
+              ],
+              [
+                "as_bound_A",
+                "concl"
+              ],
+              [
+                "as_case1",
+                "inf_cases"
+              ],
+              [
+                "as_chain",
+                "inf_cases"
+              ],
+              [
+                "as_cover_A",
+                "as_bound_A"
+              ],
+              [
+                "as_finite",
+                "as_sum_lower"
+              ],
+              [
+                "as_order",
+                "as_apply_IH"
+              ],
+              [
+                "as_order",
+                "as_chain"
+              ],
+              [
+                "as_order",
+                "as_sub"
+              ],
+              [
+                "as_sub",
+                "as_apply_IH"
+              ],
+              [
+                "as_sum_A",
+                "as_bound_A"
+              ],
+              [
+                "as_sum_lower",
+                "inf_214"
+              ],
+              [
+                "asm_A",
+                "as_bound_A"
+              ],
+              [
+                "asm_A",
+                "as_cover_A"
+              ],
+              [
+                "asm_A",
+                "con_Ik"
+              ],
+              [
+                "asm_I",
+                "concl"
+              ],
+              [
+                "asm_I",
+                "inf_214"
+              ],
+              [
+                "asm_IH",
+                "as_apply_IH"
+              ],
+              [
+                "asm_IH",
+                "inf_cases"
+              ],
+              [
+                "asm_ab",
+                "as_finite"
+              ],
+              [
+                "asm_ab",
+                "as_sum_lower"
+              ],
+              [
+                "asm_ab",
+                "con_cover_ab"
+              ],
+              [
+                "asm_ab",
+                "inf_214"
+              ],
+              [
+                "asm_case1",
+                "as_case1"
+              ],
+              [
+                "asm_case1",
+                "inf_cases"
+              ],
+              [
+                "asm_case2",
+                "as_order"
+              ],
+              [
+                "asm_case2",
+                "inf_cases"
+              ],
+              [
+                "asm_cov_n1",
+                "as_b_in"
+              ],
+              [
+                "asm_cov_n1",
+                "inf_cases"
+              ],
+              [
+                "asm_cover",
+                "as_finite"
+              ],
+              [
+                "asm_cover",
+                "as_sum_lower"
+              ],
+              [
+                "base",
+                "inf_induction"
+              ],
+              [
+                "con_Ik",
+                "as_cover_A"
+              ],
+              [
+                "con_Ik",
+                "as_sum_A"
+              ],
+              [
+                "con_cd",
+                "as_case1"
+              ],
+              [
+                "con_cd",
+                "as_chain"
+              ],
+              [
+                "con_cd",
+                "as_order"
+              ],
+              [
+                "con_cd",
+                "as_sub"
+              ],
+              [
+                "con_cd",
+                "inf_cases"
+              ],
+              [
+                "con_cover_ab",
+                "inf_214"
+              ],
+              [
+                "con_eps_A",
+                "as_bound_A"
+              ],
+              [
+                "con_eps_A",
+                "con_Ik"
+              ],
+              [
+                "con_eps_ab",
+                "con_cover_ab"
+              ],
+              [
+                "def_countable",
+                "con_Ik"
+              ],
+              [
+                "def_countable",
+                "concl"
+              ],
+              [
+                "def_inf",
+                "as_bound_A"
+              ],
+              [
+                "def_inf",
+                "as_sum_lower"
+              ],
+              [
+                "def_inf",
+                "con_cover_ab"
+              ],
+              [
+                "def_interval",
+                "as_b_in"
+              ],
+              [
+                "def_interval",
+                "as_case1"
+              ],
+              [
+                "def_interval",
+                "as_cover_A"
+              ],
+              [
+                "def_interval",
+                "as_order"
+              ],
+              [
+                "def_interval",
+                "as_sub"
+              ],
+              [
+                "def_interval",
+                "base"
+              ],
+              [
+                "def_interval",
+                "con_cover_ab"
+              ],
+              [
+                "def_interval",
+                "concl"
+              ],
+              [
+                "def_interval",
+                "inf_214"
+              ],
+              [
+                "def_length",
+                "as_case1"
+              ],
+              [
+                "def_length",
+                "as_chain"
+              ],
+              [
+                "def_length",
+                "as_sum_A"
+              ],
+              [
+                "def_length",
+                "as_sum_lower"
+              ],
+              [
+                "def_length",
+                "base"
+              ],
+              [
+                "def_length",
+                "con_cover_ab"
+              ],
+              [
+                "def_open_cover",
+                "as_finite"
+              ],
+              [
+                "def_outer",
+                "as_bound_A"
+              ],
+              [
+                "def_outer",
+                "as_sum_lower"
+              ],
+              [
+                "def_outer",
+                "con_cover_ab"
+              ],
+              [
+                "inf_214",
+                "concl"
+              ],
+              [
+                "inf_cases",
+                "inf_induction"
+              ],
+              [
+                "inf_induction",
+                "as_sum_lower"
+              ],
+              [
+                "prem_heine_borel",
+                "as_finite"
+              ],
+              [
+                "prem_induction",
+                "inf_induction"
+              ],
+              [
+                "prem_order",
+                "inf_214"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 49,
+                "edges": 63,
+                "roots": 19,
+                "derived": 30,
+                "depth": 17,
+                "width_by_level": [
+                  19,
+                  5,
+                  4,
+                  3,
+                  4,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 19,
+                "in_degree": {
+                  "0": 19,
+                  "1": 10,
+                  "2": 10,
+                  "3": 7,
+                  "4": 3
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 41,
+                  "2": 2,
+                  "3": 3,
+                  "4": 1,
+                  "5": 1
+                },
+                "branching_nodes": 7,
+                "merging_nodes": 20,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.3541666666666667,
+                "max_width": 0.3877551020408163,
+                "width_by_level": [
+                  0.3877551020408163,
+                  0.10204081632653061,
+                  0.08163265306122448,
+                  0.061224489795918366,
+                  0.08163265306122448,
+                  0.04081632653061224,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612,
+                  0.02040816326530612
+                ],
+                "branching_nodes": 0.14285714285714285,
+                "merging_nodes": 0.40816326530612246,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 34,
+                "edges": 48,
+                "roots": 19,
+                "derived": 15,
+                "depth": 7,
+                "width_by_level": [
+                  19,
+                  5,
+                  4,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 19,
+                "in_degree": {
+                  "0": 19,
+                  "2": 5,
+                  "3": 4,
+                  "4": 5,
+                  "6": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 26,
+                  "2": 2,
+                  "3": 3,
+                  "4": 1,
+                  "5": 1
+                },
+                "branching_nodes": 7,
+                "merging_nodes": 15,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.21212121212121213,
+                "max_width": 0.5588235294117647,
+                "width_by_level": [
+                  0.5588235294117647,
+                  0.14705882352941177,
+                  0.11764705882352941,
+                  0.058823529411764705,
+                  0.029411764705882353,
+                  0.029411764705882353,
+                  0.029411764705882353,
+                  0.029411764705882353
+                ],
+                "branching_nodes": 0.20588235294117646,
+                "merging_nodes": 0.4411764705882353,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.30612244897959184,
+            "absorbed_into_t": {
+              "count": 1,
+              "members": [
+                "as_I_uncountable"
+              ],
+              "roles": [
+                "assertion"
+              ]
+            },
+            "waist": {
+              "status": "no derived dominator of t",
+              "target": "concl",
+              "dominator_tree": {
+                "as_b_in": "super-source",
+                "as_bound_A": "con_Ik",
+                "as_case1": "as_b_in",
+                "as_cover_A": "con_Ik",
+                "as_finite": "super-source",
+                "as_order": "as_b_in",
+                "as_sum_A": "con_Ik",
+                "as_sum_lower": "super-source",
+                "base": "super-source",
+                "con_Ik": "super-source",
+                "con_cover_ab": "super-source",
+                "concl": "super-source",
+                "inf_214": "super-source",
+                "inf_cases": "as_b_in",
+                "inf_induction": "super-source"
+              },
+              "dominators_of_t": [],
+              "candidates": [],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": []
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "as_b_in",
+                  "capsule": false,
+                  "members": [
+                    "as_b_in",
+                    "con_cd"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "as_bound_A",
+                  "capsule": false,
+                  "members": [
+                    "as_bound_A"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_case1",
+                  "capsule": false,
+                  "members": [
+                    "as_case1"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_cover_A",
+                  "capsule": false,
+                  "members": [
+                    "as_cover_A"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_finite",
+                  "capsule": false,
+                  "members": [
+                    "as_finite"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_order",
+                  "capsule": false,
+                  "members": [
+                    "as_apply_IH",
+                    "as_chain",
+                    "as_order"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion",
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_sum_A",
+                  "capsule": false,
+                  "members": [
+                    "as_sum_A"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "as_sum_lower",
+                  "capsule": false,
+                  "members": [
+                    "as_sum_lower",
+                    "inf_lower"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "asm_A",
+                  "capsule": false,
+                  "members": [
+                    "asm_A"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_I",
+                  "capsule": false,
+                  "members": [
+                    "asm_I"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_IH",
+                  "capsule": false,
+                  "members": [
+                    "asm_IH"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_ab",
+                  "capsule": false,
+                  "members": [
+                    "asm_ab"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_case1",
+                  "capsule": false,
+                  "members": [
+                    "asm_case1"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_case2",
+                  "capsule": false,
+                  "members": [
+                    "asm_case2"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_cov_n1",
+                  "capsule": false,
+                  "members": [
+                    "asm_cov_n1"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "asm_cover",
+                  "capsule": false,
+                  "members": [
+                    "asm_cover"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "base",
+                  "capsule": false,
+                  "members": [
+                    "base"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "con_Ik",
+                  "capsule": false,
+                  "members": [
+                    "con_Ik"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "con_cover_ab",
+                  "capsule": false,
+                  "members": [
+                    "as_upper_eps",
+                    "con_cover_ab"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "con_eps_A",
+                  "capsule": false,
+                  "members": [
+                    "con_eps_A"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "con_eps_ab",
+                  "capsule": false,
+                  "members": [
+                    "con_eps_ab"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "concl",
+                  "capsule": false,
+                  "members": [
+                    "as_I_uncountable",
+                    "concl"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "conclusion"
+                  ]
+                },
+                {
+                  "id": "def_countable",
+                  "capsule": false,
+                  "members": [
+                    "def_countable"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_inf",
+                  "capsule": false,
+                  "members": [
+                    "def_inf"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_interval",
+                  "capsule": false,
+                  "members": [
+                    "def_interval"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_length",
+                  "capsule": false,
+                  "members": [
+                    "def_length"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_open_cover",
+                  "capsule": false,
+                  "members": [
+                    "def_open_cover"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def_outer",
+                  "capsule": false,
+                  "members": [
+                    "def_outer"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "inf_214",
+                  "capsule": false,
+                  "members": [
+                    "as_pos",
+                    "inf_214"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "inf_cases",
+                  "capsule": false,
+                  "members": [
+                    "inf_cases"
+                  ],
+                  "roles": [
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "inf_induction",
+                  "capsule": false,
+                  "members": [
+                    "inf_induction"
+                  ],
+                  "roles": [
+                    "inference"
+                  ]
+                },
+                {
+                  "id": "prem_heine_borel",
+                  "capsule": false,
+                  "members": [
+                    "prem_heine_borel"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "prem_induction",
+                  "capsule": false,
+                  "members": [
+                    "prem_induction"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "prem_order",
+                  "capsule": false,
+                  "members": [
+                    "prem_order"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "as_b_in",
+                  "as_case1"
+                ],
+                [
+                  "as_b_in",
+                  "as_order"
+                ],
+                [
+                  "as_b_in",
+                  "inf_cases"
+                ],
+                [
+                  "as_bound_A",
+                  "concl"
+                ],
+                [
+                  "as_case1",
+                  "inf_cases"
+                ],
+                [
+                  "as_cover_A",
+                  "as_bound_A"
+                ],
+                [
+                  "as_finite",
+                  "as_sum_lower"
+                ],
+                [
+                  "as_order",
+                  "inf_cases"
+                ],
+                [
+                  "as_sum_A",
+                  "as_bound_A"
+                ],
+                [
+                  "as_sum_lower",
+                  "inf_214"
+                ],
+                [
+                  "asm_A",
+                  "con_Ik"
+                ],
+                [
+                  "asm_I",
+                  "inf_214"
+                ],
+                [
+                  "asm_IH",
+                  "as_order"
+                ],
+                [
+                  "asm_ab",
+                  "as_finite"
+                ],
+                [
+                  "asm_ab",
+                  "con_cover_ab"
+                ],
+                [
+                  "asm_case1",
+                  "as_case1"
+                ],
+                [
+                  "asm_case2",
+                  "as_order"
+                ],
+                [
+                  "asm_cov_n1",
+                  "as_b_in"
+                ],
+                [
+                  "asm_cover",
+                  "as_finite"
+                ],
+                [
+                  "base",
+                  "inf_induction"
+                ],
+                [
+                  "con_Ik",
+                  "as_cover_A"
+                ],
+                [
+                  "con_Ik",
+                  "as_sum_A"
+                ],
+                [
+                  "con_cover_ab",
+                  "inf_214"
+                ],
+                [
+                  "con_eps_A",
+                  "con_Ik"
+                ],
+                [
+                  "con_eps_ab",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_countable",
+                  "con_Ik"
+                ],
+                [
+                  "def_inf",
+                  "as_bound_A"
+                ],
+                [
+                  "def_inf",
+                  "as_sum_lower"
+                ],
+                [
+                  "def_inf",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_interval",
+                  "as_b_in"
+                ],
+                [
+                  "def_interval",
+                  "as_cover_A"
+                ],
+                [
+                  "def_interval",
+                  "base"
+                ],
+                [
+                  "def_interval",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_length",
+                  "as_case1"
+                ],
+                [
+                  "def_length",
+                  "as_order"
+                ],
+                [
+                  "def_length",
+                  "as_sum_A"
+                ],
+                [
+                  "def_length",
+                  "base"
+                ],
+                [
+                  "def_length",
+                  "con_cover_ab"
+                ],
+                [
+                  "def_open_cover",
+                  "as_finite"
+                ],
+                [
+                  "def_outer",
+                  "as_bound_A"
+                ],
+                [
+                  "def_outer",
+                  "as_sum_lower"
+                ],
+                [
+                  "def_outer",
+                  "con_cover_ab"
+                ],
+                [
+                  "inf_214",
+                  "concl"
+                ],
+                [
+                  "inf_cases",
+                  "inf_induction"
+                ],
+                [
+                  "inf_induction",
+                  "as_sum_lower"
+                ],
+                [
+                  "prem_heine_borel",
+                  "as_finite"
+                ],
+                [
+                  "prem_induction",
+                  "inf_induction"
+                ],
+                [
+                  "prem_order",
+                  "inf_214"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.3076923076923077,
+            "edges_removed_by_transitive_reduction": 28
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 30,
+            "waists": [
+              {
+                "node": "as_b_in",
+                "capsule": false,
+                "members": [
+                  "as_b_in",
+                  "con_relabel"
+                ],
+                "targets": [
+                  "as_apply_IH",
+                  "as_case1",
+                  "as_chain",
+                  "as_order",
+                  "as_sub",
+                  "inf_cases",
+                  "inf_step"
+                ]
+              },
+              {
+                "node": "con_Ik",
+                "capsule": false,
+                "members": [
+                  "con_Ik"
+                ],
+                "targets": [
+                  "as_bound_A",
+                  "inf_24",
+                  "inf_A_zero"
+                ]
+              }
+            ],
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

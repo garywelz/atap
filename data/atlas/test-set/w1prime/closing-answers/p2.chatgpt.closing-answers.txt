@@ -1,0 +1,13 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+
+No.
+
+**2. List every lookup you made.**
+
+Only the supplied attachment, `Pasted text(5).txt`, read in two operations. No external searches, pages, or other files.
+
+**3. Which instructions in this packet were unclear?**
+
+- The boundary between a repeated construction and an algorithm capsule was open to interpretation for the successive interval selections.
+- The packet did not explicitly address a source proving an auxiliary result for distinct sequences while the operator's theorem permits repetitions.
+- The treatment of implicit case combinations and unstated intermediate reasoning in the distinct-limit case required judgment to preserve the source's level of detail.

@@ -1,0 +1,138 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "fixed-point-combinator",
+      "statement": "For every lambda term g, there exists a lambda term k such that k is beta-equivalent to gk.",
+      "domain": "Lambda calculus",
+      "background_assumptions": [],
+      "notes": "The theorem statement is supplied by the operator. The proof constructs a suitable k for an arbitrary lambda term g."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "fixed-point-combinator.direct-construction",
+      "theorem_id": "fixed-point-combinator",
+      "variant_id": null,
+      "method": "Direct construction using self-application and beta reduction.",
+      "source": {
+        "citation": "Open Logic Project, The Open Logic Text, Part IX (The Lambda Calculus), Section 41.12 \"Fixed-Point Combinators\"",
+        "edition": "The Open Logic Text, complete build, revision 2e19d09 (2026-11-24), CC BY 4.0",
+        "pages": "printed p. 629 in the 26.12 build (8d13b50); PDF p. 633 in revision 2e19d09 per INVENTORY",
+        "public_domain": false,
+        "url": "https://builds.openlogicproject.org/open-logic-complete.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": "The argument encodes the initial direct construction of a fixed point. The subsequent descriptions of Curry's and Turing's combinators are not dependencies of this proof."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "fixed-point-combinator.direct-construction.enc1",
+      "argument_id": "fixed-point-combinator.direct-construction",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "unknown (chatgpt.com signed out, browser incognito window; model name not shown)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The proof introduces three terms in sequence: diag, l, and k. These are represented as construction nodes because their existence is explicitly established by definition in the argument. The displayed beta-reduction calculation is represented as one assertion node, following the packet's rule for a chain of equalities and reductions presented together. The arbitrary choice of g is recorded as a construction. The final conclusion combines the constructed witness with its established beta-equivalence property. The extraction of the reduction arrow from the source's broken multi-line rendering has been normalized as a beta-reduction arrow. No other textual repairs were necessary. The beta-reduction rule is used within the displayed calculation; it is not separately introduced as a premise because the source does not state it as an independent fact.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "construction",
+            "label": "Arbitrary lambda term",
+            "statement": "Let g be an arbitrary lambda term."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Diagonal term",
+            "statement": "Introduce diag as the self-application term, defined by diag(x) = xx.",
+            "notes": "The source explicitly introduces this auxiliary term. Its lambda abstraction is understood through the source's notational conventions."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "Auxiliary term l",
+            "statement": "Define l as the lambda abstraction that maps x to g(diag(x)), equivalently λx.g(xx)."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "Fixed-point candidate k",
+            "statement": "Construct k by applying l to itself, so that k = ll."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Beta-reduction calculation",
+            "statement": "Expanding both occurrences of l gives k = (λx.g(xx))(λx.g(xx)). Beta reduction yields g((λx.g(xx))(λx.g(xx))), which equals gk. Consequently, k beta-reduces to gk and is beta-equivalent to it."
+          },
+          {
+            "id": "n6",
+            "role": "conclusion",
+            "label": "Existence of fixed point",
+            "statement": "Since g was arbitrary and k is a lambda term beta-equivalent to gk, every lambda term has a lambda-term fixed point."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "to": "n5"
+          },
+          {
+            "from": "n1",
+            "to": "n5"
+          },
+          {
+            "from": "n1",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "fixed-point-combinator.direct-construction.enc1.main",
+      "encoding_id": "fixed-point-combinator.direct-construction.enc1",
+      "target_node_id": "n6",
+      "target_kind": "conclusion",
+      "description": "The complete direct construction establishing the existence of a lambda-term fixed point for every lambda term."
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "real-uncountability",
+      "statement": "Every sequence of real numbers omits at least one real number.",
+      "domain": "Set theory and real analysis",
+      "background_assumptions": [],
+      "notes": "The operator's theorem is the consequence of the interval result that the introduction identifies for continua."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "real-uncountability.cantor1874",
+      "theorem_id": "real-uncountability",
+      "variant_id": null,
+      "method": "Successive nested intervals, with separate finite and infinite cases and a contradiction for coincident limits.",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen\", Journal für die reine und angewandte Mathematik 77 (1874), pp. 258–262: the sentence on the continuum from the introduction (p. 259) and §. 2 with its footnote (pp. 260–261)",
+        "edition": "Original journal printing (1874), transcribed from a scan of the printed pages; in the original German",
+        "pages": "printed pp. 259-261",
+        "public_domain": true,
+        "url": ""
+      },
+      "text_policy": "public-domain-text",
+      "notes": "Section 2 proves an omission result for an arbitrary interval and a sequence of distinct real numbers. The introduction supplies its application to the impossibility of enumerating a continuum."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "real-uncountability.cantor1874.enc1",
+      "argument_id": "real-uncountability.cantor1874",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "ChatGPT 6.3 Astra Light (chatgpt.com, signed in, regular chat; memory off, writing-style reference off, custom instructions empty)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-27"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "I use I_0 for the initial interval and I_k for the interval after k selections, with endpoints α_k and β_k. The symbols α_∞ and β_∞ denote the source's limiting endpoints. This replaces the mixture of primes and parenthesized superscripts with uniform indexing and does not change the argument. I found no definite text-extraction errors requiring repair. The repeated selection is encoded as a sequence of constructions rather than a separate algorithm capsule, since the intervals themselves are the successive objects of the proof. The construction is understood to continue only while two interior terms are available, as established by the finite case. The two case combinations and the generalization of the interval result are made explicit to represent the source's logical structure. The remarks about infinitely many omitted numbers and the special behavior of the algebraic numbers are omitted because neither is used to establish the designated conclusion. The source treats distinct sequences and states the consequence for one-to-one enumeration. The final application to the operator's formulation relies implicitly on disregarding repetitions in a proposed exhaustive listing. The source does not separately prove this reduction, so it is recorded as an implicit background consideration at the conclusion rather than expanded into an additional proof.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Interval interior",
+            "statement": "A real number x is interior to an interval with endpoints a < b exactly when a < x < b.",
+            "notes": "The source expressly excludes the endpoints when specifying interior membership."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Occurrence in a sequence",
+            "statement": "A number occurs in a sequence precisely when it equals a term at some positive integer index.",
+            "notes": "The footnote unpacks occurrence into equality with an indexed term."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Exhaustive enumeration",
+            "statement": "A sequence lists all real numbers exactly when every real number occurs among its terms.",
+            "notes": "The operator's formulation requires translating the omission of a real number into failure of enumeration."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Limit of a sequence",
+            "statement": "A sequence has limit L when its terms eventually remain arbitrarily close to L.",
+            "notes": "The footnote appeals to the defining character of the limiting value to place it inside a previously formed interval. The source does not give a formal quantified definition."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Arbitrary distinct sequence",
+            "statement": "Take an arbitrary infinite sequence ω_1, ω_2, … of pairwise distinct real numbers.",
+            "notes": "The sequence is introduced as given. Distinctness belongs to the auxiliary interval result in the source, rather than to the operator's theorem as a separate condition."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Arbitrary starting interval",
+            "statement": "Take an arbitrary interval I_0 with real endpoints α_0 < β_0.",
+            "notes": "The ordering is part of the specification of the arbitrary nondegenerate interval."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "First selected interval",
+            "statement": "When available, take the first two sequence terms interior to I_0 and order their values as α_1 < β_1 to form I_1.",
+            "notes": "The selection is by sequence position, followed by ordering by numerical value. The availability qualification is supplied from the subsequent finite case."
+          },
+          {
+            "id": "n8",
+            "role": "construction",
+            "label": "Second selected interval",
+            "statement": "When available, take the first two sequence terms interior to I_1 and arrange them as the endpoints α_2 < β_2 of I_2.",
+            "notes": "The source explicitly introduces the second selection separately."
+          },
+          {
+            "id": "n9",
+            "role": "construction",
+            "label": "Successive interval selection",
+            "statement": "Continue the same selection inside each new interval for as long as two interior sequence terms can be found.",
+            "notes": "The source introduces the third and subsequent intervals by the same rule. Their repeated construction is represented together without a separate inductive proof."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Increasing endpoint indices",
+            "statement": "The selected lower endpoints are sequence terms with strictly increasing indices, and the same is true of the selected upper endpoints.",
+            "notes": "The source gives the two parallel index claims together. Repetition of the selection rule is an implicit induction. The fact that earlier selected endpoints are excluded from subsequent interiors is implicit."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Monotone endpoint values",
+            "statement": "As the construction proceeds, the lower endpoints strictly increase and the upper endpoints strictly decrease.",
+            "notes": "The two monotonicity claims form one paired comparison in the source. Their extension through the successive selections is an implicit induction."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "Nested intervals",
+            "statement": "Every interval in the construction contains all intervals formed after it.",
+            "notes": "The source states containment separately from monotonicity. Iterating containment is an implicit induction."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "Construction alternatives",
+            "statement": "The construction produces either finitely many intervals or infinitely many intervals.",
+            "notes": "This is the source's announced division into two cases."
+          },
+          {
+            "id": "n14",
+            "role": "assumption",
+            "label": "Finite construction",
+            "statement": "Suppose only finitely many intervals are formed."
+          },
+          {
+            "id": "n15",
+            "role": "construction",
+            "label": "Last interval",
+            "statement": "Denote the final interval by I_ν, with endpoints α_ν and β_ν.",
+            "notes": "The object is introduced under the finite-case assumption. The indexing permits the starting interval itself to be final."
+          },
+          {
+            "id": "n16",
+            "role": "assertion",
+            "label": "At most one interior term",
+            "statement": "The interior of I_ν contains at most one term of the sequence.",
+            "notes": "Otherwise the prescribed selection would produce another interval. This justification is implicit in the source's appeal to the last interval."
+          },
+          {
+            "id": "n17",
+            "role": "construction",
+            "label": "Omitted point in final interval",
+            "statement": "Choose a real number η inside I_ν that does not occur in the sequence.",
+            "notes": "The proof needs the chosen witness. The availability of more than one real point in a nondegenerate interval is used implicitly and is not stated as a separate background fact."
+          },
+          {
+            "id": "n18",
+            "role": "assertion",
+            "label": "Finite-case omission",
+            "statement": "In the finite case, the starting interval contains a real number absent from the sequence.",
+            "notes": "This records the source's explicit declaration that the assertion has been proved in this case."
+          },
+          {
+            "id": "n19",
+            "role": "assumption",
+            "label": "Infinite construction",
+            "statement": "Suppose infinitely many intervals are formed."
+          },
+          {
+            "id": "n20",
+            "role": "assertion",
+            "label": "Lower endpoint limit",
+            "statement": "The increasing lower endpoints remain bounded above and therefore have a finite limit α_∞.",
+            "notes": "The source combines bounded increase and convergence in one inference. The initial upper endpoint supplies a bound. Monotone convergence is used implicitly without a separately stated or cited theorem."
+          },
+          {
+            "id": "n21",
+            "role": "assertion",
+            "label": "Upper endpoint limit",
+            "statement": "The decreasing upper endpoints remain bounded below and therefore have a finite limit β_∞.",
+            "notes": "The source gives this as the analogous second convergence inference. The initial lower endpoint supplies the implicit bound. The same unstated monotone convergence fact is used."
+          },
+          {
+            "id": "n22",
+            "role": "assertion",
+            "label": "Limit alternatives",
+            "statement": "Either α_∞ = β_∞ or α_∞ < β_∞.",
+            "notes": "The source presents the alternatives through consecutive conditional clauses. Their exhaustiveness uses the implicit preservation of endpoint order at the limit."
+          },
+          {
+            "id": "n23",
+            "role": "assumption",
+            "label": "Coincident limits",
+            "statement": "Suppose α_∞ = β_∞."
+          },
+          {
+            "id": "n24",
+            "role": "construction",
+            "label": "Common limiting point",
+            "statement": "Let η be the common value α_∞ = β_∞.",
+            "notes": "The common value is the witness whose exclusion from the sequence is justified in the footnote."
+          },
+          {
+            "id": "n25",
+            "role": "assumption",
+            "label": "Supposed occurrence",
+            "statement": "Suppose that η occurs in the sequence.",
+            "notes": "This is the local contradiction assumption of the footnote."
+          },
+          {
+            "id": "n26",
+            "role": "assertion",
+            "label": "Index of supposed occurrence",
+            "statement": "There is a particular positive integer p for which η = ω_p.",
+            "notes": "The main step is the consequence of the occurrence assumption, with the index introduced as its witness."
+          },
+          {
+            "id": "n27",
+            "role": "assertion",
+            "label": "Indexed term excluded",
+            "statement": "The term ω_p is not interior to I_p.",
+            "notes": "The footnote states this directly. The selection of the first two eligible terms, together with the advancing indices and nesting, excludes the first p terms by this stage. The intervening argument is left implicit, as in the source."
+          },
+          {
+            "id": "n28",
+            "role": "assertion",
+            "label": "Limit point interior",
+            "statement": "The common limiting point η lies strictly between α_p and β_p.",
+            "notes": "The footnote attributes this to the definition of η. Strict monotonicity continuing beyond stage p and convergence give strict separation from both stage-p endpoints. The source does not expand that reasoning."
+          },
+          {
+            "id": "n29",
+            "role": "contradiction",
+            "label": "Incompatible interior membership",
+            "statement": "The equality η = ω_p would make one and the same number both interior and not interior to I_p."
+          },
+          {
+            "id": "n30",
+            "role": "inference",
+            "label": "Common limit omitted",
+            "statement": "Consequently, the common limit η belongs to the starting interval and does not occur in the sequence.",
+            "notes": "This discharges the footnote's supposition and records the coincident-limit result stated in the main text. Membership in the starting interval follows from the same strict nesting and limiting argument."
+          },
+          {
+            "id": "n31",
+            "role": "assumption",
+            "label": "Distinct limits",
+            "statement": "Suppose α_∞ < β_∞."
+          },
+          {
+            "id": "n32",
+            "role": "construction",
+            "label": "Point between limiting endpoints",
+            "statement": "Take any η with α_∞ ≤ η ≤ β_∞.",
+            "notes": "The source permits either limiting endpoint as well as any point strictly between them. This is an arbitrary choice of witness."
+          },
+          {
+            "id": "n33",
+            "role": "assertion",
+            "label": "Separated-limit omission",
+            "statement": "Every such η is in the starting interval and absent from the sequence.",
+            "notes": "The source states the result without a separate proof. The implicit reasoning is that each such point is interior to every finite-stage interval, whereas each indexed sequence term is excluded from the corresponding interior. I do not reuse nodes inside the other case's contradiction scope or supply a second contradiction argument."
+          },
+          {
+            "id": "n34",
+            "role": "inference",
+            "label": "Infinite-case omission",
+            "statement": "In either limiting configuration, the starting interval contains a real number that the sequence omits.",
+            "notes": "The source leaves this combination of the two limiting configurations implicit."
+          },
+          {
+            "id": "n35",
+            "role": "inference",
+            "label": "Combine construction cases",
+            "statement": "Whether the interval construction terminates or continues indefinitely, some real number in I_0 is absent from the given sequence.",
+            "notes": "This supplies the implicit combination of the finite and infinite cases."
+          },
+          {
+            "id": "n36",
+            "role": "inference",
+            "label": "General interval omission",
+            "statement": "For every infinite sequence of distinct real numbers and every nondegenerate real interval, there is a point of that interval missing from the sequence.",
+            "notes": "This generalizes over the arbitrary objects introduced at the beginning of the proof and records the auxiliary result announced in §. 2."
+          },
+          {
+            "id": "n37",
+            "role": "conclusion",
+            "label": "Real numbers are uncountable",
+            "statement": "No sequence of real numbers contains every real number.",
+            "notes": "The introduction identifies the impossibility of enumerating a continuum as a consequence of §. 2. Applying the interval result rules out an exhaustive distinct listing. Passing to the operator's unrestricted sequence formulation implicitly uses that repetitions can be discarded from an exhaustive listing of the reals without losing any value. The source does not supply a separate proof of that reduction."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n1",
+            "to": "n8"
+          },
+          {
+            "from": "n5",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n1",
+            "to": "n9"
+          },
+          {
+            "from": "n5",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n1",
+            "to": "n10"
+          },
+          {
+            "from": "n5",
+            "to": "n10"
+          },
+          {
+            "from": "n7",
+            "to": "n10"
+          },
+          {
+            "from": "n8",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n1",
+            "to": "n11"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n7",
+            "to": "n11"
+          },
+          {
+            "from": "n8",
+            "to": "n11"
+          },
+          {
+            "from": "n9",
+            "to": "n11"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n9",
+            "to": "n13"
+          },
+          {
+            "from": "n9",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          },
+          {
+            "from": "n1",
+            "to": "n16"
+          },
+          {
+            "from": "n5",
+            "to": "n16"
+          },
+          {
+            "from": "n9",
+            "to": "n16"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "n1",
+            "to": "n17"
+          },
+          {
+            "from": "n15",
+            "to": "n17"
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          },
+          {
+            "from": "n6",
+            "to": "n18"
+          },
+          {
+            "from": "n12",
+            "to": "n18"
+          },
+          {
+            "from": "n17",
+            "to": "n18"
+          },
+          {
+            "from": "n6",
+            "to": "n20"
+          },
+          {
+            "from": "n11",
+            "to": "n20"
+          },
+          {
+            "from": "n12",
+            "to": "n20"
+          },
+          {
+            "from": "n19",
+            "to": "n20"
+          },
+          {
+            "from": "n6",
+            "to": "n21"
+          },
+          {
+            "from": "n11",
+            "to": "n21"
+          },
+          {
+            "from": "n12",
+            "to": "n21"
+          },
+          {
+            "from": "n19",
+            "to": "n21"
+          },
+          {
+            "from": "n12",
+            "to": "n22"
+          },
+          {
+            "from": "n20",
+            "to": "n22"
+          },
+          {
+            "from": "n21",
+            "to": "n22"
+          },
+          {
+            "from": "n20",
+            "to": "n24"
+          },
+          {
+            "from": "n21",
+            "to": "n24"
+          },
+          {
+            "from": "n23",
+            "to": "n24"
+          },
+          {
+            "from": "n2",
+            "to": "n26"
+          },
+          {
+            "from": "n5",
+            "to": "n26"
+          },
+          {
+            "from": "n24",
+            "to": "n26"
+          },
+          {
+            "from": "n25",
+            "to": "n26"
+          },
+          {
+            "from": "n1",
+            "to": "n27"
+          },
+          {
+            "from": "n9",
+            "to": "n27"
+          },
+          {
+            "from": "n10",
+            "to": "n27"
+          },
+          {
+            "from": "n12",
+            "to": "n27"
+          },
+          {
+            "from": "n19",
+            "to": "n27"
+          },
+          {
+            "from": "n26",
+            "to": "n27"
+          },
+          {
+            "from": "n1",
+            "to": "n28"
+          },
+          {
+            "from": "n4",
+            "to": "n28"
+          },
+          {
+            "from": "n11",
+            "to": "n28"
+          },
+          {
+            "from": "n19",
+            "to": "n28"
+          },
+          {
+            "from": "n20",
+            "to": "n28"
+          },
+          {
+            "from": "n21",
+            "to": "n28"
+          },
+          {
+            "from": "n24",
+            "to": "n28"
+          },
+          {
+            "from": "n26",
+            "to": "n28"
+          },
+          {
+            "from": "n26",
+            "to": "n29"
+          },
+          {
+            "from": "n27",
+            "to": "n29"
+          },
+          {
+            "from": "n28",
+            "to": "n29"
+          },
+          {
+            "from": "n1",
+            "to": "n30"
+          },
+          {
+            "from": "n4",
+            "to": "n30"
+          },
+          {
+            "from": "n6",
+            "to": "n30"
+          },
+          {
+            "from": "n11",
+            "to": "n30"
+          },
+          {
+            "from": "n12",
+            "to": "n30"
+          },
+          {
+            "from": "n24",
+            "to": "n30"
+          },
+          {
+            "from": "n25",
+            "to": "n30"
+          },
+          {
+            "from": "n29",
+            "to": "n30"
+          },
+          {
+            "from": "n20",
+            "to": "n32"
+          },
+          {
+            "from": "n21",
+            "to": "n32"
+          },
+          {
+            "from": "n31",
+            "to": "n32"
+          },
+          {
+            "from": "n1",
+            "to": "n33"
+          },
+          {
+            "from": "n2",
+            "to": "n33"
+          },
+          {
+            "from": "n4",
+            "to": "n33"
+          },
+          {
+            "from": "n5",
+            "to": "n33"
+          },
+          {
+            "from": "n6",
+            "to": "n33"
+          },
+          {
+            "from": "n9",
+            "to": "n33"
+          },
+          {
+            "from": "n10",
+            "to": "n33"
+          },
+          {
+            "from": "n11",
+            "to": "n33"
+          },
+          {
+            "from": "n12",
+            "to": "n33"
+          },
+          {
+            "from": "n19",
+            "to": "n33"
+          },
+          {
+            "from": "n20",
+            "to": "n33"
+          },
+          {
+            "from": "n21",
+            "to": "n33"
+          },
+          {
+            "from": "n32",
+            "to": "n33"
+          },
+          {
+            "from": "n22",
+            "to": "n34"
+          },
+          {
+            "from": "n23",
+            "to": "n34"
+          },
+          {
+            "from": "n30",
+            "to": "n34"
+          },
+          {
+            "from": "n31",
+            "to": "n34"
+          },
+          {
+            "from": "n33",
+            "to": "n34"
+          },
+          {
+            "from": "n13",
+            "to": "n35"
+          },
+          {
+            "from": "n14",
+            "to": "n35"
+          },
+          {
+            "from": "n18",
+            "to": "n35"
+          },
+          {
+            "from": "n19",
+            "to": "n35"
+          },
+          {
+            "from": "n34",
+            "to": "n35"
+          },
+          {
+            "from": "n5",
+            "to": "n36"
+          },
+          {
+            "from": "n6",
+            "to": "n36"
+          },
+          {
+            "from": "n35",
+            "to": "n36"
+          },
+          {
+            "from": "n2",
+            "to": "n37"
+          },
+          {
+            "from": "n3",
+            "to": "n37"
+          },
+          {
+            "from": "n36",
+            "to": "n37"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n14",
+            "scope_node_ids": [
+              "n15",
+              "n16",
+              "n17",
+              "n18"
+            ],
+            "discharged_by_node_id": "n35"
+          },
+          {
+            "assumption_node_id": "n19",
+            "scope_node_ids": [
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24",
+              "n25",
+              "n26",
+              "n27",
+              "n28",
+              "n29",
+              "n30",
+              "n31",
+              "n32",
+              "n33",
+              "n34"
+            ],
+            "discharged_by_node_id": "n35"
+          },
+          {
+            "assumption_node_id": "n23",
+            "scope_node_ids": [
+              "n24",
+              "n25",
+              "n26",
+              "n27",
+              "n28",
+              "n29",
+              "n30"
+            ],
+            "discharged_by_node_id": "n34"
+          },
+          {
+            "assumption_node_id": "n25",
+            "scope_node_ids": [
+              "n26",
+              "n27",
+              "n28",
+              "n29"
+            ],
+            "discharged_by_node_id": "n30"
+          },
+          {
+            "assumption_node_id": "n31",
+            "scope_node_ids": [
+              "n32",
+              "n33"
+            ],
+            "discharged_by_node_id": "n34"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "real-uncountability.cantor1874.enc1.main",
+      "encoding_id": "real-uncountability.cantor1874.enc1",
+      "target_node_id": "n37",
+      "target_kind": "conclusion",
+      "description": "The complete nested-interval argument through the conclusion that no sequence enumerates all real numbers."
+    }
+  ]
+}

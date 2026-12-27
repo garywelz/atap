@@ -1,0 +1,192 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "lambda-fixed-point",
+      "statement": "Every lambda term g has a fixed point up to beta-equivalence: there is a lambda term k that is beta-equivalent to the application gk.",
+      "domain": "mathematical logic: untyped lambda calculus",
+      "background_assumptions": [
+        "Untyped lambda calculus with its usual term formation, substitution and beta-reduction"
+      ],
+      "notes": "Statement taken from the operator's wording. The source gives it only as the aim of the construction, not as a displayed theorem."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "lambda-fixed-point.self-application",
+      "theorem_id": "lambda-fixed-point",
+      "variant_id": null,
+      "method": "Direct explicit construction: apply the term that sends x to g(xx) to itself, and reduce once",
+      "source": {
+        "citation": "Open Logic Project, The Open Logic Text, Part IX (The Lambda Calculus), Section 41.12 \"Fixed-Point Combinators\"",
+        "edition": "The Open Logic Text, complete build, revision 2e19d09 (2026-11-24), CC BY 4.0",
+        "pages": "printed p. 629 in the 26.12 build (8d13b50); PDF p. 633 in revision 2e19d09 per INVENTORY",
+        "public_domain": false,
+        "url": "https://builds.openlogicproject.org/open-logic-complete.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "lambda-fixed-point.self-application.enc1",
+      "argument_id": "lambda-fixed-point.self-application",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "SCOPE OF THE PROOF: The argument for the theorem ends at the displayed chain from k to gk. The later passages on Curry's combinator and Turing's combinator are omitted: they give uniform, and in Turing's case stronger, versions of the result, and nothing in them supports the conclusion. SUPPLIED STEP: The source stops at the chain without restating the theorem, so the conclusion node is supplied. BACKGROUND FACT NOT STATED: The construction needs the bound variable x not to occur free in g (or to be renamed). The source does not say this, so it is recorded here and not as a premise. NO ASSUMPTIONS OR CAPSULES: The proof is direct, makes no temporary supposition and contains no self-contained procedure. TEXT REPAIRS: (1) The stray minus sign and two arrows on separate lines in the display are read as one double-headed arrow, meaning beta-reduction in zero or more steps. (2) The detached beta after the equivalence sign in the combinator passage is read as a subscript, meaning beta-equivalence. (3) Stray spaces, as in 'l ( x )', 'diag( x )' and 'g( xx )', are ignored. (4) The letter l is taken as the name of the auxiliary term; it may be a script letter in the original. Repair (2) affects only omitted text, apart from its use as evidence for the definition in n7.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "construction",
+            "label": "Given term g",
+            "statement": "Take an arbitrary lambda term g.",
+            "notes": "Introduced with 'suppose', but it is an object given at the outset, not a hypothesis about objects, so it is a construction and not an assumption."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Self-application term diag",
+            "statement": "Introduce diag, which sends an argument x to x applied to itself.",
+            "notes": "The source defines diag and l in one sentence. They are separate nodes because they are two objects and the second is built from the first."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "Auxiliary term l",
+            "statement": "Introduce l, which sends x to g applied to diag(x)."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Notational conventions",
+            "statement": "By convention, defining a term by an equation giving its value at x means that the term is the lambda abstraction over x of the right-hand side, with named abbreviations such as diag(x) replaced by what they stand for.",
+            "notes": "The source mentions its conventions without stating them. This wording is inferred from how they are used to rewrite l. In particular, diag(x) is read as an abbreviation for xx; if diag were instead a separate abstraction, a further beta-step would be needed to reach the stated form of l."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Explicit form of l",
+            "statement": "Written out, l is the abstraction λx. g(xx).",
+            "notes": "The source gives this as a rewording in the same sentence as the definition of l. It is a separate node because it unpacks the notational conventions and the definition of diag, and the later computation uses this form."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Candidate fixed point k",
+            "statement": "Let k be l applied to itself."
+          },
+          {
+            "id": "n7",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of beta-equivalence",
+            "statement": "Two lambda terms are beta-equivalent when they reduce to a common term; in particular, a term is beta-equivalent to any term it reduces to.",
+            "notes": "Not stated in this section. The common-reduct wording follows the source's later remark on Curry's combinator. Defining beta-equivalence as the equivalence relation generated by beta-reduction would serve this step equally well."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of beta-reduction",
+            "statement": "An abstraction λx. M applied to N contracts to M with N substituted for x, and a term beta-reduces to another when zero or more such contractions lead from the first to the second.",
+            "notes": "Not stated in the source, but the reduction in the display does not follow without unpacking it."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "k reduces to gk",
+            "statement": "Written out, k is (λx. g(xx))(λx. g(xx)); this beta-reduces to g applied to that same term, which is gk.",
+            "notes": "The source displays this as one chain, so it is one node. The equality signs in the chain are read as unfolding and refolding the definition of k."
+          },
+          {
+            "id": "n10",
+            "role": "conclusion",
+            "label": "Every g has a fixed point",
+            "statement": "Hence k is beta-equivalent to gk, and since g was arbitrary, every lambda term g has such a k.",
+            "notes": "Supplied: the source ends the argument at the chain. The passage from reduction to equivalence, the choice of k as witness and the generalization over g are combined here because the source states none of them separately."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n2",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n9"
+          },
+          {
+            "from": "n6",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n1",
+            "to": "n10",
+            "notes": "The conclusion generalizes over the arbitrary term g."
+          },
+          {
+            "from": "n6",
+            "to": "n10",
+            "notes": "k is the witness for the existence claim."
+          },
+          {
+            "from": "n7",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "lambda-fixed-point.self-application.enc1.main",
+      "encoding_id": "lambda-fixed-point.self-application.enc1",
+      "target_node_id": "n10",
+      "target_kind": "conclusion",
+      "description": "The whole argument that every lambda term has a fixed point up to beta-equivalence, from the given term g to the conclusion. The later remarks on Curry's and Turing's combinators are excluded."
+    }
+  ]
+}

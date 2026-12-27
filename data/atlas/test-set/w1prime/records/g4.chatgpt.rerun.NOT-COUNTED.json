@@ -1,0 +1,173 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "lambda-fixed-point",
+      "statement": "For each lambda term g, there exists a lambda term k satisfying k ≡β gk.",
+      "domain": "Lambda calculus",
+      "background_assumptions": [],
+      "notes": "The theorem is the existential fixed-point result specified by the operator, rather than the subsequent results concerning particular fixed-point combinators."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "lambda-fixed-point.diagonal",
+      "theorem_id": "lambda-fixed-point",
+      "variant_id": null,
+      "method": "Direct construction by diagonal self-application and beta reduction.",
+      "source": {
+        "citation": "Open Logic Project, The Open Logic Text, Part IX (The Lambda Calculus), Section 41.12 \"Fixed-Point Combinators\"",
+        "edition": "The Open Logic Text, complete build, revision 2e19d09 (2026-11-24), CC BY 4.0",
+        "pages": "printed p. 629 in the 26.12 build (8d13b50); PDF p. 633 in revision 2e19d09 per INVENTORY",
+        "public_domain": false,
+        "url": "https://builds.openlogicproject.org/open-logic-complete.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": "The argument ends with the reduction of k to gk. The subsequent discussion of Curry's and Turing's combinators is outside the proof of the operator-specified theorem."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "lambda-fixed-point.diagonal.enc1",
+      "argument_id": "lambda-fixed-point.diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "ChatGPT 6.3 Astra Light (chatgpt.com, signed in, browser incognito window, personalization off)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The source's opening supposition introduces an arbitrary given lambda term rather than a temporary assumption. The displayed equality and reduction chain is retained as one assertion. An explicit conclusion is supplied because the source establishes the requested property through the displayed computation without separately restating the existential theorem. The definitions of beta reduction and beta equivalence are represented only to the extent required by the proof. The implicit requirement that the abstraction variable x be chosen without capturing free variables of g is recorded here rather than added as a construction absent from the source. Text-extraction repairs: the fragmented reduction arrow between the displayed expressions is rendered as →β; the spaced abstraction notation is normalized; the separated beta-equivalence notation is rendered as ≡β. The source's l is retained as the name of the auxiliary term. No algorithm capsule is introduced because the source gives a direct sequence of term constructions and a reduction, not a separately embedded procedure. The later Curry and Turing constructions are excluded because they establish additional results after the requested existential conclusion has already been justified.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Lambda term condition",
+            "statement": "The parameter g is a lambda term."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Beta reduction",
+            "statement": "An application (λx.M)N beta-reduces to the result of substituting N for the free occurrences of x in M, avoiding variable capture.",
+            "notes": "The source applies this definition in the displayed reduction without separately stating it. Only the defining reduction rule is included."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Beta equivalence",
+            "statement": "Terms connected by beta reductions or their reversals are beta-equivalent.",
+            "notes": "The definition is implicit in the passage from the displayed reduction to the requested equivalence. The statement records the defining condition needed for that passage."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "Arbitrary term g",
+            "statement": "Take g to be an arbitrary lambda term.",
+            "notes": "Although the source introduces g using supposition language, g is an arbitrary given object rather than a temporary assumption. The theorem condition and the introduction of its arbitrary instance are represented separately."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Diagonal expression",
+            "statement": "Introduce diag(x) as the self-application xx.",
+            "notes": "This is classified as a construction because the proof introduces a local auxiliary expression. Its defining equation is retained within the construction rather than duplicated as an independent definition premise."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Auxiliary term l",
+            "statement": "Form l by composing g with the diagonal expression, giving l = λx.g(xx).",
+            "notes": "The expression l(x) = g(diag(x)) and its explicit abstraction are treated as one construction because the source presents the latter as a restatement of the former, not as a separate inference."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "Fixed-point candidate",
+            "statement": "Choose k to be the self-application ll."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Reduce k to gk",
+            "statement": "The constructed term satisfies k = (λx.g(xx))(λx.g(xx)) →β g((λx.g(xx))(λx.g(xx))) = gk.",
+            "notes": "The complete displayed computation is one assertion under the rule governing chains of equalities and reductions. It uses the explicit form of l, the construction of k, and the defining beta-reduction rule."
+          },
+          {
+            "id": "n9",
+            "role": "conclusion",
+            "label": "Existence of a fixed point",
+            "statement": "Since k beta-reduces to gk, the constructed k satisfies k ≡β gk. As g was arbitrary, such a k exists for every lambda term g.",
+            "notes": "This concluding inference is supplied explicitly. It combines recognition of the requested beta-equivalence property, existential witnessing by the constructed term, and generalization over the arbitrary parameter. No separate generalization node is introduced because the source does not present these as separate steps."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n2",
+            "to": "n8"
+          },
+          {
+            "from": "n3",
+            "to": "n9"
+          },
+          {
+            "from": "n4",
+            "to": "n9"
+          },
+          {
+            "from": "n7",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "lambda-fixed-point.diagonal.enc1.main",
+      "encoding_id": "lambda-fixed-point.diagonal.enc1",
+      "target_node_id": "n9",
+      "target_kind": "conclusion",
+      "description": "The dependency graph establishing the existence of a beta-equivalent fixed point for an arbitrary lambda term, excluding the subsequent results about Curry's and Turing's combinators."
+    }
+  ]
+}
