@@ -370,8 +370,7 @@ instrument was changed. No encoding needed a repair under §6c.
      at 02:11 UTC, **after P9's own result and those of G2 and G4 had been read**. Its memory
      setting was not checked in that session. The evidence that exposure is ruled out is what was
      recorded at the time, not its result: in reporting the G2 ChatGPT run that evening (sent
-     23:19 UTC), Gary said that memory and personalization were turned off; P9's session log,
-     written before its result, records "personalization off as before"; its screenshot
+     23:19 UTC), Gary said that memory and personalization were turned off; P9's session log records, for the run itself, "personalization off as before" (whether that line was saved before the result was read cannot be told from the files); its screenshot
      (02:04 UTC) shows only the new chat with the pasted message and the model name, with no
      personalization notice. G2 and G3 count on the same kind of evidence, Gary's word at the
      time. On 2026-12-27 at 23:21 UTC, after all results had been read, Gary decided that P9
