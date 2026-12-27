@@ -1,0 +1,19 @@
+[S. 259, aus der Einleitung]
+Ferner stellt sich der Satz in §. 2 als der Grund dar, warum Inbegriffe reeller Zahlgrössen, die ein sogenanntes Continuum bilden (etwa die sämmtlichen reellen Zahlen, welche ≥ 0 und ≤ 1 sind) sich nicht eindeutig auf den Inbegriff (ν) beziehen lassen; so fand ich den deutlichen Unterschied zwischen einem sogenannten Continuum und einem Inbegriffe von der Art der Gesammtheit aller reellen algebraischen Zahlen.
+
+[S. 260–261]
+§. 2.
+
+Wenn eine nach irgend einem Gesetze gegebene unendliche Reihe von einander verschiedener reeller Zahlgrössen:
+
+(4.) ω₁, ω₂, ··· ω_ν, ···
+
+vorliegt, so lässt sich in jedem vorgegebenen Intervalle (α ··· β) eine Zahl η (und folglich unendlich viele solcher Zahlen) bestimmen, welche in der Reihe (4.) nicht vorkommt; dies soll nun bewiesen werden.
+
+Wir gehen zu dem Ende von dem Intervalle (α ··· β) aus, welches uns beliebig vorgegeben sei, und es sei α < β; die ersten beiden Zahlen unserer Reihe (4.), welche im Innern dieses Intervalles (mit Ausschluss der Grenzen) liegen, mögen mit α′, β′ bezeichnet werden, und es sei α′ < β′; ebenso bezeichne man in unserer Reihe die ersten beiden Zahlen, welche im Innern von (α′ ··· β′) liegen, mit α″, β″, und es sei α″ < β″, und nach demselben Gesetze bilde man ein folgendes Intervall (α‴ ··· β‴) u. s. w. Hier sind also α′, α″ ··· der Definition nach bestimmte Zahlen unserer Reihe (4.), deren Indices im fortwährenden Steigen sich befinden, und das Gleiche gilt von den Zahlen β′, β″ ···; ferner nehmen die Zahlen α′, α″, ··· ihrer Grösse nach fortwährend zu, die Zahlen β′, β″, ··· nehmen ihrer Grösse nach fortwährend ab; von den Intervallen (α ··· β), (α′ ··· β′), (α″ ··· β″), ··· schliesst ein jedes alle auf dasselbe folgenden ein. — Hierbei sind nun zwei Fälle denkbar.
+
+Entweder die Anzahl der so gebildeten Intervalle ist endlich; das letzte von ihnen sei (α^(ν) ··· β^(ν)); da im Innern desselben höchstens eine Zahl der Reihe (4.) liegen kann, so kann eine Zahl η in diesem Intervalle angenommen werden, welche nicht in (4.) enthalten ist, und es ist somit der Satz für diesen Fall bewiesen. —
+
+Oder die Anzahl der gebildeten Intervalle ist unendlich gross; dann haben die Grössen α, α′, α″, ···, weil sie fortwährend ihrer Grösse nach zunehmen, ohne ins Unendliche zu wachsen, einen bestimmten Grenzwerth α^∞; ein gleiches gilt für die Grössen β, β′, β″, ···, weil sie fortwährend ihrer Grösse nach abnehmen, ihr Grenzwerth sei β^∞; ist α^∞ = β^∞ (ein Fall, der bei dem Inbegriffe (ω) aller reellen algebraischen Zahlen stets eintritt), so überzeugt man sich leicht, wenn man nur auf die Definition der Intervalle zurückblickt, dass die Zahl η = α^∞ = β^∞ nicht in unserer Reihe enthalten sein kann*); ist aber α^∞ < β^∞, so genügt jede Zahl η im Innern des Intervalles (α^∞ ··· β^∞) oder auch an den Grenzen desselben der gestellten Forderung, nicht in der Reihe (4.) enthalten zu sein. —
+
+*) Wäre die Zahl η in unserer Reihe enthalten, so hätte man η = ω_p, wo p ein bestimmter Index ist; dies ist aber nicht möglich, denn ω_p liegt nicht im Innern des Intervalles (α^(p) ... β^(p)), während die Zahl η ihrer Definition nach im Innern dieses Intervalles liegt.

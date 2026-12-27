@@ -1,0 +1,15 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. However, Löb's Theorem and its standard proof are well known, and I know them from general training. I relied on that background to state C1 to C3 and the Diagonalization Lemma, which the source cites without stating. I matched both to how the steps use them.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Conditional conclusions.** The packet does not say directly how to treat the "if" part of a theorem whose conclusion is itself a conditional. It could be a `theorem_condition` or a discharged `assumption`. I chose `assumption`, following the rule on suppositions about arbitrary objects.
+- **Scope membership.** "Every node derived while the assumption is in force" could mean every node after the assumption, or only those that depend on it. I took the first reading, so the scope includes steps that do not use the assumption.
+- **Supplied conclusions.** The rule for adding a missing final step appears only under proof by contradiction. I applied it to this direct proof as well.
+- **Labelled clauses.** It is unclear whether separately cited parts of one definition (C1, C2, C3) should be one premise node or three. I used one.
+- **Grouped conditions.** Because both conditions on T share one node, the graph shows which condition a step uses only through edge notes.
+- **Restatements in new notation.** Line 2 repeats a fact, which suggests no node, but it also relies on a definition, which suggests one. I gave it a node.
+- **Implicit logic.** Propositional reasoning inside T is used repeatedly but never stated. I read the background-fact rule as requiring a note only.

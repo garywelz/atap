@@ -1,0 +1,520 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "reals-uncountable",
+      "statement": "The set R of real numbers is uncountable: no sequence of real numbers has every real number among its terms.",
+      "domain": "real analysis",
+      "background_assumptions": [
+        "classical logic",
+        "a form of choice sufficient for recursive selection of a sequence (used tacitly by the source)",
+        "R with its standard metric is a complete metric space (used tacitly by the source)"
+      ],
+      "notes": "The statement follows the wording given by the operator. The source says only that R is uncountable."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "reals-uncountable.baire",
+      "theorem_id": "reals-uncountable",
+      "variant_id": null,
+      "method": "Prove Baire's Theorem by a recursive nested-ball construction, then apply it to R written as the union of its singletons",
+      "source": {
+        "citation": "Sheldon Axler, Measure, Integration & Real Analysis, Chapter 6, Section 6E \"Consequences of Baire's Theorem\": Definitions 6.74 and 6.75; Baire's Theorem 6.76 with its proof; and the unnumbered derivation on p. 186 that R is uncountable",
+        "edition": "Open access electronic version dated 14 December 2026 (© Sheldon Axler 2020; print version in Springer's Graduate Texts in Mathematics)",
+        "pages": "printed pp. 184-186",
+        "public_domain": false,
+        "url": "https://measure.axler.net/MIRA.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": "Baire's Theorem is proved in the supplied source, so its proof is encoded in full rather than treated as an imported theorem."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "reals-uncountable.baire.enc1",
+      "argument_id": "reals-uncountable.baire",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-27"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "TEXT REPAIRS. (1) Overbars were lost in extraction. The definition of dense, printed as 'U = V', is read as 'the closure of U equals V'. (2) For the same reason, balls are read as closed balls in the fact stated just before 6.76, in the choice of r1, throughout 6.77 and 6.78, on the left side of the inclusion defining r_{n+1}, in 6.79, and in the later statement that f lies in a ball inside Gj. Balls are read as open where the source calls B(fn,rn) an open subset, where f_{n+1} is chosen, and on the right side of the inclusion defining r_{n+1}. (3) 'Z +' split over lines is read as the positive integers; the separated slash and equals sign as 'not equal'; the broken intervals as (0, 1/j) and (0, 1/(n+1)); 'Gjfor' as 'Gj for'; and the split intersection and union symbols as running from k = 1 to infinity. UNSTATED BACKGROUND FACTS (recorded here, not as nodes): V is nonempty, which part (b) needs; open balls are open (mentioned only inside the step choosing f_{n+1}) and contain their centers; the intersection of two open sets is open; an open ball lies in the closed ball with the same center and radius; the triangle inequality; a limit of points eventually in a closed ball lies in that ball; De Morgan's law; a finite family can be repeated to form a sequence; each singleton is closed in R; R is complete. UNUSED MATERIAL: the closure definition of dense has no node, because every step uses the stated characterizations of density instead. The two listed facts about the interior being open and being the largest open subset, and the example that Q and its complement are dense, are not used and are omitted. Elementary set notation (union, intersection, complement, nonempty) is not given definition nodes. CAPSULES: the recursive choice of balls is treated as an inductive construction inside the proof, not as a self-contained procedure, so there is no capsule. ANNOUNCEMENTS: the sentences saying that (b) will be proved first and that the intersection must be shown nonempty are not nodes. UNIVERSAL CLAIMS: the 'if j is a positive integer' and 'for each j' phrases are kept as quantifiers inside single assertion nodes, not as separate assumptions.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p_def_interior",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of interior",
+            "statement": "The interior of a subset U of a metric space consists of the points of U that are centers of some positive-radius open ball lying inside U."
+          },
+          {
+            "id": "p_def_std_metric",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Standard metric on R",
+            "statement": "The standard metric on R measures the distance between x and y as |x - y|.",
+            "notes": "The source gives this in passing in an example after the definition of dense. It is included because the claim about singletons depends on what balls in R are."
+          },
+          {
+            "id": "p_def_closed_ball",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of closed ball",
+            "statement": "The closed ball with center g and radius r is the set of points at distance at most r from g.",
+            "notes": "Not stated in the source. Included because 6.79 turns membership in a closed ball into a distance bound."
+          },
+          {
+            "id": "p_def_cauchy",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of Cauchy sequence",
+            "statement": "A sequence is Cauchy when, for every positive tolerance, all terms from some index onward are within that tolerance of one another.",
+            "notes": "Not stated in the source."
+          },
+          {
+            "id": "p_def_complete",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of complete metric space",
+            "statement": "A metric space is complete when each of its Cauchy sequences converges to a point of the space.",
+            "notes": "Not stated in the source."
+          },
+          {
+            "id": "p_def_closed_set",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of closed set",
+            "statement": "A subset of a metric space is closed when its complement is open.",
+            "notes": "Not stated in the source. The complement form is chosen because the step using it passes from closed sets to open complements."
+          },
+          {
+            "id": "p_def_uncountable",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of uncountable",
+            "statement": "A nonempty set is uncountable when no sequence of its elements includes all of them.",
+            "notes": "Not stated in the source. The form is chosen to match the operator's theorem statement."
+          },
+          {
+            "id": "p_fact_dense_meets_open",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Dense sets meet open sets",
+            "statement": "A subset of a metric space is dense exactly when it has a point in every nonempty open subset of the space.",
+            "notes": "The source states this as an elementary fact for the reader to verify, so it is a background fact and is not derived from the definition of dense. Neither of its two uses is explicitly cited."
+          },
+          {
+            "id": "p_fact_empty_interior_dense",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Empty interior and dense complement",
+            "statement": "A subset of a metric space has empty interior exactly when its complement is dense in the space.",
+            "notes": "Stated in the source as an elementary fact for the reader to verify. Its use in part (a) is not explicitly cited."
+          },
+          {
+            "id": "p_fact_closed_ball_in_open",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Closed ball inside an open set",
+            "statement": "Around any point of an open subset of a metric space there is a closed ball of positive radius contained in that subset.",
+            "notes": "The source announces that the proof uses this fact and leaves its proof to the reader. The closed ball is a text repair. The uses are not re-cited. That the radius can also be made smaller than a prescribed bound is left tacit."
+          },
+          {
+            "id": "p_induction",
+            "role": "premise",
+            "premise_subtype": "axiom",
+            "label": "Principle of recursive construction",
+            "statement": "If an initial choice can be made and every finite stage of suitable choices can be extended by one more, then there is an infinite sequence whose every finite stage is suitable.",
+            "notes": "The source says only that the sequence is constructed inductively. The premise is included because the packet requires an induction principle. Since the choices are not canonical, it combines induction with a form of dependent choice."
+          },
+          {
+            "id": "p_union_singletons",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "R is the union of its singletons",
+            "statement": "R equals the union, over all real x, of the one-point sets {x}.",
+            "notes": "Could be an assertion. Recorded as a premise because the source states it as a fact and it follows from no earlier step."
+          },
+          {
+            "id": "a_b",
+            "role": "assumption",
+            "label": "Setup for part (b)",
+            "statement": "Suppose (V, d) is a complete metric space and G1, G2, ... are dense open subsets of V.",
+            "notes": "Treated as an assumption, not a construction, because it is a supposition made to prove a claim about every such space and sequence."
+          },
+          {
+            "id": "b_base",
+            "role": "construction",
+            "label": "Choose f1 and r1",
+            "statement": "Pick a point f1 of G1 and a radius r1 between 0 and 1 for which the closed ball about f1 of radius r1 lies in G1.",
+            "notes": "Base case of the recursion. The source makes both choices in one sentence, so they are one node. That G1 has a point is tacit; it follows from density if V is nonempty."
+          },
+          {
+            "id": "a_ind",
+            "role": "assumption",
+            "label": "Inductive assumption",
+            "statement": "Suppose n is a positive integer and points f1, ..., fn and radii r1, ..., rn have been chosen so that the closed balls are nested decreasingly (6.77), each rj is in (0, 1/j), and the j-th closed ball lies in Gj for j up to n (6.78)."
+          },
+          {
+            "id": "b_next_point",
+            "role": "construction",
+            "label": "Choose the next point",
+            "statement": "The open ball about fn of radius rn is an open set and G_{n+1} is dense, so there is a point f_{n+1} in both.",
+            "notes": "A construction because the proof needs the point to exist. The openness of the ball is mentioned only inside this step, so it stays here."
+          },
+          {
+            "id": "b_next_radius",
+            "role": "construction",
+            "label": "Choose the next radius",
+            "statement": "Pick r_{n+1} in (0, 1/(n+1)) so that the closed ball about f_{n+1} of radius r_{n+1} lies in both the open ball about fn of radius rn and G_{n+1}."
+          },
+          {
+            "id": "b_ind_step",
+            "role": "inference",
+            "label": "Every finite stage extends",
+            "statement": "For every positive integer n, any choice of n points and radii satisfying 6.77 and 6.78 can be extended to n+1 points and radii satisfying them.",
+            "notes": "Supplied by the encoder. The source passes directly from the choice of r_{n+1} to the full sequence; this node makes explicit where the inductive assumption is discharged."
+          },
+          {
+            "id": "b_sequence",
+            "role": "construction",
+            "label": "Infinite sequence of balls",
+            "statement": "There are infinite sequences of points f1, f2, ... and radii r1, r2, ... for which 6.77 and 6.78 hold at every positive integer n.",
+            "notes": "This is also the conclusion of the induction. It is a construction because the rest of the proof needs the sequence to exist. The source names only the points; the radii are included because later steps use them."
+          },
+          {
+            "id": "b_tail_bound",
+            "role": "assertion",
+            "label": "Later points stay close (6.79)",
+            "statement": "For every j and every k greater than j, fk lies in the closed ball about fj of radius rj, so its distance from fj is at most rj, which is less than 1/j."
+          },
+          {
+            "id": "b_cauchy",
+            "role": "assertion",
+            "label": "The sequence is Cauchy",
+            "statement": "The points f1, f2, ... form a Cauchy sequence."
+          },
+          {
+            "id": "b_limit",
+            "role": "construction",
+            "label": "Limit point f",
+            "statement": "Since V is complete, the sequence f1, f2, ... converges to some point f of V.",
+            "notes": "Could be an assertion. A construction is chosen because the proof needs the point f to exist."
+          },
+          {
+            "id": "b_limit_in_each",
+            "role": "assertion",
+            "label": "f lies in every Gj",
+            "statement": "For each j, the limit f belongs to the closed ball about fj of radius rj, and so to Gj.",
+            "notes": "The step tacitly uses the fact that a closed ball contains the limits of sequences eventually inside it."
+          },
+          {
+            "id": "b_nonempty",
+            "role": "assertion",
+            "label": "Intersection is nonempty",
+            "statement": "The point f is in the intersection of all the Gk, so that intersection is not empty.",
+            "notes": "Membership and nonemptiness are joined in one sentence of the source, so they are one node."
+          },
+          {
+            "id": "baire_b",
+            "role": "inference",
+            "label": "Baire's Theorem, part (b)",
+            "statement": "In any complete metric space, a countable collection of dense open subsets has nonempty intersection.",
+            "notes": "Generalizes from the arbitrary space and sequence. The source marks it by saying that the proof of (b) is complete."
+          },
+          {
+            "id": "a_a",
+            "role": "assumption",
+            "label": "Setup for part (a)",
+            "statement": "Suppose (V, d) is a complete metric space and F1, F2, ... are closed subsets of V, each with empty interior.",
+            "notes": "Treated as an assumption for the same reason as the setup for part (b). It is a fresh supposition, separate from that one."
+          },
+          {
+            "id": "a_complements",
+            "role": "assertion",
+            "label": "Complements are dense and open",
+            "statement": "The complements of F1, F2, ... in V form a sequence of dense open subsets of V.",
+            "notes": "Openness and density are asserted together in the source, so they are one node."
+          },
+          {
+            "id": "a_intersection",
+            "role": "assertion",
+            "label": "Complements share a point",
+            "statement": "By part (b), the intersection of the complements of all the Fk is nonempty."
+          },
+          {
+            "id": "a_not_union",
+            "role": "assertion",
+            "label": "V is not the union",
+            "statement": "Taking complements shows that V differs from the union of all the Fk."
+          },
+          {
+            "id": "baire_a",
+            "role": "inference",
+            "label": "Baire's Theorem, part (a)",
+            "statement": "No complete metric space is a countable union of closed subsets that each have empty interior.",
+            "notes": "Generalizes from the arbitrary space and sequence. The source marks it by saying that the proof of (a) is complete."
+          },
+          {
+            "id": "singleton_interior",
+            "role": "assertion",
+            "label": "Singletons have empty interior",
+            "statement": "For each real x, the set {x} has empty interior in R.",
+            "notes": "The source states this without argument. It is an assertion, not a background-fact premise, because it follows from the definitions of interior and of the standard metric."
+          },
+          {
+            "id": "conclusion",
+            "role": "conclusion",
+            "label": "R is uncountable",
+            "statement": "By Baire's Theorem, R is uncountable: no sequence of real numbers contains every real number.",
+            "notes": "The source gives this as one direct implication. The implicit argument (if R were countable, its singletons would express it as a countable union forbidden by part (a)) is not expanded into an assumption and a contradiction. The source cites Baire's Theorem as a whole; part (a) is the part used. The completeness of R and the closedness of singletons are needed here but unstated."
+          }
+        ],
+        "edges": [
+          {
+            "from": "a_b",
+            "to": "b_base"
+          },
+          {
+            "from": "p_fact_dense_meets_open",
+            "to": "b_base",
+            "notes": "Uncited use: supplies a point of G1."
+          },
+          {
+            "from": "p_fact_closed_ball_in_open",
+            "to": "b_base"
+          },
+          {
+            "from": "a_b",
+            "to": "b_next_point"
+          },
+          {
+            "from": "a_ind",
+            "to": "b_next_point"
+          },
+          {
+            "from": "p_fact_dense_meets_open",
+            "to": "b_next_point",
+            "notes": "Uncited use: the source mentions only that the set is dense."
+          },
+          {
+            "from": "a_b",
+            "to": "b_next_radius",
+            "notes": "Uses that G_{n+1} is open."
+          },
+          {
+            "from": "a_ind",
+            "to": "b_next_radius",
+            "notes": "Uses the ball about fn of radius rn."
+          },
+          {
+            "from": "b_next_point",
+            "to": "b_next_radius"
+          },
+          {
+            "from": "p_fact_closed_ball_in_open",
+            "to": "b_next_radius",
+            "notes": "Uncited use."
+          },
+          {
+            "from": "a_ind",
+            "to": "b_ind_step",
+            "notes": "Discharge of the inductive assumption."
+          },
+          {
+            "from": "b_next_point",
+            "to": "b_ind_step"
+          },
+          {
+            "from": "b_next_radius",
+            "to": "b_ind_step"
+          },
+          {
+            "from": "b_base",
+            "to": "b_sequence"
+          },
+          {
+            "from": "b_ind_step",
+            "to": "b_sequence"
+          },
+          {
+            "from": "p_induction",
+            "to": "b_sequence"
+          },
+          {
+            "from": "b_sequence",
+            "to": "b_tail_bound"
+          },
+          {
+            "from": "p_def_closed_ball",
+            "to": "b_tail_bound"
+          },
+          {
+            "from": "b_tail_bound",
+            "to": "b_cauchy"
+          },
+          {
+            "from": "p_def_cauchy",
+            "to": "b_cauchy"
+          },
+          {
+            "from": "b_cauchy",
+            "to": "b_limit"
+          },
+          {
+            "from": "a_b",
+            "to": "b_limit",
+            "notes": "Uses that V is complete."
+          },
+          {
+            "from": "p_def_complete",
+            "to": "b_limit"
+          },
+          {
+            "from": "b_limit",
+            "to": "b_limit_in_each"
+          },
+          {
+            "from": "b_tail_bound",
+            "to": "b_limit_in_each"
+          },
+          {
+            "from": "b_sequence",
+            "to": "b_limit_in_each",
+            "notes": "Uses 6.78: the j-th closed ball lies in Gj."
+          },
+          {
+            "from": "b_limit_in_each",
+            "to": "b_nonempty"
+          },
+          {
+            "from": "b_nonempty",
+            "to": "baire_b"
+          },
+          {
+            "from": "a_b",
+            "to": "baire_b",
+            "notes": "Discharge of the setup for part (b)."
+          },
+          {
+            "from": "a_a",
+            "to": "a_complements"
+          },
+          {
+            "from": "p_def_closed_set",
+            "to": "a_complements"
+          },
+          {
+            "from": "p_fact_empty_interior_dense",
+            "to": "a_complements"
+          },
+          {
+            "from": "a_complements",
+            "to": "a_intersection"
+          },
+          {
+            "from": "baire_b",
+            "to": "a_intersection"
+          },
+          {
+            "from": "a_a",
+            "to": "a_intersection",
+            "notes": "Uses that V is complete, as part (b) requires."
+          },
+          {
+            "from": "a_intersection",
+            "to": "a_not_union"
+          },
+          {
+            "from": "a_not_union",
+            "to": "baire_a"
+          },
+          {
+            "from": "a_a",
+            "to": "baire_a",
+            "notes": "Discharge of the setup for part (a)."
+          },
+          {
+            "from": "p_def_interior",
+            "to": "singleton_interior"
+          },
+          {
+            "from": "p_def_std_metric",
+            "to": "singleton_interior"
+          },
+          {
+            "from": "baire_a",
+            "to": "conclusion"
+          },
+          {
+            "from": "p_union_singletons",
+            "to": "conclusion"
+          },
+          {
+            "from": "singleton_interior",
+            "to": "conclusion"
+          },
+          {
+            "from": "p_def_uncountable",
+            "to": "conclusion"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "a_b",
+            "scope_node_ids": [
+              "b_base",
+              "a_ind",
+              "b_next_point",
+              "b_next_radius",
+              "b_ind_step",
+              "b_sequence",
+              "b_tail_bound",
+              "b_cauchy",
+              "b_limit",
+              "b_limit_in_each",
+              "b_nonempty"
+            ],
+            "discharged_by_node_id": "baire_b"
+          },
+          {
+            "assumption_node_id": "a_ind",
+            "scope_node_ids": [
+              "b_next_point",
+              "b_next_radius"
+            ],
+            "discharged_by_node_id": "b_ind_step"
+          },
+          {
+            "assumption_node_id": "a_a",
+            "scope_node_ids": [
+              "a_complements",
+              "a_intersection",
+              "a_not_union"
+            ],
+            "discharged_by_node_id": "baire_a"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "reals-uncountable.baire.enc1.main",
+      "encoding_id": "reals-uncountable.baire.enc1",
+      "target_node_id": "conclusion",
+      "target_kind": "conclusion",
+      "description": "The whole argument: the proof of Baire's Theorem, part (b) then part (a), and its application showing that R is uncountable."
+    }
+  ]
+}

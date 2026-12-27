@@ -1,0 +1,2669 @@
+{
+  "record": "/mnt/project-files/atap-test-set/records/g2.chatgpt.json",
+  "encoding_id": "e-irrational.fourier.enc1",
+  "scope_id": "e-irrational.fourier.enc1.main",
+  "environment": {
+    "blobs_used": {
+      "docs/atlas/ENCODER_PACKET.md": "caec21490eafac139e01f5d452712ba0563f2a15",
+      "docs/atlas/ENCODING_PROTOCOL.md": "54431c4861f66a77b88f31a3a31782757cca45cb",
+      "docs/atlas/OPERATOR_GUIDE.md": "ae40893ccc6bfe01108f4f2670ef744b4e0d353f",
+      "docs/atlas/schema/atlas.schema.json": "2faee5575253310907e249a9f26015c8dfd1c5ca",
+      "scripts/atlas/atlas_profile.py": "39a5da2c6b5744c2d403ef234a67560c64ebe01e",
+      "scripts/atlas/moves.py": "3ad8ddb675941e50bc077af6356d5de2dd1ccf29",
+      "scripts/atlas/gen_mermaid.py": "5068fcbfde117edb06620b6207997da5c189c962"
+    },
+    "pipeline_version": "0.2.0",
+    "moves_version": "0.1.0",
+    "python": "3.13.18",
+    "networkx": "3.7",
+    "jsonschema": "4.26.0"
+  },
+  "primary": {
+    "waist": true,
+    "status": "ok",
+    "node": "n6",
+    "members": [
+      "n6"
+    ],
+    "C": 2,
+    "V": 5,
+    "capsule": false,
+    "candidates": [
+      {
+        "node": "n6",
+        "members": [
+          "n6"
+        ],
+        "C": 2,
+        "V": 5,
+        "w1prime": true,
+        "capsule": false
+      }
+    ]
+  },
+  "primary_sensitivity": {
+    "transitive_reduction_waist": [
+      "n6"
+    ],
+    "original_w1": {
+      "status": "no dominator of t",
+      "dominators_of_t": []
+    }
+  },
+  "definition_premises": [
+    "n1",
+    "n3"
+  ],
+  "without_definitions": {
+    "chain": [
+      "n1",
+      "n3"
+    ],
+    "waist": false,
+    "status": "ok",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": [
+      {
+        "node": "n6",
+        "members": [
+          "n6"
+        ],
+        "C": 1,
+        "V": 5,
+        "w1prime": false,
+        "capsule": false
+      }
+    ]
+  },
+  "single_removals": {
+    "n1": {
+      "waist": false,
+      "status": "ok",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [
+        {
+          "node": "n6",
+          "members": [
+            "n6"
+          ],
+          "C": 1,
+          "V": 5,
+          "w1prime": false,
+          "capsule": false
+        }
+      ],
+      "flips_primary": true
+    },
+    "n3": {
+      "waist": true,
+      "status": "ok",
+      "node": "n6",
+      "members": [
+        "n6"
+      ],
+      "C": 2,
+      "V": 5,
+      "capsule": false,
+      "candidates": [
+        {
+          "node": "n6",
+          "members": [
+            "n6"
+          ],
+          "C": 2,
+          "V": 5,
+          "w1prime": true,
+          "capsule": false
+        }
+      ],
+      "flips_primary": false
+    }
+  },
+  "full_profile_primary": {
+    "pipeline_version": "0.2.0",
+    "record_id": "e-irrational.fourier.enc1",
+    "source_encoding_id": "e-irrational.fourier.enc1",
+    "transform": null,
+    "transform_version": null,
+    "scope_id": "e-irrational.fourier.enc1.main",
+    "target_node_id": "n23",
+    "target_kind": "conclusion",
+    "views": {
+      "labeled": {
+        "input_size": {
+          "nodes": 23,
+          "edges": 40
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 0,
+          "roles": {}
+        },
+        "assumptions": {
+          "introduced": 1,
+          "discharged": 1,
+          "max_nesting_depth": 1
+        },
+        "provenance": [
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "n13",
+            "removed_members": [
+              "n13"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "n12",
+              "n21"
+            ]
+          },
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "n20",
+            "removed_members": [
+              "n20"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "n19",
+              "n21"
+            ]
+          },
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "n22",
+            "removed_members": [
+              "n22"
+            ],
+            "removed_roles": [
+              "contradiction"
+            ],
+            "added_edge": [
+              "n21",
+              "n23"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "n23",
+            "absorbed": "n21",
+            "absorbed_members": [
+              "n21"
+            ],
+            "absorbed_roles": [
+              "assertion"
+            ],
+            "round": 1,
+            "edge": [
+              "n21",
+              "n23"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "n7",
+            "absorbed": "n8",
+            "absorbed_members": [
+              "n8"
+            ],
+            "absorbed_roles": [
+              "assertion"
+            ],
+            "round": 1,
+            "edge": [
+              "n7",
+              "n8"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 40,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 23,
+              "edges": 40,
+              "roots": 5,
+              "derived": 18,
+              "depth": 11,
+              "width_by_level": [
+                5,
+                1,
+                3,
+                2,
+                2,
+                3,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 5,
+              "in_degree": {
+                "0": 5,
+                "1": 5,
+                "2": 7,
+                "3": 4,
+                "4": 1,
+                "5": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 15,
+                "2": 3,
+                "3": 1,
+                "4": 2,
+                "8": 1
+              },
+              "branching_nodes": 7,
+              "merging_nodes": 13,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.5,
+              "max_width": 0.21739130434782608,
+              "width_by_level": [
+                0.21739130434782608,
+                0.043478260869565216,
+                0.13043478260869565,
+                0.08695652173913043,
+                0.08695652173913043,
+                0.13043478260869565,
+                0.08695652173913043,
+                0.043478260869565216,
+                0.043478260869565216,
+                0.043478260869565216,
+                0.043478260869565216,
+                0.043478260869565216
+              ],
+              "branching_nodes": 0.30434782608695654,
+              "merging_nodes": 0.5652173913043478,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 18,
+              "edges": 35,
+              "roots": 5,
+              "derived": 13,
+              "depth": 7,
+              "width_by_level": [
+                5,
+                1,
+                3,
+                3,
+                3,
+                1,
+                1,
+                1
+              ],
+              "max_width": 5,
+              "in_degree": {
+                "0": 5,
+                "1": 1,
+                "2": 6,
+                "3": 4,
+                "4": 1,
+                "6": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 10,
+                "2": 3,
+                "3": 1,
+                "4": 2,
+                "8": 1
+              },
+              "branching_nodes": 7,
+              "merging_nodes": 12,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.4117647058823529,
+              "max_width": 0.2777777777777778,
+              "width_by_level": [
+                0.2777777777777778,
+                0.05555555555555555,
+                0.16666666666666666,
+                0.16666666666666666,
+                0.16666666666666666,
+                0.05555555555555555,
+                0.05555555555555555,
+                0.05555555555555555
+              ],
+              "branching_nodes": 0.3888888888888889,
+              "merging_nodes": 0.6666666666666666,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.21739130434782608,
+          "absorbed_into_t": {
+            "count": 1,
+            "members": [
+              "n21"
+            ],
+            "roles": [
+              "assertion"
+            ]
+          },
+          "waist": {
+            "status": "ok",
+            "target": "n23",
+            "dominator_tree": {
+              "n10": "n6",
+              "n11": "n6",
+              "n12": "n6",
+              "n14": "n6",
+              "n15": "n6",
+              "n16": "n15",
+              "n17": "n6",
+              "n18": "n6",
+              "n19": "n6",
+              "n23": "n6",
+              "n6": "super-source",
+              "n7": "n6",
+              "n9": "n6"
+            },
+            "dominators_of_t": [
+              "n6"
+            ],
+            "candidates": [
+              {
+                "node": "n6",
+                "capsule": false,
+                "B": true,
+                "C": 2,
+                "V": 5,
+                "w1prime": true,
+                "position": "initial",
+                "members": [
+                  "n6"
+                ],
+                "roles": [
+                  "construction"
+                ],
+                "C_paths": [
+                  [
+                    "n1",
+                    "n6"
+                  ],
+                  [
+                    "n5",
+                    "n6"
+                  ]
+                ],
+                "C_inputs": [
+                  {
+                    "root": "n1",
+                    "entry": "n6",
+                    "root_roles": [
+                      "premise"
+                    ]
+                  },
+                  {
+                    "root": "n5",
+                    "entry": "n6",
+                    "root_roles": [
+                      "assumption"
+                    ]
+                  }
+                ],
+                "V_paths": [
+                  [
+                    "n6",
+                    "n10",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n11",
+                    "n12",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n15",
+                    "n17",
+                    "n19",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n7",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n9",
+                    "n23"
+                  ]
+                ],
+                "V_first_nodes": [
+                  "n10",
+                  "n11",
+                  "n15",
+                  "n7",
+                  "n9"
+                ]
+              }
+            ],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": [
+              "n6"
+            ]
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "n1",
+                "capsule": false,
+                "members": [
+                  "n1"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n10",
+                "capsule": false,
+                "members": [
+                  "n10"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "n11",
+                "capsule": false,
+                "members": [
+                  "n11"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n12",
+                "capsule": false,
+                "members": [
+                  "n12"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n14",
+                "capsule": false,
+                "members": [
+                  "n14"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n15",
+                "capsule": false,
+                "members": [
+                  "n15"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n16",
+                "capsule": false,
+                "members": [
+                  "n16"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n17",
+                "capsule": false,
+                "members": [
+                  "n17"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n18",
+                "capsule": false,
+                "members": [
+                  "n18"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n19",
+                "capsule": false,
+                "members": [
+                  "n19"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n2",
+                "capsule": false,
+                "members": [
+                  "n2"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n23",
+                "capsule": false,
+                "members": [
+                  "n21",
+                  "n23"
+                ],
+                "roles": [
+                  "assertion",
+                  "conclusion"
+                ]
+              },
+              {
+                "id": "n3",
+                "capsule": false,
+                "members": [
+                  "n3"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n4",
+                "capsule": false,
+                "members": [
+                  "n4"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n5",
+                "capsule": false,
+                "members": [
+                  "n5"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "n6",
+                "capsule": false,
+                "members": [
+                  "n6"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "n7",
+                "capsule": false,
+                "members": [
+                  "n7",
+                  "n8"
+                ],
+                "roles": [
+                  "assertion",
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n9",
+                "capsule": false,
+                "members": [
+                  "n9"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "n1",
+                "n6"
+              ],
+              [
+                "n10",
+                "n12"
+              ],
+              [
+                "n10",
+                "n14"
+              ],
+              [
+                "n10",
+                "n17"
+              ],
+              [
+                "n10",
+                "n23"
+              ],
+              [
+                "n11",
+                "n12"
+              ],
+              [
+                "n12",
+                "n23"
+              ],
+              [
+                "n14",
+                "n19"
+              ],
+              [
+                "n15",
+                "n16"
+              ],
+              [
+                "n15",
+                "n17"
+              ],
+              [
+                "n16",
+                "n17"
+              ],
+              [
+                "n17",
+                "n18"
+              ],
+              [
+                "n17",
+                "n19"
+              ],
+              [
+                "n18",
+                "n19"
+              ],
+              [
+                "n19",
+                "n23"
+              ],
+              [
+                "n2",
+                "n7"
+              ],
+              [
+                "n3",
+                "n11"
+              ],
+              [
+                "n3",
+                "n14"
+              ],
+              [
+                "n3",
+                "n15"
+              ],
+              [
+                "n3",
+                "n9"
+              ],
+              [
+                "n4",
+                "n18"
+              ],
+              [
+                "n5",
+                "n23"
+              ],
+              [
+                "n5",
+                "n6"
+              ],
+              [
+                "n6",
+                "n10"
+              ],
+              [
+                "n6",
+                "n11"
+              ],
+              [
+                "n6",
+                "n14"
+              ],
+              [
+                "n6",
+                "n15"
+              ],
+              [
+                "n6",
+                "n18"
+              ],
+              [
+                "n6",
+                "n19"
+              ],
+              [
+                "n6",
+                "n7"
+              ],
+              [
+                "n6",
+                "n9"
+              ],
+              [
+                "n7",
+                "n10"
+              ],
+              [
+                "n7",
+                "n23"
+              ],
+              [
+                "n7",
+                "n9"
+              ],
+              [
+                "n9",
+                "n23"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 23,
+                "edges": 30,
+                "roots": 5,
+                "derived": 18,
+                "depth": 11,
+                "width_by_level": [
+                  5,
+                  1,
+                  3,
+                  2,
+                  2,
+                  3,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 5,
+                "in_degree": {
+                  "0": 5,
+                  "1": 7,
+                  "2": 10,
+                  "3": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 18,
+                  "2": 1,
+                  "3": 2,
+                  "4": 1
+                },
+                "branching_nodes": 4,
+                "merging_nodes": 11,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.5,
+                "max_width": 0.21739130434782608,
+                "width_by_level": [
+                  0.21739130434782608,
+                  0.043478260869565216,
+                  0.13043478260869565,
+                  0.08695652173913043,
+                  0.08695652173913043,
+                  0.13043478260869565,
+                  0.08695652173913043,
+                  0.043478260869565216,
+                  0.043478260869565216,
+                  0.043478260869565216,
+                  0.043478260869565216,
+                  0.043478260869565216
+                ],
+                "branching_nodes": 0.17391304347826086,
+                "merging_nodes": 0.4782608695652174,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 16,
+                "edges": 23,
+                "roots": 5,
+                "derived": 11,
+                "depth": 6,
+                "width_by_level": [
+                  5,
+                  1,
+                  3,
+                  2,
+                  3,
+                  1,
+                  1
+                ],
+                "max_width": 5,
+                "in_degree": {
+                  "0": 5,
+                  "1": 1,
+                  "2": 8,
+                  "3": 2
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 11,
+                  "2": 1,
+                  "3": 2,
+                  "4": 1
+                },
+                "branching_nodes": 4,
+                "merging_nodes": 10,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.4,
+                "max_width": 0.3125,
+                "width_by_level": [
+                  0.3125,
+                  0.0625,
+                  0.1875,
+                  0.125,
+                  0.1875,
+                  0.0625,
+                  0.0625
+                ],
+                "branching_nodes": 0.25,
+                "merging_nodes": 0.625,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.30434782608695654,
+            "absorbed_into_t": {
+              "count": 1,
+              "members": [
+                "n21"
+              ],
+              "roles": [
+                "assertion"
+              ]
+            },
+            "waist": {
+              "status": "ok",
+              "target": "n23",
+              "dominator_tree": {
+                "n10": "n7",
+                "n11": "n6",
+                "n12": "n6",
+                "n14": "n10",
+                "n15": "n6",
+                "n17": "n6",
+                "n19": "n6",
+                "n23": "n6",
+                "n6": "super-source",
+                "n7": "n6",
+                "n9": "n7"
+              },
+              "dominators_of_t": [
+                "n6"
+              ],
+              "candidates": [
+                {
+                  "node": "n6",
+                  "capsule": false,
+                  "B": true,
+                  "C": 2,
+                  "V": 3,
+                  "w1prime": true,
+                  "position": "initial",
+                  "members": [
+                    "n6"
+                  ],
+                  "roles": [
+                    "construction"
+                  ],
+                  "C_paths": [
+                    [
+                      "n1",
+                      "n6"
+                    ],
+                    [
+                      "n5",
+                      "n6"
+                    ]
+                  ],
+                  "C_inputs": [
+                    {
+                      "root": "n1",
+                      "entry": "n6",
+                      "root_roles": [
+                        "premise"
+                      ]
+                    },
+                    {
+                      "root": "n5",
+                      "entry": "n6",
+                      "root_roles": [
+                        "assumption"
+                      ]
+                    }
+                  ],
+                  "V_paths": [
+                    [
+                      "n6",
+                      "n11",
+                      "n12",
+                      "n23"
+                    ],
+                    [
+                      "n6",
+                      "n15",
+                      "n17",
+                      "n19",
+                      "n23"
+                    ],
+                    [
+                      "n6",
+                      "n7",
+                      "n9",
+                      "n23"
+                    ]
+                  ],
+                  "V_first_nodes": [
+                    "n11",
+                    "n15",
+                    "n7"
+                  ]
+                }
+              ],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": [
+                "n6"
+              ]
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "n1",
+                  "capsule": false,
+                  "members": [
+                    "n1"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n10",
+                  "capsule": false,
+                  "members": [
+                    "n10"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "n11",
+                  "capsule": false,
+                  "members": [
+                    "n11"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n12",
+                  "capsule": false,
+                  "members": [
+                    "n12"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n14",
+                  "capsule": false,
+                  "members": [
+                    "n14"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n15",
+                  "capsule": false,
+                  "members": [
+                    "n15"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n17",
+                  "capsule": false,
+                  "members": [
+                    "n17",
+                    "n18"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n19",
+                  "capsule": false,
+                  "members": [
+                    "n19"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "capsule": false,
+                  "members": [
+                    "n2"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n23",
+                  "capsule": false,
+                  "members": [
+                    "n21",
+                    "n23"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "conclusion"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "capsule": false,
+                  "members": [
+                    "n3"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "capsule": false,
+                  "members": [
+                    "n4"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "capsule": false,
+                  "members": [
+                    "n5"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "n6",
+                  "capsule": false,
+                  "members": [
+                    "n6"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "n7",
+                  "capsule": false,
+                  "members": [
+                    "n7",
+                    "n8"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n9",
+                  "capsule": false,
+                  "members": [
+                    "n9"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "n1",
+                  "n6"
+                ],
+                [
+                  "n10",
+                  "n12"
+                ],
+                [
+                  "n10",
+                  "n14"
+                ],
+                [
+                  "n10",
+                  "n17"
+                ],
+                [
+                  "n11",
+                  "n12"
+                ],
+                [
+                  "n12",
+                  "n23"
+                ],
+                [
+                  "n14",
+                  "n19"
+                ],
+                [
+                  "n15",
+                  "n17"
+                ],
+                [
+                  "n17",
+                  "n19"
+                ],
+                [
+                  "n19",
+                  "n23"
+                ],
+                [
+                  "n2",
+                  "n7"
+                ],
+                [
+                  "n3",
+                  "n11"
+                ],
+                [
+                  "n3",
+                  "n14"
+                ],
+                [
+                  "n3",
+                  "n15"
+                ],
+                [
+                  "n3",
+                  "n9"
+                ],
+                [
+                  "n4",
+                  "n17"
+                ],
+                [
+                  "n5",
+                  "n6"
+                ],
+                [
+                  "n6",
+                  "n11"
+                ],
+                [
+                  "n6",
+                  "n15"
+                ],
+                [
+                  "n6",
+                  "n7"
+                ],
+                [
+                  "n7",
+                  "n10"
+                ],
+                [
+                  "n7",
+                  "n9"
+                ],
+                [
+                  "n9",
+                  "n23"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.25,
+            "edges_removed_by_transitive_reduction": 10
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 18,
+            "waists": [
+              {
+                "node": "n6",
+                "capsule": false,
+                "members": [
+                  "n6"
+                ],
+                "targets": [
+                  "n10",
+                  "n12",
+                  "n13",
+                  "n14",
+                  "n17",
+                  "n18",
+                  "n19",
+                  "n20",
+                  "n21",
+                  "n22",
+                  "n23",
+                  "n9"
+                ]
+              }
+            ],
+            "count": 1
+          }
+        },
+        "roles": {
+          "role_distribution": {
+            "source": 0,
+            "premise": 4,
+            "assumption": 1,
+            "construction": 2,
+            "assertion": 14,
+            "inference": 0,
+            "algorithm_capsule": 0,
+            "contradiction": 1,
+            "conclusion": 1
+          },
+          "role_distribution_note": "source is always 0: Source is theorem metadata, never a node",
+          "role_transition_matrix": {
+            "premise": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 6,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "assumption": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 1
+            },
+            "construction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 11,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "assertion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 16,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 1,
+              "conclusion": 0
+            },
+            "inference": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "algorithm_capsule": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "contradiction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 1
+            },
+            "conclusion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            }
+          },
+          "role_transition_matrix_note": "8x8 over the roles that occur as nodes (Source is never a node); computed on the graph before capsule contraction and reduction; rows = from-role, columns = to-role; recorded only, not interpreted",
+          "premise_subtypes": {
+            "axiom": 0,
+            "definition": 2,
+            "imported_theorem": 0,
+            "imported_lemma": 1,
+            "background_fact": 1,
+            "theorem_condition": 0,
+            "unspecified": 0
+          },
+          "roots_by_role": {
+            "assumption": [
+              "n5"
+            ],
+            "premise": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          }
+        }
+      },
+      "unlabeled": {
+        "input_size": {
+          "nodes": 23,
+          "edges": 40
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 0,
+          "roles": {}
+        },
+        "assumptions": {
+          "introduced": 1,
+          "discharged": 1,
+          "max_nesting_depth": 1
+        },
+        "provenance": [
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "n13",
+            "removed_members": [
+              "n13"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "n12",
+              "n21"
+            ]
+          },
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "n20",
+            "removed_members": [
+              "n20"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "n19",
+              "n21"
+            ]
+          },
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "n22",
+            "removed_members": [
+              "n22"
+            ],
+            "removed_roles": [
+              "contradiction"
+            ],
+            "added_edge": [
+              "n21",
+              "n23"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "n23",
+            "absorbed": "n21",
+            "absorbed_members": [
+              "n21"
+            ],
+            "absorbed_roles": [
+              "assertion"
+            ],
+            "round": 1,
+            "edge": [
+              "n21",
+              "n23"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "n7",
+            "absorbed": "n8",
+            "absorbed_members": [
+              "n8"
+            ],
+            "absorbed_roles": [
+              "assertion"
+            ],
+            "round": 1,
+            "edge": [
+              "n7",
+              "n8"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 40,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 23,
+              "edges": 40,
+              "roots": 5,
+              "derived": 18,
+              "depth": 11,
+              "width_by_level": [
+                5,
+                1,
+                3,
+                2,
+                2,
+                3,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 5,
+              "in_degree": {
+                "0": 5,
+                "1": 5,
+                "2": 7,
+                "3": 4,
+                "4": 1,
+                "5": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 15,
+                "2": 3,
+                "3": 1,
+                "4": 2,
+                "8": 1
+              },
+              "branching_nodes": 7,
+              "merging_nodes": 13,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.5,
+              "max_width": 0.21739130434782608,
+              "width_by_level": [
+                0.21739130434782608,
+                0.043478260869565216,
+                0.13043478260869565,
+                0.08695652173913043,
+                0.08695652173913043,
+                0.13043478260869565,
+                0.08695652173913043,
+                0.043478260869565216,
+                0.043478260869565216,
+                0.043478260869565216,
+                0.043478260869565216,
+                0.043478260869565216
+              ],
+              "branching_nodes": 0.30434782608695654,
+              "merging_nodes": 0.5652173913043478,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 18,
+              "edges": 35,
+              "roots": 5,
+              "derived": 13,
+              "depth": 7,
+              "width_by_level": [
+                5,
+                1,
+                3,
+                3,
+                3,
+                1,
+                1,
+                1
+              ],
+              "max_width": 5,
+              "in_degree": {
+                "0": 5,
+                "1": 1,
+                "2": 6,
+                "3": 4,
+                "4": 1,
+                "6": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 10,
+                "2": 3,
+                "3": 1,
+                "4": 2,
+                "8": 1
+              },
+              "branching_nodes": 7,
+              "merging_nodes": 12,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.4117647058823529,
+              "max_width": 0.2777777777777778,
+              "width_by_level": [
+                0.2777777777777778,
+                0.05555555555555555,
+                0.16666666666666666,
+                0.16666666666666666,
+                0.16666666666666666,
+                0.05555555555555555,
+                0.05555555555555555,
+                0.05555555555555555
+              ],
+              "branching_nodes": 0.3888888888888889,
+              "merging_nodes": 0.6666666666666666,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.21739130434782608,
+          "absorbed_into_t": {
+            "count": 1,
+            "members": [
+              "n21"
+            ],
+            "roles": [
+              "assertion"
+            ]
+          },
+          "waist": {
+            "status": "ok",
+            "target": "n23",
+            "dominator_tree": {
+              "n10": "n6",
+              "n11": "n6",
+              "n12": "n6",
+              "n14": "n6",
+              "n15": "n6",
+              "n16": "n15",
+              "n17": "n6",
+              "n18": "n6",
+              "n19": "n6",
+              "n23": "n6",
+              "n6": "super-source",
+              "n7": "n6",
+              "n9": "n6"
+            },
+            "dominators_of_t": [
+              "n6"
+            ],
+            "candidates": [
+              {
+                "node": "n6",
+                "capsule": false,
+                "B": true,
+                "C": 2,
+                "V": 5,
+                "w1prime": true,
+                "position": "initial",
+                "members": [
+                  "n6"
+                ],
+                "roles": [
+                  "construction"
+                ],
+                "C_paths": [
+                  [
+                    "n1",
+                    "n6"
+                  ],
+                  [
+                    "n5",
+                    "n6"
+                  ]
+                ],
+                "C_inputs": [
+                  {
+                    "root": "n1",
+                    "entry": "n6",
+                    "root_roles": [
+                      "premise"
+                    ]
+                  },
+                  {
+                    "root": "n5",
+                    "entry": "n6",
+                    "root_roles": [
+                      "assumption"
+                    ]
+                  }
+                ],
+                "V_paths": [
+                  [
+                    "n6",
+                    "n10",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n11",
+                    "n12",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n15",
+                    "n17",
+                    "n19",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n7",
+                    "n23"
+                  ],
+                  [
+                    "n6",
+                    "n9",
+                    "n23"
+                  ]
+                ],
+                "V_first_nodes": [
+                  "n10",
+                  "n11",
+                  "n15",
+                  "n7",
+                  "n9"
+                ]
+              }
+            ],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": [
+              "n6"
+            ]
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "n1",
+                "capsule": false,
+                "members": [
+                  "n1"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n10",
+                "capsule": false,
+                "members": [
+                  "n10"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "n11",
+                "capsule": false,
+                "members": [
+                  "n11"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n12",
+                "capsule": false,
+                "members": [
+                  "n12"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n14",
+                "capsule": false,
+                "members": [
+                  "n14"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n15",
+                "capsule": false,
+                "members": [
+                  "n15"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n16",
+                "capsule": false,
+                "members": [
+                  "n16"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n17",
+                "capsule": false,
+                "members": [
+                  "n17"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n18",
+                "capsule": false,
+                "members": [
+                  "n18"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n19",
+                "capsule": false,
+                "members": [
+                  "n19"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n2",
+                "capsule": false,
+                "members": [
+                  "n2"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n23",
+                "capsule": false,
+                "members": [
+                  "n21",
+                  "n23"
+                ],
+                "roles": [
+                  "assertion",
+                  "conclusion"
+                ]
+              },
+              {
+                "id": "n3",
+                "capsule": false,
+                "members": [
+                  "n3"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n4",
+                "capsule": false,
+                "members": [
+                  "n4"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "n5",
+                "capsule": false,
+                "members": [
+                  "n5"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "n6",
+                "capsule": false,
+                "members": [
+                  "n6"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "n7",
+                "capsule": false,
+                "members": [
+                  "n7",
+                  "n8"
+                ],
+                "roles": [
+                  "assertion",
+                  "assertion"
+                ]
+              },
+              {
+                "id": "n9",
+                "capsule": false,
+                "members": [
+                  "n9"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "n1",
+                "n6"
+              ],
+              [
+                "n10",
+                "n12"
+              ],
+              [
+                "n10",
+                "n14"
+              ],
+              [
+                "n10",
+                "n17"
+              ],
+              [
+                "n10",
+                "n23"
+              ],
+              [
+                "n11",
+                "n12"
+              ],
+              [
+                "n12",
+                "n23"
+              ],
+              [
+                "n14",
+                "n19"
+              ],
+              [
+                "n15",
+                "n16"
+              ],
+              [
+                "n15",
+                "n17"
+              ],
+              [
+                "n16",
+                "n17"
+              ],
+              [
+                "n17",
+                "n18"
+              ],
+              [
+                "n17",
+                "n19"
+              ],
+              [
+                "n18",
+                "n19"
+              ],
+              [
+                "n19",
+                "n23"
+              ],
+              [
+                "n2",
+                "n7"
+              ],
+              [
+                "n3",
+                "n11"
+              ],
+              [
+                "n3",
+                "n14"
+              ],
+              [
+                "n3",
+                "n15"
+              ],
+              [
+                "n3",
+                "n9"
+              ],
+              [
+                "n4",
+                "n18"
+              ],
+              [
+                "n5",
+                "n23"
+              ],
+              [
+                "n5",
+                "n6"
+              ],
+              [
+                "n6",
+                "n10"
+              ],
+              [
+                "n6",
+                "n11"
+              ],
+              [
+                "n6",
+                "n14"
+              ],
+              [
+                "n6",
+                "n15"
+              ],
+              [
+                "n6",
+                "n18"
+              ],
+              [
+                "n6",
+                "n19"
+              ],
+              [
+                "n6",
+                "n7"
+              ],
+              [
+                "n6",
+                "n9"
+              ],
+              [
+                "n7",
+                "n10"
+              ],
+              [
+                "n7",
+                "n23"
+              ],
+              [
+                "n7",
+                "n9"
+              ],
+              [
+                "n9",
+                "n23"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 23,
+                "edges": 30,
+                "roots": 5,
+                "derived": 18,
+                "depth": 11,
+                "width_by_level": [
+                  5,
+                  1,
+                  3,
+                  2,
+                  2,
+                  3,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 5,
+                "in_degree": {
+                  "0": 5,
+                  "1": 7,
+                  "2": 10,
+                  "3": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 18,
+                  "2": 1,
+                  "3": 2,
+                  "4": 1
+                },
+                "branching_nodes": 4,
+                "merging_nodes": 11,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.5,
+                "max_width": 0.21739130434782608,
+                "width_by_level": [
+                  0.21739130434782608,
+                  0.043478260869565216,
+                  0.13043478260869565,
+                  0.08695652173913043,
+                  0.08695652173913043,
+                  0.13043478260869565,
+                  0.08695652173913043,
+                  0.043478260869565216,
+                  0.043478260869565216,
+                  0.043478260869565216,
+                  0.043478260869565216,
+                  0.043478260869565216
+                ],
+                "branching_nodes": 0.17391304347826086,
+                "merging_nodes": 0.4782608695652174,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 16,
+                "edges": 23,
+                "roots": 5,
+                "derived": 11,
+                "depth": 6,
+                "width_by_level": [
+                  5,
+                  1,
+                  3,
+                  2,
+                  3,
+                  1,
+                  1
+                ],
+                "max_width": 5,
+                "in_degree": {
+                  "0": 5,
+                  "1": 1,
+                  "2": 8,
+                  "3": 2
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 11,
+                  "2": 1,
+                  "3": 2,
+                  "4": 1
+                },
+                "branching_nodes": 4,
+                "merging_nodes": 10,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.4,
+                "max_width": 0.3125,
+                "width_by_level": [
+                  0.3125,
+                  0.0625,
+                  0.1875,
+                  0.125,
+                  0.1875,
+                  0.0625,
+                  0.0625
+                ],
+                "branching_nodes": 0.25,
+                "merging_nodes": 0.625,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.30434782608695654,
+            "absorbed_into_t": {
+              "count": 1,
+              "members": [
+                "n21"
+              ],
+              "roles": [
+                "assertion"
+              ]
+            },
+            "waist": {
+              "status": "ok",
+              "target": "n23",
+              "dominator_tree": {
+                "n10": "n7",
+                "n11": "n6",
+                "n12": "n6",
+                "n14": "n10",
+                "n15": "n6",
+                "n17": "n6",
+                "n19": "n6",
+                "n23": "n6",
+                "n6": "super-source",
+                "n7": "n6",
+                "n9": "n7"
+              },
+              "dominators_of_t": [
+                "n6"
+              ],
+              "candidates": [
+                {
+                  "node": "n6",
+                  "capsule": false,
+                  "B": true,
+                  "C": 2,
+                  "V": 3,
+                  "w1prime": true,
+                  "position": "initial",
+                  "members": [
+                    "n6"
+                  ],
+                  "roles": [
+                    "construction"
+                  ],
+                  "C_paths": [
+                    [
+                      "n1",
+                      "n6"
+                    ],
+                    [
+                      "n5",
+                      "n6"
+                    ]
+                  ],
+                  "C_inputs": [
+                    {
+                      "root": "n1",
+                      "entry": "n6",
+                      "root_roles": [
+                        "premise"
+                      ]
+                    },
+                    {
+                      "root": "n5",
+                      "entry": "n6",
+                      "root_roles": [
+                        "assumption"
+                      ]
+                    }
+                  ],
+                  "V_paths": [
+                    [
+                      "n6",
+                      "n11",
+                      "n12",
+                      "n23"
+                    ],
+                    [
+                      "n6",
+                      "n15",
+                      "n17",
+                      "n19",
+                      "n23"
+                    ],
+                    [
+                      "n6",
+                      "n7",
+                      "n9",
+                      "n23"
+                    ]
+                  ],
+                  "V_first_nodes": [
+                    "n11",
+                    "n15",
+                    "n7"
+                  ]
+                }
+              ],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": [
+                "n6"
+              ]
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "n1",
+                  "capsule": false,
+                  "members": [
+                    "n1"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n10",
+                  "capsule": false,
+                  "members": [
+                    "n10"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "n11",
+                  "capsule": false,
+                  "members": [
+                    "n11"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n12",
+                  "capsule": false,
+                  "members": [
+                    "n12"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n14",
+                  "capsule": false,
+                  "members": [
+                    "n14"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n15",
+                  "capsule": false,
+                  "members": [
+                    "n15"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n17",
+                  "capsule": false,
+                  "members": [
+                    "n17",
+                    "n18"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n19",
+                  "capsule": false,
+                  "members": [
+                    "n19"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "capsule": false,
+                  "members": [
+                    "n2"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n23",
+                  "capsule": false,
+                  "members": [
+                    "n21",
+                    "n23"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "conclusion"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "capsule": false,
+                  "members": [
+                    "n3"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "capsule": false,
+                  "members": [
+                    "n4"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "capsule": false,
+                  "members": [
+                    "n5"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "n6",
+                  "capsule": false,
+                  "members": [
+                    "n6"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "n7",
+                  "capsule": false,
+                  "members": [
+                    "n7",
+                    "n8"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "n9",
+                  "capsule": false,
+                  "members": [
+                    "n9"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "n1",
+                  "n6"
+                ],
+                [
+                  "n10",
+                  "n12"
+                ],
+                [
+                  "n10",
+                  "n14"
+                ],
+                [
+                  "n10",
+                  "n17"
+                ],
+                [
+                  "n11",
+                  "n12"
+                ],
+                [
+                  "n12",
+                  "n23"
+                ],
+                [
+                  "n14",
+                  "n19"
+                ],
+                [
+                  "n15",
+                  "n17"
+                ],
+                [
+                  "n17",
+                  "n19"
+                ],
+                [
+                  "n19",
+                  "n23"
+                ],
+                [
+                  "n2",
+                  "n7"
+                ],
+                [
+                  "n3",
+                  "n11"
+                ],
+                [
+                  "n3",
+                  "n14"
+                ],
+                [
+                  "n3",
+                  "n15"
+                ],
+                [
+                  "n3",
+                  "n9"
+                ],
+                [
+                  "n4",
+                  "n17"
+                ],
+                [
+                  "n5",
+                  "n6"
+                ],
+                [
+                  "n6",
+                  "n11"
+                ],
+                [
+                  "n6",
+                  "n15"
+                ],
+                [
+                  "n6",
+                  "n7"
+                ],
+                [
+                  "n7",
+                  "n10"
+                ],
+                [
+                  "n7",
+                  "n9"
+                ],
+                [
+                  "n9",
+                  "n23"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.25,
+            "edges_removed_by_transitive_reduction": 10
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 18,
+            "waists": [
+              {
+                "node": "n6",
+                "capsule": false,
+                "members": [
+                  "n6"
+                ],
+                "targets": [
+                  "n10",
+                  "n12",
+                  "n13",
+                  "n14",
+                  "n17",
+                  "n18",
+                  "n19",
+                  "n20",
+                  "n21",
+                  "n22",
+                  "n23",
+                  "n9"
+                ]
+              }
+            ],
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

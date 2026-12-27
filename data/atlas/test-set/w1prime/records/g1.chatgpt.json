@@ -1,0 +1,685 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "reals-uncountable",
+      "statement": "There is no sequence of real numbers whose range is all of ℝ.",
+      "domain": "Real analysis and metric space topology",
+      "background_assumptions": [
+        "The real numbers carry their usual metric."
+      ],
+      "notes": "The operator's statement identifies uncountability with the impossibility of enumerating all real numbers."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "reals-uncountable.baire",
+      "theorem_id": "reals-uncountable",
+      "variant_id": null,
+      "method": "Establish Baire's theorem by constructing nested balls in a complete metric space, pass to complements, and apply the result to real singletons.",
+      "source": {
+        "citation": "Sheldon Axler, Measure, Integration & Real Analysis, Chapter 6, Section 6E \"Consequences of Baire's Theorem\": Definitions 6.74 and 6.75; Baire's Theorem 6.76 with its proof; and the unnumbered derivation on p. 186 that R is uncountable",
+        "edition": "Open access electronic version dated 14 December 2026 (© Sheldon Axler 2020; print version in Springer's Graduate Texts in Mathematics)",
+        "pages": "printed pp. 184-186",
+        "public_domain": false,
+        "url": "https://measure.axler.net/MIRA.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": "The supplied proof of Baire's theorem is included in the argument because the source proves the result used in its final application."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "reals-uncountable.baire.enc1",
+      "argument_id": "reals-uncountable.baire",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "ChatGPT 6.3 Astra Light (chatgpt.com, signed in, regular chat; memory off, writing-style reference off, custom instructions empty)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-27"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The graph includes both parts of 6.76 and the final application, with separate discharges for the hypotheses of the two parts. The target theorem has no stated conditions. The source tacitly requires a nonempty complete metric space in 6.76, as witnessed by the choice of the first center. This qualification is recorded in the relevant nodes. Text-extraction repairs: restore the missing closure bar over U in 6.75; restore closure bars over balls in the preliminary neighborhood fact, the initial containment, both sides of the nesting relations in 6.77, the containment in 6.78, the smaller ball in the successor containment, the membership in 6.79, and the final limit containment. Retain the open ball in the successor-center choice and on the right of the successor containment. These readings reconcile the explicit openness of the ball used to choose the next center with the passage to a limit in a closed set. The exact placement of the lost bars is inferred from the argument. Normalize broken subscripts, superscripts, fractions, positive-integer signs, indexed unions and intersections, inequality signs, spacing and detached delimiters throughout. Render R and Q as ℝ and ℚ. The numbered conditions 6.77 and 6.78 are properties of the inductive assumption and construction, not separately proved results. The explicit inductive construction is represented by a base, an inductive assumption, an extension, a discharge and an induction principle. It is a sequence of construction steps within the proof, so no algorithm capsule is assigned. Unused introductory facts and examples are omitted. Definitions whose content is unpacked are included even when implicit. Unstated auxiliary mathematical facts are recorded in node notes. The final application is encoded as a direct inference because the source introduces no temporary supposition of countability.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Interior",
+            "statement": "A point belongs to the interior of U precisely when it belongs to U and some positive-radius open ball centered there lies inside U.",
+            "notes": "Definition 6.74 supplies the criterion underlying the assertion about real singletons."
+          },
+          {
+            "id": "p2",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Density by open sets",
+            "statement": "A set is dense in its ambient metric space exactly when it meets every nonempty open subset of that space.",
+            "notes": "The source states this equivalent criterion as an elementary fact. The proof uses this criterion directly without unpacking density into the closure equality of 6.75."
+          },
+          {
+            "id": "p3",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Interior and dense complements",
+            "statement": "A subset has empty interior exactly when its complement is dense in the ambient space.",
+            "notes": "The source explicitly states this equivalence before 6.76."
+          },
+          {
+            "id": "p4",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Closed neighborhood inside open set",
+            "statement": "For a point x in an open set G, some r > 0 satisfies cl(B(x,r)) ⊆ G.",
+            "notes": "The source singles out this fact before the theorem and leaves its proof to the reader. The closure notation restores an inferred missing bar. Both radius choices use it without repeating the reference."
+          },
+          {
+            "id": "p5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Open metric ball",
+            "statement": "B(x,r) consists of those points y for which d(x,y) < r.",
+            "notes": "The definition is implicit in the uses of positive-radius balls, the center choices and the distance estimate."
+          },
+          {
+            "id": "p6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Closure",
+            "statement": "A point is in cl(A) exactly when every positive-radius open ball around it meets A.",
+            "notes": "The source presupposes the meaning of closure. The neighborhood formulation supports the distance estimate and the limiting membership. The graph uses cl(B(x,r)) for the closure of an open ball."
+          },
+          {
+            "id": "p7",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Cauchy sequence",
+            "statement": "A sequence is Cauchy when, for every ε > 0, all pairs of terms sufficiently far along the sequence have distance less than ε."
+          },
+          {
+            "id": "p8",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Completeness",
+            "statement": "A metric space is complete when every Cauchy sequence in it converges to a point of that space."
+          },
+          {
+            "id": "p9",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Metric convergence",
+            "statement": "Convergence of a sequence to x means that every positive-radius ball about x contains all sufficiently late terms.",
+            "notes": "The limit passage uses the defining behavior of convergent sequences."
+          },
+          {
+            "id": "p10",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Closed subset",
+            "statement": "A subset is closed in its ambient space exactly when its relative complement is open.",
+            "notes": "This formulation is used when passing from the closed sets in part (a) to open complements."
+          },
+          {
+            "id": "p11",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Intersection membership",
+            "statement": "A point belongs to an intersection exactly when it belongs to every set in the indexed family."
+          },
+          {
+            "id": "p12",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Union membership",
+            "statement": "A point belongs to a union exactly when it belongs to at least one set in the indexed family."
+          },
+          {
+            "id": "p13",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Relative complement",
+            "statement": "V ∖ A consists of the points of V that do not belong to A.",
+            "notes": "The complement operation is unpacked in the deduction of the union statement."
+          },
+          {
+            "id": "p14",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Nonempty set",
+            "statement": "A set is nonempty exactly when it has at least one element.",
+            "notes": "The source explicitly moves from a witness in the intersection to its nonemptiness."
+          },
+          {
+            "id": "p15",
+            "role": "premise",
+            "premise_subtype": "axiom",
+            "label": "Induction principle",
+            "statement": "A property holding at 1 and preserved from each positive integer to its successor holds at every positive integer.",
+            "notes": "The source explicitly carries out an inductive construction. The packet requires a premise for induction. The coherent continuation of successive choices is implicit in the construction."
+          },
+          {
+            "id": "p16",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Singleton",
+            "statement": "The set {x} has x as its sole element.",
+            "notes": "The singleton decomposition and the stated empty-interior property use this defining condition."
+          },
+          {
+            "id": "p17",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Uncountability by sequences",
+            "statement": "For the nonempty set ℝ, uncountability means that no sequence in ℝ contains every real number among its terms.",
+            "notes": "This is the formulation specified by the operator. It also identifies an enumeration with a countable cover by the corresponding singletons."
+          },
+          {
+            "id": "p18",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Usual real metric",
+            "statement": "The distance between real numbers x and y in the standard metric is |x − y|.",
+            "notes": "The source explicitly supplies this metric in its discussion of density. It is the ambient metric for the final singleton assertion."
+          },
+          {
+            "id": "b1",
+            "role": "assumption",
+            "label": "Hypotheses for part (b)",
+            "statement": "Suppose V is a nonempty complete metric space with metric d, and (Gₖ) is a sequence of dense open subsets of V.",
+            "notes": "These are local hypotheses for the general result proved in part (b), grouped as in the source. Nonemptiness is implicit in the first choice and necessary for the stated conclusion."
+          },
+          {
+            "id": "b2",
+            "role": "construction",
+            "label": "First center",
+            "statement": "Choose f₁ in G₁.",
+            "notes": "The proof needs the chosen point. Its existence follows by applying the density criterion to V itself, using that V is nonempty and open in itself."
+          },
+          {
+            "id": "b3",
+            "role": "construction",
+            "label": "First radius",
+            "statement": "Choose 0 < r₁ < 1 with cl(B(f₁,r₁)) ⊆ G₁.",
+            "notes": "The radius completes the base case. The preliminary neighborhood fact is used implicitly, together with the ability to shrink a positive radius and preserve containment. The nesting condition is vacuous for one ball."
+          },
+          {
+            "id": "b4",
+            "role": "assumption",
+            "label": "Inductive configuration",
+            "statement": "Suppose n is positive and centers f₁,…,fₙ and radii r₁,…,rₙ have been selected with cl(B(f₁,r₁)) ⊇ ⋯ ⊇ cl(B(fₙ,rₙ)), and with 0 < rⱼ < 1/j and cl(B(fⱼ,rⱼ)) ⊆ Gⱼ for 1 ≤ j ≤ n.",
+            "notes": "The joint supposition comprises the inductive assumption expressed by 6.77 and 6.78. The earlier objects and ambient hypotheses are connected to the steps using this assumption, without incoming edges to the assumption."
+          },
+          {
+            "id": "b5",
+            "role": "construction",
+            "label": "Successor center",
+            "statement": "Select fₙ₊₁ in B(fₙ,rₙ) ∩ Gₙ₊₁.",
+            "notes": "The existence claim supplies the next object in the construction. The source explicitly uses openness of the preceding ball and density of Gₙ₊₁. Positivity of rₙ makes the ball nonempty because it contains its center."
+          },
+          {
+            "id": "b6",
+            "role": "construction",
+            "label": "Successor radius",
+            "statement": "Choose 0 < rₙ₊₁ < 1/(n+1) with cl(B(fₙ₊₁,rₙ₊₁)) ⊆ B(fₙ,rₙ) ∩ Gₙ₊₁.",
+            "notes": "The proof needs the newly chosen radius. The neighborhood fact is reused implicitly. The intersection of the two open sets is open, and the radius can be decreased to satisfy the bound. These auxiliary facts are implicit."
+          },
+          {
+            "id": "b7",
+            "role": "inference",
+            "label": "Extend every finite configuration",
+            "statement": "For every positive n, a configuration satisfying 6.77 and 6.78 through n can be extended by one center and radius while preserving both conditions through n+1.",
+            "notes": "This discharges the inductive assumption. The source incorporates this implication into its declaration of the inductive construction. The new closed neighborhood lies inside the preceding open ball and hence inside its closure."
+          },
+          {
+            "id": "b8",
+            "role": "construction",
+            "label": "Infinite nested configuration",
+            "statement": "Construct sequences (fₖ) and (rₖ) whose every finite initial segment satisfies the nesting, radius bounds and containments of 6.77 and 6.78.",
+            "notes": "The source explicitly constructs an infinite sequence after giving its base and extension. The associated radii remain part of the construction because the subsequent estimates use them. This node plays the role of the inductive conclusion within the larger argument. As in the source, the successive choices are taken coherently."
+          },
+          {
+            "id": "b9",
+            "role": "construction",
+            "label": "Arbitrary positive index",
+            "statement": "Fix an arbitrary positive integer j.",
+            "notes": "The phrase introducing j is read as the selection of an arbitrary index for the universally stated estimate, without an additional temporary mathematical hypothesis."
+          },
+          {
+            "id": "b10",
+            "role": "assertion",
+            "label": "Tail distance bound",
+            "statement": "For every k > j, fₖ ∈ cl(B(fⱼ,rⱼ)) and d(fⱼ,fₖ) ≤ rⱼ < 1/j.",
+            "notes": "The membership and inequality chain form the single displayed step 6.79. The nested containments put later centers in the earlier closed neighborhood. The estimate uses the implicit metric fact that the closure of an open ball of radius r lies in the corresponding distance-at-most-r set."
+          },
+          {
+            "id": "b11",
+            "role": "assertion",
+            "label": "Centers are Cauchy",
+            "statement": "The sequence of centers (fₖ) is Cauchy.",
+            "notes": "The estimate is available for arbitrary j. The source leaves implicit that 1/j tends to zero, and that the smaller of two distinct sufficiently large indices can serve as j."
+          },
+          {
+            "id": "b12",
+            "role": "construction",
+            "label": "Limit in the space",
+            "statement": "Obtain f ∈ V such that fₖ converges to f.",
+            "notes": "Completeness supplies a limit whose existence is needed as the witness in the intersection. This is recorded as a construction because later steps use the point itself."
+          },
+          {
+            "id": "b13",
+            "role": "assertion",
+            "label": "Limit in every dense open set",
+            "statement": "For every positive j, f ∈ cl(B(fⱼ,rⱼ)) ⊆ Gⱼ.",
+            "notes": "The source combines 6.79 and 6.78 with convergence in one step. A closed set containing a tail contains its limit, and closures are closed. These facts are used implicitly. The universal wording carries forward the arbitrary choice of j."
+          },
+          {
+            "id": "b14",
+            "role": "assertion",
+            "label": "Common point",
+            "statement": "The limit f belongs to ⋂ₖ₌₁^∞ Gₖ."
+          },
+          {
+            "id": "b15",
+            "role": "assertion",
+            "label": "Intersection is nonempty",
+            "statement": "The intersection ⋂ₖ₌₁^∞ Gₖ has at least one element.",
+            "notes": "The source explicitly identifies nonemptiness as a consequence of the witness membership, so the two inferences are separated."
+          },
+          {
+            "id": "b16",
+            "role": "inference",
+            "label": "Baire theorem part (b)",
+            "statement": "In any nonempty complete metric space, every sequence of dense open subsets has nonempty intersection.",
+            "notes": "This generalization discharges the hypotheses of part (b). The source marks the proof of that part as complete at the preceding nonemptiness assertion. The discharge is made explicit to permit the subsequent independent application."
+          },
+          {
+            "id": "a1",
+            "role": "assumption",
+            "label": "Hypotheses for part (a)",
+            "statement": "Suppose V is a nonempty complete metric space with metric d, and (Fₖ) is a sequence of closed subsets of V each having empty interior.",
+            "notes": "These are the grouped local hypotheses for part (a). The nonempty-space qualification is inherited from the application of part (b)."
+          },
+          {
+            "id": "a2",
+            "role": "assertion",
+            "label": "Dense open complements",
+            "statement": "Each set V ∖ Fₖ is both dense and open in V.",
+            "notes": "The source gives the two properties jointly for the complement sequence. Openness uses closedness, and density uses the stated empty-interior criterion."
+          },
+          {
+            "id": "a3",
+            "role": "assertion",
+            "label": "Common point of complements",
+            "statement": "The intersection ⋂ₖ₌₁^∞ (V ∖ Fₖ) is nonempty.",
+            "notes": "Part (b) is available as a result established inside this graph."
+          },
+          {
+            "id": "a4",
+            "role": "assertion",
+            "label": "Failure of the closed cover",
+            "statement": "The union ⋃ₖ₌₁^∞ Fₖ is different from V.",
+            "notes": "Taking relative complements and applying the complement-of-intersection identity is one step in the source. The set identity is implicit in that operation."
+          },
+          {
+            "id": "a5",
+            "role": "inference",
+            "label": "Baire theorem part (a)",
+            "statement": "No nonempty complete metric space can be covered by a sequence of closed subsets that all have empty interior.",
+            "notes": "This generalization discharges the local hypotheses of part (a). The source signals the discharge by declaring that part complete."
+          },
+          {
+            "id": "r1",
+            "role": "assertion",
+            "label": "Singleton decomposition",
+            "statement": "The union of {x} over all x ∈ ℝ equals ℝ.",
+            "notes": "The source presents this equality as a displayed step in the final application. It follows directly from union and singleton membership."
+          },
+          {
+            "id": "r2",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Empty interiors of real singletons",
+            "statement": "For every real x, the interior of {x} in ℝ is empty.",
+            "notes": "The source expressly states this background fact without proving it. The interior and singleton definitions and the usual real metric identify its content. The implicit observation is that every positive-radius real ball contains a point distinct from its center."
+          },
+          {
+            "id": "r3",
+            "role": "conclusion",
+            "label": "Uncountability of the reals",
+            "statement": "No sequence of real numbers contains every element of ℝ, so ℝ is uncountable.",
+            "notes": "The source applies part (a) directly to the singleton decomposition. It implicitly uses that ℝ with its standard metric is nonempty and complete, and that real singletons are closed. These facts are neither separately stated nor cited in the supplied text, so they remain in notes. An enumeration would turn the displayed singleton decomposition into a countable cover of the prohibited kind. The source compresses this reasoning into its final inference and does not explicitly assume countability or derive a separate contradiction."
+          }
+        ],
+        "edges": [
+          {
+            "from": "b1",
+            "to": "b2"
+          },
+          {
+            "from": "p2",
+            "to": "b2"
+          },
+          {
+            "from": "b1",
+            "to": "b3"
+          },
+          {
+            "from": "b2",
+            "to": "b3"
+          },
+          {
+            "from": "p4",
+            "to": "b3"
+          },
+          {
+            "from": "p5",
+            "to": "b3"
+          },
+          {
+            "from": "p6",
+            "to": "b3"
+          },
+          {
+            "from": "b1",
+            "to": "b5"
+          },
+          {
+            "from": "b4",
+            "to": "b5"
+          },
+          {
+            "from": "p2",
+            "to": "b5"
+          },
+          {
+            "from": "p5",
+            "to": "b5"
+          },
+          {
+            "from": "b1",
+            "to": "b6"
+          },
+          {
+            "from": "b4",
+            "to": "b6"
+          },
+          {
+            "from": "b5",
+            "to": "b6"
+          },
+          {
+            "from": "p4",
+            "to": "b6"
+          },
+          {
+            "from": "p5",
+            "to": "b6"
+          },
+          {
+            "from": "p6",
+            "to": "b6"
+          },
+          {
+            "from": "b4",
+            "to": "b7"
+          },
+          {
+            "from": "b5",
+            "to": "b7"
+          },
+          {
+            "from": "b6",
+            "to": "b7"
+          },
+          {
+            "from": "p6",
+            "to": "b7"
+          },
+          {
+            "from": "b2",
+            "to": "b8"
+          },
+          {
+            "from": "b3",
+            "to": "b8"
+          },
+          {
+            "from": "b7",
+            "to": "b8"
+          },
+          {
+            "from": "p15",
+            "to": "b8"
+          },
+          {
+            "from": "b8",
+            "to": "b10"
+          },
+          {
+            "from": "b9",
+            "to": "b10"
+          },
+          {
+            "from": "p5",
+            "to": "b10"
+          },
+          {
+            "from": "p6",
+            "to": "b10"
+          },
+          {
+            "from": "b10",
+            "to": "b11"
+          },
+          {
+            "from": "p7",
+            "to": "b11"
+          },
+          {
+            "from": "b1",
+            "to": "b12"
+          },
+          {
+            "from": "b11",
+            "to": "b12"
+          },
+          {
+            "from": "p8",
+            "to": "b12"
+          },
+          {
+            "from": "b8",
+            "to": "b13"
+          },
+          {
+            "from": "b10",
+            "to": "b13"
+          },
+          {
+            "from": "b12",
+            "to": "b13"
+          },
+          {
+            "from": "p6",
+            "to": "b13"
+          },
+          {
+            "from": "p9",
+            "to": "b13"
+          },
+          {
+            "from": "b13",
+            "to": "b14"
+          },
+          {
+            "from": "p11",
+            "to": "b14"
+          },
+          {
+            "from": "b14",
+            "to": "b15"
+          },
+          {
+            "from": "p14",
+            "to": "b15"
+          },
+          {
+            "from": "b1",
+            "to": "b16"
+          },
+          {
+            "from": "b15",
+            "to": "b16"
+          },
+          {
+            "from": "a1",
+            "to": "a2"
+          },
+          {
+            "from": "p3",
+            "to": "a2"
+          },
+          {
+            "from": "p10",
+            "to": "a2"
+          },
+          {
+            "from": "a1",
+            "to": "a3"
+          },
+          {
+            "from": "a2",
+            "to": "a3"
+          },
+          {
+            "from": "b16",
+            "to": "a3"
+          },
+          {
+            "from": "a3",
+            "to": "a4"
+          },
+          {
+            "from": "p11",
+            "to": "a4"
+          },
+          {
+            "from": "p12",
+            "to": "a4"
+          },
+          {
+            "from": "p13",
+            "to": "a4"
+          },
+          {
+            "from": "p14",
+            "to": "a4"
+          },
+          {
+            "from": "a1",
+            "to": "a5"
+          },
+          {
+            "from": "a4",
+            "to": "a5"
+          },
+          {
+            "from": "p12",
+            "to": "r1"
+          },
+          {
+            "from": "p16",
+            "to": "r1"
+          },
+          {
+            "from": "p1",
+            "to": "r2"
+          },
+          {
+            "from": "p5",
+            "to": "r2"
+          },
+          {
+            "from": "p16",
+            "to": "r2"
+          },
+          {
+            "from": "p18",
+            "to": "r2"
+          },
+          {
+            "from": "a5",
+            "to": "r3"
+          },
+          {
+            "from": "r1",
+            "to": "r3"
+          },
+          {
+            "from": "r2",
+            "to": "r3"
+          },
+          {
+            "from": "p17",
+            "to": "r3"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "b1",
+            "scope_node_ids": [
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15"
+            ],
+            "discharged_by_node_id": "b16"
+          },
+          {
+            "assumption_node_id": "b4",
+            "scope_node_ids": [
+              "b5",
+              "b6"
+            ],
+            "discharged_by_node_id": "b7"
+          },
+          {
+            "assumption_node_id": "a1",
+            "scope_node_ids": [
+              "a2",
+              "a3",
+              "a4"
+            ],
+            "discharged_by_node_id": "a5"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "reals-uncountable.baire.enc1.main",
+      "encoding_id": "reals-uncountable.baire.enc1",
+      "target_node_id": "r3",
+      "target_kind": "conclusion",
+      "description": "The complete supplied argument through the uncountability of ℝ, including the nested-ball proof of Baire's theorem and its application to singletons."
+    }
+  ]
+}

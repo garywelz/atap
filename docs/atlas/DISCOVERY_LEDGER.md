@@ -621,3 +621,51 @@ pre-registration is frozen. This entry says so plainly.*
   - The test set, encoded under the frozen packet, is the real test.
 - **Related artifacts:** L-014, L-017, L-018, L-019; `ENCODER_PACKET.md` §5 and §8;
   `scripts/atlas/atlas_profile.py` step 1b; `test_profile.py` `AssumptionsAreRoots`.
+
+## L-021 — W1′ test set, seven counting cases: the pattern favors H-D, 4 to 2
+
+*2026-12-27. Written after all seven counting cases had been profiled and read. The verdict is
+the one the frozen pre-registration (§6d) defines; the observations under **Caveats** were made
+after seeing the results.*
+
+- **Question:** On the seven counting cases, does a W1′ waist track the proof's logical role
+  (H-R, refuting a correspondence) or its method (H-D, the diagonal pattern)?
+- **Origin:** The W1′ pre-registration (`docs/preregistration/W1PRIME_PREREGISTRATION.md`,
+  frozen at `92f6f6d`, 2026-12-24). Runs on 2026-12-24 and 2026-12-27, one Claude and one ChatGPT
+  encoding per case under packet 0.4.0, profiled with pipeline 0.2.0. Records, closing answers,
+  profiles and session logs: `data/atlas/test-set/w1prime/`.
+- **Evidence already seen:** the calibration (L-020) and the legacy graphs; none of the seven
+  counting cases had been encoded before these runs.
+- **Result (primary, with definition premises):**
+  - **Agreed waist:** P2, G2 (both *refutes, not diagonal*); P9, G3 (both *constructs,
+    diagonal*).
+  - **Agreed no waist:** P8, G1 (both *refutes, not diagonal*).
+  - **Split:** G4 (*constructs, diagonal*). The one-edge reason: the ChatGPT encoding feeds the
+    node that introduces g from a `theorem_condition` premise, which makes it a derived step with
+    C=1 that every path passes through.
+  - **Matches:** H-D 4 (P8, G1, P9, G3), H-R 2 (P2, G2). One split, so §6d rule 2 does not apply,
+    and the pattern is described as **favoring H-D**. No significance test (n = 7).
+  - **Without definition premises** (reported beside, does not vote): G2 loses its waist in both
+    encodings, so H-D 5, H-R 1.
+  - **Excluded runs:** the signed-out ChatGPT encoding of G4, excluded before G4 was read, has a
+    waist; had it counted, the totals would be H-D 5, H-R 2. The personalized ChatGPT encoding of
+    P8 was excluded before P8 was read and not profiled. Both are in Amendment 1.
+- **Conjecture:** None adopted. Post hoc, the *refutes, not diagonal* cell divides by proof shape:
+  the waist appears where the whole proof runs through one opening construction (P2's first nested
+  interval, G2's writing e as a/b) and is absent where the last step joins two independently
+  proved lines of argument (P8's two lemmas; G1's Baire theorem and the facts about singletons).
+  In the *constructs, diagonal* cell every agreed case has a waist at the diagonal construction.
+- **Status:** `exploratory`, as L-013 frames the whole series.
+- **Validation plan:**
+  - Run the eight non-counting cases (P6, P7a, P4-lemma, P1, P7b, P5, P10, P11) and report them
+    case by case (§6d); their matches count for neither hypothesis.
+  - The proof-shape observation above is a new conjecture. It is not tested by these data, which
+    suggested it; Phase 2 (L-013) is where it could be tested on unseen proofs.
+- **Caveats:**
+  - Seven cases, two encoder families, one encoding each per case.
+  - The departures listed in Amendment 1 (session types, two exclusions, edition differences,
+    invisible characters, transcribed records). None changes a counting encoding's result.
+  - G2's waist depends on the definition of rational in both encodings.
+  - The calibration showed that one edge can decide a waist (L-018, L-020); G4 is such a case.
+- **Related artifacts:** L-013, L-014, L-018, L-020; the pre-registration §§5, 6d, 10
+  (Amendment 1); `data/atlas/test-set/w1prime/RESULTS.md`.

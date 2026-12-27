@@ -1,0 +1,1000 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "real-uncountability",
+      "statement": "There is no sequence of real numbers whose range is all of R.",
+      "domain": "Real analysis and measure theory",
+      "background_assumptions": [],
+      "notes": "The operator specifies uncountability of R. The source proves the more general result 2.17, which applies to R itself."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "real-uncountability.outer-measure",
+      "theorem_id": "real-uncountability",
+      "variant_id": null,
+      "method": "Compare the zero outer measure of countable sets with the positive outer measure of intervals containing two distinct points.",
+      "source": {
+        "citation": "Sheldon Axler, Measure, Integration & Real Analysis, Chapter 2, Section 2A \"Outer Measure on R\": Definitions 2.1 and 2.2; results 2.4, 2.5, 2.12, 2.14 and 2.17, with the proofs of 2.4, 2.14 and 2.17",
+        "edition": "Open access electronic version dated 14 December 2026 (© Sheldon Axler 2020; print version in Springer's Graduate Texts in Mathematics)",
+        "pages": "printed pp. 14-21",
+        "public_domain": false,
+        "url": "https://measure.axler.net/MIRA.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": "The supplied proofs of 2.4 and 2.14 are expanded as dependencies of 2.17. Results 2.5 and 2.12 are imported because their proofs are absent. The final specialization of 2.17 to R is implicit in the operator's requested theorem."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "real-uncountability.outer-measure.enc1",
+      "argument_id": "real-uncountability.outer-measure",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "ChatGPT 6.3 Astra Light (chatgpt.com, signed in, regular chat; memory off, writing-style reference off, custom instructions empty)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-27"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The graph incorporates all three supplied proofs. The upper-bound paragraph preceding 2.12 is incorporated into 2.14 because that proof explicitly refers back to it. Announcements and repeated statements are omitted. The order of nodes follows logical dependency, so the consequences announced before the induction in 2.14 appear after its completion. Extraction repairs throughout the source restore subscripts on a_k and I_k, including I_{n+1}, superscripts in 2^k and Z^+, displaced summation and union limits, the fraction ε/2^k, the delimiters of the covering intervals and the infimum set, and the piecewise brace in 2.1. The omitted figure supplies no additional dependency because its endpoint ordering is stated in the text. The source says n > 1 at the induction step despite providing only the base case n = 1. This is retained and flagged as a gap rather than silently classified as an extraction artifact. The intended induction and the condition needed for its validity are recorded explicitly. Elementary arithmetic, order properties, geometric-series evaluation and the passage from arbitrary positive ε to a limiting inequality remain within the steps that use them. The constructions of covering intervals and the relabeling are ordinary proof steps, with no independent procedural substructure requiring a capsule.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Open interval length",
+            "statement": "A bounded nonempty open interval has length equal to its right endpoint minus its left endpoint. The empty interval has length zero, and an unbounded open interval has infinite length.",
+            "notes": "Definition 2.1. Its nonnegativity consequence is also used in the covering estimates."
+          },
+          {
+            "id": "p2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Outer measure",
+            "statement": "For A ⊆ R, |A| is the infimum of the sums of lengths of sequences of open intervals whose unions contain A.",
+            "notes": "Definition 2.2 is shared by the countable-set proof and both bounds for closed intervals."
+          },
+          {
+            "id": "p3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countability",
+            "statement": "A nonempty countable set can be represented as the range of a sequence, allowing repetitions. The empty set is also countable.",
+            "notes": "The source uses the sequence characterization when introducing A. Its definition is implicit. The displayed enumeration does not directly cover the empty set."
+          },
+          {
+            "id": "p4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Uncountability",
+            "statement": "A set is uncountable precisely when it is not countable.",
+            "notes": "Implicit in the final inference of 2.17 and the formulation of the operator's conclusion."
+          },
+          {
+            "id": "p5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Interval property",
+            "statement": "An interval containing two ordered points contains every real number between them.",
+            "notes": "The source implicitly uses this defining property in applying monotonicity to [a,b] and I."
+          },
+          {
+            "id": "p6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Endpoint membership",
+            "statement": "Membership in (c,d) requires strict inequalities c < x < d, while membership in [a,b] requires a ≤ x ≤ b.",
+            "notes": "The endpoint conventions are unpacked in the covering arguments. The two closely related membership definitions are grouped."
+          },
+          {
+            "id": "p7",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Cover and union",
+            "statement": "A family covers a set when every point of the set belongs to at least one member of the family.",
+            "notes": "This implicit definition includes the union-membership condition used to select an interval containing b."
+          },
+          {
+            "id": "p8",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Infimum property",
+            "statement": "An infimum is at most every member of the set of values and is at least every lower bound for those values.",
+            "notes": "The source implicitly uses both directions of this characterization when passing between individual covers and outer measure."
+          },
+          {
+            "id": "p9",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Outer measure monotonicity",
+            "statement": "For subsets A ⊆ B of R, the inequality |A| ≤ |B| holds.",
+            "notes": "Result 2.5 is stated and cited without its proof."
+          },
+          {
+            "id": "p10",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Heine-Borel theorem",
+            "statement": "A closed bounded set of real numbers covered by open sets is already covered by finitely many of those sets.",
+            "notes": "Result 2.12 is supplied without proof."
+          },
+          {
+            "id": "p11",
+            "role": "premise",
+            "premise_subtype": "axiom",
+            "label": "Mathematical induction",
+            "statement": "If P(1) holds and P(n) implies P(n+1) for every positive integer n, then P(n) holds for every positive integer n.",
+            "notes": "The source explicitly invokes induction. The usual positive-integer formulation makes the missing n = 1 transition visible."
+          },
+          {
+            "id": "a1",
+            "role": "assumption",
+            "label": "Countable subset",
+            "statement": "Suppose A is a countable subset of R.",
+            "notes": "This is the temporary supposition for establishing the general result 2.4."
+          },
+          {
+            "id": "n1",
+            "role": "construction",
+            "label": "Enumerate the set",
+            "statement": "Represent A by a sequence a_1,a_2,… listing its elements.",
+            "notes": "The source introduces the enumeration in the same sentence as the countability supposition. The construction is separated to record its dependence on countability. This representation presupposes A is nonempty."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Choose positive epsilon",
+            "statement": "Take an arbitrary ε > 0.",
+            "notes": "An arbitrary parameter is introduced as a construction."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "Construct shrinking intervals",
+            "statement": "For every positive integer k, set I_k = (a_k − ε/2^k, a_k + ε/2^k).",
+            "notes": "The indexed family is one construction. The proof needs the covering intervals themselves."
+          },
+          {
+            "id": "n4",
+            "role": "assertion",
+            "label": "Cover the enumerated set",
+            "statement": "The open intervals I_k collectively cover A.",
+            "notes": "Each listed point lies strictly between the endpoints of its corresponding interval."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Sum covering lengths",
+            "statement": "The total length ∑_{k=1}^∞ ℓ(I_k) equals 2ε.",
+            "notes": "The geometric-series computation is left within this assertion because the source gives only its result."
+          },
+          {
+            "id": "n6",
+            "role": "assertion",
+            "label": "Bound outer measure",
+            "statement": "The constructed cover gives |A| ≤ 2ε.",
+            "notes": "The total-length identity and the resulting infimum bound are distinct claims in the source's because-clause and main clause."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Obtain zero measure",
+            "statement": "Since ε can be arbitrarily small and positive, |A| = 0.",
+            "notes": "Nonnegativity follows from the definitions of length, outer measure and infimum. The elementary order argument is implicit."
+          },
+          {
+            "id": "n8",
+            "role": "inference",
+            "label": "Countable sets are null",
+            "statement": "Every countable subset of R has outer measure zero.",
+            "notes": "This generalization discharges the supposition in 2.4. The source leaves the empty-set instance implicit. It follows immediately from the all-empty cover permitted by 2.1 and 2.2, as reflected by the definition dependencies."
+          },
+          {
+            "id": "a2",
+            "role": "assumption",
+            "label": "Ordered real endpoints",
+            "statement": "Suppose a and b are real numbers satisfying a < b.",
+            "notes": "This is a local supposition for the general closed-interval result 2.14, rather than a condition on the operator's theorem."
+          },
+          {
+            "id": "n9",
+            "role": "construction",
+            "label": "Choose interval tolerance",
+            "statement": "Take an arbitrary ε > 0 for the closed-interval estimate.",
+            "notes": "The positive parameter is local to the upper-bound argument and distinct from the parameter in 2.4."
+          },
+          {
+            "id": "n10",
+            "role": "construction",
+            "label": "Enlarge the interval",
+            "statement": "Use the sequence (a − ε,b + ε), ∅, ∅,… as an open cover of [a,b].",
+            "notes": "The source introduces the cover and states its covering property together. The construction role reflects the need for this particular cover."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Estimate enlarged cover",
+            "statement": "The cover gives |[a,b]| ≤ b − a + 2ε.",
+            "notes": "The length computation and infimum estimate are presented as one inequality."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "Closed interval upper bound",
+            "statement": "Letting the positive tolerance be arbitrary yields |[a,b]| ≤ b − a.",
+            "notes": "The later reference to this bound in 2.14 is a repetition and creates no additional node."
+          },
+          {
+            "id": "a3",
+            "role": "assumption",
+            "label": "Arbitrary countable cover",
+            "statement": "Suppose the open intervals I_1,I_2,… cover [a,b].",
+            "notes": "The proof needs a lower bound valid for every such cover. This supposition is discharged when the bound is generalized to all covers."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "Finite initial cover",
+            "statement": "Some positive integer n satisfies [a,b] ⊆ I_1 ∪ ⋯ ∪ I_n.",
+            "notes": "This is 2.15. The main claim is the existence of a finite covering prefix. Passing from a finite subcover to a prefix by using its largest index is implicit."
+          },
+          {
+            "id": "n14",
+            "role": "assertion",
+            "label": "Single-interval base case",
+            "statement": "For any real a < b, a single open interval covering [a,b] has length at least b − a.",
+            "notes": "This is P(1), where P(n) is the universal implication from an n-interval cover to the length bound 2.16. The source treats the base case as immediate. It is independent of the particular countable cover."
+          },
+          {
+            "id": "a4",
+            "role": "assumption",
+            "label": "Inductive hypothesis",
+            "statement": "Suppose n > 1 and, for every pair of real endpoints a < b, any n open intervals covering [a,b] have total length at least b − a.",
+            "notes": "The restriction n > 1 reproduces the supplied source exactly. It omits the transition from one interval to two intervals. The universal quantification over covering intervals is implicit in the induction claim."
+          },
+          {
+            "id": "a5",
+            "role": "assumption",
+            "label": "Cover by n plus one intervals",
+            "statement": "Suppose a < b and I_1,…,I_{n+1} are open intervals covering [a,b].",
+            "notes": "This is the antecedent of the implication P(n+1). The endpoints here are arbitrary local endpoints in the induction proof."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "Locate the right endpoint",
+            "statement": "At least one of the n+1 intervals contains b."
+          },
+          {
+            "id": "n16",
+            "role": "construction",
+            "label": "Relabel the covering intervals",
+            "statement": "Reorder the intervals so that b belongs to I_{n+1}.",
+            "notes": "This is a re-choice of labels. Reordering preserves the union and total length. Direct dependencies are included where the reordered family is used."
+          },
+          {
+            "id": "n17",
+            "role": "construction",
+            "label": "Name the last endpoints",
+            "statement": "Write the interval containing b as I_{n+1} = (c,d).",
+            "notes": "The word suppose introduces notation here. It does not introduce a temporary logical hypothesis. Unbounded endpoints can be interpreted in the extended sense consistently with 2.1."
+          },
+          {
+            "id": "n18",
+            "role": "assertion",
+            "label": "Split by left endpoint",
+            "statement": "Either c ≤ a or a < c < b < d.",
+            "notes": "The case division is implicit in the source's if-clause and its subsequent restriction to the remaining case. The inequalities c < b < d follow from endpoint membership."
+          },
+          {
+            "id": "a6",
+            "role": "assumption",
+            "label": "Last interval starts early",
+            "statement": "Suppose c ≤ a."
+          },
+          {
+            "id": "n19",
+            "role": "assertion",
+            "label": "Last interval suffices",
+            "statement": "The last interval alone has length at least b − a, so the total length of the n+1 intervals is at least b − a.",
+            "notes": "The source regards this case as finished after estimating the last interval. The total-length consequence is included in the same step using nonnegativity of all lengths."
+          },
+          {
+            "id": "a7",
+            "role": "assumption",
+            "label": "Last interval starts inside",
+            "statement": "Suppose a < c < b < d."
+          },
+          {
+            "id": "n20",
+            "role": "assertion",
+            "label": "Cover the left segment",
+            "statement": "The first n intervals cover [a,c].",
+            "notes": "The last interval excludes c and every point to its left. The omitted figure is unnecessary for this deduction."
+          },
+          {
+            "id": "n21",
+            "role": "assertion",
+            "label": "Apply induction to segment",
+            "statement": "The inductive hypothesis yields ∑_{k=1}^n ℓ(I_k) ≥ c − a.",
+            "notes": "The hypothesis is applied with the endpoint pair a,c."
+          },
+          {
+            "id": "n22",
+            "role": "assertion",
+            "label": "Add the last length",
+            "statement": "∑_{k=1}^{n+1} ℓ(I_k) ≥ (c − a) + ℓ(I_{n+1}) = (c − a) + (d − c) = d − a ≥ b − a.",
+            "notes": "The entire displayed chain is one assertion, preserving the source's level of detail."
+          },
+          {
+            "id": "n23",
+            "role": "inference",
+            "label": "Combine endpoint cases",
+            "statement": "In either case, the total length of the n+1 covering intervals is at least b − a.",
+            "notes": "The case combination is implicit at the end of the induction argument. It discharges both case assumptions. The bound is invariant under the earlier relabeling."
+          },
+          {
+            "id": "n24",
+            "role": "inference",
+            "label": "Generalize the larger cover",
+            "statement": "For every real pair a < b, any cover of [a,b] by n+1 open intervals has total length at least b − a.",
+            "notes": "This discharges the arbitrary-cover supposition and establishes P(n+1) under the inductive hypothesis."
+          },
+          {
+            "id": "n25",
+            "role": "inference",
+            "label": "Discharge inductive hypothesis",
+            "statement": "For every integer n > 1, P(n) implies P(n+1).",
+            "notes": "This is the implication obtained under the source's literal restriction. The argument in the two cases also works for n = 1, but the stated supposition excludes that value."
+          },
+          {
+            "id": "n26",
+            "role": "inference",
+            "label": "Complete finite-cover induction",
+            "statement": "For every positive integer n, any cover of [a,b] by n open intervals has total length at least b − a whenever a < b.",
+            "notes": "This records the source's intended induction conclusion 2.16. As printed, the base case and n25 do not suffice for this inference because P(1) implies P(2) is missing. The argument becomes valid if the induction-step restriction n > 1 is read as n ≥ 1. This is a flagged source gap, not an independently supplied lemma."
+          },
+          {
+            "id": "n27",
+            "role": "assertion",
+            "label": "Bound the infinite sum",
+            "statement": "For the given countable cover, ∑_{k=1}^∞ ℓ(I_k) ≥ ∑_{k=1}^n ℓ(I_k) ≥ b − a.",
+            "notes": "The source announces this chain before proving its finite-cover dependency. It is placed after the induction here. The first inequality uses nonnegative interval lengths."
+          },
+          {
+            "id": "n28",
+            "role": "inference",
+            "label": "Closed interval lower bound",
+            "statement": "Because every admissible countable cover has total length at least b − a, its infimum satisfies |[a,b]| ≥ b − a.",
+            "notes": "The passage to the infimum simultaneously generalizes over covers and discharges a3."
+          },
+          {
+            "id": "n29",
+            "role": "inference",
+            "label": "Closed interval measure",
+            "statement": "For all real numbers a < b, the outer measure of [a,b] equals b − a.",
+            "notes": "This combines the two bounds and discharges the endpoint supposition, yielding result 2.14. Its lower-bound dependency inherits the induction qualification at n26."
+          },
+          {
+            "id": "a8",
+            "role": "assumption",
+            "label": "Nontrivial interval",
+            "statement": "Suppose I is a real interval containing points a and b with a < b.",
+            "notes": "The source groups the interval and its two ordered points into one supposition for proving the universal result 2.17."
+          },
+          {
+            "id": "n30",
+            "role": "assertion",
+            "label": "Positive interval measure",
+            "statement": "|I| ≥ |[a,b]| = b − a > 0.",
+            "notes": "The displayed chain is one assertion. The defining interval property supplies [a,b] ⊆ I implicitly, monotonicity supplies the first inequality, and 2.14 supplies the equality."
+          },
+          {
+            "id": "n31",
+            "role": "inference",
+            "label": "Exclude countability",
+            "statement": "The positive outer measure of I rules out its being countable, so I is uncountable.",
+            "notes": "The proof uses the contrapositive of 2.4. There is no explicit temporary countability assumption or contradiction in the source."
+          },
+          {
+            "id": "n32",
+            "role": "inference",
+            "label": "Generalize to nontrivial intervals",
+            "statement": "Every real interval containing two distinct points is uncountable.",
+            "notes": "The generalization discharges a8 and records result 2.17. Ordering the two distinct points is implicit in the source's formulation."
+          },
+          {
+            "id": "n33",
+            "role": "conclusion",
+            "label": "Uncountability of the reals",
+            "statement": "R is uncountable, so no sequence of real numbers lists every real number.",
+            "notes": "The operator's conclusion is obtained by applying 2.17 to R, which is itself an interval containing distinct points. The source stops at the more general statement. This specialization and its sequence formulation are supplied to reach the requested target."
+          }
+        ],
+        "edges": [
+          {
+            "from": "a1",
+            "to": "n1"
+          },
+          {
+            "from": "p3",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n3"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "p6",
+            "to": "n4"
+          },
+          {
+            "from": "p7",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n5"
+          },
+          {
+            "from": "p1",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "p2",
+            "to": "n6"
+          },
+          {
+            "from": "p8",
+            "to": "n6"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "p1",
+            "to": "n7"
+          },
+          {
+            "from": "p2",
+            "to": "n7"
+          },
+          {
+            "from": "p8",
+            "to": "n7"
+          },
+          {
+            "from": "a1",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "p1",
+            "to": "n8"
+          },
+          {
+            "from": "p2",
+            "to": "n8"
+          },
+          {
+            "from": "p3",
+            "to": "n8"
+          },
+          {
+            "from": "p8",
+            "to": "n8"
+          },
+          {
+            "from": "a2",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "p6",
+            "to": "n10"
+          },
+          {
+            "from": "p7",
+            "to": "n10"
+          },
+          {
+            "from": "n10",
+            "to": "n11"
+          },
+          {
+            "from": "p1",
+            "to": "n11"
+          },
+          {
+            "from": "p2",
+            "to": "n11"
+          },
+          {
+            "from": "p8",
+            "to": "n11"
+          },
+          {
+            "from": "n9",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "a2",
+            "to": "n13"
+          },
+          {
+            "from": "a3",
+            "to": "n13"
+          },
+          {
+            "from": "p7",
+            "to": "n13"
+          },
+          {
+            "from": "p10",
+            "to": "n13"
+          },
+          {
+            "from": "p1",
+            "to": "n14"
+          },
+          {
+            "from": "p6",
+            "to": "n14"
+          },
+          {
+            "from": "p7",
+            "to": "n14"
+          },
+          {
+            "from": "a5",
+            "to": "n15"
+          },
+          {
+            "from": "p6",
+            "to": "n15"
+          },
+          {
+            "from": "p7",
+            "to": "n15"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "a5",
+            "to": "n16"
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          },
+          {
+            "from": "n16",
+            "to": "n18"
+          },
+          {
+            "from": "n17",
+            "to": "n18"
+          },
+          {
+            "from": "p6",
+            "to": "n18"
+          },
+          {
+            "from": "a6",
+            "to": "n19"
+          },
+          {
+            "from": "n16",
+            "to": "n19"
+          },
+          {
+            "from": "n17",
+            "to": "n19"
+          },
+          {
+            "from": "p1",
+            "to": "n19"
+          },
+          {
+            "from": "p6",
+            "to": "n19"
+          },
+          {
+            "from": "a7",
+            "to": "n20"
+          },
+          {
+            "from": "a5",
+            "to": "n20"
+          },
+          {
+            "from": "n16",
+            "to": "n20"
+          },
+          {
+            "from": "n17",
+            "to": "n20"
+          },
+          {
+            "from": "p6",
+            "to": "n20"
+          },
+          {
+            "from": "p7",
+            "to": "n20"
+          },
+          {
+            "from": "a4",
+            "to": "n21"
+          },
+          {
+            "from": "a7",
+            "to": "n21"
+          },
+          {
+            "from": "n16",
+            "to": "n21"
+          },
+          {
+            "from": "n20",
+            "to": "n21"
+          },
+          {
+            "from": "n21",
+            "to": "n22"
+          },
+          {
+            "from": "n16",
+            "to": "n22"
+          },
+          {
+            "from": "n17",
+            "to": "n22"
+          },
+          {
+            "from": "a7",
+            "to": "n22"
+          },
+          {
+            "from": "p1",
+            "to": "n22"
+          },
+          {
+            "from": "n18",
+            "to": "n23"
+          },
+          {
+            "from": "a6",
+            "to": "n23"
+          },
+          {
+            "from": "n19",
+            "to": "n23"
+          },
+          {
+            "from": "a7",
+            "to": "n23"
+          },
+          {
+            "from": "n22",
+            "to": "n23"
+          },
+          {
+            "from": "a5",
+            "to": "n24"
+          },
+          {
+            "from": "n23",
+            "to": "n24"
+          },
+          {
+            "from": "a4",
+            "to": "n25"
+          },
+          {
+            "from": "n24",
+            "to": "n25"
+          },
+          {
+            "from": "n14",
+            "to": "n26"
+          },
+          {
+            "from": "n25",
+            "to": "n26",
+            "notes": "The intended induction dependency has the missing n = 1 transition described at n26."
+          },
+          {
+            "from": "p11",
+            "to": "n26"
+          },
+          {
+            "from": "a3",
+            "to": "n27"
+          },
+          {
+            "from": "n13",
+            "to": "n27"
+          },
+          {
+            "from": "n26",
+            "to": "n27"
+          },
+          {
+            "from": "p1",
+            "to": "n27"
+          },
+          {
+            "from": "a3",
+            "to": "n28"
+          },
+          {
+            "from": "n27",
+            "to": "n28"
+          },
+          {
+            "from": "p2",
+            "to": "n28"
+          },
+          {
+            "from": "p8",
+            "to": "n28"
+          },
+          {
+            "from": "a2",
+            "to": "n29"
+          },
+          {
+            "from": "n12",
+            "to": "n29"
+          },
+          {
+            "from": "n28",
+            "to": "n29"
+          },
+          {
+            "from": "a8",
+            "to": "n30"
+          },
+          {
+            "from": "p5",
+            "to": "n30"
+          },
+          {
+            "from": "p6",
+            "to": "n30"
+          },
+          {
+            "from": "p9",
+            "to": "n30"
+          },
+          {
+            "from": "n29",
+            "to": "n30"
+          },
+          {
+            "from": "n30",
+            "to": "n31"
+          },
+          {
+            "from": "n8",
+            "to": "n31"
+          },
+          {
+            "from": "p4",
+            "to": "n31"
+          },
+          {
+            "from": "a8",
+            "to": "n32"
+          },
+          {
+            "from": "n31",
+            "to": "n32"
+          },
+          {
+            "from": "n32",
+            "to": "n33"
+          },
+          {
+            "from": "p5",
+            "to": "n33"
+          },
+          {
+            "from": "p3",
+            "to": "n33"
+          },
+          {
+            "from": "p4",
+            "to": "n33"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "a1",
+            "scope_node_ids": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n5",
+              "n6",
+              "n7"
+            ],
+            "discharged_by_node_id": "n8"
+          },
+          {
+            "assumption_node_id": "a2",
+            "scope_node_ids": [
+              "n9",
+              "n10",
+              "n11",
+              "n12",
+              "a3",
+              "n13",
+              "n14",
+              "a4",
+              "a5",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "a6",
+              "n19",
+              "a7",
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24",
+              "n25",
+              "n26",
+              "n27",
+              "n28"
+            ],
+            "discharged_by_node_id": "n29"
+          },
+          {
+            "assumption_node_id": "a3",
+            "scope_node_ids": [
+              "n13",
+              "n14",
+              "a4",
+              "a5",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "a6",
+              "n19",
+              "a7",
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24",
+              "n25",
+              "n26",
+              "n27"
+            ],
+            "discharged_by_node_id": "n28"
+          },
+          {
+            "assumption_node_id": "a4",
+            "scope_node_ids": [
+              "a5",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "a6",
+              "n19",
+              "a7",
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24"
+            ],
+            "discharged_by_node_id": "n25"
+          },
+          {
+            "assumption_node_id": "a5",
+            "scope_node_ids": [
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "a6",
+              "n19",
+              "a7",
+              "n20",
+              "n21",
+              "n22",
+              "n23"
+            ],
+            "discharged_by_node_id": "n24"
+          },
+          {
+            "assumption_node_id": "a6",
+            "scope_node_ids": [
+              "n19"
+            ],
+            "discharged_by_node_id": "n23"
+          },
+          {
+            "assumption_node_id": "a7",
+            "scope_node_ids": [
+              "n20",
+              "n21",
+              "n22"
+            ],
+            "discharged_by_node_id": "n23"
+          },
+          {
+            "assumption_node_id": "a8",
+            "scope_node_ids": [
+              "n30",
+              "n31"
+            ],
+            "discharged_by_node_id": "n32"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "real-uncountability.outer-measure.enc1.main",
+      "encoding_id": "real-uncountability.outer-measure.enc1",
+      "target_node_id": "n33",
+      "target_kind": "conclusion",
+      "description": "The complete dependency graph establishing the uncountability of R through the outer-measure results supplied in the source, with the induction qualification recorded at n26."
+    }
+  ]
+}

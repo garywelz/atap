@@ -1,0 +1,20 @@
+I checked the graph against section 8 by reading it through, not by running a validator.
+
+**1. Did you see any material from this project beyond this packet and the source text?** No. The theorem and the general textbook material are standard mathematics that I may have met in training, but I saw no other encodings, packets or project files.
+
+**2. List every lookup you made.** None.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Arbitrary objects or suppositions (section 2).** "Let ε > 0" and "if ε > 0" fit both the "arbitrary object" rule (construction) and the "supposition made to prove a claim about every such object" rule (assumption). I used construction.
+- **Scope membership (section 5).** "Every node derived while the assumption is in force" does not say whether to include:
+  - objects introduced under an assumption that do not depend on it;
+  - a self-contained subproof that only appears in the text at that point.
+
+  I included the former and left out the latter (the induction).
+- **Implicit cases (section 5).** The packet does not cover "if X, there is nothing to prove; thus we can assume not X". I encoded it as a full case split with a supplied case statement and a supplied combining step.
+- **"Without loss of generality" steps.** Relabeling has no stated role. I used construction.
+- **How far the definition rule reaches (section 2).** Read strictly, the test could require nodes for very basic notions such as union, subset or infinite sum. I stopped at infimum, interval, countable and open cover.
+- **"Because X, we have Y" (section 6).** The one-inference rule names "so", "hence" and "and therefore", but not "because". I split such a sentence when it held two different inferences.
+- **Source shorter than the theorem.** The packet covers a missing discharging step after a contradiction, but not a source that stops at a more general result. I supplied the specialization to R in the conclusion node.
+- **Errors in the source.** There is no rule for apparent slips, such as "n > 1" in the induction step. I encoded the intended reading and recorded the discrepancy in the notes.

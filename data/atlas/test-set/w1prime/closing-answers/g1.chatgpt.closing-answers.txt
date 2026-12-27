@@ -1,0 +1,5 @@
+1. **Did you see any material from this project beyond this packet and the source text?** No.
+
+2. **List every lookup you made.** I read the supplied attachment `Pasted text(4).txt` in sections. No other files, searches, external pages or proofs were consulted.
+
+3. **Which instructions in this packet were unclear?** The packet leaves some ambiguity about how to represent an inductive construction involving successive choices, whether a stated background fact may receive edges from definitions that explain its content, and how to distinguish missing mathematical notation from substantive omissions in the source. The relevant decisions are recorded in the encoding's notes.

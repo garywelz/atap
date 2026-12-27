@@ -1,0 +1,5 @@
+1. **Did you see any material from this project beyond this packet and the source text?** No.
+
+2. **List every lookup you made.** Read the supplied attachment `Pasted text.txt`, first inspecting its beginning and end and then reading it in full. Consulted the platform's file-handling instructions. No external mathematical sources, web searches, other proofs or other project files were consulted.
+
+3. **Which instructions in this packet were unclear?** The packet leaves some discretion about whether a locally introduced formula's defining expression requires an additional definition premise, whether the syntactic and numerical meanings of diagonalization warrant separate definition premises, and whether the source's unnumbered recollection about capturing formulas counts as an imported result or a background fact. These choices are documented in the encoding.

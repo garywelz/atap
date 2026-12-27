@@ -1,0 +1,373 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "loeb-theorem",
+      "statement": "Let T be a nice theory for which the derivability conditions hold. Then for every sentence φ, if T proves □φ → φ (the provability of φ implies φ), then T proves φ.",
+      "domain": "mathematical logic (provability and incompleteness)",
+      "background_assumptions": [
+        "The theorems of T are closed under ordinary propositional reasoning"
+      ],
+      "notes": "□φ abbreviates the sentence of T's language expressing that φ is provable in T."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "loeb-theorem.diagonalization",
+      "theorem_id": "loeb-theorem",
+      "variant_id": null,
+      "method": "Direct proof: diagonalize on Prov(x) → φ to get a sentence γ, then apply the derivability conditions to γ",
+      "source": {
+        "citation": "Peter Smith, An Introduction to Goedel's Theorems, Chapter 34 \"Loeb's Theorem and other matters\", Section 34.4, Theorem 34.4 and the proof headed \"Proof for Loeb's Theorem\"",
+        "edition": "Second edition (Cambridge University Press, 2013), reprinted with corrections, Logic Matters, August 2020",
+        "pages": "printed pp. 255-256",
+        "public_domain": false,
+        "url": "https://logicmatters.net/igt/pdfs/GodelBookLM.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "loeb-theorem.diagonalization.enc1",
+      "argument_id": "loeb-theorem.diagonalization",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "TEXT REPAIRS: (a) the up-down arrow is read as the biconditional ↔; (b) the sans-serif letter commands are read as Prov(x), the provability predicate with a free variable; (c) the corner-bracket commands are read as Gödel-number quotation ⌜ ⌝; (d) the stray '4' before 'Or, in our new notation' is read as a footnote marker or similar residue and ignored; (e) the boxed cross at the end is read as the end-of-proof mark; (f) accent commands in the name are read as Löb. The bracketed ellipsis is taken as an omission between theorem and proof, and nothing is supplied for it. JUDGMENT CALLS: (1) The theorem's 'if T proves □φ → φ' is encoded as a discharged assumption, not a theorem condition, because the source assumes it for a given φ in order to prove a claim about every φ. Niceness and the derivability conditions are the theorem's standing conditions. (2) The source stops at its line 12, so a conclusion node was supplied to discharge the assumption and generalize over φ. (3) Each numbered line 2 to 12 is one node; line 1 is the assumption. (4) The assumption's scope contains every node derived after it is made, including those (the wff, γ, and lines 2 to 8) that do not logically use it. (5) The propositional reasoning inside T used at lines 3, 6, 8, 9, 10 and 12 is neither stated nor cited by the source, so it is recorded only here. (6) There is no self-contained procedure, so there are no capsules.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p_cond",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Conditions on T",
+            "statement": "T is a nice theory, and the derivability conditions hold for it.",
+            "notes": "Kept as one node because the theorem statement groups both conditions in a single antecedent. Niceness is used only to obtain γ; the derivability conditions are used at lines 4, 5, 6, 7 and 11."
+          },
+          {
+            "id": "p_def_deriv",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Derivability conditions C1 to C3",
+            "statement": "For all sentences α and β: C1, if T proves α then T proves □α; C2, T proves □(α → β) → (□α → □β); C3, T proves □α → □□α.",
+            "notes": "The source cites C1, C2 and C3 by label without stating them. They are stated here as the steps use them. Encoded as one definition, since together they spell out what it means for the derivability conditions to hold."
+          },
+          {
+            "id": "p_def_box",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Box notation",
+            "statement": "For a sentence α, □α abbreviates Prov(⌜α⌝), the provability predicate applied to the numeral for α's code number.",
+            "notes": "The source mentions the new notation without defining it here; the definition is read off from the rewriting that yields line 2."
+          },
+          {
+            "id": "p_diag",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "Diagonalization Lemma",
+            "statement": "If T is nice and ψ(x) is a wff of its language with one free variable, then there is a sentence γ such that T proves γ ↔ ψ(⌜γ⌝).",
+            "notes": "The source gives only the name (the general Diagonalization Lemma); the result is stated as the step uses it. It is stated for nice theories, matching the source's appeal to niceness, so no separate definition of 'nice' is needed. Subtype imported_lemma was chosen over imported_theorem because the source calls it a lemma."
+          },
+          {
+            "id": "c_phi",
+            "role": "construction",
+            "label": "Given sentence φ",
+            "statement": "Fix an arbitrary sentence φ of T's language.",
+            "notes": "The source introduces φ and the assumption about it in one sentence. They are separated because the packet makes a given object a construction and a supposition about it an assumption."
+          },
+          {
+            "id": "a_1",
+            "role": "assumption",
+            "label": "Line 1: T proves □φ → φ",
+            "statement": "Suppose that T proves □φ → φ for the given φ.",
+            "notes": "Treated as a temporary assumption rather than a theorem condition; see encoding note (1)."
+          },
+          {
+            "id": "c_wff",
+            "role": "construction",
+            "label": "Wff to diagonalize",
+            "statement": "Form the one-variable wff Prov(x) → φ."
+          },
+          {
+            "id": "c_gamma",
+            "role": "construction",
+            "label": "Diagonal sentence γ",
+            "statement": "Diagonalizing on that wff gives a sentence γ for which T proves γ ↔ (Prov(⌜γ⌝) → φ).",
+            "notes": "This introduces γ and states its key property. Construction was chosen because the proof needs γ to exist. The remark that niceness licenses the lemma is folded into this node rather than given its own."
+          },
+          {
+            "id": "s_2",
+            "role": "assertion",
+            "label": "Line 2: fixed point in box notation",
+            "statement": "T proves γ ↔ (□γ → φ).",
+            "notes": "Kept separate from the construction of γ, though it restates the same fact, because the source numbers it as its own line and it relies on the definition of the box."
+          },
+          {
+            "id": "s_3",
+            "role": "assertion",
+            "label": "Line 3: left-to-right half",
+            "statement": "T proves γ → (□γ → φ)."
+          },
+          {
+            "id": "s_4",
+            "role": "assertion",
+            "label": "Line 4: box line 3",
+            "statement": "By C1, T proves □(γ → (□γ → φ))."
+          },
+          {
+            "id": "s_5",
+            "role": "assertion",
+            "label": "Line 5: distribute the box",
+            "statement": "By C2, T proves □γ → □(□γ → φ)."
+          },
+          {
+            "id": "s_6",
+            "role": "assertion",
+            "label": "Line 6: distribute the box again",
+            "statement": "By C2 once more, T proves □γ → (□□γ → □φ).",
+            "notes": "Besides C2 this needs propositional chaining with line 5, which the source leaves implicit."
+          },
+          {
+            "id": "s_7",
+            "role": "assertion",
+            "label": "Line 7: C3 for γ",
+            "statement": "By C3, T proves □γ → □□γ."
+          },
+          {
+            "id": "s_8",
+            "role": "assertion",
+            "label": "Line 8: □γ gives □φ",
+            "statement": "T proves □γ → □φ."
+          },
+          {
+            "id": "s_9",
+            "role": "assertion",
+            "label": "Line 9: □γ gives φ",
+            "statement": "Chaining line 8 with the assumption, T proves □γ → φ."
+          },
+          {
+            "id": "s_10",
+            "role": "assertion",
+            "label": "Line 10: T proves γ",
+            "statement": "T proves γ, since it proves the right-hand side of γ's equivalence."
+          },
+          {
+            "id": "s_11",
+            "role": "assertion",
+            "label": "Line 11: T proves □γ",
+            "statement": "By C1, T proves □γ."
+          },
+          {
+            "id": "s_12",
+            "role": "assertion",
+            "label": "Line 12: T proves φ",
+            "statement": "T proves φ, for the given φ.",
+            "notes": "An assertion rather than the conclusion, because it still rests on the assumption and concerns one fixed φ."
+          },
+          {
+            "id": "concl",
+            "role": "conclusion",
+            "label": "Löb's Theorem",
+            "statement": "Therefore, for every sentence φ, if T proves □φ → φ then T proves φ.",
+            "notes": "Supplied by the encoder: the source ends at line 12 without stating the discharge or the generalization. It does both, so no separate inference node was added. Its dependence on the theorem's conditions is transitive."
+          }
+        ],
+        "edges": [
+          {
+            "from": "c_phi",
+            "to": "c_wff"
+          },
+          {
+            "from": "c_wff",
+            "to": "c_gamma"
+          },
+          {
+            "from": "p_diag",
+            "to": "c_gamma"
+          },
+          {
+            "from": "p_cond",
+            "to": "c_gamma",
+            "notes": "Uses the niceness of T."
+          },
+          {
+            "from": "c_gamma",
+            "to": "s_2"
+          },
+          {
+            "from": "p_def_box",
+            "to": "s_2"
+          },
+          {
+            "from": "s_2",
+            "to": "s_3"
+          },
+          {
+            "from": "s_3",
+            "to": "s_4"
+          },
+          {
+            "from": "p_cond",
+            "to": "s_4",
+            "notes": "The derivability conditions hold for T."
+          },
+          {
+            "from": "p_def_deriv",
+            "to": "s_4",
+            "notes": "C1."
+          },
+          {
+            "from": "s_4",
+            "to": "s_5"
+          },
+          {
+            "from": "p_cond",
+            "to": "s_5",
+            "notes": "The derivability conditions hold for T."
+          },
+          {
+            "from": "p_def_deriv",
+            "to": "s_5",
+            "notes": "C2."
+          },
+          {
+            "from": "s_5",
+            "to": "s_6"
+          },
+          {
+            "from": "p_cond",
+            "to": "s_6",
+            "notes": "The derivability conditions hold for T."
+          },
+          {
+            "from": "p_def_deriv",
+            "to": "s_6",
+            "notes": "C2."
+          },
+          {
+            "from": "c_gamma",
+            "to": "s_7",
+            "notes": "C3 is instantiated at the sentence γ; only the object is used, not its fixed-point property."
+          },
+          {
+            "from": "p_cond",
+            "to": "s_7",
+            "notes": "The derivability conditions hold for T."
+          },
+          {
+            "from": "p_def_deriv",
+            "to": "s_7",
+            "notes": "C3."
+          },
+          {
+            "from": "s_6",
+            "to": "s_8"
+          },
+          {
+            "from": "s_7",
+            "to": "s_8"
+          },
+          {
+            "from": "s_8",
+            "to": "s_9"
+          },
+          {
+            "from": "a_1",
+            "to": "s_9"
+          },
+          {
+            "from": "c_phi",
+            "to": "s_9",
+            "notes": "The assumption mentions φ, so this edge goes to the first step that uses the assumption."
+          },
+          {
+            "from": "s_2",
+            "to": "s_10"
+          },
+          {
+            "from": "s_9",
+            "to": "s_10"
+          },
+          {
+            "from": "s_10",
+            "to": "s_11"
+          },
+          {
+            "from": "p_cond",
+            "to": "s_11",
+            "notes": "The derivability conditions hold for T."
+          },
+          {
+            "from": "p_def_deriv",
+            "to": "s_11",
+            "notes": "C1."
+          },
+          {
+            "from": "s_9",
+            "to": "s_12"
+          },
+          {
+            "from": "s_11",
+            "to": "s_12"
+          },
+          {
+            "from": "s_12",
+            "to": "concl"
+          },
+          {
+            "from": "a_1",
+            "to": "concl",
+            "notes": "Discharge of the assumption."
+          },
+          {
+            "from": "c_phi",
+            "to": "concl",
+            "notes": "Generalization from the arbitrary φ."
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "a_1",
+            "scope_node_ids": [
+              "c_wff",
+              "c_gamma",
+              "s_2",
+              "s_3",
+              "s_4",
+              "s_5",
+              "s_6",
+              "s_7",
+              "s_8",
+              "s_9",
+              "s_10",
+              "s_11",
+              "s_12"
+            ],
+            "discharged_by_node_id": "concl"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "loeb-theorem.diagonalization.enc1.main",
+      "encoding_id": "loeb-theorem.diagonalization.enc1",
+      "target_node_id": "concl",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to the conclusion that T proves φ whenever T proves □φ → φ, for every sentence φ."
+    }
+  ]
+}

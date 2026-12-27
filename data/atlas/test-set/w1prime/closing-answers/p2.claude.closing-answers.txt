@@ -1,0 +1,15 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. This is a famous proof, so I have general background knowledge of it from training, but I saw no other encoding or project file.
+
+**2. List every lookup you made.**
+None. I also ran no validator; I checked the graph against section 8 by reading it through.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Joined steps (section 6).** It is unclear whether the rule about steps joined by "so" or "hence" covers only chains of equalities and inequalities, or any two claims in one sentence. I took the narrow reading, which is why n13 and n14 are separate.
+- **Capsules (section 4).** The line between a self-contained procedure and a sequence of construction steps is hard to draw for a recursive construction that may never stop. I used ordinary construction nodes.
+- **Unstated case splits (section 5).** The packet does not say what to do when the source gives cases only as separate "if" clauses. I supplied the split as n18.
+- **Unjustified claims.** The packet does not say whether to draw edges for reasons the source leaves out, as in n23 and n28. I drew them and recorded this in the notes.
+- **Definitions (section 2).** The test could be applied to very basic notions, such as "occurs in the sequence" or "limit". I gave a premise node only to countability and recorded the sequence reading and the limit facts in the encoding's notes.
+- **Unused remarks.** The packet does not say whether claims the source makes but the theorem never uses should be nodes. I left them out and listed them in the encoding's notes.
+- **Mismatch between theorem and source.** The packet does not cover a source that states its result for a slightly different object than the operator's theorem. I recorded the difference at n32.

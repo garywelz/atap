@@ -1,0 +1,415 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "e-irrational",
+      "statement": "The number e is irrational.",
+      "domain": "Real analysis and number theory",
+      "background_assumptions": [
+        "Classical logic",
+        "Elementary integer arithmetic",
+        "Elementary properties of convergent infinite series"
+      ],
+      "notes": ""
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "e-irrational.fourier",
+      "theorem_id": "e-irrational",
+      "variant_id": null,
+      "method": "Proof by contradiction using the exponential Maclaurin series, factorial cancellation and a geometric-series bound.",
+      "source": {
+        "citation": "Feldman, Rechnitzer and Yeager, CLP-2 Integral Calculus, Section 3.7.4.1, \"Proof 1\" (Fourier's proof that e is irrational)",
+        "edition": "CLP-2 Integral Calculus, typeset Friday 16th August, 2024 (copyright 2017-2024)",
+        "pages": "printed pp. 385-386 (Section 3.7.4 begins on p. 384)",
+        "public_domain": false,
+        "url": "https://personal.math.ubc.ca/~CLP/CLP2/"
+      },
+      "text_policy": "citation-only",
+      "notes": "The source attributes the argument to Fourier."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "e-irrational.fourier.enc1",
+      "argument_id": "e-irrational.fourier",
+      "provenance": "new",
+      "status": "encoded",
+      "blind": true,
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "ChatGPT 6.3 Astra Light, Instant (chatgpt.com temporary chat, browser incognito window)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Extraction repairs: restored the corrupted summation symbol ÿ to ∑ and its upper limit 8 to ∞; restored ě to ≥, ą to >, ă to <, ď to ≤, ´ to a minus sign, and ¨ to multiplication dots or ellipses according to context. Reconstructed fractions, superscripts and summation limits from their extracted line positions. Interpreted the corrupted loomoon-style strings as underbraces identifying A, B, factor counts and integer status. Omitted the section heading and page number from the mathematical content. The opening supposition is separated from the representation of e as a quotient because the latter uses the definition of rationality. The definitions of rationality and factorial are represented explicitly. The factorial cancellation identity is placed before its first application in dependency order, although the source explains it retrospectively. The cited geometric-series evaluation is retained at the level at which the source uses it. Unstated background facts used in individual steps are recorded in node notes rather than introduced as additional premises. No algorithm capsule is present: the series decomposition and estimates are mathematical constructions and deductions rather than a self-contained procedure.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Rational number definition",
+            "statement": "A real number is rational if and only if it can be expressed as a quotient of integers with a nonzero denominator.",
+            "notes": "The definition is implicit in the source's passage from rationality to a quotient of integers."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Exponential Maclaurin series",
+            "statement": "The exponential function has the expansion exp(x) = ∑_{n=0}^{∞} x^n/n!.",
+            "notes": "The source invokes the Maclaurin series without a numbered reference or a proof. It is therefore classified as a background fact rather than a cited imported theorem."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Factorial definition",
+            "statement": "For a positive integer k, k! is the product of the integers from 1 through k, with 0! = 1.",
+            "notes": "The source relies on the product definition when expanding and cancelling factorials. The convention 0! = 1 is implicit in its series beginning at n = 0."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "Geometric-series evaluation",
+            "statement": "For a geometric series with initial term c and common ratio r satisfying |r| < 1, its sum is c/(1-r).",
+            "notes": "The source refers to Example 3.2.4 without reproducing its result separately. The statement records the result as used in this proof. The cited example is treated as an imported lemma because it supplies an auxiliary result and is not identified as a theorem or proposition."
+          },
+          {
+            "id": "n5",
+            "role": "assumption",
+            "label": "Assume rationality",
+            "statement": "Suppose that e is rational."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Positive integer representation",
+            "statement": "Choose positive integers a and b satisfying e = a/b.",
+            "notes": "Classified as a construction because the proof introduces the integers a and b for subsequent use. The choice of positive numerator and denominator implicitly uses the positivity of e and the ability to normalize the signs of a rational representation."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Series representation of quotient",
+            "statement": "Evaluating the exponential expansion at x = 1 gives a/b = e^1 = ∑_{n=0}^{∞} 1/n!."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Multiply by factorial",
+            "statement": "Multiplication by b! yields a(b!/b) = ∑_{n=0}^{∞} b!/n!.",
+            "notes": "The multiplication and resulting equality are one inference. The step implicitly uses the compatibility of multiplication by a fixed scalar with a convergent series."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Left side is integral",
+            "statement": "The quantity a(b!/b) belongs to the integers.",
+            "notes": "The source leaves the justification implicit: b!/b is an integer for positive integral b, and the product of two integers is an integer."
+          },
+          {
+            "id": "n10",
+            "role": "construction",
+            "label": "Split series into A and B",
+            "statement": "Define A = ∑_{n=0}^{b} b!/n! and B = ∑_{n=b+1}^{∞} b!/n!, so that ∑_{n=0}^{∞} b!/n! = A+B.",
+            "notes": "Classified as a construction because A and B are explicitly introduced and are needed in the remainder of the proof. Their defining sums and the decomposition are kept together as one displayed step. Splitting a convergent series into a finite initial segment and its remaining tail is implicit."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Cancel factorials in initial segment",
+            "statement": "Whenever 0 ≤ n ≤ b, expanding the factorials and cancelling their common factors gives b!/n! = (n+1)(n+2)⋯b.",
+            "notes": "The source supplies this calculation after applying it to A. It is placed earlier in dependency order. The product is interpreted as 1 when n = b, using the implicit empty-product convention. The displayed chain of equalities is retained as one inference."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "A is a finite integer sum",
+            "statement": "The identity A = ∑_{n=0}^{b} (n+1)(n+2)⋯b expresses A as a finite sum whose summands are integers.",
+            "notes": "The displayed rewriting of A and the accompanying characterization of its summands are treated as a single inference. Closure of the integers under finite multiplication is implicit."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "A is integral",
+            "statement": "A is an integer because it is a finite sum of integers.",
+            "notes": "Kept separate from the preceding characterization of A because the source states this consequence in a separate sentence. Closure of the integers under finite addition is implicit."
+          },
+          {
+            "id": "n14",
+            "role": "assertion",
+            "label": "Positive tail",
+            "statement": "Every summand defining B is strictly positive, so B > 0.",
+            "notes": "The positivity of the summands and the resulting positivity of their sum are grouped as one inference, following the source's sentence. Positivity of factorials and of a convergent sum of strictly positive terms is implicit."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "Bound individual tail terms",
+            "statement": "For n ≥ b+1, factorial cancellation and comparison of the n-b denominator factors give b!/n! = 1/[(b+1)(b+2)⋯n] ≤ 1/(b+1)^(n-b).",
+            "notes": "The factorial cancellation, denominator comparison and final power expression form one displayed chain and are not split into separate nodes. The comparison uses the implicit fact that taking reciprocals reverses the ordering of positive quantities."
+          },
+          {
+            "id": "n16",
+            "role": "assertion",
+            "label": "Strictness of termwise bound",
+            "statement": "Equality in the termwise estimate occurs at n = b+1, whereas the estimate is strict for every n > b+1.",
+            "notes": "This refinement is a separate assertion because the source gives it in a separate sentence."
+          },
+          {
+            "id": "n17",
+            "role": "assertion",
+            "label": "Strict geometric upper bound",
+            "statement": "Summing the termwise estimates gives B < ∑_{n=b+1}^{∞} 1/(b+1)^(n-b) = 1/(b+1) + 1/(b+1)^2 + 1/(b+1)^3 + ⋯.",
+            "notes": "The strict comparison and the expansion of the bounding series are one displayed inference. Strictness uses the fact that at least one termwise inequality is strict and that the relevant series converge."
+          },
+          {
+            "id": "n18",
+            "role": "assertion",
+            "label": "Evaluate geometric bound",
+            "statement": "The bounding series has first term and common ratio 1/(b+1), so its sum is [1/(b+1)]/[1-1/(b+1)] = 1/b.",
+            "notes": "The identification and evaluation of the geometric series are grouped with the displayed algebraic chain. The condition |1/(b+1)| < 1 follows from b being a positive integer."
+          },
+          {
+            "id": "n19",
+            "role": "assertion",
+            "label": "Tail lies between zero and one",
+            "statement": "Since b is a positive integer, 1/b ≤ 1; consequently the established bounds imply 0 < B < 1.",
+            "notes": "The intermediate inequality 1/b ≤ 1 is implicit in the source's appeal to the positivity and integrality of b. It is included within this inference rather than assigned a separate node."
+          },
+          {
+            "id": "n20",
+            "role": "assertion",
+            "label": "B is not integral",
+            "statement": "B cannot be an integer because it lies strictly between 0 and 1.",
+            "notes": "The source explicitly draws this consequence after displaying the two-sided bound. The absence of an integer strictly between 0 and 1 is implicit background arithmetic."
+          },
+          {
+            "id": "n21",
+            "role": "assertion",
+            "label": "Incompatible integer equality",
+            "statement": "The preceding identities give a(b!/b) = A+B, where a(b!/b) and A are integers but B is not an integer.",
+            "notes": "The final annotated equality is represented separately from the contradiction because the source first assembles the equality and then identifies its inconsistency."
+          },
+          {
+            "id": "n22",
+            "role": "contradiction",
+            "label": "Integer arithmetic contradiction",
+            "statement": "The equality forces B to equal the difference of two integers, contradicting the established nonintegrality of B.",
+            "notes": "The source states that the annotated equality is contradictory without spelling out the subtraction. The explanation records the implicit closure of the integers under subtraction."
+          },
+          {
+            "id": "n23",
+            "role": "conclusion",
+            "label": "Irrationality of e",
+            "statement": "The rationality assumption is false; therefore e is irrational."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "to": "n9"
+          },
+          {
+            "from": "n3",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n10"
+          },
+          {
+            "from": "n6",
+            "to": "n10"
+          },
+          {
+            "from": "n3",
+            "to": "n11"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n10",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n10",
+            "to": "n14"
+          },
+          {
+            "from": "n6",
+            "to": "n14"
+          },
+          {
+            "from": "n3",
+            "to": "n14"
+          },
+          {
+            "from": "n3",
+            "to": "n15"
+          },
+          {
+            "from": "n6",
+            "to": "n15"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "n10",
+            "to": "n17"
+          },
+          {
+            "from": "n15",
+            "to": "n17"
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          },
+          {
+            "from": "n4",
+            "to": "n18"
+          },
+          {
+            "from": "n17",
+            "to": "n18"
+          },
+          {
+            "from": "n6",
+            "to": "n18"
+          },
+          {
+            "from": "n6",
+            "to": "n19"
+          },
+          {
+            "from": "n14",
+            "to": "n19"
+          },
+          {
+            "from": "n17",
+            "to": "n19"
+          },
+          {
+            "from": "n18",
+            "to": "n19"
+          },
+          {
+            "from": "n19",
+            "to": "n20"
+          },
+          {
+            "from": "n8",
+            "to": "n21"
+          },
+          {
+            "from": "n9",
+            "to": "n21"
+          },
+          {
+            "from": "n10",
+            "to": "n21"
+          },
+          {
+            "from": "n13",
+            "to": "n21"
+          },
+          {
+            "from": "n20",
+            "to": "n21"
+          },
+          {
+            "from": "n21",
+            "to": "n22"
+          },
+          {
+            "from": "n22",
+            "to": "n23"
+          },
+          {
+            "from": "n5",
+            "to": "n23"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n5",
+            "scope_node_ids": [
+              "n6",
+              "n7",
+              "n8",
+              "n9",
+              "n10",
+              "n11",
+              "n12",
+              "n13",
+              "n14",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "n19",
+              "n20",
+              "n21",
+              "n22"
+            ],
+            "discharged_by_node_id": "n23"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "e-irrational.fourier.enc1.main",
+      "encoding_id": "e-irrational.fourier.enc1",
+      "target_node_id": "n23",
+      "target_kind": "conclusion",
+      "description": "The complete Fourier argument establishing the irrationality of e."
+    }
+  ]
+}

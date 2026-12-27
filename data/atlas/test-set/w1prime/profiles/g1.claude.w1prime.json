@@ -1,0 +1,2712 @@
+{
+  "record": "records/g1.claude.json",
+  "encoding_id": "reals-uncountable.baire.enc1",
+  "scope_id": "reals-uncountable.baire.enc1.main",
+  "environment": {
+    "blobs_used": {
+      "docs/atlas/ENCODER_PACKET.md": "caec21490eafac139e01f5d452712ba0563f2a15",
+      "docs/atlas/ENCODING_PROTOCOL.md": "54431c4861f66a77b88f31a3a31782757cca45cb",
+      "docs/atlas/OPERATOR_GUIDE.md": "ae40893ccc6bfe01108f4f2670ef744b4e0d353f",
+      "docs/atlas/schema/atlas.schema.json": "2faee5575253310907e249a9f26015c8dfd1c5ca",
+      "scripts/atlas/atlas_profile.py": "39a5da2c6b5744c2d403ef234a67560c64ebe01e",
+      "scripts/atlas/moves.py": "3ad8ddb675941e50bc077af6356d5de2dd1ccf29",
+      "scripts/atlas/gen_mermaid.py": "5068fcbfde117edb06620b6207997da5c189c962"
+    },
+    "pipeline_version": "0.2.0",
+    "moves_version": "0.1.0",
+    "python": "3.13.18",
+    "networkx": "3.7",
+    "jsonschema": "4.26.0"
+  },
+  "primary": {
+    "waist": false,
+    "status": "no derived dominator of t",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": []
+  },
+  "primary_sensitivity": {
+    "transitive_reduction_waist": [],
+    "original_w1": {
+      "status": "no dominator of t",
+      "dominators_of_t": []
+    }
+  },
+  "definition_premises": [
+    "p_def_cauchy",
+    "p_def_closed_ball",
+    "p_def_closed_set",
+    "p_def_complete",
+    "p_def_interior",
+    "p_def_std_metric",
+    "p_def_uncountable"
+  ],
+  "without_definitions": {
+    "chain": [
+      "p_def_cauchy",
+      "p_def_closed_ball",
+      "p_def_closed_set",
+      "p_def_complete",
+      "p_def_interior",
+      "p_def_std_metric",
+      "p_def_uncountable"
+    ],
+    "waist": false,
+    "status": "no derived dominator of t",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": []
+  },
+  "single_removals": {
+    "p_def_cauchy": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "p_def_closed_ball": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "p_def_closed_set": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "p_def_complete": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "p_def_interior": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "p_def_std_metric": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "p_def_uncountable": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    }
+  },
+  "full_profile_primary": {
+    "pipeline_version": "0.2.0",
+    "record_id": "reals-uncountable.baire.enc1",
+    "source_encoding_id": "reals-uncountable.baire.enc1",
+    "transform": null,
+    "transform_version": null,
+    "scope_id": "reals-uncountable.baire.enc1.main",
+    "target_node_id": "conclusion",
+    "target_kind": "conclusion",
+    "views": {
+      "labeled": {
+        "input_size": {
+          "nodes": 32,
+          "edges": 44
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 0,
+          "roles": {}
+        },
+        "assumptions": {
+          "introduced": 3,
+          "discharged": 3,
+          "max_nesting_depth": 2
+        },
+        "provenance": [
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "a_not_union",
+            "removed_members": [
+              "a_not_union"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "a_intersection",
+              "baire_a"
+            ]
+          },
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "b_nonempty",
+            "removed_members": [
+              "b_nonempty"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "b_limit_in_each",
+              "baire_b"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "a_intersection",
+            "absorbed": "baire_a",
+            "absorbed_members": [
+              "baire_a"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "a_intersection",
+              "baire_a"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "b_cauchy",
+            "absorbed": "b_limit",
+            "absorbed_members": [
+              "b_limit"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "b_cauchy",
+              "b_limit"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "b_limit_in_each",
+            "absorbed": "baire_b",
+            "absorbed_members": [
+              "baire_b"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "b_limit_in_each",
+              "baire_b"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 44,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 32,
+              "edges": 44,
+              "roots": 15,
+              "derived": 17,
+              "depth": 14,
+              "width_by_level": [
+                15,
+                4,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 15,
+              "in_degree": {
+                "0": 15,
+                "1": 2,
+                "2": 5,
+                "3": 8,
+                "4": 2
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 23,
+                "2": 5,
+                "3": 2,
+                "5": 1
+              },
+              "branching_nodes": 8,
+              "merging_nodes": 15,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.45161290322580644,
+              "max_width": 0.46875,
+              "width_by_level": [
+                0.46875,
+                0.125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125
+              ],
+              "branching_nodes": 0.25,
+              "merging_nodes": 0.46875,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 27,
+              "edges": 38,
+              "roots": 15,
+              "derived": 12,
+              "depth": 9,
+              "width_by_level": [
+                15,
+                4,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 15,
+              "in_degree": {
+                "0": 15,
+                "2": 2,
+                "3": 6,
+                "4": 4
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 18,
+                "2": 6,
+                "3": 1,
+                "5": 1
+              },
+              "branching_nodes": 8,
+              "merging_nodes": 12,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.34615384615384615,
+              "max_width": 0.5555555555555556,
+              "width_by_level": [
+                0.5555555555555556,
+                0.14814814814814814,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035
+              ],
+              "branching_nodes": 0.2962962962962963,
+              "merging_nodes": 0.4444444444444444,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.15625,
+          "absorbed_into_t": {
+            "count": 0,
+            "members": [],
+            "roles": []
+          },
+          "waist": {
+            "status": "no derived dominator of t",
+            "target": "conclusion",
+            "dominator_tree": {
+              "a_complements": "super-source",
+              "a_intersection": "super-source",
+              "b_base": "super-source",
+              "b_cauchy": "b_tail_bound",
+              "b_ind_step": "b_next_point",
+              "b_limit_in_each": "b_sequence",
+              "b_next_point": "super-source",
+              "b_next_radius": "b_next_point",
+              "b_sequence": "super-source",
+              "b_tail_bound": "b_sequence",
+              "conclusion": "super-source",
+              "singleton_interior": "super-source"
+            },
+            "dominators_of_t": [],
+            "candidates": [],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": []
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "a_a",
+                "capsule": false,
+                "members": [
+                  "a_a"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "a_b",
+                "capsule": false,
+                "members": [
+                  "a_b"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "a_complements",
+                "capsule": false,
+                "members": [
+                  "a_complements"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "a_ind",
+                "capsule": false,
+                "members": [
+                  "a_ind"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "a_intersection",
+                "capsule": false,
+                "members": [
+                  "a_intersection",
+                  "baire_a"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "b_base",
+                "capsule": false,
+                "members": [
+                  "b_base"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_cauchy",
+                "capsule": false,
+                "members": [
+                  "b_cauchy",
+                  "b_limit"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_ind_step",
+                "capsule": false,
+                "members": [
+                  "b_ind_step"
+                ],
+                "roles": [
+                  "inference"
+                ]
+              },
+              {
+                "id": "b_limit_in_each",
+                "capsule": false,
+                "members": [
+                  "b_limit_in_each",
+                  "baire_b"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "b_next_point",
+                "capsule": false,
+                "members": [
+                  "b_next_point"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_next_radius",
+                "capsule": false,
+                "members": [
+                  "b_next_radius"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_sequence",
+                "capsule": false,
+                "members": [
+                  "b_sequence"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_tail_bound",
+                "capsule": false,
+                "members": [
+                  "b_tail_bound"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "conclusion",
+                "capsule": false,
+                "members": [
+                  "conclusion"
+                ],
+                "roles": [
+                  "conclusion"
+                ]
+              },
+              {
+                "id": "p_def_cauchy",
+                "capsule": false,
+                "members": [
+                  "p_def_cauchy"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_closed_ball",
+                "capsule": false,
+                "members": [
+                  "p_def_closed_ball"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_closed_set",
+                "capsule": false,
+                "members": [
+                  "p_def_closed_set"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_complete",
+                "capsule": false,
+                "members": [
+                  "p_def_complete"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_interior",
+                "capsule": false,
+                "members": [
+                  "p_def_interior"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_std_metric",
+                "capsule": false,
+                "members": [
+                  "p_def_std_metric"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_uncountable",
+                "capsule": false,
+                "members": [
+                  "p_def_uncountable"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_fact_closed_ball_in_open",
+                "capsule": false,
+                "members": [
+                  "p_fact_closed_ball_in_open"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_fact_dense_meets_open",
+                "capsule": false,
+                "members": [
+                  "p_fact_dense_meets_open"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_fact_empty_interior_dense",
+                "capsule": false,
+                "members": [
+                  "p_fact_empty_interior_dense"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_induction",
+                "capsule": false,
+                "members": [
+                  "p_induction"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_union_singletons",
+                "capsule": false,
+                "members": [
+                  "p_union_singletons"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "singleton_interior",
+                "capsule": false,
+                "members": [
+                  "singleton_interior"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "a_a",
+                "a_complements"
+              ],
+              [
+                "a_a",
+                "a_intersection"
+              ],
+              [
+                "a_b",
+                "b_base"
+              ],
+              [
+                "a_b",
+                "b_cauchy"
+              ],
+              [
+                "a_b",
+                "b_limit_in_each"
+              ],
+              [
+                "a_b",
+                "b_next_point"
+              ],
+              [
+                "a_b",
+                "b_next_radius"
+              ],
+              [
+                "a_complements",
+                "a_intersection"
+              ],
+              [
+                "a_ind",
+                "b_ind_step"
+              ],
+              [
+                "a_ind",
+                "b_next_point"
+              ],
+              [
+                "a_ind",
+                "b_next_radius"
+              ],
+              [
+                "a_intersection",
+                "conclusion"
+              ],
+              [
+                "b_base",
+                "b_sequence"
+              ],
+              [
+                "b_cauchy",
+                "b_limit_in_each"
+              ],
+              [
+                "b_ind_step",
+                "b_sequence"
+              ],
+              [
+                "b_limit_in_each",
+                "a_intersection"
+              ],
+              [
+                "b_next_point",
+                "b_ind_step"
+              ],
+              [
+                "b_next_point",
+                "b_next_radius"
+              ],
+              [
+                "b_next_radius",
+                "b_ind_step"
+              ],
+              [
+                "b_sequence",
+                "b_limit_in_each"
+              ],
+              [
+                "b_sequence",
+                "b_tail_bound"
+              ],
+              [
+                "b_tail_bound",
+                "b_cauchy"
+              ],
+              [
+                "b_tail_bound",
+                "b_limit_in_each"
+              ],
+              [
+                "p_def_cauchy",
+                "b_cauchy"
+              ],
+              [
+                "p_def_closed_ball",
+                "b_tail_bound"
+              ],
+              [
+                "p_def_closed_set",
+                "a_complements"
+              ],
+              [
+                "p_def_complete",
+                "b_cauchy"
+              ],
+              [
+                "p_def_interior",
+                "singleton_interior"
+              ],
+              [
+                "p_def_std_metric",
+                "singleton_interior"
+              ],
+              [
+                "p_def_uncountable",
+                "conclusion"
+              ],
+              [
+                "p_fact_closed_ball_in_open",
+                "b_base"
+              ],
+              [
+                "p_fact_closed_ball_in_open",
+                "b_next_radius"
+              ],
+              [
+                "p_fact_dense_meets_open",
+                "b_base"
+              ],
+              [
+                "p_fact_dense_meets_open",
+                "b_next_point"
+              ],
+              [
+                "p_fact_empty_interior_dense",
+                "a_complements"
+              ],
+              [
+                "p_induction",
+                "b_sequence"
+              ],
+              [
+                "p_union_singletons",
+                "conclusion"
+              ],
+              [
+                "singleton_interior",
+                "conclusion"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 32,
+                "edges": 34,
+                "roots": 15,
+                "derived": 17,
+                "depth": 14,
+                "width_by_level": [
+                  15,
+                  4,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 15,
+                "in_degree": {
+                  "0": 15,
+                  "1": 6,
+                  "2": 6,
+                  "3": 4,
+                  "4": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 28,
+                  "2": 3
+                },
+                "branching_nodes": 3,
+                "merging_nodes": 11,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.45161290322580644,
+                "max_width": 0.46875,
+                "width_by_level": [
+                  0.46875,
+                  0.125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125
+                ],
+                "branching_nodes": 0.09375,
+                "merging_nodes": 0.34375,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 22,
+                "edges": 24,
+                "roots": 15,
+                "derived": 7,
+                "depth": 4,
+                "width_by_level": [
+                  15,
+                  4,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 15,
+                "in_degree": {
+                  "0": 15,
+                  "2": 2,
+                  "3": 2,
+                  "4": 2,
+                  "6": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 18,
+                  "2": 3
+                },
+                "branching_nodes": 3,
+                "merging_nodes": 7,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.19047619047619047,
+                "max_width": 0.6818181818181818,
+                "width_by_level": [
+                  0.6818181818181818,
+                  0.18181818181818182,
+                  0.045454545454545456,
+                  0.045454545454545456,
+                  0.045454545454545456
+                ],
+                "branching_nodes": 0.13636363636363635,
+                "merging_nodes": 0.3181818181818182,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.3125,
+            "absorbed_into_t": {
+              "count": 0,
+              "members": [],
+              "roles": []
+            },
+            "waist": {
+              "status": "no derived dominator of t",
+              "target": "conclusion",
+              "dominator_tree": {
+                "a_complements": "super-source",
+                "a_intersection": "super-source",
+                "b_base": "super-source",
+                "b_next_point": "super-source",
+                "b_sequence": "super-source",
+                "conclusion": "super-source",
+                "singleton_interior": "super-source"
+              },
+              "dominators_of_t": [],
+              "candidates": [],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": []
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "a_a",
+                  "capsule": false,
+                  "members": [
+                    "a_a"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "a_b",
+                  "capsule": false,
+                  "members": [
+                    "a_b"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "a_complements",
+                  "capsule": false,
+                  "members": [
+                    "a_complements"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "a_ind",
+                  "capsule": false,
+                  "members": [
+                    "a_ind"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "a_intersection",
+                  "capsule": false,
+                  "members": [
+                    "a_intersection"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "b_base",
+                  "capsule": false,
+                  "members": [
+                    "b_base"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "b_next_point",
+                  "capsule": false,
+                  "members": [
+                    "b_next_point",
+                    "b_next_radius"
+                  ],
+                  "roles": [
+                    "construction",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "b_sequence",
+                  "capsule": false,
+                  "members": [
+                    "b_cauchy",
+                    "b_limit",
+                    "b_sequence",
+                    "b_tail_bound"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion",
+                    "construction",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "conclusion",
+                  "capsule": false,
+                  "members": [
+                    "conclusion"
+                  ],
+                  "roles": [
+                    "conclusion"
+                  ]
+                },
+                {
+                  "id": "p_def_cauchy",
+                  "capsule": false,
+                  "members": [
+                    "p_def_cauchy"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_closed_ball",
+                  "capsule": false,
+                  "members": [
+                    "p_def_closed_ball"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_closed_set",
+                  "capsule": false,
+                  "members": [
+                    "p_def_closed_set"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_complete",
+                  "capsule": false,
+                  "members": [
+                    "p_def_complete"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_interior",
+                  "capsule": false,
+                  "members": [
+                    "p_def_interior"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_std_metric",
+                  "capsule": false,
+                  "members": [
+                    "p_def_std_metric"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_uncountable",
+                  "capsule": false,
+                  "members": [
+                    "p_def_uncountable"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_fact_closed_ball_in_open",
+                  "capsule": false,
+                  "members": [
+                    "p_fact_closed_ball_in_open"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_fact_dense_meets_open",
+                  "capsule": false,
+                  "members": [
+                    "p_fact_dense_meets_open"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_fact_empty_interior_dense",
+                  "capsule": false,
+                  "members": [
+                    "p_fact_empty_interior_dense"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_induction",
+                  "capsule": false,
+                  "members": [
+                    "p_induction"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_union_singletons",
+                  "capsule": false,
+                  "members": [
+                    "p_union_singletons"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "singleton_interior",
+                  "capsule": false,
+                  "members": [
+                    "singleton_interior"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "a_a",
+                  "a_complements"
+                ],
+                [
+                  "a_b",
+                  "b_base"
+                ],
+                [
+                  "a_b",
+                  "b_next_point"
+                ],
+                [
+                  "a_complements",
+                  "a_intersection"
+                ],
+                [
+                  "a_ind",
+                  "b_next_point"
+                ],
+                [
+                  "a_intersection",
+                  "conclusion"
+                ],
+                [
+                  "b_base",
+                  "b_sequence"
+                ],
+                [
+                  "b_next_point",
+                  "b_sequence"
+                ],
+                [
+                  "b_sequence",
+                  "a_intersection"
+                ],
+                [
+                  "p_def_cauchy",
+                  "b_sequence"
+                ],
+                [
+                  "p_def_closed_ball",
+                  "b_sequence"
+                ],
+                [
+                  "p_def_closed_set",
+                  "a_complements"
+                ],
+                [
+                  "p_def_complete",
+                  "b_sequence"
+                ],
+                [
+                  "p_def_interior",
+                  "singleton_interior"
+                ],
+                [
+                  "p_def_std_metric",
+                  "singleton_interior"
+                ],
+                [
+                  "p_def_uncountable",
+                  "conclusion"
+                ],
+                [
+                  "p_fact_closed_ball_in_open",
+                  "b_base"
+                ],
+                [
+                  "p_fact_closed_ball_in_open",
+                  "b_next_point"
+                ],
+                [
+                  "p_fact_dense_meets_open",
+                  "b_base"
+                ],
+                [
+                  "p_fact_dense_meets_open",
+                  "b_next_point"
+                ],
+                [
+                  "p_fact_empty_interior_dense",
+                  "a_complements"
+                ],
+                [
+                  "p_induction",
+                  "b_sequence"
+                ],
+                [
+                  "p_union_singletons",
+                  "conclusion"
+                ],
+                [
+                  "singleton_interior",
+                  "conclusion"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.22727272727272727,
+            "edges_removed_by_transitive_reduction": 10
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 17,
+            "waists": [
+              {
+                "node": "b_next_point",
+                "capsule": false,
+                "members": [
+                  "b_next_point"
+                ],
+                "targets": [
+                  "b_ind_step"
+                ]
+              },
+              {
+                "node": "b_sequence",
+                "capsule": false,
+                "members": [
+                  "b_sequence"
+                ],
+                "targets": [
+                  "b_limit_in_each",
+                  "b_nonempty",
+                  "baire_b"
+                ]
+              }
+            ],
+            "count": 2
+          }
+        },
+        "roles": {
+          "role_distribution": {
+            "source": 0,
+            "premise": 12,
+            "assumption": 3,
+            "construction": 5,
+            "assertion": 8,
+            "inference": 3,
+            "algorithm_capsule": 0,
+            "contradiction": 0,
+            "conclusion": 1
+          },
+          "role_distribution_note": "source is always 0: Source is theorem metadata, never a node",
+          "role_transition_matrix": {
+            "premise": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 6,
+              "assertion": 6,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 2
+            },
+            "assumption": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 6,
+              "assertion": 2,
+              "inference": 3,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "construction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 2,
+              "assertion": 3,
+              "inference": 2,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "assertion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 5,
+              "inference": 2,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 1
+            },
+            "inference": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 1,
+              "assertion": 1,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 1
+            },
+            "algorithm_capsule": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "contradiction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "conclusion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            }
+          },
+          "role_transition_matrix_note": "8x8 over the roles that occur as nodes (Source is never a node); computed on the graph before capsule contraction and reduction; rows = from-role, columns = to-role; recorded only, not interpreted",
+          "premise_subtypes": {
+            "axiom": 1,
+            "definition": 7,
+            "imported_theorem": 0,
+            "imported_lemma": 0,
+            "background_fact": 4,
+            "theorem_condition": 0,
+            "unspecified": 0
+          },
+          "roots_by_role": {
+            "assumption": [
+              "a_a",
+              "a_b",
+              "a_ind"
+            ],
+            "premise": [
+              "p_def_cauchy",
+              "p_def_closed_ball",
+              "p_def_closed_set",
+              "p_def_complete",
+              "p_def_interior",
+              "p_def_std_metric",
+              "p_def_uncountable",
+              "p_fact_closed_ball_in_open",
+              "p_fact_dense_meets_open",
+              "p_fact_empty_interior_dense",
+              "p_induction",
+              "p_union_singletons"
+            ]
+          }
+        }
+      },
+      "unlabeled": {
+        "input_size": {
+          "nodes": 32,
+          "edges": 44
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 0,
+          "roles": {}
+        },
+        "assumptions": {
+          "introduced": 3,
+          "discharged": 3,
+          "max_nesting_depth": 2
+        },
+        "provenance": [
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "a_not_union",
+            "removed_members": [
+              "a_not_union"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "a_intersection",
+              "baire_a"
+            ]
+          },
+          {
+            "step": 6,
+            "round": 1,
+            "rule": "relay-suppression",
+            "removed": "b_nonempty",
+            "removed_members": [
+              "b_nonempty"
+            ],
+            "removed_roles": [
+              "assertion"
+            ],
+            "added_edge": [
+              "b_limit_in_each",
+              "baire_b"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "a_intersection",
+            "absorbed": "baire_a",
+            "absorbed_members": [
+              "baire_a"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "a_intersection",
+              "baire_a"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "b_cauchy",
+            "absorbed": "b_limit",
+            "absorbed_members": [
+              "b_limit"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "b_cauchy",
+              "b_limit"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "b_limit_in_each",
+            "absorbed": "baire_b",
+            "absorbed_members": [
+              "baire_b"
+            ],
+            "absorbed_roles": [
+              "inference"
+            ],
+            "round": 1,
+            "edge": [
+              "b_limit_in_each",
+              "baire_b"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 44,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 32,
+              "edges": 44,
+              "roots": 15,
+              "derived": 17,
+              "depth": 14,
+              "width_by_level": [
+                15,
+                4,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 15,
+              "in_degree": {
+                "0": 15,
+                "1": 2,
+                "2": 5,
+                "3": 8,
+                "4": 2
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 23,
+                "2": 5,
+                "3": 2,
+                "5": 1
+              },
+              "branching_nodes": 8,
+              "merging_nodes": 15,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.45161290322580644,
+              "max_width": 0.46875,
+              "width_by_level": [
+                0.46875,
+                0.125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125,
+                0.03125
+              ],
+              "branching_nodes": 0.25,
+              "merging_nodes": 0.46875,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 27,
+              "edges": 38,
+              "roots": 15,
+              "derived": 12,
+              "depth": 9,
+              "width_by_level": [
+                15,
+                4,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "max_width": 15,
+              "in_degree": {
+                "0": 15,
+                "2": 2,
+                "3": 6,
+                "4": 4
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 18,
+                "2": 6,
+                "3": 1,
+                "5": 1
+              },
+              "branching_nodes": 8,
+              "merging_nodes": 12,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.34615384615384615,
+              "max_width": 0.5555555555555556,
+              "width_by_level": [
+                0.5555555555555556,
+                0.14814814814814814,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035,
+                0.037037037037037035
+              ],
+              "branching_nodes": 0.2962962962962963,
+              "merging_nodes": 0.4444444444444444,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.15625,
+          "absorbed_into_t": {
+            "count": 0,
+            "members": [],
+            "roles": []
+          },
+          "waist": {
+            "status": "no derived dominator of t",
+            "target": "conclusion",
+            "dominator_tree": {
+              "a_complements": "super-source",
+              "a_intersection": "super-source",
+              "b_base": "super-source",
+              "b_cauchy": "b_tail_bound",
+              "b_ind_step": "b_next_point",
+              "b_limit_in_each": "b_sequence",
+              "b_next_point": "super-source",
+              "b_next_radius": "b_next_point",
+              "b_sequence": "super-source",
+              "b_tail_bound": "b_sequence",
+              "conclusion": "super-source",
+              "singleton_interior": "super-source"
+            },
+            "dominators_of_t": [],
+            "candidates": [],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": []
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "a_a",
+                "capsule": false,
+                "members": [
+                  "a_a"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "a_b",
+                "capsule": false,
+                "members": [
+                  "a_b"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "a_complements",
+                "capsule": false,
+                "members": [
+                  "a_complements"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "a_ind",
+                "capsule": false,
+                "members": [
+                  "a_ind"
+                ],
+                "roles": [
+                  "assumption"
+                ]
+              },
+              {
+                "id": "a_intersection",
+                "capsule": false,
+                "members": [
+                  "a_intersection",
+                  "baire_a"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "b_base",
+                "capsule": false,
+                "members": [
+                  "b_base"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_cauchy",
+                "capsule": false,
+                "members": [
+                  "b_cauchy",
+                  "b_limit"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_ind_step",
+                "capsule": false,
+                "members": [
+                  "b_ind_step"
+                ],
+                "roles": [
+                  "inference"
+                ]
+              },
+              {
+                "id": "b_limit_in_each",
+                "capsule": false,
+                "members": [
+                  "b_limit_in_each",
+                  "baire_b"
+                ],
+                "roles": [
+                  "assertion",
+                  "inference"
+                ]
+              },
+              {
+                "id": "b_next_point",
+                "capsule": false,
+                "members": [
+                  "b_next_point"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_next_radius",
+                "capsule": false,
+                "members": [
+                  "b_next_radius"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_sequence",
+                "capsule": false,
+                "members": [
+                  "b_sequence"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              },
+              {
+                "id": "b_tail_bound",
+                "capsule": false,
+                "members": [
+                  "b_tail_bound"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              },
+              {
+                "id": "conclusion",
+                "capsule": false,
+                "members": [
+                  "conclusion"
+                ],
+                "roles": [
+                  "conclusion"
+                ]
+              },
+              {
+                "id": "p_def_cauchy",
+                "capsule": false,
+                "members": [
+                  "p_def_cauchy"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_closed_ball",
+                "capsule": false,
+                "members": [
+                  "p_def_closed_ball"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_closed_set",
+                "capsule": false,
+                "members": [
+                  "p_def_closed_set"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_complete",
+                "capsule": false,
+                "members": [
+                  "p_def_complete"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_interior",
+                "capsule": false,
+                "members": [
+                  "p_def_interior"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_std_metric",
+                "capsule": false,
+                "members": [
+                  "p_def_std_metric"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_def_uncountable",
+                "capsule": false,
+                "members": [
+                  "p_def_uncountable"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_fact_closed_ball_in_open",
+                "capsule": false,
+                "members": [
+                  "p_fact_closed_ball_in_open"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_fact_dense_meets_open",
+                "capsule": false,
+                "members": [
+                  "p_fact_dense_meets_open"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_fact_empty_interior_dense",
+                "capsule": false,
+                "members": [
+                  "p_fact_empty_interior_dense"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_induction",
+                "capsule": false,
+                "members": [
+                  "p_induction"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "p_union_singletons",
+                "capsule": false,
+                "members": [
+                  "p_union_singletons"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "singleton_interior",
+                "capsule": false,
+                "members": [
+                  "singleton_interior"
+                ],
+                "roles": [
+                  "assertion"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "a_a",
+                "a_complements"
+              ],
+              [
+                "a_a",
+                "a_intersection"
+              ],
+              [
+                "a_b",
+                "b_base"
+              ],
+              [
+                "a_b",
+                "b_cauchy"
+              ],
+              [
+                "a_b",
+                "b_limit_in_each"
+              ],
+              [
+                "a_b",
+                "b_next_point"
+              ],
+              [
+                "a_b",
+                "b_next_radius"
+              ],
+              [
+                "a_complements",
+                "a_intersection"
+              ],
+              [
+                "a_ind",
+                "b_ind_step"
+              ],
+              [
+                "a_ind",
+                "b_next_point"
+              ],
+              [
+                "a_ind",
+                "b_next_radius"
+              ],
+              [
+                "a_intersection",
+                "conclusion"
+              ],
+              [
+                "b_base",
+                "b_sequence"
+              ],
+              [
+                "b_cauchy",
+                "b_limit_in_each"
+              ],
+              [
+                "b_ind_step",
+                "b_sequence"
+              ],
+              [
+                "b_limit_in_each",
+                "a_intersection"
+              ],
+              [
+                "b_next_point",
+                "b_ind_step"
+              ],
+              [
+                "b_next_point",
+                "b_next_radius"
+              ],
+              [
+                "b_next_radius",
+                "b_ind_step"
+              ],
+              [
+                "b_sequence",
+                "b_limit_in_each"
+              ],
+              [
+                "b_sequence",
+                "b_tail_bound"
+              ],
+              [
+                "b_tail_bound",
+                "b_cauchy"
+              ],
+              [
+                "b_tail_bound",
+                "b_limit_in_each"
+              ],
+              [
+                "p_def_cauchy",
+                "b_cauchy"
+              ],
+              [
+                "p_def_closed_ball",
+                "b_tail_bound"
+              ],
+              [
+                "p_def_closed_set",
+                "a_complements"
+              ],
+              [
+                "p_def_complete",
+                "b_cauchy"
+              ],
+              [
+                "p_def_interior",
+                "singleton_interior"
+              ],
+              [
+                "p_def_std_metric",
+                "singleton_interior"
+              ],
+              [
+                "p_def_uncountable",
+                "conclusion"
+              ],
+              [
+                "p_fact_closed_ball_in_open",
+                "b_base"
+              ],
+              [
+                "p_fact_closed_ball_in_open",
+                "b_next_radius"
+              ],
+              [
+                "p_fact_dense_meets_open",
+                "b_base"
+              ],
+              [
+                "p_fact_dense_meets_open",
+                "b_next_point"
+              ],
+              [
+                "p_fact_empty_interior_dense",
+                "a_complements"
+              ],
+              [
+                "p_induction",
+                "b_sequence"
+              ],
+              [
+                "p_union_singletons",
+                "conclusion"
+              ],
+              [
+                "singleton_interior",
+                "conclusion"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 32,
+                "edges": 34,
+                "roots": 15,
+                "derived": 17,
+                "depth": 14,
+                "width_by_level": [
+                  15,
+                  4,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 15,
+                "in_degree": {
+                  "0": 15,
+                  "1": 6,
+                  "2": 6,
+                  "3": 4,
+                  "4": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 28,
+                  "2": 3
+                },
+                "branching_nodes": 3,
+                "merging_nodes": 11,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.45161290322580644,
+                "max_width": 0.46875,
+                "width_by_level": [
+                  0.46875,
+                  0.125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125,
+                  0.03125
+                ],
+                "branching_nodes": 0.09375,
+                "merging_nodes": 0.34375,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 22,
+                "edges": 24,
+                "roots": 15,
+                "derived": 7,
+                "depth": 4,
+                "width_by_level": [
+                  15,
+                  4,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 15,
+                "in_degree": {
+                  "0": 15,
+                  "2": 2,
+                  "3": 2,
+                  "4": 2,
+                  "6": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 18,
+                  "2": 3
+                },
+                "branching_nodes": 3,
+                "merging_nodes": 7,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.19047619047619047,
+                "max_width": 0.6818181818181818,
+                "width_by_level": [
+                  0.6818181818181818,
+                  0.18181818181818182,
+                  0.045454545454545456,
+                  0.045454545454545456,
+                  0.045454545454545456
+                ],
+                "branching_nodes": 0.13636363636363635,
+                "merging_nodes": 0.3181818181818182,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.3125,
+            "absorbed_into_t": {
+              "count": 0,
+              "members": [],
+              "roles": []
+            },
+            "waist": {
+              "status": "no derived dominator of t",
+              "target": "conclusion",
+              "dominator_tree": {
+                "a_complements": "super-source",
+                "a_intersection": "super-source",
+                "b_base": "super-source",
+                "b_next_point": "super-source",
+                "b_sequence": "super-source",
+                "conclusion": "super-source",
+                "singleton_interior": "super-source"
+              },
+              "dominators_of_t": [],
+              "candidates": [],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": []
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "a_a",
+                  "capsule": false,
+                  "members": [
+                    "a_a"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "a_b",
+                  "capsule": false,
+                  "members": [
+                    "a_b"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "a_complements",
+                  "capsule": false,
+                  "members": [
+                    "a_complements"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "a_ind",
+                  "capsule": false,
+                  "members": [
+                    "a_ind"
+                  ],
+                  "roles": [
+                    "assumption"
+                  ]
+                },
+                {
+                  "id": "a_intersection",
+                  "capsule": false,
+                  "members": [
+                    "a_intersection"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                },
+                {
+                  "id": "b_base",
+                  "capsule": false,
+                  "members": [
+                    "b_base"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "b_next_point",
+                  "capsule": false,
+                  "members": [
+                    "b_next_point",
+                    "b_next_radius"
+                  ],
+                  "roles": [
+                    "construction",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "b_sequence",
+                  "capsule": false,
+                  "members": [
+                    "b_cauchy",
+                    "b_limit",
+                    "b_sequence",
+                    "b_tail_bound"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "assertion",
+                    "construction",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "conclusion",
+                  "capsule": false,
+                  "members": [
+                    "conclusion"
+                  ],
+                  "roles": [
+                    "conclusion"
+                  ]
+                },
+                {
+                  "id": "p_def_cauchy",
+                  "capsule": false,
+                  "members": [
+                    "p_def_cauchy"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_closed_ball",
+                  "capsule": false,
+                  "members": [
+                    "p_def_closed_ball"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_closed_set",
+                  "capsule": false,
+                  "members": [
+                    "p_def_closed_set"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_complete",
+                  "capsule": false,
+                  "members": [
+                    "p_def_complete"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_interior",
+                  "capsule": false,
+                  "members": [
+                    "p_def_interior"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_std_metric",
+                  "capsule": false,
+                  "members": [
+                    "p_def_std_metric"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_def_uncountable",
+                  "capsule": false,
+                  "members": [
+                    "p_def_uncountable"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_fact_closed_ball_in_open",
+                  "capsule": false,
+                  "members": [
+                    "p_fact_closed_ball_in_open"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_fact_dense_meets_open",
+                  "capsule": false,
+                  "members": [
+                    "p_fact_dense_meets_open"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_fact_empty_interior_dense",
+                  "capsule": false,
+                  "members": [
+                    "p_fact_empty_interior_dense"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_induction",
+                  "capsule": false,
+                  "members": [
+                    "p_induction"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "p_union_singletons",
+                  "capsule": false,
+                  "members": [
+                    "p_union_singletons"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "singleton_interior",
+                  "capsule": false,
+                  "members": [
+                    "singleton_interior"
+                  ],
+                  "roles": [
+                    "assertion"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "a_a",
+                  "a_complements"
+                ],
+                [
+                  "a_b",
+                  "b_base"
+                ],
+                [
+                  "a_b",
+                  "b_next_point"
+                ],
+                [
+                  "a_complements",
+                  "a_intersection"
+                ],
+                [
+                  "a_ind",
+                  "b_next_point"
+                ],
+                [
+                  "a_intersection",
+                  "conclusion"
+                ],
+                [
+                  "b_base",
+                  "b_sequence"
+                ],
+                [
+                  "b_next_point",
+                  "b_sequence"
+                ],
+                [
+                  "b_sequence",
+                  "a_intersection"
+                ],
+                [
+                  "p_def_cauchy",
+                  "b_sequence"
+                ],
+                [
+                  "p_def_closed_ball",
+                  "b_sequence"
+                ],
+                [
+                  "p_def_closed_set",
+                  "a_complements"
+                ],
+                [
+                  "p_def_complete",
+                  "b_sequence"
+                ],
+                [
+                  "p_def_interior",
+                  "singleton_interior"
+                ],
+                [
+                  "p_def_std_metric",
+                  "singleton_interior"
+                ],
+                [
+                  "p_def_uncountable",
+                  "conclusion"
+                ],
+                [
+                  "p_fact_closed_ball_in_open",
+                  "b_base"
+                ],
+                [
+                  "p_fact_closed_ball_in_open",
+                  "b_next_point"
+                ],
+                [
+                  "p_fact_dense_meets_open",
+                  "b_base"
+                ],
+                [
+                  "p_fact_dense_meets_open",
+                  "b_next_point"
+                ],
+                [
+                  "p_fact_empty_interior_dense",
+                  "a_complements"
+                ],
+                [
+                  "p_induction",
+                  "b_sequence"
+                ],
+                [
+                  "p_union_singletons",
+                  "conclusion"
+                ],
+                [
+                  "singleton_interior",
+                  "conclusion"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.22727272727272727,
+            "edges_removed_by_transitive_reduction": 10
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 17,
+            "waists": [
+              {
+                "node": "b_next_point",
+                "capsule": false,
+                "members": [
+                  "b_next_point"
+                ],
+                "targets": [
+                  "b_ind_step"
+                ]
+              },
+              {
+                "node": "b_sequence",
+                "capsule": false,
+                "members": [
+                  "b_sequence"
+                ],
+                "targets": [
+                  "b_limit_in_each",
+                  "b_nonempty",
+                  "baire_b"
+                ]
+              }
+            ],
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

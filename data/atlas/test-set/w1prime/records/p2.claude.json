@@ -1,0 +1,653 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "reals-uncountable",
+      "statement": "The set of real numbers is uncountable: no sequence of real numbers has every real number among its terms.",
+      "domain": "set theory / real analysis",
+      "background_assumptions": [
+        "classical logic",
+        "order completeness of the real numbers, in the form that a bounded monotone sequence has a limit"
+      ],
+      "notes": "The statement is the operator's. The source proves the stronger local result that every interval contains a real missing from a given sequence, and draws the consequence for continua in its introduction."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "reals-uncountable.cantor-1874-nested-intervals",
+      "theorem_id": "reals-uncountable",
+      "variant_id": null,
+      "method": "Nested intervals built from successive terms of the sequence, with a case split on whether the construction stops and on whether the endpoint limits agree",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen\", Journal für die reine und angewandte Mathematik 77 (1874), pp. 258–262: the sentence on the continuum from the introduction (p. 259) and §. 2 with its footnote (pp. 260–261)",
+        "edition": "Original journal printing (1874), transcribed from a scan of the printed pages; in the original German",
+        "pages": "printed pp. 259-261",
+        "public_domain": true,
+        "url": ""
+      },
+      "text_policy": "public-domain-text",
+      "notes": "The main line is direct. The only argument by contradiction is the footnote, inside the subcase where the two limits coincide."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "reals-uncountable.cantor-1874-nested-intervals.enc1",
+      "argument_id": "reals-uncountable.cantor-1874-nested-intervals",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-27"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Global judgment calls. (1) Text repairs: no extraction artifacts were found, so none were made. The source uses the letter nu both as the running index of the sequence and as the number of the last interval; statements here use N for the latter. (2) Capsules: the repeated choice of the first two sequence terms inside the current interval was considered as a capsule. It is encoded as ordinary construction nodes, because the source presents it as a recursive definition of a family of intervals, possibly infinite, and not as a procedure returning an output. (3) Background facts used but not stated as general facts, so given no premise node: a monotone bounded sequence of reals has a limit (n16, n17); the limit of a strictly monotone sequence lies strictly beyond each term (n24, n28, n29); limits preserve weak inequalities (n18); an interval contains more than one real number (n14). (4) Omitted remarks: the parenthetical that infinitely many missing numbers therefore exist, and the parenthetical that the equal-limits case always occurs for the real algebraic numbers. Neither is used for the theorem. The closing remark of the finite case that the claim is thereby proved is treated as a repetition of n14. (5) The opening statement of the section's theorem is an announcement; the claim appears once, as the derived node n31. (6) Steps supplied by the encoder: the explicit subcase split n18, the combining steps n29 and n30, and the generalization n31. (7) That a number occurring in the sequence equals some term with a definite index is treated as the reading of the sequence notation in n2, not as a separate definition premise. (8) Scope of the conclusion: the source speaks of continua, with the closed unit interval as its example, and of one-to-one correspondence with the positive integers; the operator's theorem concerns all real numbers and sequences. See n32.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of countability",
+            "statement": "An infinite set is countable when its elements can be matched one-to-one with the positive integers, that is, listed as a sequence; it is uncountable when no such listing exists.",
+            "notes": "Not stated as a definition in the source, which speaks only of a set being uniquely relatable to the collection of positive integers. Included because the conclusion passes from missing numbers to uncountability."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Given sequence",
+            "statement": "Let omega_1, omega_2, ... be an arbitrary infinite sequence of pairwise distinct real numbers.",
+            "notes": "Treated as an arbitrary given object, hence a construction and not an assumption. Distinctness is part of how the sequence is given."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "Given interval",
+            "statement": "Let (alpha, beta) be an arbitrary interval of real numbers with alpha < beta.",
+            "notes": "Treated as an arbitrary given object. The ordering of the endpoints is a naming convention and is kept in this node."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "First inner interval",
+            "statement": "Take the first two terms of the sequence lying strictly inside (alpha, beta) and name them alpha' and beta' so that alpha' < beta'.",
+            "notes": "The source writes as though two such terms exist; the possibility that they do not is covered by the finite case, where the last interval may be the original one."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Iterated intervals",
+            "statement": "Apply the same rule inside (alpha', beta') to obtain (alpha'', beta''), and keep going in this way, producing a family of intervals for as long as the rule can be applied.",
+            "notes": "The second interval and the continuation by the same rule are one node, since the source presents them as one repeated rule. The node stands for the whole family, including the original and first inner intervals. Encoded as a construction, not as an algorithm capsule; see the encoding notes."
+          },
+          {
+            "id": "n6",
+            "role": "assertion",
+            "label": "Indices increase",
+            "statement": "The positions in the sequence of the successive left endpoints alpha', alpha'', ... strictly increase, and so do those of the successive right endpoints beta', beta'', ....",
+            "notes": "The statements for left and right endpoints are one node, because the source transfers the claim by saying the same holds and later steps use them together."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Left endpoints increase",
+            "statement": "The left endpoints alpha, alpha', alpha'', ... strictly increase in value.",
+            "notes": "Separated from the claim about right endpoints because the two limit steps use them separately. The original endpoint alpha is included, as the source does when it takes the limit."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Right endpoints decrease",
+            "statement": "The right endpoints beta, beta', beta'', ... strictly decrease in value.",
+            "notes": "Separated from the claim about left endpoints; the original endpoint beta is included."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Intervals are nested",
+            "statement": "Each interval in the family contains all the intervals that come after it.",
+            "notes": "The source lists this beside the monotonicity claims without deriving it from them, so it is drawn from the construction alone."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Finite or infinite",
+            "statement": "The number of intervals produced is either finite or infinite."
+          },
+          {
+            "id": "n11",
+            "role": "assumption",
+            "label": "Case 1: finitely many",
+            "statement": "Suppose only finitely many intervals are produced."
+          },
+          {
+            "id": "n12",
+            "role": "construction",
+            "label": "Last interval",
+            "statement": "Let (alpha^(N), beta^(N)) be the last interval produced."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "At most one term inside",
+            "statement": "The interior of the last interval contains at most one term of the sequence.",
+            "notes": "The source states this without a reason. The reason used for the edges is that two interior terms would have allowed a further interval. Kept separate from n14, although both are in one sentence, because they are distinct inferences and not a chain of equalities or inequalities."
+          },
+          {
+            "id": "n14",
+            "role": "construction",
+            "label": "Missing number, case 1",
+            "statement": "A number eta can be chosen in the last interval that is not a term of the sequence.",
+            "notes": "Construction rather than assertion, because the proof needs such a number to exist. This is the result of case 1. That the interval contains more than one number is an unstated background fact."
+          },
+          {
+            "id": "n15",
+            "role": "assumption",
+            "label": "Case 2: infinitely many",
+            "statement": "Suppose infinitely many intervals are produced."
+          },
+          {
+            "id": "n16",
+            "role": "construction",
+            "label": "Limit of left endpoints",
+            "statement": "Since the left endpoints keep increasing without growing beyond all bounds, they have a definite limit alpha^inf.",
+            "notes": "Construction rather than assertion, because later steps need the limit as an object. Convergence of bounded monotone sequences appears only inside this step, so it has no premise node. The source does not justify boundedness; nesting is supplied as the reason."
+          },
+          {
+            "id": "n17",
+            "role": "construction",
+            "label": "Limit of right endpoints",
+            "statement": "In the same way the steadily decreasing right endpoints have a limit beta^inf.",
+            "notes": "Construction for the same reason as n16. The source mentions only the decrease here; boundedness from below is supplied through nesting."
+          },
+          {
+            "id": "n18",
+            "role": "assertion",
+            "label": "Limits equal or ordered",
+            "statement": "Either alpha^inf = beta^inf or alpha^inf < beta^inf.",
+            "notes": "Supplied. The source introduces the two subcases by separate conditional clauses and never states that they are exhaustive. That alpha^inf cannot exceed beta^inf is supplied from nesting."
+          },
+          {
+            "id": "n19",
+            "role": "assumption",
+            "label": "Subcase 2a: equal limits",
+            "statement": "Suppose alpha^inf = beta^inf."
+          },
+          {
+            "id": "n20",
+            "role": "construction",
+            "label": "Common limit eta",
+            "statement": "Let eta be the common value of alpha^inf and beta^inf.",
+            "notes": "The source introduces eta within the sentence claiming that it is missing from the sequence; the object is separated here from that claim, which is n26."
+          },
+          {
+            "id": "n21",
+            "role": "assumption",
+            "label": "Suppose eta is listed",
+            "statement": "Suppose, for contradiction, that eta is a term of the sequence.",
+            "notes": "From the footnote. It is the negation of a local claim, not of the theorem, so an inference node discharges it."
+          },
+          {
+            "id": "n22",
+            "role": "assertion",
+            "label": "eta has an index",
+            "statement": "Then eta = omega_p for some definite index p.",
+            "notes": "Encoded as an assertion because its main job is the equality; it also introduces the index p."
+          },
+          {
+            "id": "n23",
+            "role": "assertion",
+            "label": "omega_p outside p-th interval",
+            "statement": "The term omega_p is not in the interior of the p-th interval (alpha^(p), beta^(p)).",
+            "notes": "The footnote states this without a reason, and the main text only points back to how the intervals were defined. The dependence on the increasing indices (n6) is supplied: terms inside the p-th interval come later in the sequence than the terms already used."
+          },
+          {
+            "id": "n24",
+            "role": "assertion",
+            "label": "eta inside p-th interval",
+            "statement": "By its definition as the common limit, eta lies in the interior of the p-th interval (alpha^(p), beta^(p)).",
+            "notes": "The source appeals only to the definition of eta. The dependence on strict monotonicity of the endpoints is supplied."
+          },
+          {
+            "id": "n25",
+            "role": "contradiction",
+            "label": "Inside and not inside",
+            "statement": "The same number eta = omega_p would lie both inside and not inside the p-th interval, which is impossible.",
+            "notes": "The source declares the supposition impossible before giving the two conflicting facts; the order here is logical."
+          },
+          {
+            "id": "n26",
+            "role": "inference",
+            "label": "eta is missing",
+            "statement": "Hence, when the limits coincide, eta is not a term of the sequence.",
+            "notes": "Stated in the main text and justified by the footnote; placed here as the step that discharges the footnote's supposition. It is the result of subcase 2a."
+          },
+          {
+            "id": "n27",
+            "role": "assumption",
+            "label": "Subcase 2b: unequal limits",
+            "statement": "Suppose alpha^inf < beta^inf."
+          },
+          {
+            "id": "n28",
+            "role": "assertion",
+            "label": "Missing numbers, subcase 2b",
+            "statement": "Every number eta between alpha^inf and beta^inf, endpoints included, is absent from the sequence.",
+            "notes": "The source gives no reason. The supplied edges reflect the same argument as the footnote: such a number is inside every interval, whereas each term of the sequence is eventually excluded. No edge is drawn from the footnote's nodes, because they lie under other assumptions."
+          },
+          {
+            "id": "n29",
+            "role": "inference",
+            "label": "Combine subcases",
+            "statement": "In the infinite case, whichever way the limits compare, some number in (alpha, beta) is not a term of the sequence.",
+            "notes": "Supplied: the source ends after the second subcase without combining. That eta lies in the original interval is also supplied, from the strict monotonicity of the endpoints."
+          },
+          {
+            "id": "n30",
+            "role": "inference",
+            "label": "Combine main cases",
+            "statement": "Whether finitely or infinitely many intervals are produced, there is a number in (alpha, beta) that is not a term of the sequence.",
+            "notes": "Supplied: the source does not state the combination. In the finite case, nesting places the chosen number in the original interval."
+          },
+          {
+            "id": "n31",
+            "role": "inference",
+            "label": "Theorem of section 2",
+            "statement": "For every infinite sequence of distinct real numbers and every interval, the interval contains a real number that the sequence omits.",
+            "notes": "The generalization step is supplied. The source announces this claim at the start of the section and does not restate it after the proof."
+          },
+          {
+            "id": "n32",
+            "role": "conclusion",
+            "label": "Reals are uncountable",
+            "statement": "Therefore no sequence contains every real number, and the set of real numbers is uncountable.",
+            "notes": "The source draws this in its introduction, for collections forming a continuum, by naming the section's theorem as the reason. It is read here for the set of all real numbers, as the operator's statement requires. The section's theorem assumes distinct terms; for a sequence with repetitions, one first deletes the repeats, a step the source does not mention. A one-to-one correspondence with the positive integers gives distinct terms directly. No assumption for contradiction is added, since the source makes none here."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n2",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n2",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "to": "n8"
+          },
+          {
+            "from": "n5",
+            "to": "n9"
+          },
+          {
+            "from": "n5",
+            "to": "n10"
+          },
+          {
+            "from": "n5",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n5",
+            "to": "n13",
+            "notes": "Two interior terms would trigger the rule again."
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n14"
+          },
+          {
+            "from": "n13",
+            "to": "n14"
+          },
+          {
+            "from": "n7",
+            "to": "n16"
+          },
+          {
+            "from": "n9",
+            "to": "n16",
+            "notes": "Supplied reason for boundedness."
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "n8",
+            "to": "n17"
+          },
+          {
+            "from": "n9",
+            "to": "n17",
+            "notes": "Supplied reason for boundedness."
+          },
+          {
+            "from": "n15",
+            "to": "n17"
+          },
+          {
+            "from": "n9",
+            "to": "n18",
+            "notes": "Supplied reason why the left limit does not exceed the right limit."
+          },
+          {
+            "from": "n16",
+            "to": "n18"
+          },
+          {
+            "from": "n17",
+            "to": "n18"
+          },
+          {
+            "from": "n16",
+            "to": "n20"
+          },
+          {
+            "from": "n17",
+            "to": "n20"
+          },
+          {
+            "from": "n19",
+            "to": "n20"
+          },
+          {
+            "from": "n2",
+            "to": "n22"
+          },
+          {
+            "from": "n20",
+            "to": "n22"
+          },
+          {
+            "from": "n21",
+            "to": "n22"
+          },
+          {
+            "from": "n5",
+            "to": "n23"
+          },
+          {
+            "from": "n6",
+            "to": "n23",
+            "notes": "Supplied; the source refers only to the definition of the intervals."
+          },
+          {
+            "from": "n15",
+            "to": "n23",
+            "notes": "Ensures that a p-th interval exists."
+          },
+          {
+            "from": "n22",
+            "to": "n23"
+          },
+          {
+            "from": "n7",
+            "to": "n24"
+          },
+          {
+            "from": "n8",
+            "to": "n24"
+          },
+          {
+            "from": "n15",
+            "to": "n24",
+            "notes": "Ensures that a p-th interval, and later ones, exist."
+          },
+          {
+            "from": "n20",
+            "to": "n24"
+          },
+          {
+            "from": "n22",
+            "to": "n24",
+            "notes": "Supplies the index p."
+          },
+          {
+            "from": "n22",
+            "to": "n25"
+          },
+          {
+            "from": "n23",
+            "to": "n25"
+          },
+          {
+            "from": "n24",
+            "to": "n25"
+          },
+          {
+            "from": "n21",
+            "to": "n26",
+            "notes": "Discharge of the supposition."
+          },
+          {
+            "from": "n25",
+            "to": "n26"
+          },
+          {
+            "from": "n5",
+            "to": "n28"
+          },
+          {
+            "from": "n6",
+            "to": "n28"
+          },
+          {
+            "from": "n7",
+            "to": "n28"
+          },
+          {
+            "from": "n8",
+            "to": "n28"
+          },
+          {
+            "from": "n15",
+            "to": "n28"
+          },
+          {
+            "from": "n16",
+            "to": "n28"
+          },
+          {
+            "from": "n17",
+            "to": "n28"
+          },
+          {
+            "from": "n27",
+            "to": "n28"
+          },
+          {
+            "from": "n7",
+            "to": "n29",
+            "notes": "Places the missing number above alpha."
+          },
+          {
+            "from": "n8",
+            "to": "n29",
+            "notes": "Places the missing number below beta."
+          },
+          {
+            "from": "n18",
+            "to": "n29"
+          },
+          {
+            "from": "n19",
+            "to": "n29",
+            "notes": "Discharge of subcase 2a."
+          },
+          {
+            "from": "n20",
+            "to": "n29"
+          },
+          {
+            "from": "n26",
+            "to": "n29"
+          },
+          {
+            "from": "n27",
+            "to": "n29",
+            "notes": "Discharge of subcase 2b."
+          },
+          {
+            "from": "n28",
+            "to": "n29"
+          },
+          {
+            "from": "n9",
+            "to": "n30",
+            "notes": "Places the number found in case 1 in the original interval."
+          },
+          {
+            "from": "n10",
+            "to": "n30"
+          },
+          {
+            "from": "n11",
+            "to": "n30",
+            "notes": "Discharge of case 1."
+          },
+          {
+            "from": "n14",
+            "to": "n30"
+          },
+          {
+            "from": "n15",
+            "to": "n30",
+            "notes": "Discharge of case 2."
+          },
+          {
+            "from": "n29",
+            "to": "n30"
+          },
+          {
+            "from": "n2",
+            "to": "n31",
+            "notes": "The sequence was arbitrary."
+          },
+          {
+            "from": "n3",
+            "to": "n31",
+            "notes": "The interval was arbitrary."
+          },
+          {
+            "from": "n30",
+            "to": "n31"
+          },
+          {
+            "from": "n1",
+            "to": "n32"
+          },
+          {
+            "from": "n31",
+            "to": "n32"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n11",
+            "scope_node_ids": [
+              "n12",
+              "n13",
+              "n14"
+            ],
+            "discharged_by_node_id": "n30"
+          },
+          {
+            "assumption_node_id": "n15",
+            "scope_node_ids": [
+              "n16",
+              "n17",
+              "n18",
+              "n19",
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24",
+              "n25",
+              "n26",
+              "n27",
+              "n28",
+              "n29"
+            ],
+            "discharged_by_node_id": "n30"
+          },
+          {
+            "assumption_node_id": "n19",
+            "scope_node_ids": [
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24",
+              "n25",
+              "n26"
+            ],
+            "discharged_by_node_id": "n29"
+          },
+          {
+            "assumption_node_id": "n21",
+            "scope_node_ids": [
+              "n22",
+              "n23",
+              "n24",
+              "n25"
+            ],
+            "discharged_by_node_id": "n26"
+          },
+          {
+            "assumption_node_id": "n27",
+            "scope_node_ids": [
+              "n28"
+            ],
+            "discharged_by_node_id": "n29"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "reals-uncountable.cantor-1874-nested-intervals.enc1.main",
+      "encoding_id": "reals-uncountable.cantor-1874-nested-intervals.enc1",
+      "target_node_id": "n32",
+      "target_kind": "conclusion",
+      "description": "The whole proof, from the given sequence and interval through the theorem of section 2 to the uncountability of the real numbers."
+    }
+  ]
+}

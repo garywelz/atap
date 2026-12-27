@@ -1,0 +1,11 @@
+1. **Did you see any material from this project beyond this packet and the source text?** No.
+
+2. **List every lookup you made.** Only the supplied attachment, `Pasted text(1).txt`, containing the packet and source. No external searches, pages or other files.
+
+3. **Which instructions were unclear?** Three points required interpretation.
+
+   - Whether the individually cited derivability conditions should have separate premise nodes despite their grouping in the theorem statement.
+   - Whether the conditional antecedent in line 1 should be a theorem condition or a temporary assumption.
+   - Whether the implicit discharge and universal generalization should receive a separate concluding node when the source ends with the object-level derivation.
+
+   The encoding records how each was resolved.

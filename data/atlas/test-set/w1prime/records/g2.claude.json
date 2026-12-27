@@ -1,0 +1,411 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "e-irrational",
+      "statement": "The number e is irrational; that is, e is not a ratio of two integers.",
+      "domain": "number theory / real analysis",
+      "background_assumptions": [],
+      "notes": "The theorem has no conditions of its own, so there is no theorem_condition premise."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "e-irrational.fourier-series",
+      "theorem_id": "e-irrational",
+      "variant_id": null,
+      "method": "Proof by contradiction: multiply the series for e by b!, then split it into an integer part and a remainder strictly between 0 and 1",
+      "source": {
+        "citation": "Feldman, Rechnitzer and Yeager, CLP-2 Integral Calculus, Section 3.7.4.1, \"Proof 1\" (Fourier's proof that e is irrational)",
+        "edition": "CLP-2 Integral Calculus, typeset Friday 16th August, 2024 (copyright 2017-2024)",
+        "pages": "printed pp. 385-386 (Section 3.7.4 begins on p. 384)",
+        "public_domain": false,
+        "url": "https://personal.math.ubc.ca/~CLP/CLP2/"
+      },
+      "text_policy": "citation-only",
+      "notes": "The source attributes the proof to Fourier."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "e-irrational.fourier-series.enc1",
+      "argument_id": "e-irrational.fourier-series",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "Opus 5.6, Medium (claude.ai incognito)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-24"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "TEXT REPAIRS. (1) The stray 'ÿ' is a summation sign, and the '8' above it is an infinity sign. (2) 'ą', 'ă', 'ď' and 'ě' are >, <, <= and >=. (3) '´' is a minus sign and '¨ ¨ ¨' is a centered ellipsis. (4) Strings such as 'loomoon' and 'looomooon' are underbraces, with the labels A, B, 'n-b factors', 'integer' and 'not integer' attached to the expressions above them. (5) Fractions and exponents broken across lines were rejoined: a/b, e^x, e^1, b!/n!, (b+1)^(n-b), (b+1)^2, (b+1)^3, and the quotient for the geometric sum. (6) The page number 385 and the running header inside the argument were ignored. JUDGMENT CALLS. (a) Sentences that only announce a goal (that the right-hand side is not an integer; that B < 1) are not nodes. (b) Definitions of rational number, irrational number and factorial are not stated in the source; they were added as premises because steps unpack or pack them. (c) Background facts used silently, recorded here and not as nodes: e = e^1 and e > 0; sums, products and differences of integers are integers; no integer lies strictly between 0 and 1; a convergent series can be multiplied by a constant and split after finitely many terms; a convergent series of positive terms has a positive sum; termwise comparison of convergent series, strict if some term is strictly smaller. (d) Nodes that mention b have an edge from the node introducing a and b only where they use b's properties directly or where no other path supplies b; otherwise the dependence is transitive. (e) The assumption is exactly the negation of the theorem, so the conclusion discharges it directly. (f) The proof contains no algorithm capsule.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of rational number",
+            "statement": "A number is rational when it equals a quotient of two integers with nonzero denominator.",
+            "notes": "Not stated in the source. Added because the proof unpacks the rationality of e into a fraction."
+          },
+          {
+            "id": "p2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of irrational number",
+            "statement": "A real number is irrational when it is not rational.",
+            "notes": "Not stated in the source. Added because the source ends with e not being rational, while the theorem says e is irrational."
+          },
+          {
+            "id": "p3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of factorial",
+            "statement": "For a positive integer m, m! is the product of the integers from 1 to m, and 0! = 1.",
+            "notes": "Not stated separately in the source. Added because several steps write factorials out as products and cancel factors."
+          },
+          {
+            "id": "p4",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Maclaurin series of the exponential",
+            "statement": "For every real x, e^x is the sum over n >= 0 of x^n/n!.",
+            "notes": "The source names this series without writing out the general formula, which is supplied here. The subtype background_fact was chosen over imported_theorem because the source cites no named or numbered theorem."
+          },
+          {
+            "id": "p5",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "Geometric series formula",
+            "statement": "A geometric series with first term c and ratio r, where |r| < 1, converges to c/(1 - r).",
+            "notes": "The source gives only a reference (Example 3.2.4), so the result is stated as the step uses it. A cited example was treated like a cited exercise or lemma."
+          },
+          {
+            "id": "a1",
+            "role": "assumption",
+            "label": "Suppose e is rational",
+            "statement": "Suppose, for contradiction, that e is a rational number.",
+            "notes": "The source supposes this and writes e as a fraction in one sentence. The supposition and the choice of a and b are separate nodes because they have different roles."
+          },
+          {
+            "id": "s1",
+            "role": "construction",
+            "label": "Write e as a/b",
+            "statement": "Take positive integers a and b with e = a/b.",
+            "notes": "Encoded as a construction because later steps need the integers a and b themselves. That both can be taken positive uses e > 0, which the source does not mention."
+          },
+          {
+            "id": "s2",
+            "role": "assertion",
+            "label": "Series expression for a/b",
+            "statement": "Setting x = 1 in the exponential series gives a/b = e = the sum over n >= 0 of 1/n!."
+          },
+          {
+            "id": "s3",
+            "role": "assertion",
+            "label": "Multiply by b!",
+            "statement": "Multiplying both sides by b! gives a*b!/b = the sum over n >= 0 of b!/n!."
+          },
+          {
+            "id": "s4",
+            "role": "assertion",
+            "label": "Left-hand side is an integer",
+            "statement": "The quantity a*b!/b is an integer.",
+            "notes": "The source gives no reason. The implicit one is that b is a factor of b!, hence the edge from the factorial definition."
+          },
+          {
+            "id": "s5",
+            "role": "construction",
+            "label": "Split the series into A and B",
+            "statement": "Let A be the sum of b!/n! for n from 0 to b, and B the sum of b!/n! for n >= b+1, so that the whole series equals A + B.",
+            "notes": "This step both defines A and B and states the equality. Encoded as a construction because the rest of the proof works with A and B as objects. It is one node because the source gives it as one display."
+          },
+          {
+            "id": "s6",
+            "role": "assertion",
+            "label": "Factorial ratio for n at most b",
+            "statement": "When n <= b, cancelling the common factors turns b!/n! into the product (n+1)(n+2)...(b-1)b.",
+            "notes": "The source gives this after the step that uses it; the edge follows logical order. It is an assertion, not a premise, because the source derives it by calculation. For n = b the product is empty and equals 1, which the source does not say."
+          },
+          {
+            "id": "s7",
+            "role": "assertion",
+            "label": "A is a finite sum of integers",
+            "statement": "A equals the sum, for n from 0 to b, of the integer products (n+1)(n+2)...(b-1)b, so it is a finite sum of integers."
+          },
+          {
+            "id": "s8",
+            "role": "assertion",
+            "label": "A is an integer",
+            "statement": "A is an integer.",
+            "notes": "Kept separate from the previous node because the source draws it in its own sentence."
+          },
+          {
+            "id": "s9",
+            "role": "assertion",
+            "label": "B is positive",
+            "statement": "All the terms of B are strictly positive, so B > 0."
+          },
+          {
+            "id": "s10",
+            "role": "assertion",
+            "label": "Upper bound for each term of B",
+            "statement": "For n >= b+1, b!/n! is the reciprocal of the n-b factors b+1, ..., n, each at least b+1, so b!/n! <= 1/(b+1)^(n-b).",
+            "notes": "The source displays this as one chain, so it is one node. The range n >= b+1 is implicit in the source."
+          },
+          {
+            "id": "s11",
+            "role": "assertion",
+            "label": "When the bound is strict",
+            "statement": "The bound on b!/n! is strict for every n >= b+1 except n = b+1, where equality holds.",
+            "notes": "A separate node because the source states it in its own sentence."
+          },
+          {
+            "id": "s12",
+            "role": "assertion",
+            "label": "B is below a geometric series",
+            "statement": "Summing the bounds gives B < the sum over n >= b+1 of 1/(b+1)^(n-b) = 1/(b+1) + 1/(b+1)^2 + 1/(b+1)^3 + ...",
+            "notes": "The strict comparison and the written-out series form one displayed chain, so they are one node."
+          },
+          {
+            "id": "s13",
+            "role": "assertion",
+            "label": "Geometric series equals 1/b",
+            "statement": "The bounding series is geometric with first term and ratio 1/(b+1), and its sum simplifies to 1/b.",
+            "notes": "Separate from the previous node because the source starts a new sentence. The convergence condition 1/(b+1) < 1 holds because b is positive; the source does not check it explicitly."
+          },
+          {
+            "id": "s14",
+            "role": "assertion",
+            "label": "B lies strictly between 0 and 1",
+            "statement": "Since b is a positive integer, 1/b <= 1, and therefore 0 < B < 1.",
+            "notes": "The source joins this to the next claim with 'and thus'. They are two nodes because the next claim is not another link in a chain of inequalities and rests on a different reason."
+          },
+          {
+            "id": "s15",
+            "role": "assertion",
+            "label": "B is not an integer",
+            "statement": "B is not an integer.",
+            "notes": "Uses the unstated fact that no integer lies strictly between 0 and 1. See the preceding node for the decision to split."
+          },
+          {
+            "id": "x1",
+            "role": "contradiction",
+            "label": "Integer equals integer plus non-integer",
+            "statement": "The equation a*b!/b = A + B makes an integer equal to an integer plus a non-integer, which is impossible.",
+            "notes": "The combined equation and the contradiction are one sentence in the source, so they are one node. The conflict is among derived facts, so there is no direct edge from the assumption."
+          },
+          {
+            "id": "c1",
+            "role": "conclusion",
+            "label": "e is irrational",
+            "statement": "The supposition fails, so e is not rational; that is, e is irrational.",
+            "notes": "The source words this as e not being rational. The restatement as 'irrational' uses the definition premise p2. This node discharges the assumption directly."
+          }
+        ],
+        "edges": [
+          {
+            "from": "a1",
+            "to": "s1"
+          },
+          {
+            "from": "p1",
+            "to": "s1"
+          },
+          {
+            "from": "s1",
+            "to": "s2"
+          },
+          {
+            "from": "p4",
+            "to": "s2"
+          },
+          {
+            "from": "s2",
+            "to": "s3"
+          },
+          {
+            "from": "s1",
+            "to": "s3",
+            "notes": "Supplies the integer b whose factorial is the multiplier."
+          },
+          {
+            "from": "s1",
+            "to": "s4"
+          },
+          {
+            "from": "s3",
+            "to": "s4",
+            "notes": "The expression claimed to be an integer is the left-hand side of this equation."
+          },
+          {
+            "from": "p3",
+            "to": "s4"
+          },
+          {
+            "from": "s3",
+            "to": "s5"
+          },
+          {
+            "from": "s1",
+            "to": "s6",
+            "notes": "Supplies the positive integer b."
+          },
+          {
+            "from": "p3",
+            "to": "s6"
+          },
+          {
+            "from": "s5",
+            "to": "s7"
+          },
+          {
+            "from": "s6",
+            "to": "s7"
+          },
+          {
+            "from": "s7",
+            "to": "s8"
+          },
+          {
+            "from": "s5",
+            "to": "s9"
+          },
+          {
+            "from": "s1",
+            "to": "s10",
+            "notes": "Supplies the positive integer b."
+          },
+          {
+            "from": "p3",
+            "to": "s10"
+          },
+          {
+            "from": "s10",
+            "to": "s11"
+          },
+          {
+            "from": "s5",
+            "to": "s12"
+          },
+          {
+            "from": "s10",
+            "to": "s12"
+          },
+          {
+            "from": "s11",
+            "to": "s12",
+            "notes": "Makes the summed inequality strict."
+          },
+          {
+            "from": "s12",
+            "to": "s13",
+            "notes": "Supplies the series being evaluated."
+          },
+          {
+            "from": "p5",
+            "to": "s13"
+          },
+          {
+            "from": "s1",
+            "to": "s13",
+            "notes": "Positivity of b makes the common ratio less than 1."
+          },
+          {
+            "from": "s9",
+            "to": "s14"
+          },
+          {
+            "from": "s12",
+            "to": "s14"
+          },
+          {
+            "from": "s13",
+            "to": "s14"
+          },
+          {
+            "from": "s1",
+            "to": "s14",
+            "notes": "The source cites here that b is a positive integer."
+          },
+          {
+            "from": "s14",
+            "to": "s15"
+          },
+          {
+            "from": "s3",
+            "to": "x1"
+          },
+          {
+            "from": "s4",
+            "to": "x1"
+          },
+          {
+            "from": "s5",
+            "to": "x1"
+          },
+          {
+            "from": "s8",
+            "to": "x1"
+          },
+          {
+            "from": "s15",
+            "to": "x1"
+          },
+          {
+            "from": "x1",
+            "to": "c1"
+          },
+          {
+            "from": "a1",
+            "to": "c1",
+            "notes": "Discharge of the assumption."
+          },
+          {
+            "from": "p2",
+            "to": "c1"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "a1",
+            "scope_node_ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11",
+              "s12",
+              "s13",
+              "s14",
+              "s15",
+              "x1"
+            ],
+            "discharged_by_node_id": "c1"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "e-irrational.fourier-series.enc1.main",
+      "encoding_id": "e-irrational.fourier-series.enc1",
+      "target_node_id": "c1",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to its conclusion that e is irrational."
+    }
+  ]
+}

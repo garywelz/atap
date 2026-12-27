@@ -1,0 +1,14 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. I saw no other project material in this conversation. Baire's Theorem and this textbook are widely known, so general background knowledge from training can't be ruled out. I used it only to identify the lost overbars and to name the unstated background facts.
+
+**2. List every lookup you made.**
+None. I also ran no validator; I checked the graph against section 8 by reading it through.
+
+**3. Which instructions in this packet were unclear?**
+- **Background facts (section 2).** "A fact that appears only inside a displayed step stays in that step" doesn't say what counts as a displayed step. This affected the identity writing R as a union of singletons, which I made a premise.
+- **Definitions (section 2).** The definition test, read literally, would require nodes for elementary terms such as intersection and union. I treated those as notation.
+- **Stated facts left to the reader (section 2).** The packet doesn't say whether "you should verify" facts are `background_fact` or `imported_lemma`. I used `background_fact`.
+- **Recursive constructions (section 5).** The induction rules are written for proving statements P(n), not for choosing a sequence. I supplied a separate discharging node and an induction-principle premise that the source doesn't state.
+- **Universal phrases (section 2).** It is unclear whether "if j is a positive integer, then ..." within one sentence needs its own assumption node. I kept it as a quantifier.
+- **Implicit contradiction (section 5).** The packet doesn't say whether to expand a contradiction argument the source leaves implicit, as in the final sentence. I left it as one step.
+- **Nested assumptions (section 5).** Including an inner assumption in the outer scope is stated only for proof by cases. I applied the same rule to the inductive assumption inside part (b).

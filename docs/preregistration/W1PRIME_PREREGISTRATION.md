@@ -317,7 +317,65 @@ Gary accepted them on 2026-12-24.
 
 ## 10. Amendments
 
-None.
+### Amendment 1 (2026-12-27): departures during the test-set runs of the seven counting cases
+
+*Written after all seven counting cases had been profiled and their results read.* It changes no
+rule. It records, as §9 requires, the ways the runs departed from §§3–6 and from
+`OPERATOR_GUIDE.md` §2, and says for each whether any result had been seen when the departure was
+decided. Ledger entry: L-021. Records, session logs and results:
+`data/atlas/test-set/w1prime/`.
+
+**Instruments.** Every counting run used the frozen packet (`ENCODER_PACKET.md` 0.4.0, blob
+`caec2149…`), and every profile used the frozen pipeline 0.2.0 blobs of §3a; each profile records
+them. No instrument was changed. No encoding needed a repair (§6c).
+
+1. **G4, ChatGPT: a signed-out run, excluded.** The first ChatGPT run of G4 (2026-12-25, about
+   01:30 UTC) was made signed out in a private browser window, not in the non-personalized
+   temporary chat that the guide names, and its model was not shown. Gary excluded it at 01:42
+   UTC, **before any G4 result had been computed or read**, and a rerun of the identical message
+   in a signed-in temporary chat counts in its place. This ground for exclusion is not one that
+   §6b or §6c lists. The excluded encoding is kept and reported separately: it has a W1′ waist at
+   the auxiliary term l. Had it counted, G4 would be an agreed waist instead of a split, and the
+   match totals would be H-D 5, H-R 2.
+2. **P8, ChatGPT: a personalized run, excluded.** The first ChatGPT run of P8 (2026-12-27, about
+   21:54 UTC) was in a temporary chat whose page read "Personalized" and said that it could
+   reference memory, plugins and custom instructions; the model menu showed GPT-6.2 under
+   "Instant", not the 6.3 Astra Light model of the earlier ChatGPT runs. Gary excluded it at
+   21:59 UTC, **before any P8 result had been computed or read**, and the rerun counts. The
+   excluded encoding is kept and was not profiled.
+3. **ChatGPT runs in ordinary chats, not temporary chats.** The guide names a non-personalized
+   temporary chat. G2, G3 and the G4 rerun were temporary chats. Four counting runs were ordinary
+   signed-in chats, which ChatGPT saves:
+   - **P9** (2026-12-24). This was found only **after P9's result had been read**, so under §6c
+     it could not become an exclusion; the encoding is valid and declared blind, so it counts.
+   - **The P8 rerun, G1 and P2** (2026-12-27). Gary chose this at 22:05 UTC, **before P8's result
+     had been read**, because the temporary chat then offered only GPT-6.2. For these three runs,
+     screenshots of ChatGPT's settings that day show memory off, the reference to writing style
+     off, and custom instructions empty; each chat was new.
+4. **Sources and editions** (§3b names INVENTORY's sources):
+   - **G4:** the Open Logic text came from Gary's build of revision `8d13b50` (Release 26.12), not
+     the `2e19d09` that INVENTORY names. The section's source file is the same git blob at both
+     revisions. The message named `2e19d09`, by Gary's decision before the runs.
+   - **P8 and G1:** Axler's open-access PDF was the version dated 14 December 2026; INVENTORY
+     verified the version of 12 June 2026. The numbers and statements of the results used match;
+     the full texts were not compared.
+   - **P9:** INVENTORY does not say which of Smith's two proofs to use. Gary chose the main proof,
+     not the "Alternative proof", before the runs.
+   - **P2:** the German original was transcribed by hand from a scan of the printed pages,
+     because the scan's text layer was unusable. English translations were not used.
+   - **Excerpts:** for every case Gary chose the span of the source before the runs; each session
+     log records it.
+5. **Invisible characters in two pairs.** In P8 and G1, claude.ai removed invisible Unicode
+   variation selectors (6 and 10) that the PDF text extraction had attached to some symbols; the
+   ChatGPT encoder received them. The two encoders' copies of the message differed by those
+   characters only.
+6. **Records are transcriptions.** The replies were pasted by Gary and transcribed, so the saved
+   files are not byte-for-byte raw output (`data/atlas/raw/README.md`). They are kept with the
+   test-set records, as the calibration records were.
+
+**Effect.** None of these items changes the primary result of any counting encoding as profiled.
+Only item 1 involves a profiled encoding that would change an outcome if it counted; it is
+reported beside the verdict, never in its place.
 
 ## Related records
 
