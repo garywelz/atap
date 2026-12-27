@@ -54,3 +54,14 @@ Page: printed p. 629 in 8d13b50 (INVENTORY gives PDF p. 633 for 2e19d09).
   (memory and personalization off) counts in its place.
 - This exclusion is not one of the grounds §6b/§6c list, so it is a deviation under §9 and needs a
   dated §10 amendment with a ledger entry; Gary chose to write that amendment later.
+
+## 2026-12-27 23:05 UTC: exclusion withdrawn under §6c (Gary's decision)
+- A second review of PR #23 (Dot, ChatGPT, on the liaison thread) pointed out that the signed-out run is
+  blind and valid, so §6c makes it the first eligible ChatGPT encoding of G4, and the session type is not
+  a ground §6b or §6c lists. Gary chose to follow the frozen rule: the signed-out run counts (now
+  records/g4.chatgpt.json) and the rerun does not (now records/g4.chatgpt.rerun.NOT-COUNTED.json),
+  reported beside the verdict as the series as conducted.
+- This decision was made after every counting result had been read, including both G4 ChatGPT results.
+  It applies the rule as frozen rather than choosing between results; Amendment 1 item 1 records it.
+- The rerun's session was taken to be a temporary chat because Gary had been asked for one; he did not
+  restate it, and no screenshot of it was recorded.

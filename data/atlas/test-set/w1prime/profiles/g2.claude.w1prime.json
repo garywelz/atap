@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/g2.claude.json",
+  "record": "records/g2.claude.json",
   "encoding_id": "e-irrational.fourier-series.enc1",
   "scope_id": "e-irrational.fourier-series.enc1.main",
   "environment": {

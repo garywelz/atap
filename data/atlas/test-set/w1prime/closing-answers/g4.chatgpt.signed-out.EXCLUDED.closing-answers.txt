@@ -1,8 +1,0 @@
-Section 9: Required answers
-
-1. Did you see any material from this project beyond this packet and the source text?
-   No.
-2. List every lookup you made.
-   None.
-3. Which instructions in this packet were unclear?
-   No materially unclear instructions. One judgment call was treating the explicitly introduced auxiliary terms as construction nodes rather than separate premise nodes. The displayed beta-reduction calculation was treated as a single assertion, consistent with the packet's rule for a combined calculation.

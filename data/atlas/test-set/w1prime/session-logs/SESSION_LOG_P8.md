@@ -61,3 +61,9 @@ INVENTORY verified the 12 June 2026 PDF. Numbers and statements of 2.1, 2.2, 2.4
   Logged before any P8 result was computed.
 - 22:16 UTC: profiled. Both encodings: no W1′ waist (no derived dominator of the target), with and
   without definitions; no single removal flips. Agreed: no waist.
+
+## 2026-12-27, after the series: blind flag of the excluded run
+- Following §6b ("exposure that cannot be ruled out" makes an encoding blind: false), the excluded
+  personalized run's record now has blind: false, with an operator note; the encoder's declaration is
+  unchanged in closing-answers/. No exposure is known; it cannot be ruled out. This makes the 21:59 UTC
+  exclusion one that §6b provides for.

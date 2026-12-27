@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/g2.chatgpt.json",
+  "record": "records/g2.chatgpt.json",
   "encoding_id": "e-irrational.fourier.enc1",
   "scope_id": "e-irrational.fourier.enc1.main",
   "environment": {

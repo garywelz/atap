@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/g4.claude.json",
+  "record": "records/g4.claude.json",
   "encoding_id": "lambda-fixed-point.self-application.enc1",
   "scope_id": "lambda-fixed-point.self-application.enc1.main",
   "environment": {

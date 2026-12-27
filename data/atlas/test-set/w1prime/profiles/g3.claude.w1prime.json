@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/g3.claude.json",
+  "record": "records/g3.claude.json",
   "encoding_id": "loeb-theorem.diagonalization.enc1",
   "scope_id": "loeb-theorem.diagonalization.enc1.main",
   "environment": {

@@ -622,10 +622,11 @@ pre-registration is frozen. This entry says so plainly.*
 - **Related artifacts:** L-014, L-017, L-018, L-019; `ENCODER_PACKET.md` §5 and §8;
   `scripts/atlas/atlas_profile.py` step 1b; `test_profile.py` `AssumptionsAreRoots`.
 
-## L-021 — W1′ test set, seven counting cases: the pattern favors H-D, 4 to 2
+## L-021 — W1′ test set, seven counting cases: the pattern favors H-D, 5 to 2
 
-*2026-12-27. Written after all seven counting cases had been profiled and read. The verdict is
-the one the frozen pre-registration (§6d) defines; the observations under **Caveats** were made
+*2026-12-27. Written after all seven counting cases had been profiled and read, and revised the
+same day after a second review (Dot, ChatGPT). The verdict is the one the frozen pre-registration
+(§6d) defines, with the encodings that §6c counts. The observations under **Conjecture** were made
 after seeing the results.*
 
 - **Question:** On the seven counting cases, does a W1′ waist track the proof's logical role
@@ -633,39 +634,47 @@ after seeing the results.*
 - **Origin:** The W1′ pre-registration (`docs/preregistration/W1PRIME_PREREGISTRATION.md`,
   frozen at `92f6f6d`, 2026-12-24). Runs on 2026-12-24 and 2026-12-27, one Claude and one ChatGPT
   encoding per case under packet 0.4.0, profiled with pipeline 0.2.0. Records, closing answers,
-  profiles and session logs: `data/atlas/test-set/w1prime/`.
+  profiles, session logs and file hashes: `data/atlas/test-set/w1prime/`.
 - **Evidence already seen:** the calibration (L-020) and the legacy graphs; none of the seven
   counting cases had been encoded before these runs.
 - **Result (primary, with definition premises):**
-  - **Agreed waist:** P2, G2 (both *refutes, not diagonal*); P9, G3 (both *constructs,
+  - **Agreed waist:** P2, G2 (both *refutes, not diagonal*); P9, G3, G4 (all *constructs,
     diagonal*).
   - **Agreed no waist:** P8, G1 (both *refutes, not diagonal*).
-  - **Split:** G4 (*constructs, diagonal*). The one-edge reason: the ChatGPT encoding feeds the
-    node that introduces g from a `theorem_condition` premise, which makes it a derived step with
-    C=1 that every path passes through.
-  - **Matches:** H-D 4 (P8, G1, P9, G3), H-R 2 (P2, G2). One split, so §6d rule 2 does not apply,
-    and the pattern is described as **favoring H-D**. No significance test (n = 7).
+  - **Splits:** none.
+  - **Matches:** H-D 5 (P8, G1, P9, G3, G4), H-R 2 (P2, G2). Under §6d rule 3 the pattern is
+    described as **favoring H-D**. No significance test (n = 7).
   - **Without definition premises** (reported beside, does not vote): G2 loses its waist in both
-    encodings, so H-D 5, H-R 1.
-  - **Excluded runs:** the signed-out ChatGPT encoding of G4, excluded before G4 was read, has a
-    waist; had it counted, the totals would be H-D 5, H-R 2. The personalized ChatGPT encoding of
-    P8 was excluded before P8 was read and not profiled. Both are in Amendment 1.
+    encodings, so H-D 6, H-R 1.
+- **The series as conducted** (reported beside the verdict, never in its place): during the runs
+  the first G4 ChatGPT run, made signed out, was excluded on a ground that §6b and §6c do not list,
+  and a rerun counted. With the rerun, G4 is a split and the totals are H-D 4, H-R 2 (without
+  definitions 5 to 1). The split has a one-edge reason: the rerun feeds the node that introduces g
+  from a `theorem_condition` premise, which makes it a derived step with C=1 that every path
+  passes through. Gary chose on 2026-12-27, after all results had been read, to apply §6c as
+  frozen (Amendment 1, item 1). Both selections favor H-D.
 - **Conjecture:** None adopted. Post hoc, the *refutes, not diagonal* cell divides by proof shape:
   the waist appears where the whole proof runs through one opening construction (P2's first nested
   interval, G2's writing e as a/b) and is absent where the last step joins two independently
   proved lines of argument (P8's two lemmas; G1's Baire theorem and the facts about singletons).
-  In the *constructs, diagonal* cell every agreed case has a waist at the diagonal construction.
+  Both encoders found local waists in P8 and G1 despite no binding waist; in P8 they lie one in
+  each lemma, in G1 both lie inside the proof of Baire's theorem. In the *constructs, diagonal*
+  cell every case has an agreed waist at the diagonal construction.
 - **Status:** `exploratory`, as L-013 frames the whole series.
 - **Validation plan:**
   - Run the eight non-counting cases (P6, P7a, P4-lemma, P1, P7b, P5, P10, P11) and report them
     case by case (§6d); their matches count for neither hypothesis.
-  - The proof-shape observation above is a new conjecture. It is not tested by these data, which
-    suggested it; Phase 2 (L-013) is where it could be tested on unseen proofs.
+  - The proof-shape observation above is a new conjecture. These data suggested it, so they cannot
+    test it; Phase 2 (L-013) is where it could be tested on unseen proofs.
 - **Caveats:**
-  - Seven cases, two encoder families, one encoding each per case.
-  - The departures listed in Amendment 1 (session types, two exclusions, edition differences,
-    invisible characters, transcribed records). None changes a counting encoding's result.
+  - Seven cases, two encoder families, one counting encoding each per case. The cases are not
+    independent trials: P2, P8 and G1 are three proofs of the same theorem (§1).
+  - The departures in Amendment 1: session types, one exclusion withdrawn and one confirmed,
+    edition and excerpt choices, invisible characters removed from two Claude copies, encoders'
+    own text repairs, and records that are transcriptions. No saved graph was edited and nothing
+    was rescored under a changed instrument; item 1 changes which G4 encoding counts.
   - G2's waist depends on the definition of rational in both encodings.
-  - The calibration showed that one edge can decide a waist (L-018, L-020); G4 is such a case.
-- **Related artifacts:** L-013, L-014, L-018, L-020; the pre-registration §§5, 6d, 10
+  - The calibration showed that one edge can decide a waist (L-018, L-020); the G4 rerun is such a
+    case.
+- **Related artifacts:** L-013, L-014, L-018, L-020; the pre-registration §§5, 6c, 6d, 10
   (Amendment 1); `data/atlas/test-set/w1prime/RESULTS.md`.

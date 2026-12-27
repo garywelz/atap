@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/p9.chatgpt.json",
+  "record": "records/p9.chatgpt.json",
   "encoding_id": "diagonalization-lemma.direct.enc1",
   "scope_id": "diagonalization-lemma.direct.enc1.main",
   "environment": {

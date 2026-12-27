@@ -1,19 +1,8 @@
-**1. Did you see any material from this project beyond this packet and the source text?**
+Section 9: Required answers
 
-No.
-
-**2. List every lookup you made.**
-
-None.
-
-**3. Which instructions in this packet were unclear?**
-
-The following points required interpretation:
-
-- **Local definitions versus definition premises:** Whether the defining equation for `diag` requires a separate definition premise when it is itself introduced as a construction. I retained it within the construction to avoid duplicating the same mathematical step.
-- **Implicit conclusion granularity:** Whether beta equivalence, existential witnessing, and universal generalization should receive separate nodes when the source does not explicitly state those inferences. I combined them in the conclusion to preserve the source's level of detail.
-- **Theorem condition versus arbitrary-object introduction:** Whether the condition that g is a lambda term and the introduction of arbitrary g should be represented separately. I used separate nodes to satisfy both explicit role requirements.
-- **Implicit variable freshness:** The source does not explicitly address variable capture in its construction. I recorded the necessary qualification in the encoding notes rather than adding an unsupported construction step.
-- **Extent of the source argument:** The source continues with Curry's and Turing's combinators after establishing the requested result. I excluded those subsequent results from the graph.
-
-There were no other unresolved ambiguities or blockers. The graph satisfies the structural checks in section 8.
+1. Did you see any material from this project beyond this packet and the source text?
+   No.
+2. List every lookup you made.
+   None.
+3. Which instructions in this packet were unclear?
+   No materially unclear instructions. One judgment call was treating the explicitly introduced auxiliary terms as construction nodes rather than separate premise nodes. The displayed beta-reduction calculation was treated as a single assertion, consistent with the packet's rule for a combined calculation.

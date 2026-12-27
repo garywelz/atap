@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/p8.claude.json",
+  "record": "records/p8.claude.json",
   "encoding_id": "reals-uncountable.outer-measure.enc1",
   "scope_id": "reals-uncountable.outer-measure.enc1.main",
   "environment": {

@@ -39,3 +39,11 @@ otherwise verbatim (LaTeX-style macros). Printed p. 181.
 
 ## Exclusions
 None. Logged before any P9 result was computed.
+
+## 2026-12-27, after the series: why the ChatGPT run counts (Gary's decision, 23:21 UTC)
+- A second review (Dot, ChatGPT) asked how this run's exposure is ruled out, since its memory setting
+  was not checked in the session. The evidence recorded at the time: Gary's statement that evening,
+  reporting the G2 ChatGPT run, that memory and personalization were turned off; this log's "personalization
+  off as before", written before the result; and the 9:04 PM ET screenshot, which shows only the new chat
+  with the pasted message and the model name, with no personalization notice. G2 and G3 count on the same
+  kind of evidence. Gary decided it counts, rather than being replaced by a fresh run under §6b.

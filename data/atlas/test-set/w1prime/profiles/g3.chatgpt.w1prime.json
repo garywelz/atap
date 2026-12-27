@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/g3.chatgpt.json",
+  "record": "records/g3.chatgpt.json",
   "encoding_id": "loeb.diagonalization.enc1",
   "scope_id": "loeb.diagonalization.enc1.main",
   "environment": {

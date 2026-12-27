@@ -1,5 +1,5 @@
 {
-  "record": "/mnt/project-files/atap-test-set/records/p8.chatgpt.json",
+  "record": "records/p8.chatgpt.json",
   "encoding_id": "real-uncountability.outer-measure.enc1",
   "scope_id": "real-uncountability.outer-measure.enc1.main",
   "environment": {
