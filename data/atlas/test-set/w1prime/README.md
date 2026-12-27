@@ -64,5 +64,5 @@ during the runs: Amendment 1 in §10 of the pre-registration, and ledger entry L
 - **Profiles were regenerated from these copies** on 2026-12-27, so that each names its record
   by a path in this folder. Every result, count and candidate is the same as in the profiles
   first computed during the runs. One field is not stable between runs of the frozen profiler:
-  the witness paths it lists for V (in P2's Claude profile one listed path differs); the counts
-  C and V do not change.
+  the witness paths it lists for V (in P2's Claude profile two of the listed
+  paths differ); the counts C and V do not change.

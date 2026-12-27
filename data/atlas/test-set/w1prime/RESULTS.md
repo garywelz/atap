@@ -44,6 +44,10 @@ Node ids are local to each encoding; agreement is on presence alone (§6d).
   (H-D 6, H-R 1) is reported beside the verdict and does not vote.
 - **Not independent observations:** P2, P8 and G1 are three proofs of the same theorem by
   related developers (§1), so the seven cases are not seven independent trials.
+- **Conditional on P9's eligibility:** the verdict counts P9's ChatGPT encoding on the evidence
+  recorded at the time (Amendment 1, item 3), which Gary judged sufficient. A reader who judges
+  that evidence insufficient would treat P9 as missing and withhold the seven-case verdict under
+  §6e; it would not count as a negative.
 
 ## The series as conducted (reported beside the verdict, never in its place)
 

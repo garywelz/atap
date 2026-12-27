@@ -67,3 +67,10 @@ INVENTORY verified the 12 June 2026 PDF. Numbers and statements of 2.1, 2.2, 2.4
   personalized run's record now has blind: false, with an operator note; the encoder's declaration is
   unchanged in closing-answers/. No exposure is known; it cannot be ruled out. This makes the 21:59 UTC
   exclusion one that §6b provides for.
+
+## 2026-12-27, after the series: correction to the run 2b entry
+- The entry above says the counting line was "Logged before any P8 result was computed." The files cannot
+  show that: the log's timestamp records only its last write (22:15:39 UTC), after the profiles were
+  written (22:14:50–51). Gary's settings screenshots, on which the decision rests, came at 22:14:36,
+  before the profiles. That sentence is superseded by Amendment 1, item 3, which gives the ordering as
+  unknown. The original entry is kept as written.

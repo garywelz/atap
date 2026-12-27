@@ -673,6 +673,9 @@ after seeing the results.*
     edition and excerpt choices, invisible characters removed from two Claude copies, encoders'
     own text repairs, and records that are transcriptions. No saved graph was edited and nothing
     was rescored under a changed instrument; item 1 changes which G4 encoding counts.
+  - The verdict is conditional on Gary's judgment that P9's ChatGPT encoding is eligible on the
+    evidence recorded at the time (Amendment 1, item 3). A stricter reader would treat P9 as
+    missing and withhold the verdict under §6e, not count it as a negative.
   - G2's waist depends on the definition of rational in both encodings.
   - The calibration showed that one edge can decide a waist (L-018, L-020); the G4 rerun is such a
     case.
