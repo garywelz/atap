@@ -1,0 +1,13 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. My session context did show the working directory name (`C:\atap-runs\P7a-claude`) and a related memory-folder path, but no contents of either, and no other encodings or project files. Cantor's diagonal argument is also well known, so I have general background knowledge of it from training.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+- **Arbitrary objects or assumptions (section 2):** "Let E_1, E_2, ... be any series of elements of M" fits both the rule for arbitrary objects (construction) and the rule for suppositions made to prove a general claim (assumption). I chose construction.
+- **Theorem conditions or given objects (section 2):** It is unclear whether the two distinct symbols are a theorem condition or objects introduced by the proof. I chose construction.
+- **Definitions made inside the proof (section 2):** The packet does not say whether an object the proof defines, such as M, also needs a definition premise when later steps unpack it. I used only the construction node.
+- **Joined equalities (section 6):** It is unclear whether the "chain" rule covers a general equality followed by "so in particular" and a special case. I kept them as one node.
+- **Unused examples (section 6):** The packet does not say what to do with illustrative examples that no step uses. I omitted them and recorded this in the notes.
+- **Exact negation (section 5):** It is unclear whether an assumption counts as "exactly the negation of the theorem" when that depends on unpacking a definition. I treated it as such.

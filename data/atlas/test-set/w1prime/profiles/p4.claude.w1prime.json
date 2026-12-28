@@ -1,0 +1,1553 @@
+{
+  "record": "data/atlas/test-set/w1prime/records/p4.claude.json",
+  "encoding_id": "cohen-real-is-new.density.enc1",
+  "scope_id": "cohen-real-is-new.density.enc1.lemma",
+  "environment": {
+    "blobs_used": {
+      "docs/atlas/ENCODER_PACKET.md": "caec21490eafac139e01f5d452712ba0563f2a15",
+      "docs/atlas/ENCODING_PROTOCOL.md": "54431c4861f66a77b88f31a3a31782757cca45cb",
+      "docs/atlas/OPERATOR_GUIDE.md": "ae40893ccc6bfe01108f4f2670ef744b4e0d353f",
+      "docs/atlas/schema/atlas.schema.json": "2faee5575253310907e249a9f26015c8dfd1c5ca",
+      "scripts/atlas/atlas_profile.py": "39a5da2c6b5744c2d403ef234a67560c64ebe01e",
+      "scripts/atlas/moves.py": "3ad8ddb675941e50bc077af6356d5de2dd1ccf29",
+      "scripts/atlas/gen_mermaid.py": "5068fcbfde117edb06620b6207997da5c189c962"
+    },
+    "pipeline_version": "0.2.0",
+    "moves_version": "0.1.0",
+    "python": "3.13.18",
+    "networkx": "3.7",
+    "jsonschema": "4.26.0"
+  },
+  "primary": {
+    "waist": false,
+    "status": "no derived dominator of t",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": []
+  },
+  "primary_sensitivity": {
+    "transitive_reduction_waist": [],
+    "original_w1": {
+      "status": "no dominator of t",
+      "dominators_of_t": []
+    }
+  },
+  "definition_premises": [
+    "def-add",
+    "def-dense",
+    "def-domain",
+    "def-filter",
+    "def-function",
+    "def-generic",
+    "def-real"
+  ],
+  "without_definitions": {
+    "chain": [
+      "def-add",
+      "def-dense",
+      "def-domain",
+      "def-filter",
+      "def-function",
+      "def-generic",
+      "def-real"
+    ],
+    "waist": false,
+    "status": "no derived dominator of t",
+    "node": null,
+    "members": null,
+    "C": null,
+    "V": null,
+    "capsule": null,
+    "candidates": []
+  },
+  "single_removals": {
+    "def-add": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def-dense": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def-domain": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def-filter": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def-function": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def-generic": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    },
+    "def-real": {
+      "waist": false,
+      "status": "no derived dominator of t",
+      "node": null,
+      "members": null,
+      "C": null,
+      "V": null,
+      "capsule": null,
+      "candidates": [],
+      "flips_primary": false
+    }
+  },
+  "full_profile_primary": {
+    "pipeline_version": "0.2.0",
+    "record_id": "cohen-real-is-new.density.enc1",
+    "source_encoding_id": "cohen-real-is-new.density.enc1",
+    "transform": null,
+    "transform_version": null,
+    "scope_id": "cohen-real-is-new.density.enc1.lemma",
+    "target_node_id": "c-differs-from-f",
+    "target_kind": "designated_lemma",
+    "views": {
+      "labeled": {
+        "input_size": {
+          "nodes": 9,
+          "edges": 9
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 22,
+          "roles": {
+            "assertion": 5,
+            "assumption": 3,
+            "conclusion": 1,
+            "construction": 6,
+            "inference": 2,
+            "premise": 5
+          }
+        },
+        "assumptions": {
+          "introduced": 0,
+          "discharged": 0,
+          "max_nesting_depth": 0
+        },
+        "provenance": [
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "Dn-dense",
+            "role": "inference"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "assume-pairs",
+            "role": "assumption"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "c-function",
+            "role": "inference"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "c-subset",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-in",
+            "role": "assumption"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-in-result",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-out",
+            "role": "assumption"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-out-result",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-split",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "common-ext",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "conclusion",
+            "role": "conclusion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-dense",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-domain",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-filter",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-function",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-real",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "dom-c",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "fix-n",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "i-equals-j",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "pick-p",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "pick-pi-pj",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "set-Dn",
+            "role": "construction"
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "c-differs-from-f",
+            "absorbed": "disagreeing-condition",
+            "absorbed_members": [
+              "disagreeing-condition"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "disagreeing-condition",
+              "c-differs-from-f"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "c-differs-from-f",
+            "absorbed": "set-Df",
+            "absorbed_members": [
+              "set-Df"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "set-Df",
+              "c-differs-from-f"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 9,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 9,
+              "edges": 9,
+              "roots": 6,
+              "derived": 3,
+              "depth": 3,
+              "width_by_level": [
+                6,
+                1,
+                1,
+                1
+              ],
+              "max_width": 6,
+              "in_degree": {
+                "0": 6,
+                "2": 1,
+                "3": 1,
+                "4": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 7,
+                "2": 1
+              },
+              "branching_nodes": 1,
+              "merging_nodes": 3,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.375,
+              "max_width": 0.6666666666666666,
+              "width_by_level": [
+                0.6666666666666666,
+                0.1111111111111111,
+                0.1111111111111111,
+                0.1111111111111111
+              ],
+              "branching_nodes": 0.1111111111111111,
+              "merging_nodes": 0.3333333333333333,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 7,
+              "edges": 6,
+              "roots": 6,
+              "derived": 1,
+              "depth": 1,
+              "width_by_level": [
+                6,
+                1
+              ],
+              "max_width": 6,
+              "in_degree": {
+                "0": 6,
+                "6": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 6
+              },
+              "branching_nodes": 0,
+              "merging_nodes": 1,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.16666666666666666,
+              "max_width": 0.8571428571428571,
+              "width_by_level": [
+                0.8571428571428571,
+                0.14285714285714285
+              ],
+              "branching_nodes": 0.0,
+              "merging_nodes": 0.14285714285714285,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.2222222222222222,
+          "absorbed_into_t": {
+            "count": 2,
+            "members": [
+              "disagreeing-condition",
+              "set-Df"
+            ],
+            "roles": [
+              "construction",
+              "construction"
+            ]
+          },
+          "waist": {
+            "status": "no derived dominator of t",
+            "target": "c-differs-from-f",
+            "dominator_tree": {
+              "c-differs-from-f": "super-source"
+            },
+            "dominators_of_t": [],
+            "candidates": [],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": []
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "Df-dense",
+                "capsule": false,
+                "members": [
+                  "Df-dense"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "c-differs-from-f",
+                "capsule": false,
+                "members": [
+                  "c-differs-from-f",
+                  "disagreeing-condition",
+                  "set-Df"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction",
+                  "construction"
+                ]
+              },
+              {
+                "id": "cond-G",
+                "capsule": false,
+                "members": [
+                  "cond-G"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "cond-c",
+                "capsule": false,
+                "members": [
+                  "cond-c"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def-add",
+                "capsule": false,
+                "members": [
+                  "def-add"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def-generic",
+                "capsule": false,
+                "members": [
+                  "def-generic"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "fix-f",
+                "capsule": false,
+                "members": [
+                  "fix-f"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "Df-dense",
+                "c-differs-from-f"
+              ],
+              [
+                "cond-G",
+                "c-differs-from-f"
+              ],
+              [
+                "cond-c",
+                "c-differs-from-f"
+              ],
+              [
+                "def-add",
+                "c-differs-from-f"
+              ],
+              [
+                "def-generic",
+                "c-differs-from-f"
+              ],
+              [
+                "fix-f",
+                "c-differs-from-f"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 9,
+                "edges": 8,
+                "roots": 6,
+                "derived": 3,
+                "depth": 3,
+                "width_by_level": [
+                  6,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 6,
+                "in_degree": {
+                  "0": 6,
+                  "2": 2,
+                  "4": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 8
+                },
+                "branching_nodes": 0,
+                "merging_nodes": 3,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.375,
+                "max_width": 0.6666666666666666,
+                "width_by_level": [
+                  0.6666666666666666,
+                  0.1111111111111111,
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "branching_nodes": 0.0,
+                "merging_nodes": 0.3333333333333333,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 7,
+                "edges": 6,
+                "roots": 6,
+                "derived": 1,
+                "depth": 1,
+                "width_by_level": [
+                  6,
+                  1
+                ],
+                "max_width": 6,
+                "in_degree": {
+                  "0": 6,
+                  "6": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 6
+                },
+                "branching_nodes": 0,
+                "merging_nodes": 1,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.16666666666666666,
+                "max_width": 0.8571428571428571,
+                "width_by_level": [
+                  0.8571428571428571,
+                  0.14285714285714285
+                ],
+                "branching_nodes": 0.0,
+                "merging_nodes": 0.14285714285714285,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.2222222222222222,
+            "absorbed_into_t": {
+              "count": 2,
+              "members": [
+                "disagreeing-condition",
+                "set-Df"
+              ],
+              "roles": [
+                "construction",
+                "construction"
+              ]
+            },
+            "waist": {
+              "status": "no derived dominator of t",
+              "target": "c-differs-from-f",
+              "dominator_tree": {
+                "c-differs-from-f": "super-source"
+              },
+              "dominators_of_t": [],
+              "candidates": [],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": []
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "Df-dense",
+                  "capsule": false,
+                  "members": [
+                    "Df-dense"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "c-differs-from-f",
+                  "capsule": false,
+                  "members": [
+                    "c-differs-from-f",
+                    "disagreeing-condition",
+                    "set-Df"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "construction",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "cond-G",
+                  "capsule": false,
+                  "members": [
+                    "cond-G"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "cond-c",
+                  "capsule": false,
+                  "members": [
+                    "cond-c"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def-add",
+                  "capsule": false,
+                  "members": [
+                    "def-add"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def-generic",
+                  "capsule": false,
+                  "members": [
+                    "def-generic"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "fix-f",
+                  "capsule": false,
+                  "members": [
+                    "fix-f"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "Df-dense",
+                  "c-differs-from-f"
+                ],
+                [
+                  "cond-G",
+                  "c-differs-from-f"
+                ],
+                [
+                  "cond-c",
+                  "c-differs-from-f"
+                ],
+                [
+                  "def-add",
+                  "c-differs-from-f"
+                ],
+                [
+                  "def-generic",
+                  "c-differs-from-f"
+                ],
+                [
+                  "fix-f",
+                  "c-differs-from-f"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.1111111111111111,
+            "edges_removed_by_transitive_reduction": 1
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 3,
+            "waists": [],
+            "count": 0
+          }
+        },
+        "roles": {
+          "role_distribution": {
+            "source": 0,
+            "premise": 5,
+            "assumption": 0,
+            "construction": 3,
+            "assertion": 1,
+            "inference": 0,
+            "algorithm_capsule": 0,
+            "contradiction": 0,
+            "conclusion": 0
+          },
+          "role_distribution_note": "source is always 0: Source is theorem metadata, never a node",
+          "role_transition_matrix": {
+            "premise": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 4,
+              "assertion": 1,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "assumption": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "construction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 2,
+              "assertion": 2,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "assertion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "inference": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "algorithm_capsule": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "contradiction": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            },
+            "conclusion": {
+              "premise": 0,
+              "assumption": 0,
+              "construction": 0,
+              "assertion": 0,
+              "inference": 0,
+              "algorithm_capsule": 0,
+              "contradiction": 0,
+              "conclusion": 0
+            }
+          },
+          "role_transition_matrix_note": "8x8 over the roles that occur as nodes (Source is never a node); computed on the graph before capsule contraction and reduction; rows = from-role, columns = to-role; recorded only, not interpreted",
+          "premise_subtypes": {
+            "axiom": 0,
+            "definition": 2,
+            "imported_theorem": 0,
+            "imported_lemma": 1,
+            "background_fact": 0,
+            "theorem_condition": 2,
+            "unspecified": 0
+          },
+          "roots_by_role": {
+            "construction": [
+              "fix-f"
+            ],
+            "premise": [
+              "Df-dense",
+              "cond-G",
+              "cond-c",
+              "def-add",
+              "def-generic"
+            ]
+          }
+        }
+      },
+      "unlabeled": {
+        "input_size": {
+          "nodes": 9,
+          "edges": 9
+        },
+        "ignored_edges_into_assumptions": {
+          "count": 0,
+          "edges": [],
+          "note": "step 1b (pipeline 0.2.0): read as absent by every measure, including input_size, the role-transition matrix and AND/OR counts"
+        },
+        "dropped_not_ancestor_of_t": {
+          "count": 22,
+          "roles": {
+            "assertion": 5,
+            "assumption": 3,
+            "conclusion": 1,
+            "construction": 6,
+            "inference": 2,
+            "premise": 5
+          }
+        },
+        "assumptions": {
+          "introduced": 0,
+          "discharged": 0,
+          "max_nesting_depth": 0
+        },
+        "provenance": [
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "Dn-dense",
+            "role": "inference"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "assume-pairs",
+            "role": "assumption"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "c-function",
+            "role": "inference"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "c-subset",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-in",
+            "role": "assumption"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-in-result",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-out",
+            "role": "assumption"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-out-result",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "case-split",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "common-ext",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "conclusion",
+            "role": "conclusion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-dense",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-domain",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-filter",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-function",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "def-real",
+            "role": "premise"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "dom-c",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "fix-n",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "i-equals-j",
+            "role": "assertion"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "pick-p",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "pick-pi-pj",
+            "role": "construction"
+          },
+          {
+            "step": 2,
+            "rule": "not-an-ancestor-of-t",
+            "removed": "set-Dn",
+            "role": "construction"
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "c-differs-from-f",
+            "absorbed": "disagreeing-condition",
+            "absorbed_members": [
+              "disagreeing-condition"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "disagreeing-condition",
+              "c-differs-from-f"
+            ]
+          },
+          {
+            "step": 7,
+            "rule": "series-contraction",
+            "into": "c-differs-from-f",
+            "absorbed": "set-Df",
+            "absorbed_members": [
+              "set-Df"
+            ],
+            "absorbed_roles": [
+              "construction"
+            ],
+            "round": 1,
+            "edge": [
+              "set-Df",
+              "c-differs-from-f"
+            ]
+          }
+        ],
+        "warnings": [],
+        "limitations": {
+          "dependency_types": {
+            "AND": 9,
+            "OR": 0
+          },
+          "note": "dependency_type is not used by any measure (AND/OR limitation)"
+        },
+        "structure": {
+          "before_reduction": {
+            "raw": {
+              "nodes": 9,
+              "edges": 9,
+              "roots": 6,
+              "derived": 3,
+              "depth": 3,
+              "width_by_level": [
+                6,
+                1,
+                1,
+                1
+              ],
+              "max_width": 6,
+              "in_degree": {
+                "0": 6,
+                "2": 1,
+                "3": 1,
+                "4": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 7,
+                "2": 1
+              },
+              "branching_nodes": 1,
+              "merging_nodes": 3,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.375,
+              "max_width": 0.6666666666666666,
+              "width_by_level": [
+                0.6666666666666666,
+                0.1111111111111111,
+                0.1111111111111111,
+                0.1111111111111111
+              ],
+              "branching_nodes": 0.1111111111111111,
+              "merging_nodes": 0.3333333333333333,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "after_reduction": {
+            "raw": {
+              "nodes": 7,
+              "edges": 6,
+              "roots": 6,
+              "derived": 1,
+              "depth": 1,
+              "width_by_level": [
+                6,
+                1
+              ],
+              "max_width": 6,
+              "in_degree": {
+                "0": 6,
+                "6": 1
+              },
+              "out_degree": {
+                "0": 1,
+                "1": 6
+              },
+              "branching_nodes": 0,
+              "merging_nodes": 1,
+              "capsules": 0,
+              "capsule_sizes": []
+            },
+            "normalized": {
+              "depth": 0.16666666666666666,
+              "max_width": 0.8571428571428571,
+              "width_by_level": [
+                0.8571428571428571,
+                0.14285714285714285
+              ],
+              "branching_nodes": 0.0,
+              "merging_nodes": 0.14285714285714285,
+              "capsules_per_derived": 0.0
+            }
+          },
+          "fraction_nodes_removed_by_reduction": 0.2222222222222222,
+          "absorbed_into_t": {
+            "count": 2,
+            "members": [
+              "disagreeing-condition",
+              "set-Df"
+            ],
+            "roles": [
+              "construction",
+              "construction"
+            ]
+          },
+          "waist": {
+            "status": "no derived dominator of t",
+            "target": "c-differs-from-f",
+            "dominator_tree": {
+              "c-differs-from-f": "super-source"
+            },
+            "dominators_of_t": [],
+            "candidates": [],
+            "capsule_bottleneck": [],
+            "capsule_w1prime": [],
+            "noncapsule_w1prime": []
+          },
+          "reduced_graph": {
+            "nodes": [
+              {
+                "id": "Df-dense",
+                "capsule": false,
+                "members": [
+                  "Df-dense"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "c-differs-from-f",
+                "capsule": false,
+                "members": [
+                  "c-differs-from-f",
+                  "disagreeing-condition",
+                  "set-Df"
+                ],
+                "roles": [
+                  "assertion",
+                  "construction",
+                  "construction"
+                ]
+              },
+              {
+                "id": "cond-G",
+                "capsule": false,
+                "members": [
+                  "cond-G"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "cond-c",
+                "capsule": false,
+                "members": [
+                  "cond-c"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def-add",
+                "capsule": false,
+                "members": [
+                  "def-add"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "def-generic",
+                "capsule": false,
+                "members": [
+                  "def-generic"
+                ],
+                "roles": [
+                  "premise"
+                ]
+              },
+              {
+                "id": "fix-f",
+                "capsule": false,
+                "members": [
+                  "fix-f"
+                ],
+                "roles": [
+                  "construction"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "Df-dense",
+                "c-differs-from-f"
+              ],
+              [
+                "cond-G",
+                "c-differs-from-f"
+              ],
+              [
+                "cond-c",
+                "c-differs-from-f"
+              ],
+              [
+                "def-add",
+                "c-differs-from-f"
+              ],
+              [
+                "def-generic",
+                "c-differs-from-f"
+              ],
+              [
+                "fix-f",
+                "c-differs-from-f"
+              ]
+            ]
+          }
+        },
+        "sensitivity": {
+          "transitive_reduction": {
+            "before_reduction": {
+              "raw": {
+                "nodes": 9,
+                "edges": 8,
+                "roots": 6,
+                "derived": 3,
+                "depth": 3,
+                "width_by_level": [
+                  6,
+                  1,
+                  1,
+                  1
+                ],
+                "max_width": 6,
+                "in_degree": {
+                  "0": 6,
+                  "2": 2,
+                  "4": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 8
+                },
+                "branching_nodes": 0,
+                "merging_nodes": 3,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.375,
+                "max_width": 0.6666666666666666,
+                "width_by_level": [
+                  0.6666666666666666,
+                  0.1111111111111111,
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "branching_nodes": 0.0,
+                "merging_nodes": 0.3333333333333333,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "after_reduction": {
+              "raw": {
+                "nodes": 7,
+                "edges": 6,
+                "roots": 6,
+                "derived": 1,
+                "depth": 1,
+                "width_by_level": [
+                  6,
+                  1
+                ],
+                "max_width": 6,
+                "in_degree": {
+                  "0": 6,
+                  "6": 1
+                },
+                "out_degree": {
+                  "0": 1,
+                  "1": 6
+                },
+                "branching_nodes": 0,
+                "merging_nodes": 1,
+                "capsules": 0,
+                "capsule_sizes": []
+              },
+              "normalized": {
+                "depth": 0.16666666666666666,
+                "max_width": 0.8571428571428571,
+                "width_by_level": [
+                  0.8571428571428571,
+                  0.14285714285714285
+                ],
+                "branching_nodes": 0.0,
+                "merging_nodes": 0.14285714285714285,
+                "capsules_per_derived": 0.0
+              }
+            },
+            "fraction_nodes_removed_by_reduction": 0.2222222222222222,
+            "absorbed_into_t": {
+              "count": 2,
+              "members": [
+                "disagreeing-condition",
+                "set-Df"
+              ],
+              "roles": [
+                "construction",
+                "construction"
+              ]
+            },
+            "waist": {
+              "status": "no derived dominator of t",
+              "target": "c-differs-from-f",
+              "dominator_tree": {
+                "c-differs-from-f": "super-source"
+              },
+              "dominators_of_t": [],
+              "candidates": [],
+              "capsule_bottleneck": [],
+              "capsule_w1prime": [],
+              "noncapsule_w1prime": []
+            },
+            "reduced_graph": {
+              "nodes": [
+                {
+                  "id": "Df-dense",
+                  "capsule": false,
+                  "members": [
+                    "Df-dense"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "c-differs-from-f",
+                  "capsule": false,
+                  "members": [
+                    "c-differs-from-f",
+                    "disagreeing-condition",
+                    "set-Df"
+                  ],
+                  "roles": [
+                    "assertion",
+                    "construction",
+                    "construction"
+                  ]
+                },
+                {
+                  "id": "cond-G",
+                  "capsule": false,
+                  "members": [
+                    "cond-G"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "cond-c",
+                  "capsule": false,
+                  "members": [
+                    "cond-c"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def-add",
+                  "capsule": false,
+                  "members": [
+                    "def-add"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "def-generic",
+                  "capsule": false,
+                  "members": [
+                    "def-generic"
+                  ],
+                  "roles": [
+                    "premise"
+                  ]
+                },
+                {
+                  "id": "fix-f",
+                  "capsule": false,
+                  "members": [
+                    "fix-f"
+                  ],
+                  "roles": [
+                    "construction"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "Df-dense",
+                  "c-differs-from-f"
+                ],
+                [
+                  "cond-G",
+                  "c-differs-from-f"
+                ],
+                [
+                  "cond-c",
+                  "c-differs-from-f"
+                ],
+                [
+                  "def-add",
+                  "c-differs-from-f"
+                ],
+                [
+                  "def-generic",
+                  "c-differs-from-f"
+                ],
+                [
+                  "fix-f",
+                  "c-differs-from-f"
+                ]
+              ]
+            },
+            "fraction_edges_removed_by_transitive_reduction": 0.1111111111111111,
+            "edges_removed_by_transitive_reduction": 1
+          },
+          "original_w1": {
+            "status": "no dominator of t",
+            "dominators_of_t": []
+          }
+        },
+        "exploratory": {
+          "local_waist_profile": {
+            "note": "exploratory: W1' analysis repeated with each derived node of the prepared graph as target (on its ancestors); never changes the binding waist result for the scope's target",
+            "targets_analyzed": 3,
+            "waists": [],
+            "count": 0
+          }
+        }
+      }
+    }
+  }
+}

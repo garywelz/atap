@@ -3,13 +3,20 @@
 These are the test-set encodings that the W1′ pre-registration
 (`docs/preregistration/W1PRIME_PREREGISTRATION.md`, frozen at `92f6f6d`) calls for: two blind
 encodings of each argument, one Claude and one ChatGPT, under packet 0.4.0, profiled with
-pipeline 0.2.0. This folder holds the **seven counting cases** (P2, P8, P9, G1–G4). The eight
-non-counting cases have not been run yet.
+pipeline 0.2.0. This folder holds the **seven counting cases** (P2, P8, P9, G1–G4), run on
+2026-12-24 and 2026-12-27, and the **eight non-counting cases** (P6, P4-lemma, P7b, P10, P7a, P1,
+P5, P11), run on 2026-12-28. The eight count for neither hypothesis (§6d) and are reported case
+by case.
 
 Results and the §6d verdict: [`RESULTS.md`](RESULTS.md). Departures from the pre-registration
-during the runs: Amendment 1 in §10 of the pre-registration, and ledger entry L-021.
+during the runs: Amendments 1 and 2 in §10 of the pre-registration, and ledger entries L-021 and
+L-022.
 
 ## How the runs were made
+
+The seven counting cases were run in chat apps, as the bullets below describe. The eight
+non-counting cases were run with the command-line tools under Amendment 2; that method is
+described in its own section after them.
 
 - **One encoding per brand-new chat.** Claude: a claude.ai incognito chat, no project. ChatGPT:
   a brand-new chatgpt.com chat. Session types varied: temporary chats, ordinary signed-in chats,
@@ -27,6 +34,30 @@ during the runs: Amendment 1 in §10 of the pre-registration, and ledger entry L
   `scripts/atlas/gen_mermaid.py`, wrote the session log and any exclusion, and only then
   profiled it (§6c). No reply needed a repair.
 
+## How the eight non-counting cases were run (Amendment 2)
+
+- **Tools.** Claude family: Claude Code 2.1.358 in print mode, `claude-opus-5-6` at medium
+  effort, with no tools (`--tools ""`) and no MCP servers (`--strict-mcp-config`). ChatGPT
+  family: Codex CLI 0.180.0, `codex exec` with `gpt-6.3-astra` at low effort (the closest
+  setting to the chats' light setting, not an exact match), web search disabled, a read-only
+  sandbox, memories off, and its own settings folder holding no project files. Set-up and every
+  check: `session-logs/SESSION_LOG_CLI_SETUP.md`.
+- **One fresh run per encoding,** each in a new folder outside any repository that held only the
+  message file. The message was passed from the file unchanged, so both encoders of a pair
+  received the same bytes; Gary checked each copy's hash before the runs.
+- **Raw output kept as written.** The tools' own output files are in `raw-cli/`, and each record
+  was made from them, not from a paste. Claude: `<case>.claude.out.json` (the tool's JSON result,
+  including the model used, the token counts and the web request counts) and the error stream.
+  Codex: `<case>.chatgpt.answer.txt` (the final answer), `<case>.chatgpt.events.jsonl` (the
+  event log; each holds one answer message and no tool or command item) and the error stream,
+  which in every run holds only Codex's notice that it cannot ask for approvals.
+- **Blindness** rests on the closing answers and on these files: no tool, lookup or web request
+  in any run. Each Claude run said its context showed its folder name and an empty memory folder
+  path; in P5 it also said it saw the account email address. None of these is project material,
+  and the address does not appear in the output.
+- **Operator fields, validation and profiling** as for the counting cases. No encoding needed a
+  repair and none was excluded.
+
 ## Folders
 
 - **`records/`:** the atlas records. `<case>.<family>.json` are the counting encodings under
@@ -42,12 +73,20 @@ during the runs: Amendment 1 in §10 of the pre-registration, and ledger entry L
   and result times, validation, the exposure declaration and every exclusion, each logged before
   that case was profiled. The logs refer to working files (`messages/…`, `raw/…`) that are not
   stored here.
-- **`sources/`:** the P2 excerpt, transcribed by hand from a scan of the 1874 printing.
+- **`raw-cli/`:** the command-line tools' raw output for the eight non-counting cases, byte
+  for byte as written (see above).
+- **`sources/`:** the public-domain excerpts, each transcribed by hand from a scan: P2 and P6
+  from the 1874 printing of Cantor's paper, P7a and P1 from the 1891 printing of his diagonal
+  paper (Jahresbericht der DMV 1).
 - **`PROVENANCE.md`:** SHA-256 hashes of the working files that are not stored here (each
   message as built, each reply as pasted, the source files as received), so that a holder of
   those files can check them against these records.
 
 ## Known limits of these records
+
+The first four points below concern the counting cases, which were pasted from chats. The eight
+non-counting cases have raw output and identical input bytes, so those points do not apply to
+them; their own limits are listed last.
 
 - **Not byte-for-byte raw output.** Each reply was pasted into a chat and transcribed; layout and
   whitespace were regenerated, and the graph contents were not changed. That is why these files
@@ -65,4 +104,12 @@ during the runs: Amendment 1 in §10 of the pre-registration, and ledger entry L
   by a path in this folder. Every result, count and candidate is the same as in the profiles
   first computed during the runs. One field is not stable between runs of the frozen profiler:
   the witness paths it lists for V (in P2's Claude profile two of the listed
-  paths differ); the counts C and V do not change.
+  paths differ); the counts C and V do not change. The eight non-counting profiles were
+  regenerated the same way on 2026-12-28, with the same results as during the runs.
+- **The non-counting cases used other tools and settings** than the counting cases (Amendment 2),
+  so the two sets are not one series. The ChatGPT-family effort setting is the closest match to
+  the chats', not an exact one, and the Codex event log does not name the model; the model was
+  set on the command line and in the settings file, and the only model named in Codex's saved
+  session files was `gpt-6.3-astra`.
+- **Folder names were visible to the encoders.** Claude Code shows its working folder and memory
+  folder path in its context, so each Claude encoder saw a folder name such as `P6-claude`.

@@ -1,0 +1,12 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. I saw no other encodings, reviews or project files. My session's environment information did show the working directory name (`C:\atap-runs\P6-claude`) and a memory folder path, but none of their contents. The theorem and Cantor's proof are also well known, so I had general background knowledge of them from training.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+- **Capsules:** the line between a "self-contained procedure" and "merely a sequence of construction steps" is hard to apply to a recursive enumeration rule like this one. It is also not stated whether `inputs` and `outputs` must be node ids; I followed the template and used ids.
+- **Definitions made within the proof:** the packet does not say whether a notion the proof introduces, such as the height, is a `construction` or a `definition` premise. I used `construction`.
+- **Unjustified claims:** when the source asserts something without a reason, such as finitely many numbers per height, it is unclear whether to add edges for the evident but unstated reason. I added them and noted it.
+- **Terms found only in the operator's statement:** it is unclear whether "countable", which the source never uses, needs a definition premise. I included one, based on the source's own description.
+- **One inference per sentence:** the rule does not say how to treat clauses separated by semicolons, as in the long sentence describing the enumeration. I split it into the separate placements it lists.

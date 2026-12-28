@@ -1,4 +1,7 @@
-# W1′ test set: results on the seven counting cases
+# W1′ test set: results
+
+The seven counting cases and the §6d verdict come first. The eight non-counting cases, which
+count for neither hypothesis, are reported case by case in the last section.
 
 Pre-registration: `docs/preregistration/W1PRIME_PREREGISTRATION.md` (frozen at `92f6f6d`).
 Instruments: packet 0.4.0 (blob `caec2149…`) and pipeline 0.2.0; each profile in `profiles/`
@@ -89,4 +92,45 @@ rerun has no transitive-reduction waist and a local waist at n4.
   `blind: false` under §6b, because exposure cannot be ruled out. It was excluded before any P8
   result was read and was not profiled.
 
-The eight non-counting cases (P6, P7a, P4-lemma, P1, P7b, P5, P10, P11) have not been run yet.
+## The eight non-counting cases (reported case by case; never voting)
+
+Run on 2026-12-28 with the command-line tools (Amendment 2): Claude Code with `claude-opus-5-6`,
+and Codex with `gpt-6.3-astra`. Every run was blind and valid, none needed a repair, and none was
+excluded. These cases count for neither hypothesis (§6d): P6, P4-lemma and P7a sit in cells where
+the hypotheses agree, and P1, P7b, P5, P10 and P11 have legacy graphs (§1). The "agrees with"
+column says which hypothesis the outcome happens to match; it does not vote.
+
+| Case | Cell | Claude encoding | ChatGPT encoding | Outcome | Agrees with | Without definitions (Claude / ChatGPT) | Single removals that flip the result |
+|---|---|---|---|---|---|---|---|
+| P6 | constructs, not diagonal | no waist: the only dominator, c_equation "take an integer equation for ω", C=1, V=3 | no waist: no derived dominator of the target | agreed no waist | both (each predicts none) | waist: s_equation_determined "the equation is completely determined", C=2, V=2 / no | Claude: the definition of real algebraic number |
+| P4-lemma | refutes, diagonal | no waist: no derived dominator of the target | no waist: no derived dominator of the target | agreed no waist | neither (each predicts a waist) | no / no | none |
+| P7b (legacy) | refutes, diagonal | no waist: no derived dominator of the target | no waist: no derived dominator of the target | agreed no waist | neither | no / no | none |
+| P7a | refutes, diagonal | waist: n13 "for any series there is an element of M that differs from every member", C=2, V=2 | no waist: the only dominator, n2 "take symbols m and w", C=1, V=2 | split | — | waist (C=2) / no | none |
+| P1 (legacy) | refutes, diagonal | no waist: the only dominator, n4 "let M be the set of 0–1 functions on L", C=1, V=2 | no waist: the only dominator, n2 "fix an arbitrary set L", C=1, V=4 | agreed no waist | neither | no / no | none |
+| P5 (legacy) | constructs, diagonal | no waist: the only dominator, n6 "place the reduced fractions under each heading", C=1, V=2 | no waist: the only dominator, n6 "label the columns 0, 1, −1, 2, …", C=1, V=2 | agreed no waist | H-R | no / no | none |
+| P10 (legacy) | constructs, diagonal | waist: s1 "take ḡ with λ-transform g", C=3, V=2 | no waist: no derived dominator of the target | split | — | waist: s1, C=2 / waist: n7 "take ḡ corresponding to g", C=2 | ChatGPT: the definition of the diagonal map |
+| P11 (legacy) | constructs, diagonal | waist: n4 "choose an index a of z, x ↦ f(S(z, z), x)", C=3, V=2 | waist: n4, the same choice of index, C=3, V=2 | agreed waist | H-D | waist (C=2) / waist (C=2) | none |
+
+Node ids are local to each encoding.
+
+- **Tally, for the record only:** P6 matches both hypotheses. Of the other seven, P11 matches
+  H-D, P5 matches H-R, P4-lemma, P7b and P1 match neither, and P7a and P10 are splits.
+- **The four refutes-diagonal cases have no agreed waist.** Both hypotheses predict a waist
+  there. Three are agreed no waist (P4-lemma, P7b, P1) and one is a split (P7a). In P1 and P5
+  each graph's only dominator is a set-up step with a single input.
+- **What decided the two splits.** In P10, ChatGPT gave the diagonal map its own definition
+  premise, and that premise reaches the conclusion around the step that takes ḡ; without
+  definitions both graphs have a waist at that step, the calibration's pattern (L-020). In P7a
+  the deciding difference is not a definition: after supposing M can be listed, ChatGPT made
+  "take a list that exhausts M" a step of its own, whose inputs are all roots, so it starts a
+  second path to the contradiction that bypasses the general lemma (n18 in its graph). Claude
+  folded the list into its supposition. Either way the split survives removing definitions.
+- **P4-lemma's target.** Both encoders noted that the packet does not say how far a lemma-only
+  scope bounds the graph; both encoded the whole proof and set the lemma ("c differs from every
+  real f in V") as the target.
+- **Sensitivity (§4):** the transitive-reduction variant finds a waist in P6 (Claude, at
+  c_equation), P10 (Claude, s1), P11 (Claude, n4) and P5 (ChatGPT, n6); none in the rest. The
+  original W1 finds a dominator of the target only in P1's Claude encoding (n15, Cantor's worked
+  example), and none in the other fifteen.
+
+Records, raw output, closing answers, profiles and session logs for all eight are in this folder.

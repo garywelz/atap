@@ -1,0 +1,26 @@
+[S. 258, Einleitung]
+Unter einer reellen algebraischen Zahl wird allgemein eine reelle Zahlgrösse ω verstanden, welche einer nicht identischen Gleichung von der Form genügt:
+
+(1.) a₀ ωⁿ + a₁ ωⁿ⁻¹ + ··· + aₙ = 0,
+
+wo n, a₀, a₁, ··· aₙ ganze Zahlen sind; wir können uns hierbei die Zahlen n und a₀ positiv, die Coefficienten a₀, a₁, ··· aₙ ohne gemeinschaftlichen Theiler und die Gleichung (1.) irreductibel denken; mit diesen Festsetzungen wird erreicht, dass nach den bekannten Grundsätzen der Arithmetik und Algebra die Gleichung (1.), welcher eine reelle algebraische Zahl genügt, eine völlig bestimmte ist; umgekehrt gehören bekanntlich zu einer Gleichung von der Form (1.) höchstens soviel reelle algebraische Zahlen ω, welche ihr genügen, als ihr Grad n angiebt. Die reellen algebraischen Zahlen bilden in ihrer Gesammtheit einen Inbegriff von Zahlgrössen, welcher mit (ω) bezeichnet werde; es hat derselbe, wie aus einfachen Betrachtungen hervorgeht, eine solche Beschaffenheit, dass in jeder Nähe irgend einer gedachten Zahl α unendlich viele Zahlen aus (ω) liegen; um so auffallender dürfte daher für den ersten Anblick die Bemerkung sein, dass man den Inbegriff (ω) dem Inbegriffe aller ganzen positiven Zahlen ν, welcher durch das Zeichen (ν) angedeutet werde, eindeutig zuordnen kann, so dass zu jeder algebraischen Zahl ω eine bestimmte ganze positive Zahl ν und umgekehrt zu jeder positiven ganzen Zahl ν eine völlig bestimmte reelle algebraische Zahl ω gehört, dass also, um mit anderen Worten dasselbe zu bezeichnen, der Inbegriff (ω) in der Form einer unendlichen gesetzmässigen Reihe:
+
+(2.) ω₁, ω₂, ··· ω_ν, ···
+
+[S. 259]
+gedacht werden kann, in welcher sämmtliche Individuen von (ω) vorkommen und ein jedes von ihnen sich an einer bestimmten Stelle in (2.), welche durch den zugehörigen Index gegeben ist, befindet. Sobald man ein Gesetz gefunden hat, nach welchem eine solche Zuordnung gedacht werden kann, lässt sich dasselbe nach Willkür modificiren; es wird daher genügen, wenn ich in §. 1 denjenigen Anordnungsmodus mittheile, welcher, wie mir scheint, die wenigsten Umstände in Anspruch nimmt.
+
+§. 1.
+
+Gehen wir auf die Gleichung (1.), welcher eine algebraische Zahl ω genügt und welche nach den gedachten Festsetzungen eine völlig bestimmte ist, zurück, so möge die Summe der absoluten Beträge ihrer Coefficienten, vermehrt um die Zahl n—1, wo n den Grad von ω angiebt, die Höhe der Zahl ω genannt und mit N bezeichnet werden; es ist also, unter Anwendung einer üblich gewordenen Bezeichnungsweise:
+
+(3.) N = n—1 + [a₀] + [a₁] + ··· + [aₙ].
+
+Die Höhe N ist danach für jede reelle algebraische Zahl ω eine bestimmte positive ganze Zahl; umgekehrt giebt es zu jedem positiven ganzzahligen Werthe von N nur eine endliche Anzahl algebraischer reeller Zahlen mit der Höhe N; die Anzahl derselben sei φ(N); es ist beispiels-
+
+[S. 260]
+weise φ(1) = 1; φ(2) = 2; φ(3) = 4. Es lassen sich alsdann die Zahlen des Inbegriffes (ω), d. h. sämmtliche algebraischen reellen Zahlen folgendermassen anordnen; man nehme als erste Zahl ω₁ die eine Zahl mit der Höhe N = 1; lasse auf sie, der Grösse nach steigend, die φ(2) = 2 algebraischen reellen Zahlen mit der Höhe N = 2 folgen, bezeichne sie mit ω₂, ω₃; an diese mögen sich die φ(3) = 4 Zahlen mit der Höhe N = 3, ihrer Grösse nach aufsteigend, anschliessen; allgemein mögen, nachdem in dieser Weise sämmtliche Zahlen aus (ω) bis zu einer gewissen Höhe N = N₁ abgezählt und an einen bestimmten Platz gewiesen sind, die reellen algebraischen Zahlen mit der Höhe N = N₁ + 1 auf sie folgen und zwar der Grösse nach aufsteigend; so erhält man den Inbegriff (ω) aller reellen algebraischen Zahlen in der Form:
+
+ω₁, ω₂, ··· ω_ν, ······
+
+und kann mit Rücksicht auf diese Anordnung von der νten reellen algebraischen Zahl reden, wobei keine einzige aus dem Inbegriffe (ω) vergessen ist. —

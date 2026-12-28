@@ -1,0 +1,49 @@
+[S. 75]
+Sind nämlich m und w irgend zwei einander ausschliessende Charaktere, so betrachten wir einen Inbegriff M von Elementen:
+
+E = (x₁, x₂, …, x_ν, …),
+
+[S. 76]
+welche von unendlich vielen Coordinaten x₁, x₂, …, x_ν, … abhängen, wo jede dieser Coordinaten entweder m oder w ist. M sei die Gesammtheit aller Elemente E.
+
+Zu den Elementen von M gehören beispielsweise die folgenden drei:
+
+E^I = (m, m, m, m, …),
+E^II = (w, w, w, w, …),
+E^III = (m, w, m, w, …).
+
+Ich behaupte nun, dass eine solche Mannigfaltigkeit M nicht die Mächtigkeit der Reihe 1, 2, …, ν, … hat.
+
+Dies geht aus folgendem Satze hervor:
+
+„Ist E₁, E₂, …, E_ν, … irgend eine einfach unendliche Reihe von Elementen der Mannigfaltigkeit M, so giebt es stets ein Element E₀ von M, welches mit keinem E_ν übereinstimmt.“
+
+Zum Beweise sei:
+
+E₁ = (a_{1,1}, a_{1,2}, …, a_{1,ν}, …),
+E₂ = (a_{2,1}, a_{2,2}, …, a_{2,ν}, …),
+. . . . . . . . . . . . .
+E_μ = (a_{μ,1}, a_{μ,2}, …, a_{μ,ν}, …).
+. . . . . . . . . . . . .
+
+Hier sind die a_{μ,ν} in bestimmter Weise m oder w. Es werde nun eine Reihe b₁, b₂, …, b_ν, …, so definirt, dass b_ν auch nur gleich m oder w und von a_{ν,ν} verschieden sei.
+
+Ist also a_{ν,ν} = m, so ist b_ν = w, und ist a_{ν,ν} = w, so ist b_ν = m.
+
+Betrachten wir alsdann das Element:
+
+E₀ = (b₁, b₂, b₃, …)
+
+von M, so sieht man ohne weiteres, dass die Gleichung:
+
+E₀ = E_μ
+
+für keinen positiven ganzzahligen Werth von μ erfüllt sein kann, da sonst für das betreffende μ und für alle ganzzahligen Werte von ν:
+
+b_ν = a_{μ,ν},
+
+also auch im besondern:
+
+b_μ = a_{μ,μ}
+
+wäre, was durch die Definition von b_ν ausgeschlossen ist. Aus diesem Satze folgt unmittelbar, dass die Gesammtheit aller Elemente von M sich nicht in die Reihenform: E₁, E₂, …, E_ν, … bringen lässt, da wir sonst vor dem Widerspruch stehen würden, dass ein Ding E₀ sowohl Element von M, wie auch nicht Element von M wäre.

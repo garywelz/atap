@@ -1,0 +1,137 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "kleene-recursion",
+      "statement": "For every partial recursive function f(z, x⃗_n), there exists an index e such that φ_e^(n)(x⃗_n) = f(e, x⃗_n) for every n-tuple x⃗_n.",
+      "domain": "Computability theory",
+      "background_assumptions": [],
+      "notes": ""
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "kleene-recursion.diagonal",
+      "theorem_id": "kleene-recursion",
+      "variant_id": null,
+      "method": "Construct a diagonal auxiliary function and apply the S-m-n theorem to obtain the required index.",
+      "source": {
+        "citation": "George Tourlakis, \"The Kleene Recursion Theorem\", lecture note for CSE4111/COSC5111, Theorem 1.1.1 with its proof, p. 1",
+        "edition": "Winter 2018 (PDF from the author's site); transcribed by hand from the PDF",
+        "pages": "p. 1",
+        "public_domain": false,
+        "url": "https://www.eecs.yorku.ca/~gt/courses/MATH4100F17/recursion-thm.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "kleene-recursion.diagonal.enc1",
+      "argument_id": "kleene-recursion.diagonal",
+      "provenance": "new",
+      "status": "encoded",
+      "blind": true,
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "gpt-6.3-astra, effort low (Codex CLI 0.180.0, exec mode, web search disabled, read-only sandbox)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The notation for tuples, indices and superscripts follows the supplied transcription. No text-extraction repairs were necessary. The argument is a direct construction with no temporary assumptions or self-contained procedural substructure. The source implicitly uses closure of partial recursive functions under composition in choosing the auxiliary index. This background fact is recorded here because the source neither states nor cites it. The displayed computation treats x⃗_n as arbitrary throughout, without a separate introduction or generalization step.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Partial recursiveness of f",
+            "statement": "The function of z and x⃗_n given by f(z, x⃗_n) is partial recursive."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Index of a partial recursive function",
+            "statement": "An index a for a partial recursive function g of n+1 arguments represents g by φ_a^(n+1) = g.",
+            "notes": "The source implicitly uses the indexed representation of partial recursive functions when introducing a. The definition is supplied at the level needed for that identification."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "S-m-n theorem",
+            "statement": "The recursive specialization function S_1^n provides indices satisfying φ_{S_1^n(b,u)}^(n)(x⃗_n) = φ_b^(n+1)(u, x⃗_n).",
+            "notes": "The source gives only the theorem's name. Its statement is supplied in the form used here. The recursive character of S_1^n is also used implicitly, without a separate citation, in the construction of the auxiliary function."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "Auxiliary diagonal index",
+            "statement": "Choose an index a such that φ_a^(n+1)(z, x⃗_n) = f(S_1^n(z,z), x⃗_n).",
+            "notes": "This step introduces the index needed later, so it is a construction. The auxiliary function and its index are introduced together in the source and are kept in one node. The source leaves the justification of the function's partial recursiveness implicit."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Diagonal specialization",
+            "statement": "For every x⃗_n, f(S_1^n(a,a), x⃗_n) = φ_a^(n+1)(a, x⃗_n) = φ_{S_1^n(a,a)}^(n)(x⃗_n).",
+            "notes": "The two equalities form one displayed chain and are encoded as one assertion. The first evaluates the auxiliary function at z = a, and the second applies the cited S-m-n theorem."
+          },
+          {
+            "id": "n6",
+            "role": "conclusion",
+            "label": "Required fixed-point index",
+            "statement": "Taking e = S_1^n(a,a) gives an index satisfying φ_e^(n)(x⃗_n) = f(e, x⃗_n) for every x⃗_n.",
+            "notes": "The source ends by specifying the witness. This choice simultaneously establishes the existential conclusion, so it is encoded as the conclusion rather than as a separate construction followed by an additional inference. The resulting equality is made explicit."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "kleene-recursion.diagonal.enc1.main",
+      "encoding_id": "kleene-recursion.diagonal.enc1",
+      "target_node_id": "n6",
+      "target_kind": "conclusion",
+      "description": "The complete argument establishing the existence of the required index e."
+    }
+  ]
+}

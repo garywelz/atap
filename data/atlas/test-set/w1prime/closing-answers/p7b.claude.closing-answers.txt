@@ -1,0 +1,10 @@
+1. **Did you see any material from this project beyond this packet and the source text?** No. My session context did show the working directory name (`C:\atap-runs\P7b-claude`) and a memory folder path, but no contents from either. I also know Cantor's diagonal argument from general training, though I worked from the supplied text.
+
+2. **List every lookup you made:** none.
+
+3. **Which instructions in this packet were unclear?**
+   - **Proofs by contradiction with no stated contradiction:** Section 5 doesn't say whether to add a `contradiction` node when the source only says "if R were countable… it follows that R is uncountable". I did not add one.
+   - **Unstated general facts:** The corollary uses "subsets of countable sets are countable" only as applied to R. I read the background-fact rule as keeping this out of the premises and recorded it in notes.
+   - **"Let us assume that z = x_k":** This could be a `construction` (naming the position k) or an `assumption`. I chose `assumption` because the source then concludes that no such k exists.
+   - **Footnotes:** The packet doesn't say whether a justification given only in a footnote should be a node. I made one (n16) because the step to z ≠ x_k needs it.
+   - **Errors in the source:** The packet covers text-extraction artifacts, but not apparent mistakes by the authors. I recorded both kinds in the encoding's notes.

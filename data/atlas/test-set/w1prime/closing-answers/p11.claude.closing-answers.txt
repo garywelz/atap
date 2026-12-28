@@ -1,0 +1,11 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. My session settings did show the working directory path (`C:\atap-runs\P11-claude`) and a memory folder path, but I saw no contents from either. The theorem is a standard one that I know from general training.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+- **Unstated definitions (section 2):** It was not fully clear whether passing from "partial recursive" to "has an index" counts as relying on a definition or on an unstated background fact. I treated it as a definition (n2).
+- **Unstated background facts (section 2):** Closure under substitution is needed for n4, but the packet sends it to the notes because the source neither states nor cites it. The graph alone therefore does not show everything n4 needs.
+- **Repeated use of a cited result (section 2):** It was unclear whether using only the function S_1^n, rather than the theorem's equation, counts as using the S-m-n theorem. I counted it, which gives the edges from n3 to n4 and n6.
+- **Missing final step (sections 5 and 6):** The packet explains how to supply an unstated final step for proofs by contradiction, but not for direct proofs. I applied the same approach to n7.

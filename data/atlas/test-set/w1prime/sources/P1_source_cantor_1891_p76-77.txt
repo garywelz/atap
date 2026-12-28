@@ -1,0 +1,19 @@
+[S. 76, Schluss]
+Dieser Beweis erscheint nicht nur wegen seiner grossen Einfachheit,
+
+[S. 77]
+sondern namentlich auch aus dem Grunde bemerkenswert, weil das darin befolgte Princip sich ohne weiteres auf den allgemeinen Satz ausdehnen lässt, dass die Mächtigkeiten wohldefinirter Mannigfaltigkeiten kein Maximum haben oder, was dasselbe ist, dass jeder gegebenen Mannigfaltigkeit L eine andere M an die Seite gestellt werden kann, welche von stärkerer Mächtigkeit ist als L.
+
+Sei beispielsweise L ein Linearcontinuum, etwa der Inbegriff aller reellen Zahlgrössen z, die ≥ 0 und ≤ 1 sind.
+
+Man verstehe unter M den Inbegriff aller eindeutigen Functionen f(x), welche nur die beiden Werte 0 oder 1 annehmen, während x alle reellen Werte, die ≥ 0 und ≤ 1 sind, durchläuft.
+
+Dass M keine kleinere Mächtigkeit hat als L, folgt daraus, dass sich Teilmengen von M angeben lassen, welche dieselbe Mächtigkeit haben, wie L, z. B. die Teilmenge, welche aus allen Functionen von x besteht, die für einen einzigen Wert x₀ von x den Wert 1, für alle andern Werte von x den Wert 0 haben.
+
+Es hat aber auch M nicht gleiche Mächtigkeit mit L, da sich sonst die Mannigfaltigkeit M in gegenseitig eindeutige Beziehung zu der Veränderlichen z bringen liesse, und es könnte M in der Form einer eindeutigen Function der beiden Veränderlichen x und z:
+
+φ(x, z)
+
+gedacht werden, so dass durch jede Specialisirung von z ein Element f(x) = φ(x, z) von M erhalten wird und auch umgekehrt jedes Element f(x) von M aus φ(x, z) durch eine einzige bestimmte Specialisirung von z hervorgeht. Dies führt aber zu einem Widerspruch. Denn versteht man unter g(x) diejenige eindeutige Function von x, welche nur die Werte 0 oder 1 annimmt und für jeden Wert von x von φ(x, x) verschieden ist, so ist einerseits g(x) ein Element von M, andererseits kann g(x) durch keine Specialisirung z = z₀ aus φ(x, z) hervorgehen, weil φ(z₀, z₀) von g(z₀) verschieden ist.
+
+Ist somit die Mächtigkeit von M weder kleiner noch gleich derjenigen von L, so folgt, dass sie grösser ist als die Mächtigkeit von L. (Vgl. Crelle's Journal, Bd. 84 S. 242.)

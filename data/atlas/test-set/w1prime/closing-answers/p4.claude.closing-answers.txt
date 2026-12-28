@@ -1,0 +1,14 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No other encodings, project files, or proofs. My session context did show the working directory name (`C:\atap-runs\P4-claude`), the path of an associated memory folder, and general tool and session settings. I saw no contents from either folder.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Extent of a lemma-only graph:** The packet does not say whether a designated-lemma scope means encoding only the lemma's part or the whole proof. I encoded the whole proof, because exactly one `conclusion` node is required.
+- **Parts of the source outside the operator's statement:** There is no rule for a clause the operator's theorem leaves out. I omitted the recovery of G from c and noted it.
+- **Objects defined in the hypotheses:** c = ⋃G could be a `theorem_condition` or a `construction`. "Grouped as the statement groups them" also does not settle whether two hypotheses joined by "and" make one node or two.
+- **Steps joined by "so":** The one-inference rule could cover any steps joined by "so" in a sentence, or only chains of equalities and inequalities. I took the narrower reading.
+- **How far to take definitions:** The test could extend to very basic notions such as union and ordered pair. I gave domain and function their own nodes but folded union into the condition on c.
+- **Generalizing within a step:** It is unclear whether a step that both derives a result and implicitly generalizes over an arbitrary object needs a separate `inference` node. I added none for `dom-c` or `c-differs-from-f`.

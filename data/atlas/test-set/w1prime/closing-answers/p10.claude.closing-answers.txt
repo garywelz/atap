@@ -1,0 +1,13 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. I saw no other encodings, reviews or project files. My session settings did show the working directory name (`C:\atap-runs\P10-claude`) and a memory folder path, but none of their contents. The theorem is also well known, so I had general background knowledge of it from training; I encoded only from the supplied text.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+
+- **Object and property in one step (section 2):** The rule asks whether the proof needs the object to exist or needs its property. For `s5` and `s6`, it needs both. I chose `assertion` for each and noted why.
+- **Splitting (section 6):** "One node per inference, even within one sentence" and "do not split a step the source gives as one" pull in different directions when a sentence both defines an object and claims something about it. This affected the sentence introducing y, which I kept as one node.
+- **Facts given as reasons (section 2):** The packet covers facts stated as facts and facts inside displayed steps, but not a fact given in a "since" clause just after a display. I made a(Aδ) = ⟨a, a⟩ a `background_fact` premise.
+- **Generalizing over an arbitrary object (sections 2 and 5):** The packet says to supply a missing final step for proofs by contradiction, but does not say so for direct proofs. I supplied the conclusion by analogy.
+- **Ambient setting as a condition (section 2):** It is not explicit whether "in any cartesian closed category" is a `theorem_condition` node or belongs only in `background_assumptions`. I made it a node.

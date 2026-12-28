@@ -1,0 +1,245 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "rationals-countably-infinite",
+      "statement": "The set of rational numbers is countably infinite: some infinite sequence lists every rational number.",
+      "domain": "set theory (cardinality)",
+      "background_assumptions": [],
+      "notes": "The source states only that the set of rationals is countably infinite. The gloss about a sequence listing every rational comes from the operator's statement."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "rationals-countably-infinite.array-path",
+      "theorem_id": "rationals-countably-infinite",
+      "variant_id": null,
+      "method": "Direct proof: arrange the rationals in an infinite array of reduced fractions, then list them along a snaking path",
+      "source": {
+        "citation": "Richard Hammack, Book of Proof, 3rd ed., Chapter 14, Theorem 14.4 with its proof, pp. 276–278",
+        "edition": "Edition 3.4 (free PDF version); transcribed by hand from the PDF, with the arrays written as text as noted in brackets",
+        "pages": "printed pp. 276-278 (PDF pp. 288-290)",
+        "public_domain": false,
+        "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "rationals-countably-infinite.array-path.enc1",
+      "argument_id": "rationals-countably-infinite.array-path",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "(1) The opening remark that it suffices to write the rationals in list form, and the instruction to begin by arranging them in an array, are announcements and have no nodes. The reduction to a list is carried by the Theorem 14.3 premise at the conclusion. (2) The displayed chart is treated as an illustration of the two array constructions (n5, n6), not as a separate node. (3) The remarks about the column headed by 2 (n7, n8, n9) are encoded because the source states them, but they are examples that no later step uses, so they have no outgoing edges. (4) Background facts used silently and not given premise nodes: every rational number has a reduced form with positive denominator; that form is unique, so no rational appears twice in the array; the path extends indefinitely and reaches every array entry; the resulting list is infinite. (5) No capsule is recorded: drawing the path and reading off its entries is a sequence of construction steps, not a self-contained procedure with its own inputs and outputs. (6) The proof makes no temporary assumptions. (7) No text-extraction repairs were needed. The path figure is absent from the supplied text, so the path is described using the source's prose and the list it gives.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of countably infinite",
+            "statement": "A set is countably infinite when it has the same cardinality as the natural numbers.",
+            "notes": "Not stated separately as a definition in the source; the last sentence uses it when it restates countable infinity as equality of cardinalities."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of rational number",
+            "statement": "A rational number is a number expressible as a fraction of two integers with nonzero denominator.",
+            "notes": "Not stated in the source. Included because the claim that the array contains every rational requires unpacking what a rational number is."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of reduced fraction",
+            "statement": "A fraction is reduced when its numerator and denominator have no common factor greater than 1.",
+            "notes": "Not stated in the source. Included because deciding which fractions with numerator 2 are reduced requires unpacking the term."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Theorem 14.3",
+            "statement": "A set is countably infinite exactly when its elements can be arranged in an infinite list.",
+            "notes": "The source gives only the reference. The result is stated here as the final step uses it; only the direction from a list to countable infinity is needed."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Row of column headings",
+            "statement": "Head the columns of an infinite array with all the integers, starting at 0 and then taking each positive integer followed by its negative.",
+            "notes": "That this row includes every integer is treated as part of the construction, as in the source."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Columns of reduced fractions",
+            "statement": "Under each heading k, place every reduced fraction whose numerator is k.",
+            "notes": "Separate from n5 because the source describes the heading row and the column contents in separate sentences."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Example: entries of column 2",
+            "statement": "The column for 2 consists of 2/1, 2/3, 2/5, 2/7 and so on.",
+            "notes": "Illustrative example; no later step uses it."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Example: omissions from column 2",
+            "statement": "Fractions such as 2/2, 2/4 and 2/6 are left out of the column for 2, since they are not in reduced form.",
+            "notes": "Illustrative example; no later step uses it. Split from n9 because the source sentence makes two distinct claims."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Example: omitted values are in column 1",
+            "statement": "The omitted fractions, once reduced, are found in the column for 1.",
+            "notes": "Illustrates why omitting unreduced fractions loses no values, but covers only this example, so no edge is drawn to the general coverage claim n10. Split from n8, which shares its source sentence."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Array contains every rational",
+            "statement": "Every rational number occurs somewhere in the array.",
+            "notes": "The source asks the reader to verify this by examining the table and gives no argument. The edges reflect the evident reason: a rational's reduced form has some integer numerator k and so lies in column k. The existence of reduced forms is an unstated background fact, recorded in the encoding notes."
+          },
+          {
+            "id": "n11",
+            "role": "construction",
+            "label": "Snaking path",
+            "statement": "Draw an infinite path through the array that starts at 0/1 and winds back and forth through its entries.",
+            "notes": "The figure showing the path is not reproduced in the supplied text."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "Path meets every rational",
+            "statement": "Each rational number lies on the path.",
+            "notes": "Asserted without argument in the source. It combines the array's coverage of the rationals with the path's passage through every entry, the latter being read from the figure."
+          },
+          {
+            "id": "n13",
+            "role": "construction",
+            "label": "Infinite list of rationals",
+            "statement": "Reading off the entries in the order the path meets them, from 0/1 onward, gives an infinite list of all rational numbers, beginning 0, 1, 1/2, -1/2, -1, 2.",
+            "notes": "Could be an assertion, since the source also states that the list is complete. Encoded as a construction because the final step needs the list to exist; its completeness comes from n12."
+          },
+          {
+            "id": "n14",
+            "role": "conclusion",
+            "label": "Rationals are countably infinite",
+            "statement": "Therefore the set of rational numbers is countably infinite, meaning it has the same cardinality as the natural numbers.",
+            "notes": "The source joins the application of Theorem 14.3 and the restatement as an equality of cardinalities in one sentence, so they form one node."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n3",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n8"
+          },
+          {
+            "from": "n3",
+            "to": "n8"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n6",
+            "to": "n9"
+          },
+          {
+            "from": "n3",
+            "to": "n9"
+          },
+          {
+            "from": "n2",
+            "to": "n10"
+          },
+          {
+            "from": "n5",
+            "to": "n10",
+            "notes": "Uses the fact that every integer heads a column."
+          },
+          {
+            "from": "n6",
+            "to": "n10"
+          },
+          {
+            "from": "n6",
+            "to": "n11",
+            "notes": "The path is drawn in the completed array; dependence on the heading row n5 is transitive."
+          },
+          {
+            "from": "n10",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n13",
+            "to": "n14"
+          },
+          {
+            "from": "n4",
+            "to": "n14"
+          },
+          {
+            "from": "n1",
+            "to": "n14"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "rationals-countably-infinite.array-path.enc1.main",
+      "encoding_id": "rationals-countably-infinite.array-path.enc1",
+      "target_node_id": "n14",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to its conclusion that the set of rational numbers is countably infinite."
+    }
+  ]
+}

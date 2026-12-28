@@ -1,0 +1,384 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "reals-uncountable",
+      "statement": "The real numbers are uncountable, meaning that no sequence of real numbers contains every real number.",
+      "domain": "set theory",
+      "background_assumptions": [],
+      "notes": "The operator's theorem corresponds to Corollary 12.3.3. Theorem 12.3.1 supplies an intermediate result whose proof is included in the graph."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "reals-uncountable.decimal-diagonal",
+      "theorem_id": "reals-uncountable",
+      "variant_id": null,
+      "method": "Cantor's decimal diagonal argument by contradiction for the open unit interval, followed by a contradiction using its inclusion in the real numbers.",
+      "source": {
+        "citation": "Seçkin Demirbaş and Andrew Rechnitzer, PLP: An Introduction to Mathematical Proof, §12.3 \"Uncountable sets\": the facts on decimal expansions (p. 304), Theorem 12.3.1 with its proof (pp. 307–308), footnote 164, and Corollary 12.3.3 with its proof (p. 308)",
+        "edition": "PDF version dated January 26, 2026 (© 2018–2026); text converted from the PDF",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
+      },
+      "text_policy": "",
+      "notes": "The interval theorem and the corollary form a single argument for the operator's target. The decimal expansion facts are included where the argument uses them."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "reals-uncountable.decimal-diagonal.enc1",
+      "argument_id": "reals-uncountable.decimal-diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
+      },
+      "blind": null,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "I use I for the open unit interval throughout. Text-extraction repairs include joining the broken words 'expansion' and 'uncountable', normalizing the ligature in 'bijection', restoring subscripts in the decimal array and digit rule, joining the separated ordinal suffix in 'kth', restoring the stacked fractions 1/9 and 2/9, reconstructing the two branches of the digit rule, normalizing the vertical ellipses in the array, and separating the footnote marker from the digit statement. I read 'if only if' as 'if and only if'. The source's 'Since it is finite' requires 'infinite' for the stated inference to work. I use the necessary reading and flag it at n8 because the supplied text does not establish whether this is an extraction error or an original error. Two further mathematical issues are recorded at n16 and n26. I preserve the source's claims there and identify their limitations without inserting independent replacement proofs. The illustrative decimal examples and unused portions of the decimal facts do not receive separate nodes. The diagonal digit rule defines an object directly, so I treat it as a construction without an algorithm capsule. Its two branches specify digits and do not constitute a proof by cases. The interval proof is completed before the corollary's assumption begins. Background reasoning left implicit by the source is recorded in node notes where relevant.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Open unit interval",
+            "statement": "I consists precisely of the real numbers x satisfying 0 < x < 1."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countability",
+            "statement": "A set is countable when it is finite or denumerable.",
+            "notes": "The distinction between finite and denumerable sets is implicit in the opening inference of the interval proof."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Denumerability",
+            "statement": "A set is denumerable exactly when there exists a bijection from ℕ onto it.",
+            "notes": "The proof uses this definition to introduce f and later to exclude denumerability."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Bijection",
+            "statement": "A bijection is a function for which each element of the codomain has exactly one preimage.",
+            "notes": "The argument uses the existence of a preimage, which is the surjectivity part of this definition."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Uncountability",
+            "statement": "A set is uncountable exactly when it is not countable."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Rational decimal expansions",
+            "statement": "Every rational number admits a repeating decimal representation.",
+            "notes": "The examples show that a terminating representation may be continued with zeros."
+          },
+          {
+            "id": "n7",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Decimal ambiguity",
+            "statement": "A rational number in lowest terms has two decimal representations exactly when its denominator is a product of powers of 2 and 5. The two representations then have respective tails of zeros and nines.",
+            "notes": "The proof needs only the restriction on the tails of ambiguous representations. The preceding observation that some rationals have two expansions is subsumed by this fact. Footnote 164 motivates its use."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Infinitude of the interval",
+            "statement": "I is infinite.",
+            "notes": "The supplied source says 'finite'. I interpret this as a missing 'in', since finiteness would invalidate the immediately following inference to denumerability. The source offers no proof of infinitude."
+          },
+          {
+            "id": "n9",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Irrational decimal expansions",
+            "statement": "Every irrational number has exactly one decimal representation, and its digits do not repeat periodically."
+          },
+          {
+            "id": "n10",
+            "role": "assumption",
+            "label": "Assume interval countable",
+            "statement": "Suppose that I is countable.",
+            "notes": "This contradiction assumption concerns the intermediate interval theorem, so an inference node discharges it."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Interval denumerable",
+            "statement": "Under the countability assumption, the infinitude of I makes it denumerable."
+          },
+          {
+            "id": "n12",
+            "role": "construction",
+            "label": "Choose a bijection",
+            "statement": "Take a bijection f from ℕ to I.",
+            "notes": "The source asserts existence and introduces the map together. I classify this as a construction because the subsequent list uses the particular map."
+          },
+          {
+            "id": "n13",
+            "role": "construction",
+            "label": "Enumerate the interval",
+            "statement": "Set xᵢ = f(i) for positive integer indices i, giving I = {x₁, x₂, x₃, …}.",
+            "notes": "The indexed list is the object used in the diagonal construction. The indexing begins at 1 as in the source. The equality with I uses the surjectivity of f."
+          },
+          {
+            "id": "n14",
+            "role": "construction",
+            "label": "Arrange decimal digits",
+            "statement": "Represent each xᵢ by an infinite decimal 0.aᵢ₁aᵢ₂aᵢ₃…, forming an array whose entries aᵢⱼ are digits from 0 through 9.",
+            "notes": "The source introduces the array together with the availability of the expansions. I keep these together as a construction. The implicit background reasoning is that each real is rational or irrational and that a number strictly between 0 and 1 has integer part zero. No choice between the two possible representations of an ambiguous rational is specified."
+          },
+          {
+            "id": "n15",
+            "role": "construction",
+            "label": "Define diagonal decimal",
+            "statement": "Form z = 0.b₁b₂b₃… by taking bₙ = 1 when aₙₙ ≠ 1 and bₙ = 2 when aₙₙ = 1.",
+            "notes": "The decimal notation and the following digit rule jointly define one object. The preceding announcement that z will be missing from the list contributes no separate inference. The construction implicitly uses the interpretation of an infinite decimal as a real number."
+          },
+          {
+            "id": "n16",
+            "role": "assertion",
+            "label": "Bound the diagonal decimal",
+            "statement": "The source infers from the digits of z that 1/9 = 0.111… < z < 0.222… = 2/9.",
+            "notes": "The displayed chain is one inference. Its strict inner inequalities are unjustified because the digit rule permits all digits to be 1 or all to be 2. The justified bounds are 1/9 ≤ z ≤ 2/9, which suffice for the following membership claim. This is a mathematical issue in the supplied text, not an identified extraction artifact. The decimal comparisons and endpoint evaluations remain within this step."
+          },
+          {
+            "id": "n17",
+            "role": "assertion",
+            "label": "Diagonal number in interval",
+            "statement": "The bounds place z in I.",
+            "notes": "I separate membership from the displayed numerical chain because the proof passes from numerical bounds to a set-membership claim. The implicit comparisons 0 < 1/9 and 2/9 < 1 also make the inference valid with the weaker bounds noted at n16."
+          },
+          {
+            "id": "n18",
+            "role": "assertion",
+            "label": "Required list occurrence",
+            "statement": "Since f is onto I, some index must have xᵢ = z.",
+            "notes": "The proof again uses the surjectivity component of the bijection definition."
+          },
+          {
+            "id": "n19",
+            "role": "assumption",
+            "label": "Suppose equality at k",
+            "statement": "Suppose that z equals the list entry xₖ at an index k.",
+            "notes": "The source expressly supposes equality and subsequently rules it out for every index. I treat this as a temporary supposition about an unspecified index, discharged when the general exclusion is inferred. Its references to earlier objects enter the first derived step."
+          },
+          {
+            "id": "n20",
+            "role": "assertion",
+            "label": "Different kth digits",
+            "statement": "The digit bₖ of z differs from aₖₖ, the digit in position k of xₖ.",
+            "notes": "The assumption supplies the candidate index. The mismatch itself follows from the two branches of the construction regardless of whether equality holds."
+          },
+          {
+            "id": "n21",
+            "role": "assertion",
+            "label": "Different real numbers",
+            "statement": "The differing digits imply z ≠ xₖ.",
+            "notes": "The decimal facts and footnote 164 justify the move from differing representations to differing numbers. The actual digits 1 and 2 exclude both an eventual zero tail and an eventual nine tail for z. I include the uncited uses of n7 and n9 here. The footnote's broader suggestion that avoiding 9 alone suffices is not needed, and allowing 0 would require additional care."
+          },
+          {
+            "id": "n22",
+            "role": "contradiction",
+            "label": "Equality at k contradicted",
+            "statement": "The proposed equality z = xₖ conflicts with z ≠ xₖ.",
+            "notes": "The local contradiction is implicit in the juxtaposition of the supposition and the derived inequality. I make it explicit to distinguish it from the later contradiction with surjectivity."
+          },
+          {
+            "id": "n23",
+            "role": "inference",
+            "label": "Exclude every index",
+            "statement": "No index k satisfies z = xₖ, so z is absent from the list.",
+            "notes": "This general exclusion discharges the temporary equality supposition. The absence statement restates the exclusion in terms of the list and is kept in the same node."
+          },
+          {
+            "id": "n24",
+            "role": "contradiction",
+            "label": "List coverage contradicted",
+            "statement": "The list must contain z and yet has no entry equal to z."
+          },
+          {
+            "id": "n25",
+            "role": "inference",
+            "label": "Exclude interval bijection",
+            "statement": "There can be no bijection from ℕ onto I.",
+            "notes": "The source explicitly rules out a bijection before drawing the interval's uncountability conclusion. I keep this as a distinct intermediate inference. The original countability supposition remains in force until the interval conclusion at n27. The reasoning treats the chosen bijection as an arbitrary witness to the asserted existence."
+          },
+          {
+            "id": "n26",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Subsets of countable sets",
+            "statement": "The corollary invokes the claim that every subset of a countable set is denumerable.",
+            "notes": "The source states this fact in conditional form without citation. As stated it fails for finite subsets under the distinction used at n2. The argument requires only that an infinite subset of a countable set be denumerable, or that every subset be countable. I retain the source's wording in paraphrase and restrict its graph application to the infinite interval."
+          },
+          {
+            "id": "n27",
+            "role": "inference",
+            "label": "Interval uncountable",
+            "statement": "The infinite interval I cannot be countable and is therefore uncountable.",
+            "notes": "This step discharges n10. It is an inference because the interval theorem is intermediate to the operator's theorem. The definitions of countability, denumerability and uncountability supply the transition from the absence of a bijection."
+          },
+          {
+            "id": "n28",
+            "role": "assumption",
+            "label": "Assume reals countable",
+            "statement": "Suppose that ℝ is countable.",
+            "notes": "The conditional opening of the corollary supplies the assumption for contradiction. It is exactly the negation of the operator's theorem."
+          },
+          {
+            "id": "n29",
+            "role": "assertion",
+            "label": "Apply subset claim",
+            "statement": "Under the supposition about ℝ, its infinite subset I must be denumerable.",
+            "notes": "I make explicit the application to I that links the corollary's two sentences. Inclusion in ℝ comes from the definition of I. The edge from n8 records the restriction to the valid infinite-subset application of the source's overbroad claim at n26."
+          },
+          {
+            "id": "n30",
+            "role": "contradiction",
+            "label": "Interval countability conflict",
+            "statement": "Denumerability would make I countable, conflicting with its established uncountability.",
+            "notes": "The source leaves this contradiction implicit in the final inference of the corollary. I supply it to represent the contradiction structure explicitly."
+          },
+          {
+            "id": "n31",
+            "role": "conclusion",
+            "label": "Real numbers uncountable",
+            "statement": "Consequently ℝ is uncountable, so no sequence of real numbers lists every real number.",
+            "notes": "The conclusion directly discharges n28. The sequence formulation is the operator's equivalent description of the target. The source concludes with uncountability and supplies no separate proof of that equivalence."
+          }
+        ],
+        "edges": [
+          {"from": "n2", "to": "n11"},
+          {"from": "n8", "to": "n11"},
+          {"from": "n10", "to": "n11"},
+          {"from": "n3", "to": "n12"},
+          {"from": "n11", "to": "n12"},
+          {"from": "n4", "to": "n13"},
+          {"from": "n12", "to": "n13"},
+          {"from": "n1", "to": "n14"},
+          {"from": "n6", "to": "n14"},
+          {"from": "n9", "to": "n14"},
+          {"from": "n13", "to": "n14"},
+          {"from": "n14", "to": "n15"},
+          {"from": "n15", "to": "n16"},
+          {"from": "n1", "to": "n17"},
+          {"from": "n16", "to": "n17"},
+          {"from": "n4", "to": "n18"},
+          {"from": "n12", "to": "n18"},
+          {"from": "n13", "to": "n18"},
+          {"from": "n17", "to": "n18"},
+          {"from": "n14", "to": "n20"},
+          {"from": "n15", "to": "n20"},
+          {"from": "n19", "to": "n20"},
+          {"from": "n7", "to": "n21"},
+          {"from": "n9", "to": "n21"},
+          {"from": "n15", "to": "n21"},
+          {"from": "n20", "to": "n21"},
+          {"from": "n19", "to": "n22"},
+          {"from": "n21", "to": "n22"},
+          {"from": "n13", "to": "n23"},
+          {"from": "n19", "to": "n23"},
+          {"from": "n22", "to": "n23"},
+          {"from": "n18", "to": "n24"},
+          {"from": "n23", "to": "n24"},
+          {"from": "n12", "to": "n25"},
+          {"from": "n24", "to": "n25"},
+          {"from": "n2", "to": "n27"},
+          {"from": "n3", "to": "n27"},
+          {"from": "n5", "to": "n27"},
+          {"from": "n8", "to": "n27"},
+          {"from": "n10", "to": "n27"},
+          {"from": "n25", "to": "n27"},
+          {"from": "n1", "to": "n29"},
+          {"from": "n8", "to": "n29"},
+          {"from": "n26", "to": "n29"},
+          {"from": "n28", "to": "n29"},
+          {"from": "n2", "to": "n30"},
+          {"from": "n5", "to": "n30"},
+          {"from": "n27", "to": "n30"},
+          {"from": "n29", "to": "n30"},
+          {"from": "n5", "to": "n31"},
+          {"from": "n28", "to": "n31"},
+          {"from": "n30", "to": "n31"}
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n10",
+            "scope_node_ids": [
+              "n11",
+              "n12",
+              "n13",
+              "n14",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "n19",
+              "n20",
+              "n21",
+              "n22",
+              "n23",
+              "n24",
+              "n25"
+            ],
+            "discharged_by_node_id": "n27"
+          },
+          {
+            "assumption_node_id": "n19",
+            "scope_node_ids": [
+              "n20",
+              "n21",
+              "n22"
+            ],
+            "discharged_by_node_id": "n23"
+          },
+          {
+            "assumption_node_id": "n28",
+            "scope_node_ids": [
+              "n29",
+              "n30"
+            ],
+            "discharged_by_node_id": "n31"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "reals-uncountable.decimal-diagonal.enc1.main",
+      "encoding_id": "reals-uncountable.decimal-diagonal.enc1",
+      "target_node_id": "n31",
+      "target_kind": "conclusion",
+      "description": "The complete argument establishing the uncountability of ℝ, including the decimal diagonal proof for the open unit interval and its application in the corollary."
+    }
+  ]
+}
+
+1. No.
+
+2. None.
+
+3. The packet was unclear about how to distinguish extraction artifacts from mathematical errors in the supplied source, and whether to preserve or correct mathematically invalid intermediate claims. It also left some ambiguity about whether the digit-selection rule qualifies as an algorithm capsule and whether the proposed equality at index k should be treated as a temporary assumption or a witness selection. I recorded my decisions in the encoding and node notes.

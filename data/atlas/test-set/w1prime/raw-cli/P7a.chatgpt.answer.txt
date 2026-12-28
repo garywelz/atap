@@ -1,0 +1,292 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "binary-sequences",
+      "statement": "The collection of all infinite sequences whose entries are drawn from two distinct symbols is uncountable.",
+      "domain": "Set theory",
+      "background_assumptions": [],
+      "notes": "The operator's formulation expresses the source's conclusion that the collection cannot be arranged in a list indexed by the positive integers."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "binary-sequences.diagonal",
+      "theorem_id": "binary-sequences",
+      "variant_id": null,
+      "method": "Diagonal construction for an arbitrary list, followed by a contradiction from supposing that a list exhausts the collection.",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine elementare Frage der Mannigfaltigkeitslehre\", Jahresbericht der Deutschen Mathematiker-Vereinigung 1 (1890/91), pp. 75–78: the argument on pp. 75–76",
+        "edition": "Original journal printing (1891), transcribed from a scan of the printed pages; in the original German",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
+      },
+      "text_policy": "",
+      "notes": "The source first proves a general statement about arbitrary lists and then applies that statement to the proposed enumeration of the entire collection."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "binary-sequences.diagonal.enc1",
+      "argument_id": "binary-sequences.diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
+      },
+      "blind": null,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The three illustrative sequences are omitted because the proof never uses them. The announcements of the theorem and the intermediate proposition are omitted as announcements. The arbitrary list is introduced independently of the later supposition that a list exhausts M, preserving the source's two-stage argument. The diagonal prescription is treated as an explicit mathematical construction, with its two possible values spelled out separately, rather than as a self-contained algorithm. The two conditional descriptions of the values do not constitute a proof by cases. Positive integers are understood as the coordinate and list indices throughout, including where the source subsequently refers simply to integer values of ν. No text-extraction artifacts requiring repair were identified.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Two distinct symbols",
+            "statement": "The two available symbols m and w are distinct.",
+            "notes": "The source's requirement that the characters exclude one another is recorded as the condition on the theorem's alphabet."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Choose the symbols",
+            "statement": "Take arbitrary symbols m and w satisfying the stated condition.",
+            "notes": "The arbitrary choice of symbols is separated from the condition they satisfy."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Membership in M",
+            "statement": "An element of M is precisely a sequence indexed by the positive integers in which every coordinate is either m or w.",
+            "notes": "The source's description of the coordinates and its specification that M contains all such elements are recorded together as the membership definition."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Equality of sequences",
+            "statement": "Two sequences are equal exactly when their entries agree at every coordinate.",
+            "notes": "The source implicitly unpacks sequence equality when it passes from equality of elements to agreement of all their coordinates."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Exhaustive listing",
+            "statement": "A list exhausts M if every member of M occurs at some positive integer index in the list.",
+            "notes": "This is the defining coverage condition used in the source's final contradiction. The proof does not use uniqueness of the index."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Uncountability",
+            "statement": "For the nonempty collection M, being uncountable means that no list indexed by the positive integers exhausts M.",
+            "notes": "This records the interpretation of the operator's term 'uncountable' through the source's final formulation in terms of arranging all elements in a list. The source exhibits members of M explicitly."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "Arbitrary list",
+            "statement": "Take any list E₁, E₂, … of elements of M indexed by the positive integers.",
+            "notes": "The list is an arbitrary object for the intermediate proposition. Its introduction makes no supposition that it contains every element of M."
+          },
+          {
+            "id": "n8",
+            "role": "construction",
+            "label": "Coordinate array",
+            "statement": "Write each listed element E_μ as the sequence (a_{μ,1}, a_{μ,2}, …), with a_{μ,ν} denoting its ν-th coordinate.",
+            "notes": "The displayed rows introduce a single array of coordinates. The individual rows are instances of the same construction."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Allowed array entries",
+            "statement": "Every entry a_{μ,ν} has one of the values m and w."
+          },
+          {
+            "id": "n10",
+            "role": "construction",
+            "label": "Choose opposite diagonal entries",
+            "statement": "For each positive integer ν, choose b_ν from m and w so that b_ν differs from a_{ν,ν}.",
+            "notes": "The main purpose is to introduce the sequence of new coordinates. Its defining inequality is retained in the construction. The availability of the other symbol follows immediately from the two distinct choices."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Explicit coordinate values",
+            "statement": "The prescription gives b_ν = w when a_{ν,ν} = m and b_ν = m when a_{ν,ν} = w.",
+            "notes": "The source gives both conditional equalities in one sentence as a single clarification of the prescription. They are recorded as one assertion without introducing temporary case assumptions."
+          },
+          {
+            "id": "n12",
+            "role": "construction",
+            "label": "Form the diagonal element",
+            "statement": "Form E₀ = (b₁, b₂, b₃, …), which belongs to M.",
+            "notes": "The construction includes membership because the source introduces E₀ as an element of M in the same step. Its coordinates have the required values by the diagonal prescription."
+          },
+          {
+            "id": "n13",
+            "role": "assumption",
+            "label": "Suppose a listed match",
+            "statement": "Suppose that E₀ equals E_μ for some positive integer μ.",
+            "notes": "The source's counterfactual explanation of why no equality is possible is represented as a temporary assumption. The index μ is the witness supplied by this supposition."
+          },
+          {
+            "id": "n14",
+            "role": "assertion",
+            "label": "Agreement at every coordinate",
+            "statement": "For this μ, one has b_ν = a_{μ,ν} at every positive integer coordinate ν.",
+            "notes": "The definitions of the two sequences enter here because this is the first step using the equality assumption."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "Agreement on the diagonal",
+            "statement": "Taking ν = μ gives b_μ = a_{μ,μ}.",
+            "notes": "The source singles out this specialization in a separate display. It is recorded separately from the preceding universally quantified equality."
+          },
+          {
+            "id": "n16",
+            "role": "contradiction",
+            "label": "Conflicting diagonal values",
+            "statement": "The equality b_μ = a_{μ,μ} conflicts with the defining requirement b_μ ≠ a_{μ,μ}."
+          },
+          {
+            "id": "n17",
+            "role": "inference",
+            "label": "Exclude every listed match",
+            "statement": "Consequently E₀ differs from E_μ for every positive integer μ.",
+            "notes": "This discharges the supposition that a matching index exists. The source states the result before giving its counterfactual justification, so the graph places it after that justification in dependency order."
+          },
+          {
+            "id": "n18",
+            "role": "inference",
+            "label": "General missing-element proposition",
+            "statement": "Every positive-integer-indexed list of elements of M omits at least one member of M.",
+            "notes": "The generalization combines the membership of E₀ with its absence from the arbitrary list. The source states this proposition before proving it and subsequently invokes it as established."
+          },
+          {
+            "id": "n19",
+            "role": "assumption",
+            "label": "Suppose M countable",
+            "statement": "Suppose that M is countable.",
+            "notes": "The source supposes that all elements can be arranged in a list. This is expressed as the exact negation of the operator's theorem, with the listing interpretation applied at the first dependent step."
+          },
+          {
+            "id": "n20",
+            "role": "construction",
+            "label": "Take an exhaustive list",
+            "statement": "Take a list E₁, E₂, … of elements of M that exhausts M.",
+            "notes": "The source's final supposition supplies an exhaustive list. Its introduction is distinguished from the earlier arbitrary list because the general proposition is now being applied to a particular proposed enumeration."
+          },
+          {
+            "id": "n21",
+            "role": "assertion",
+            "label": "A member omitted",
+            "statement": "The general proposition supplies an E₀ belonging to M that occurs nowhere in this exhaustive list.",
+            "notes": "The final sentence invokes the intermediate proposition without separately restating its application. This node records the application needed for the stated contradiction."
+          },
+          {
+            "id": "n22",
+            "role": "assertion",
+            "label": "Omission excludes membership",
+            "statement": "Since the proposed list contains every member of M, the absence of E₀ from it implies E₀ does not belong to M.",
+            "notes": "This unpacks the implicit reasoning behind the negative membership claim in the source's final contradiction."
+          },
+          {
+            "id": "n23",
+            "role": "contradiction",
+            "label": "Incompatible membership claims",
+            "statement": "The same E₀ both belongs to M and fails to belong to M."
+          },
+          {
+            "id": "n24",
+            "role": "conclusion",
+            "label": "Uncountability of M",
+            "statement": "No list indexed by the positive integers exhausts M, so the collection of all infinite sequences over the two symbols is uncountable.",
+            "notes": "The conclusion directly discharges the assumption of countability because it is the exact negation of the theorem. The source gives the conclusion before explaining the final contradiction. The graph records the logical dependency order."
+          }
+        ],
+        "edges": [
+          {"from": "n1", "to": "n2"},
+          {"from": "n2", "to": "n3"},
+          {"from": "n3", "to": "n7"},
+          {"from": "n7", "to": "n8"},
+          {"from": "n3", "to": "n8"},
+          {"from": "n8", "to": "n9"},
+          {"from": "n7", "to": "n9"},
+          {"from": "n3", "to": "n9"},
+          {"from": "n1", "to": "n10"},
+          {"from": "n8", "to": "n10"},
+          {"from": "n9", "to": "n10"},
+          {"from": "n10", "to": "n11"},
+          {"from": "n1", "to": "n11"},
+          {"from": "n9", "to": "n11"},
+          {"from": "n10", "to": "n12"},
+          {"from": "n11", "to": "n12"},
+          {"from": "n3", "to": "n12"},
+          {"from": "n13", "to": "n14"},
+          {"from": "n12", "to": "n14"},
+          {"from": "n8", "to": "n14"},
+          {"from": "n4", "to": "n14"},
+          {"from": "n14", "to": "n15"},
+          {"from": "n15", "to": "n16"},
+          {"from": "n10", "to": "n16"},
+          {"from": "n13", "to": "n17"},
+          {"from": "n16", "to": "n17"},
+          {"from": "n7", "to": "n18"},
+          {"from": "n12", "to": "n18"},
+          {"from": "n17", "to": "n18"},
+          {"from": "n19", "to": "n20"},
+          {"from": "n6", "to": "n20"},
+          {"from": "n3", "to": "n20"},
+          {"from": "n18", "to": "n21"},
+          {"from": "n20", "to": "n21"},
+          {"from": "n20", "to": "n22"},
+          {"from": "n21", "to": "n22"},
+          {"from": "n5", "to": "n22"},
+          {"from": "n21", "to": "n23"},
+          {"from": "n22", "to": "n23"},
+          {"from": "n19", "to": "n24"},
+          {"from": "n23", "to": "n24"},
+          {"from": "n6", "to": "n24"}
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n13",
+            "scope_node_ids": ["n14", "n15", "n16"],
+            "discharged_by_node_id": "n17"
+          },
+          {
+            "assumption_node_id": "n19",
+            "scope_node_ids": ["n20", "n21", "n22", "n23"],
+            "discharged_by_node_id": "n24"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "binary-sequences.diagonal.enc1.main",
+      "encoding_id": "binary-sequences.diagonal.enc1",
+      "target_node_id": "n24",
+      "target_kind": "conclusion",
+      "description": "The complete argument establishing the uncountability of the collection of infinite sequences over two distinct symbols."
+    }
+  ]
+}
+
+1. **Did you see any material from this project beyond this packet and the source text?** No.
+2. **Lookups made:** None.
+3. **Which instructions were unclear?** The boundary between a one-step algorithm capsule and an explicit coordinatewise construction required judgment. The granularity rule also left some ambiguity about separately displayed equalities within a single sentence. Both decisions are recorded in the encoding's notes.
