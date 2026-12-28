@@ -1,0 +1,293 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "real-algebraic-countability",
+      "statement": "There exists an infinite sequence of real numbers in which every real algebraic number occurs exactly once.",
+      "domain": "Set theory and algebra",
+      "background_assumptions": [],
+      "notes": "The source establishes the stronger enumeration property of a one-to-one correspondence with the positive integers, which implies the operator's stated conclusion."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "real-algebraic-countability.height",
+      "theorem_id": "real-algebraic-countability",
+      "variant_id": null,
+      "method": "Enumerate real algebraic numbers by increasing height, ordering numbers of equal height by increasing numerical value.",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen\", Journal für die reine und angewandte Mathematik 77 (1874), pp. 258–262: the opening of the introduction (pp. 258–259) and §. 1 (pp. 259–260)",
+        "edition": "Original journal printing (1874), transcribed from a scan of the printed pages; in the original German",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
+      },
+      "text_policy": "",
+      "notes": "The argument includes the introductory facts about defining equations that are used in §. 1."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "real-algebraic-countability.height.enc1",
+      "argument_id": "real-algebraic-countability.height",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
+      },
+      "blind": null,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The introductory announcement of the correspondence and its equivalent sequence formulation are treated as statements of the goal. The observation that an enumeration rule can be modified plays no deductive role and is omitted. The introductory density fact is retained because it supplies infinitude for the infinite sequence, although the source does not explicitly invoke it again. The enumeration is represented as a capsule because the source gives a reusable rule for extending an ordered finite list by the next height class. The repeated extension is procedural, with no separately stated inductive hypothesis or inductive proof. The source's bracket notation for absolute values is rendered with vertical bars, and the long dash in n—1 is rendered as a minus sign. The page-break division of beispielsweise is joined. These are typographical normalizations. No other extraction repairs were needed.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Real algebraic number",
+            "statement": "A real number ω is algebraic when it satisfies a nonzero polynomial equation a₀ωⁿ + a₁ωⁿ⁻¹ + ⋯ + aₙ = 0 with integer coefficients and integer degree n."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Normalized equation exists",
+            "statement": "For a real algebraic number one may take its defining equation to have positive degree and positive leading coefficient, coefficients with no common divisor greater than one, and an irreducible polynomial.",
+            "notes": "The source permits these restrictions without proving that they can be imposed. This is treated as an established fact about the available equations. The restrictions are not conditions imposed by the theorem on its domain."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Normalized equation is unique",
+            "statement": "The stated restrictions determine exactly one defining equation for each real algebraic number.",
+            "notes": "The source appeals generally to familiar principles of arithmetic and algebra without naming a theorem or supplying a proof. The uniqueness result is recorded at the level at which it is invoked."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Real root bound",
+            "statement": "An equation of the indicated form and degree n has at most n distinct real algebraic roots.",
+            "notes": "The source describes this bound as known and gives no proof or named reference."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Set of algebraic reals",
+            "statement": "Denote the collection of all real algebraic numbers by (ω).",
+            "notes": "This introduces the collection that is subsequently ordered."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Infinitely many nearby numbers",
+            "statement": "Every neighborhood of any real number α contains infinitely many members of (ω).",
+            "notes": "The source states this fact without presenting the elementary considerations supporting it. Only its implication that (ω) is infinite is needed for the enumeration."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "Positive integer indices",
+            "statement": "Let (ν) denote the collection of positive integers used as indices.",
+            "notes": "The source introduces this collection while describing the intended correspondence."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Enumeration by positive integers",
+            "statement": "A one-to-one correspondence between (ω) and (ν) amounts to a sequence indexed by the positive integers in which each member of (ω) occupies exactly one position.",
+            "notes": "The introduction expressly identifies the two formulations. This definition supplies the passage from the constructed ordering to the stated enumeration property."
+          },
+          {
+            "id": "n9",
+            "role": "construction",
+            "label": "Number and defining equation",
+            "statement": "Take an arbitrary ω in (ω) together with its uniquely normalized equation, of degree n and with coefficients a₀ through aₙ.",
+            "notes": "The return to equation (1) at the beginning of §. 1 introduces the arbitrary object used to define height. No temporary supposition is made."
+          },
+          {
+            "id": "n10",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Height",
+            "statement": "The height of ω is N = n − 1 + |a₀| + |a₁| + ⋯ + |aₙ|, computed from its normalized equation.",
+            "notes": "The verbal definition and formula (3) express the same definition and are recorded together."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Unique positive integer height",
+            "statement": "Each real algebraic number has a uniquely determined height that is a positive integer.",
+            "notes": "The source gives well-definedness, integrality and positivity together. The elementary arithmetic of absolute values and the positivity of the leading coefficient remain implicit in this step."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "Finite height classes",
+            "statement": "For each positive integer N, only finitely many real algebraic numbers have height N.",
+            "notes": "The source asserts this consequence without intermediate steps. The height formula bounds the degree and the absolute values of the integer coefficients, leaving finitely many equations, each with finitely many real roots. The bounded integer choices are implicit background reasoning and are not separate premises. The introductory root bound is used here without renewed citation."
+          },
+          {
+            "id": "n13",
+            "role": "construction",
+            "label": "Height class count",
+            "statement": "Write φ(N) for the number of real algebraic numbers of height N.",
+            "notes": "This is the introduction of notation for a finite count. Its defining content is recorded separately because the subsequent numerical examples and ordering instructions unpack it."
+          },
+          {
+            "id": "n14",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Meaning of φ",
+            "statement": "The equality φ(N) = k means that precisely k distinct members of (ω) have height N.",
+            "notes": "This records the definitional equivalence used to turn the displayed counts into instructions for placing the corresponding numbers."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "First three counts",
+            "statement": "The initial height classes have sizes φ(1) = 1, φ(2) = 2 and φ(3) = 4.",
+            "notes": "The three values are given together as one numerical illustration without calculations. They are retained as a single assertion and used in the explicit opening stages of the enumeration."
+          },
+          {
+            "id": "n16",
+            "role": "construction",
+            "capsule_id": "c1",
+            "label": "Place height one",
+            "statement": "Assign the sole number of height 1 to position ω₁.",
+            "notes": "This initializes the ordered list in the source's enumeration procedure."
+          },
+          {
+            "id": "n17",
+            "role": "construction",
+            "capsule_id": "c1",
+            "label": "Append height two",
+            "statement": "Put the two numbers of height 2 in increasing order at positions ω₂ and ω₃.",
+            "notes": "The placement and the assignment of indices form a single construction step."
+          },
+          {
+            "id": "n18",
+            "role": "construction",
+            "capsule_id": "c1",
+            "label": "Append height three",
+            "statement": "Extend the list with the four numbers of height 3, from least to greatest.",
+            "notes": "The source explicitly performs this further stage before giving the general extension rule."
+          },
+          {
+            "id": "n19",
+            "role": "construction",
+            "capsule_id": "c1",
+            "label": "Append each successive height",
+            "statement": "Whenever all numbers through height N₁ have been assigned positions, append every number of height N₁ + 1 in increasing numerical order and continue by the same rule.",
+            "notes": "This is the general repeated construction. The existing finite list is the state of the procedure, so its description does not introduce a discharged assumption. The ability to order any finite set of distinct real numbers increasingly is implicit. An empty height class contributes no terms. Repetition is expressed in the node statement without a cycle."
+          },
+          {
+            "id": "n20",
+            "role": "assertion",
+            "label": "Resulting indexed sequence",
+            "statement": "The successive placements yield an infinite list ω₁, ω₂, …, ω_ν, … with a definite real algebraic number at each positive integer index.",
+            "notes": "The displayed sequence and the reference to its νth term are treated as one result of the construction. Infinitude follows from the introductory observation about neighborhoods. The source leaves implicit that finite height classes can be concatenated and that ordering by height and then value gives unambiguous positions."
+          },
+          {
+            "id": "n21",
+            "role": "conclusion",
+            "label": "All algebraic reals enumerated",
+            "statement": "Every real algebraic number appears exactly once in this sequence, so the real algebraic numbers are countable.",
+            "notes": "The source's final statement that no member is omitted completes the proof. Every member has one positive integer height, and its height class is reached after finitely many finite classes. Within that class it has a unique position in the increasing order. These observations are implicit in the final inference. The conclusion also expresses the one-to-one enumeration announced in the introduction."
+          }
+        ],
+        "edges": [
+          {"from": "n1", "to": "n5"},
+          {"from": "n1", "to": "n9"},
+          {"from": "n2", "to": "n9"},
+          {"from": "n3", "to": "n9"},
+          {"from": "n5", "to": "n9"},
+          {"from": "n9", "to": "n11"},
+          {"from": "n10", "to": "n11"},
+          {"from": "n2", "to": "n11"},
+          {"from": "n3", "to": "n11"},
+          {"from": "n1", "to": "n12"},
+          {"from": "n2", "to": "n12"},
+          {"from": "n4", "to": "n12"},
+          {"from": "n10", "to": "n12"},
+          {"from": "n12", "to": "n13"},
+          {"from": "n5", "to": "n13"},
+          {"from": "n10", "to": "n13"},
+          {"from": "n13", "to": "n15"},
+          {"from": "n14", "to": "n15"},
+          {"from": "n10", "to": "n15"},
+          {"from": "n2", "to": "n15"},
+          {"from": "n3", "to": "n15"},
+          {"from": "n1", "to": "n15"},
+          {"from": "n7", "to": "n16"},
+          {"from": "n14", "to": "n16"},
+          {"from": "n15", "to": "n16"},
+          {"from": "n16", "to": "n17"},
+          {"from": "n14", "to": "n17"},
+          {"from": "n15", "to": "n17"},
+          {"from": "n17", "to": "n18"},
+          {"from": "n14", "to": "n18"},
+          {"from": "n15", "to": "n18"},
+          {"from": "n18", "to": "n19"},
+          {"from": "n5", "to": "n19"},
+          {"from": "n11", "to": "n19"},
+          {"from": "n12", "to": "n19"},
+          {"from": "n19", "to": "n20"},
+          {"from": "n6", "to": "n20"},
+          {"from": "n7", "to": "n20"},
+          {"from": "n12", "to": "n20"},
+          {"from": "n20", "to": "n21"},
+          {"from": "n19", "to": "n21"},
+          {"from": "n11", "to": "n21"},
+          {"from": "n12", "to": "n21"},
+          {"from": "n8", "to": "n21"}
+        ],
+        "capsules": [
+          {
+            "capsule_id": "c1",
+            "member_node_ids": [
+              "n16",
+              "n17",
+              "n18",
+              "n19"
+            ],
+            "inputs": [
+              "n5",
+              "n7",
+              "n11",
+              "n12",
+              "n14",
+              "n15"
+            ],
+            "outputs": [
+              "n20"
+            ],
+            "description": "Starting with the first three explicitly counted height classes, repeatedly extend the ordered list by the next finite height class in increasing numerical order. The output is the indexed sequence whose completeness is established in the conclusion."
+          }
+        ],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "real-algebraic-countability.height.enc1.main",
+      "encoding_id": "real-algebraic-countability.height.enc1",
+      "target_node_id": "n21",
+      "target_kind": "conclusion",
+      "description": "The complete argument establishing an enumeration of all real algebraic numbers."
+    }
+  ]
+}
+
+1. No.
+2. None.
+3. The packet leaves some ambiguity about whether a repeated enumeration construction qualifies as a capsule, whether introducing notation for a count warrants both a construction and a definition, and whether an introductory fact supporting infinitude should be included when the source does not explicitly invoke it again. These choices are recorded in the notes.

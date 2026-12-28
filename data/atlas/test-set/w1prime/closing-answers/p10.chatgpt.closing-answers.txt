@@ -1,0 +1,3 @@
+1. No.
+2. None.
+3. The packet leaves some discretion about separating a witness construction from verification of its property within a single sentence, and about how much of an implicit categorical definition to state. These choices are recorded in the node notes.

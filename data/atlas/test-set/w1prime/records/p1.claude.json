@@ -1,0 +1,328 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "cantor-function-set-greater-power",
+      "statement": "For every set L, the set of all functions from L to {0, 1} has strictly greater power (cardinality) than L.",
+      "domain": "set theory",
+      "background_assumptions": [
+        "classical logic",
+        "Powers of sets are compared by one-to-one correspondence, as in Cantor's work"
+      ],
+      "notes": "Statement as given by the operator. The source announces the general result in the form that every set L has a companion set M of greater power, and carries out the argument for L = the real numbers from 0 to 1, with M the set of two-valued functions on L."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "cantor-function-set-greater-power.diagonal-1891",
+      "theorem_id": "cantor-function-set-greater-power",
+      "variant_id": null,
+      "method": "Show M is not smaller than L by an embedded copy of L, show M is not equal in power to L by diagonalization and contradiction, then conclude M is greater",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine elementare Frage der Mannigfaltigkeitslehre\", Jahresbericht der Deutschen Mathematiker-Vereinigung 1 (1890/91), pp. 75–78: the passage on pp. 76–77 extending the argument",
+        "edition": "Original journal printing (1891), transcribed from a scan of the printed pages; in the original German",
+        "pages": "pp. 76-77",
+        "public_domain": true,
+        "url": "https://resolver.sub.uni-goettingen.de/purl?PPN37721857X_0001"
+      },
+      "text_policy": "public-domain-text",
+      "notes": "The passage begins by referring to an earlier proof in the same paper. That proof is not in the supplied text and is not encoded."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "cantor-function-set-greater-power.diagonal-1891.enc1",
+      "argument_id": "cantor-function-set-greater-power.diagonal-1891",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "(1) The source proves the result for L = the reals from 0 to 1, offered as an example, and says the principle extends directly to the general theorem. The example's result is therefore an assertion (n15), and the general theorem is the conclusion (n16). (2) The opening announcement of the general theorem is not a separate node; its content is used in n16. The equivalent wording that powers have no maximum is not used and is recorded only here. (3) The assumption of equal power negates only one part of the theorem, so an inference (n14) discharges it, not the conclusion. (4) No algorithm capsule is marked: the diagonal function is defined by a single condition, not produced by a procedure. (5) No theorem_condition premise is given, because the theorem places no condition on L beyond being a set. (6) Unstated background facts kept out of the graph: classical logic; the existence of the set of all two-valued functions on L; and the fact that distinct points give distinct single-point functions. (7) No text-extraction artifacts needing repair were found; the bracketed page markers were ignored.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Equal power",
+            "statement": "Two sets have equal power exactly when their elements can be put in one-to-one correspondence.",
+            "notes": "Not stated in the source. Supplied because n6 and n9 move between equal power and a one-to-one correspondence."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Smaller power",
+            "statement": "A set A has smaller power than a set B when A has equal power with some part of B, but B has equal power with no part of A.",
+            "notes": "Not stated in the source. Supplied because n7 relies on what it means to be smaller. This formulation was chosen because it makes the source's step to n7 immediate; other formulations would need a further comparison result."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "The set L",
+            "statement": "Take L, as an example, to be the set of all real numbers z with 0 ≤ z ≤ 1.",
+            "notes": "Coded as a construction because the proof introduces it as a given object. The source marks it as an example of the general case."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "The set M",
+            "statement": "Let M be the set of all single-valued functions f(x) that take only the values 0 and 1 as x runs through L.",
+            "notes": "Coded as a construction, not a definition premise, because it introduces the proof's main object. Steps that unpack membership in M have an edge from this node."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Single-point functions",
+            "statement": "Consider the subset of M made up of the functions that equal 1 at exactly one point x₀ of L and 0 at every other point.",
+            "notes": "The source gives this as one example of a suitable subset. It is separated from the claim about its power (n6), since one introduces an object and the other states a property."
+          },
+          {
+            "id": "n6",
+            "role": "assertion",
+            "label": "Subset matches L in power",
+            "statement": "This subset of M has the same power as L.",
+            "notes": "The source asserts this without giving the correspondence, which pairs each x₀ with the function equal to 1 only at x₀."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "M is not smaller than L",
+            "statement": "M does not have smaller power than L, since a part of M already has the power of L."
+          },
+          {
+            "id": "n8",
+            "role": "assumption",
+            "label": "Suppose equal power",
+            "statement": "Suppose, for contradiction, that M and L have equal power.",
+            "notes": "The source expresses this supposition only through the word for 'otherwise'; it is made explicit here."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Correspondence of M with z",
+            "statement": "The elements of M could then be put in one-to-one correspondence with the values of the variable z ranging over L."
+          },
+          {
+            "id": "n10",
+            "role": "construction",
+            "label": "Two-variable function φ",
+            "statement": "M can then be represented by a single-valued function φ(x, z): fixing z always gives an element of M, and each element of M arises from exactly one value of z.",
+            "notes": "Coded as a construction because the later steps need φ as an object. Its two representation properties are kept in this node because the source gives them as part of how φ is introduced."
+          },
+          {
+            "id": "n11",
+            "role": "construction",
+            "label": "Diagonal function g",
+            "statement": "Let g(x) be the single-valued function on L that takes only the values 0 and 1 and differs from φ(x, x) at every x."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "g belongs to M",
+            "statement": "The function g is an element of M."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "g is missed by φ",
+            "statement": "No fixed value z = z₀ turns φ(x, z) into g(x), because the two differ at x = z₀.",
+            "notes": "The stated reason, that φ(z₀, z₀) differs from g(z₀), is the defining property of g at x = z₀. It repeats a fact from n11, so it is not a separate node."
+          },
+          {
+            "id": "n14",
+            "role": "inference",
+            "label": "M and L differ in power",
+            "statement": "The supposition is therefore false: M does not have the same power as L.",
+            "notes": "The source states this claim before its justification. It is placed here as the step that discharges the assumption."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "M is greater for this L",
+            "statement": "Since the power of M is neither smaller than nor equal to that of L, it is greater than that of L.",
+            "notes": "This is the source's closing statement. It is an assertion, not the conclusion, because it concerns the example L rather than every set."
+          },
+          {
+            "id": "n16",
+            "role": "conclusion",
+            "label": "Theorem for every set",
+            "statement": "The same reasoning applies to any set L, so the set of all functions from L to {0, 1} always has greater power than L.",
+            "notes": "The source claims the extension to all sets directly, without writing out the general argument. The step rests on the reasoning for the example using no special feature of the real numbers; the example's result alone does not imply the general case. The source's general statement says only that some set of greater power exists; naming it as the set of two-valued functions on L follows the operator's statement and the construction of M."
+          },
+          {
+            "id": "n17",
+            "role": "contradiction",
+            "label": "g is and is not represented",
+            "statement": "As an element of M, g must arise from φ at some value of z, yet it arises at none.",
+            "notes": "The source announces the contradiction before giving its two sides. The node is placed after both sides, where the contradiction is reached."
+          },
+          {
+            "id": "n18",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "Cited comparison result",
+            "statement": "If the power of one set is neither smaller than nor equal to that of another, then it is greater.",
+            "notes": "The source gives only a reference to Crelle's Journal, vol. 84, p. 242. The result is stated as n15 uses it. Coded as imported_lemma because the citation gives neither a theorem name nor a number."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n1",
+            "to": "n6"
+          },
+          {
+            "from": "n3",
+            "to": "n6"
+          },
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n1",
+            "to": "n9"
+          },
+          {
+            "from": "n3",
+            "to": "n9"
+          },
+          {
+            "from": "n4",
+            "to": "n9"
+          },
+          {
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "from": "n4",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n3",
+            "to": "n11",
+            "notes": "The diagonal φ(x, x) makes sense because x and z both range over L."
+          },
+          {
+            "from": "n10",
+            "to": "n11"
+          },
+          {
+            "from": "n4",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n10",
+            "to": "n13"
+          },
+          {
+            "from": "n11",
+            "to": "n13"
+          },
+          {
+            "from": "n10",
+            "to": "n17",
+            "notes": "Uses the property that every element of M arises from φ at some value of z."
+          },
+          {
+            "from": "n12",
+            "to": "n17"
+          },
+          {
+            "from": "n13",
+            "to": "n17"
+          },
+          {
+            "from": "n8",
+            "to": "n14"
+          },
+          {
+            "from": "n17",
+            "to": "n14"
+          },
+          {
+            "from": "n7",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          },
+          {
+            "from": "n18",
+            "to": "n15"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n8",
+            "scope_node_ids": [
+              "n9",
+              "n10",
+              "n11",
+              "n12",
+              "n13",
+              "n17"
+            ],
+            "discharged_by_node_id": "n14"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "cantor-function-set-greater-power.diagonal-1891.enc1.main",
+      "encoding_id": "cantor-function-set-greater-power.diagonal-1891.enc1",
+      "target_node_id": "n16",
+      "target_kind": "conclusion",
+      "description": "The whole argument, up to the conclusion that for every set L the set of functions from L to {0, 1} has greater power than L."
+    }
+  ]
+}

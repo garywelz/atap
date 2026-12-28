@@ -58,3 +58,53 @@ c0e60fa0d931d52a31e0c0f18b98f64003260b0ad944e7ef1641b2bd4fc32bba  messages/P2_ca
 055ff305add42d52341dd85b6ad853c385e29ef3c31aa2b8dcec7505ee1f2013  messages/clp_2_ic_text_2024-08-16_as_received.txt
 a63a5f17e3cbfd79d88aaa14caf0374852c6d96a9501cab78076ad21c41807d9  messages/open-logic-complete_26.12_8d13b50_as_received.pdf
 ```
+
+## The eight non-counting cases (2026-12-28, Amendment 2)
+
+These runs used the command-line tools (Amendment 2), so the encoders' raw output is stored in
+`raw-cli/` exactly as the tools wrote it, and is not listed here. What stays outside is the
+messages (five of the eight hold copyrighted excerpts; the three Cantor ones are public domain), the excerpts themselves, and the sources
+as received. The three Cantor excerpts (P6, P7a, P1; public domain) are also stored in
+`sources/`, and their hashes here match those copies.
+
+Notes:
+- **Messages:** each was built once with the same packet blob (`caec2149…`) and handed to both
+  tools from the file, by shell redirection, so both encoders received these exact bytes. The
+  copy on Gary's PC was checked against these hashes for every case before the runs, and Gary
+  attached the copy beside each pair's output; every attached copy matches.
+- **Cantor 1891 page images:** close-ups from the Göttingen digitized scan (Jahresbericht der
+  DMV 1, PURL `PPN37721857X_0001`), from which the P7a and P1 excerpts were transcribed.
+- **P5 and P7b sources:** Gary's app converted the PDFs to text on upload; the excerpts were
+  checked against the PDFs read in a browser, and for P5 a page view and a close-up were saved.
+
+```
+feace41e5acf5afac421fd262fee894582ade178cba38b39f2f33d19215d067c  messages/P6_message.txt
+f44148db01325f577b99e6ac44fe86c2deba519ced586178df4300d896a6293f  messages/P4_message.txt
+a7c036c908cb8358b57cb555fab06200ed27ec28347572966c49dff96f3eee7b  messages/P7b_message.txt
+7fb6a703b2a833e9c39fca26c3ec3b0aa88f5537256d4c49cb1637e347a2a304  messages/P10_message.txt
+87473f6007d3d68345fa0a9f80f0a131bc4ba68b4274a9b2ebbaf755c12c2409  messages/P7a_message.txt
+f4a68cbb1f3b5cbd40649b3cf938053660aaa48be549ac4ce27e78b6797be3ca  messages/P1_message.txt
+5a7661c4fbdc2f758438289b77a2306cd7df409703c83520192a58cc7967cab2  messages/P5_message.txt
+38a2707457c57a3be4f06ae5dc0425d5ca451d5dbaffa3f498d424ed840f23a8  messages/P11_message.txt
+0f14022b81a8b7b6ee27de1e374ee07c3e794ebf3997eb076b6620b50e9524ee  messages/P4_source_karagila_thm3.2.txt
+f3887e19ea9bea7f64b4577dc5bb8af61f38cf99791b689fd4d6238625979660  messages/P7b_source_plp_thm12.3.1_cor12.3.3.txt
+772f2982e4facbb6270ab6c44a87058172430a1f27a8ce14e7437117fb44d371  messages/P10_source_lawvere_1969_thm1.1.txt
+6d110c7dbf5d13d2127f2586788e0fc4180a2767806578d04dcf761a6ec7c7ce  messages/P5_source_hammack_thm14.4.txt
+72d82979bd89da4df8c9a45f8c05fd49d2ced314623ba96034fa645f1215fbf8  messages/P11_source_tourlakis_thm1.1.1.txt
+74f5b3f3d5b25537f180e9e03d67f182b067b9f7ab5e87f2d986df2dfd9eea60  messages/P6_source_cantor_1874_s1.txt
+3e7a3a3b8ac0c37a02181b04ee774ff9f3ee223d6c701e9756b086cc8f29eec6  messages/P7a_source_cantor_1891_p75-76.txt
+4d8170edb6ce4662f8397d5083753568d02a0fd6f7c9ae0b75748dc25837bcb7  messages/P1_source_cantor_1891_p76-77.txt
+5907564aba34aea99b38aa8afd617f9c8a82262f8dae6aa76dbfeeeb2b4d22c8  messages/P4_karagila_forcing_2026-08-24_as_received.pdf
+e02c0511374a32e6dd89a4e2370b6224ccece15c8dc98af66b8e7ed7dcb55b84  messages/P7b_plp_2026-01-26_text_conversion_as_received.txt
+65ae0958cb0f6350da05499f9d772732111338315c794fcb8aae37052b5f3897  messages/P10_lawvere_tac_reprint15_as_received.pdf
+d9ea8388192a06b1658190c194a6f3f9372a9b9d1b49275ef8f8f4c405b89659  messages/P5_hammack_bookofproof_3.4_text_conversion_as_received.txt
+a20f6b67767450edc071b77cf9fedcbf9c4a66061d35bf56845f34c4413229b8  messages/P5_hammack_p277_view.jpg
+9a78646d092481a354203b5cf4a6364f414b1b559edbae50f40867980aa78bce  messages/P5_hammack_p277_array_closeup.png
+59396695c2af95ecee7e65881896050db387d826d092807632273f2c0d0f76de  messages/P11_tourlakis_recursion-thm_2018_as_received.pdf
+343e69c517c4935d9b7d984ba4f41e09c57bdfe3b62067dd9e956f984b920aa6  messages/cantor1891_scan_closeups/p75_lower.png
+16290e8275240e312c80fd0dd65aa9001227d2b98c7ab012b6d47796727f952b  messages/cantor1891_scan_closeups/p76_lower.png
+d6ecca5116bd72b9e9bb0ec18b662fd272284e791bfb36b1116dac88989cdb0c  messages/cantor1891_scan_closeups/p76_upper.png
+b4b865a61248935eab863cd10f0e39331be7abfa62cb01580e3614c120d5badd  messages/cantor1891_scan_closeups/p77_lower.png
+e746b7dc25246771634716b10e226b43debabca726499f5ba1dd72460293ce70  messages/cantor1891_scan_closeups/p77_upper.png
+4c45357d2520e207f841781a7f05edf33823b7330353014137ebefb7db5058c8  messages/cantor1891_scan_closeups/p78.png
+```

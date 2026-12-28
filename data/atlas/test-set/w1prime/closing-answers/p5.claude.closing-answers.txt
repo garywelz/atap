@@ -1,0 +1,10 @@
+1. **Did you see any material from this project beyond this packet and the source text?** No project encodings, proofs or files. My session context did show the working directory path (`C:\atap-runs\P5-claude`), a memory directory path and the account email address, none of which contained encoding content.
+
+2. **List every lookup you made:** none.
+
+3. **Which instructions in this packet were unclear?**
+   - **Illustrative examples:** The packet doesn't say whether examples that the proof never uses, such as the remarks on the column headed by 2, should be nodes. I included them with no outgoing edges.
+   - **Several claims in one sentence:** "One node per inference, even within one sentence" doesn't clearly settle a sentence that gives a claim, its reason and a further claim joined by "and in fact". I split it into two nodes (n8 and n9).
+   - **Construction or assertion:** When a step introduces an object and also states a property that is needed later, both tests can apply. This arose for the list in n13.
+   - **Unstated definitions:** It is hard to tell when a claim given without argument "relies on" a definition. This affected the definitions of rational number and reduced fraction.
+   - **Figures:** There is no guidance on steps whose justification lies in a figure that the source text doesn't reproduce.

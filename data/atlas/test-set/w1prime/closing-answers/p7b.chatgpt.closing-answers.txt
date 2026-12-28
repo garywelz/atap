@@ -1,0 +1,5 @@
+1. No.
+
+2. None.
+
+3. The packet was unclear about how to distinguish extraction artifacts from mathematical errors in the supplied source, and whether to preserve or correct mathematically invalid intermediate claims. It also left some ambiguity about whether the digit-selection rule qualifies as an algorithm capsule and whether the proposed equality at index k should be treated as a temporary assumption or a witness selection. I recorded my decisions in the encoding and node notes.

@@ -1,0 +1,3 @@
+1. **Did you see any material from this project beyond this packet and the source text?** No.
+2. **Lookups made:** None.
+3. **Which instructions were unclear?** The boundary between a one-step algorithm capsule and an explicit coordinatewise construction required judgment. The granularity rule also left some ambiguity about separately displayed equalities within a single sentence. Both decisions are recorded in the encoding's notes.

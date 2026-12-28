@@ -1,0 +1,158 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "kleene-recursion-theorem",
+      "statement": "Let f(z, x⃗_n) be a partial recursive function of n+1 arguments. Then there is an index e such that, for every x⃗_n, φ_e^(n)(x⃗_n) = f(e, x⃗_n).",
+      "domain": "computability theory",
+      "background_assumptions": [
+        "A fixed indexing φ_i^(k) of the partial recursive functions of k arguments",
+        "Equality between possibly undefined values means both sides are undefined, or both are defined and equal"
+      ],
+      "notes": "The symbol 𝒫 in the source is read as the class of partial recursive functions, in agreement with the operator's statement. The reading of equality for undefined values is not spelled out in the source."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "kleene-recursion-theorem.smn-diagonal",
+      "theorem_id": "kleene-recursion-theorem",
+      "variant_id": null,
+      "method": "Direct construction of the index by self-application (diagonalization) with the S-m-n theorem",
+      "source": {
+        "citation": "George Tourlakis, \"The Kleene Recursion Theorem\", lecture note for CSE4111/COSC5111, Theorem 1.1.1 with its proof, p. 1",
+        "edition": "Winter 2018 (PDF from the author's site); transcribed by hand from the PDF",
+        "pages": "p. 1",
+        "public_domain": false,
+        "url": "https://www.eecs.yorku.ca/~gt/courses/MATH4100F17/recursion-thm.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "kleene-recursion-theorem.smn-diagonal.enc1",
+      "argument_id": "kleene-recursion-theorem.smn-diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "1) Repair: the theorem's hypothesis shows the lambda-bound vector without its subscript n (λz x⃗.f(z, x⃗_n)); it is read as λz x⃗_n.f(z, x⃗_n), matching the proof. 2) The two displayed equalities form one chain and are encoded as one assertion. 3) Unstated background facts, recorded here and not as premise nodes: the partial recursive functions are closed under substitution of total recursive functions, which is needed for λz x⃗_n.f(S_1^n(z, z), x⃗_n) to be partial recursive; and applying a lambda-defined function amounts to substituting the arguments. 4) The source ends with the choice of e and does not restate the result; the conclusion node is supplied. 5) The source never introduces an arbitrary x⃗_n, so there is no node for it; the displayed chain is read as holding for all x⃗_n. 6) There is no temporary assumption, contradiction, induction or case split, so the assumptions list is empty. 7) There is no capsule: the proof uses the function S_1^n but does not present a self-contained procedure.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "f is partial recursive",
+            "statement": "The function f of the n+1 arguments z, x⃗_n is partial recursive."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of index",
+            "statement": "φ_i^(k) denotes the partial recursive function of k arguments with index i; a function of k arguments is partial recursive exactly when it equals φ_i^(k) for some i.",
+            "notes": "Not stated in the source. Included because choosing a moves from a function being partial recursive to its having an index."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "S-m-n theorem",
+            "statement": "There is a total recursive function S_1^n such that, for all i, y and x⃗_n, φ_i^(n+1)(y, x⃗_n) = φ_{S_1^n(i,y)}^(n)(x⃗_n).",
+            "notes": "The source gives only the name; the result is stated here in the form the proof uses. It is cited only for the second equality of the displayed chain. The uses in n4 and n6, which need the function S_1^n that the theorem supplies (and, in n4, its recursiveness), are uncited."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "Index a of the diagonal function",
+            "statement": "Choose a to be an index of the function that sends z, x⃗_n to f(S_1^n(z, z), x⃗_n).",
+            "notes": "Encoded as a construction because the proof needs a to exist. The source does not justify existence; it rests on f being partial recursive, S_1^n being recursive, closure under substitution (see the encoding notes) and the definition of index."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Displayed chain of equalities",
+            "statement": "For all x⃗_n, f(S_1^n(a, a), x⃗_n) equals φ_a^(n+1)(a, x⃗_n), which equals the value at x⃗_n of the n-argument function with index S_1^n(a, a).",
+            "notes": "Two equalities displayed as one chain, kept as one node. The first sets z = a in the defining equation of φ_a^(n+1); the second is the S-m-n theorem."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Choice of e",
+            "statement": "Let e be the number S_1^n(a, a).",
+            "notes": "No edge from n5: defining e needs only a and S_1^n. The chain is used when e is shown to work, in n7."
+          },
+          {
+            "id": "n7",
+            "role": "conclusion",
+            "label": "Recursion theorem",
+            "statement": "The number e satisfies φ_e^(n)(x⃗_n) = f(e, x⃗_n) for all x⃗_n, so an index of the required kind exists.",
+            "notes": "Supplied: the source stops at the choice of e and leaves the substitution of e into the chain, and the resulting existence claim, implicit."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "notes": "Uncited use: supplies the recursive function S_1^n."
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "notes": "Cited in the source for the second equality."
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "notes": "Uncited use: supplies the function S_1^n whose value is e."
+          },
+          {
+            "from": "n5",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "kleene-recursion-theorem.smn-diagonal.enc1.main",
+      "encoding_id": "kleene-recursion-theorem.smn-diagonal.enc1",
+      "target_node_id": "n7",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to the theorem's conclusion."
+    }
+  ]
+}

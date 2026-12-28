@@ -1,0 +1,319 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "binary-sequences-uncountable",
+      "statement": "The set M of all infinite sequences whose every coordinate is one of two distinct symbols m and w is uncountable: it does not have the cardinality of the series of positive integers.",
+      "domain": "set theory",
+      "background_assumptions": [
+        "classical logic"
+      ],
+      "notes": "The operator's statement says 'uncountable'; the source says that M does not have the power (cardinality) of the series 1, 2, 3, ..."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "binary-sequences-uncountable.cantor-diagonal",
+      "theorem_id": "binary-sequences-uncountable",
+      "variant_id": null,
+      "method": "Diagonal construction showing that every listed series of elements misses some element, followed by a proof by contradiction that the whole set cannot be listed",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine elementare Frage der Mannigfaltigkeitslehre\", Jahresbericht der Deutschen Mathematiker-Vereinigung 1 (1890/91), pp. 75–78: the argument on pp. 75–76",
+        "edition": "Original journal printing (1891), transcribed from a scan of the printed pages; in the original German",
+        "pages": "pp. 75-76",
+        "public_domain": true,
+        "url": "https://resolver.sub.uni-goettingen.de/purl?PPN37721857X_0001"
+      },
+      "text_policy": "public-domain-text",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "binary-sequences-uncountable.cantor-diagonal.enc1",
+      "argument_id": "binary-sequences-uncountable.cantor-diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "(1) The three sample elements E^I, E^II, E^III are illustrations that no later step uses, so they are omitted. (2) The announcement that M lacks the cardinality of 1, 2, 3, ... is not a separate node; its content is in the conclusion. (3) The quoted intermediate theorem is stated before its proof; it is one node (n13), placed where its proof is complete. (4) No capsule is recorded: the diagonal rule is an explicit definition of an infinite sequence, not a self-contained procedure. (5) There are two separate proofs by contradiction: an inner one refuting E0 = E_mu and an outer one refuting that M can be listed. (6) Two definitions not stated in the source are supplied as premises because steps rely on them: equality of sequences (n3) and countability in terms of listing (n14). (7) No text-extraction artifacts needing repair were found; the rows of dots were read as ellipses for the omitted rows of the array.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "construction",
+            "label": "Two exclusive symbols",
+            "statement": "Let m and w be any two mutually exclusive characters.",
+            "notes": "Could also be read as a theorem condition. Encoded as a construction because the proof introduces the symbols as arbitrary given objects."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "The set M",
+            "statement": "Let M be the totality of all elements E = (x_1, x_2, ...) with infinitely many coordinates, each of which is either m or w.",
+            "notes": "This sentence both introduces M and defines membership in it. It is kept as one construction node, with no separate definition premise."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Equality of sequences",
+            "statement": "Two infinite sequences are equal exactly when they agree in every coordinate.",
+            "notes": "Not stated in the source; supplied because the passage from E0 = E_mu to equality of all coordinates unpacks it."
+          },
+          {
+            "id": "n4",
+            "role": "construction",
+            "label": "Arbitrary series of elements",
+            "statement": "Take any simply infinite series E_1, E_2, ... of elements of M, and write the coordinates of E_mu as a_{mu,1}, a_{mu,2}, ...",
+            "notes": "Encoded as a construction (an arbitrary object with notation for its coordinates) rather than an assumption; n13 generalizes over it."
+          },
+          {
+            "id": "n5",
+            "role": "assertion",
+            "label": "Array entries are m or w",
+            "statement": "Every entry a_{mu,nu} has a definite value, either m or w.",
+            "notes": "Given its own node because the source states it in a separate sentence."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Diagonal sequence b",
+            "statement": "Define a sequence b_1, b_2, ... in which each b_nu is m or w and differs from the diagonal entry a_{nu,nu}."
+          },
+          {
+            "id": "n7",
+            "role": "assertion",
+            "label": "Explicit swap rule",
+            "statement": "Consequently b_nu is w when a_{nu,nu} is m, and b_nu is m when a_{nu,nu} is w.",
+            "notes": "Presented by the source as a consequence of the definition of b, so an assertion. It is not treated as a proof by cases, since it only spells out the values of b."
+          },
+          {
+            "id": "n8",
+            "role": "construction",
+            "label": "Element E0",
+            "statement": "Form E0 = (b_1, b_2, b_3, ...), which is an element of M.",
+            "notes": "The step introduces E0 and also states its membership in M; construction was chosen because the proof needs the object to exist. The edge from n7 records that the swap rule fixes the coordinates of E0; the source does not cite the rule here explicitly."
+          },
+          {
+            "id": "n9",
+            "role": "assumption",
+            "label": "Suppose E0 is listed",
+            "statement": "Suppose, for contradiction, that E0 = E_mu for some positive integer mu.",
+            "notes": "The source expresses this supposition through 'da sonst' (since otherwise)."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Coordinates would agree",
+            "statement": "For that mu, b_nu = a_{mu,nu} would hold for every positive integer nu, and so in particular b_mu = a_{mu,mu}.",
+            "notes": "The general equality and its special case nu = mu are joined by 'also' in one sentence, so they are kept as one node under the packet's rule on joined equalities."
+          },
+          {
+            "id": "n11",
+            "role": "contradiction",
+            "label": "Conflict on the diagonal",
+            "statement": "The equality b_mu = a_{mu,mu} is ruled out by the definition of b, which makes b_mu different from a_{mu,mu}."
+          },
+          {
+            "id": "n12",
+            "role": "inference",
+            "label": "E0 is not in the series",
+            "statement": "Hence E0 = E_mu holds for no positive integer mu.",
+            "notes": "The source states this result before giving its reason; the node is placed after the contradiction, where the supposition is discharged."
+          },
+          {
+            "id": "n13",
+            "role": "inference",
+            "label": "Every series misses an element",
+            "statement": "For any simply infinite series of elements of M, there is an element of M that differs from every member of the series.",
+            "notes": "This is the source's quoted intermediate theorem. The generalization from the arbitrary series is left implicit in the source after the proof."
+          },
+          {
+            "id": "n14",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countability as listing",
+            "statement": "A set has the cardinality of the positive integers exactly when its elements can be put in one-to-one correspondence with them, that is, arranged in a series E_1, E_2, ...; an uncountable set is one that is neither finite nor of this cardinality.",
+            "notes": "Not stated in the source; supplied because the conclusion moves between being impossible to list and being uncountable."
+          },
+          {
+            "id": "n15",
+            "role": "assumption",
+            "label": "Suppose M can be listed",
+            "statement": "Suppose, for contradiction, that the totality of elements of M can be arranged in a series E_1, E_2, ...",
+            "notes": "The source expresses this supposition through 'da wir sonst' (since we would otherwise). It is treated as the negation of the theorem, using the definition in n14, so the conclusion discharges it directly."
+          },
+          {
+            "id": "n16",
+            "role": "contradiction",
+            "label": "E0 both in and not in M",
+            "statement": "Applied to that series, the intermediate theorem gives an E0 that is an element of M, yet is not one because it is missing from a series containing all of M.",
+            "notes": "Applying the intermediate theorem and reaching the contradiction are one node because the source gives them as one step."
+          },
+          {
+            "id": "n17",
+            "role": "conclusion",
+            "label": "M is uncountable",
+            "statement": "Therefore M cannot be arranged in a series, so it does not have the cardinality of the positive integers and is uncountable.",
+            "notes": "The source ends with the impossibility of listing M; the link to its earlier cardinality claim is made here through n14. The source does not separately discuss M being finite. That case is also excluded by n13, since a nonempty finite set could be listed as an infinite series with repetitions, and M is nonempty."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "from": "n1",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "to": "n6"
+          },
+          {
+            "from": "n1",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "to": "n7"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n2",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n3",
+            "to": "n10"
+          },
+          {
+            "from": "n4",
+            "to": "n10"
+          },
+          {
+            "from": "n8",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n10",
+            "to": "n11"
+          },
+          {
+            "from": "n9",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n4",
+            "to": "n13"
+          },
+          {
+            "from": "n8",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n13",
+            "to": "n16"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          },
+          {
+            "from": "n13",
+            "to": "n17",
+            "notes": "Used only to exclude the finite case, which the source does not discuss."
+          },
+          {
+            "from": "n14",
+            "to": "n17"
+          },
+          {
+            "from": "n15",
+            "to": "n17"
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n9",
+            "scope_node_ids": [
+              "n10",
+              "n11"
+            ],
+            "discharged_by_node_id": "n12"
+          },
+          {
+            "assumption_node_id": "n15",
+            "scope_node_ids": [
+              "n16"
+            ],
+            "discharged_by_node_id": "n17"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "binary-sequences-uncountable.cantor-diagonal.enc1.main",
+      "encoding_id": "binary-sequences-uncountable.cantor-diagonal.enc1",
+      "target_node_id": "n17",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to the conclusion that the set of infinite sequences over two symbols is uncountable."
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "lawvere-1.1",
+      "statement": "In a cartesian closed category, an object Y has the fixed point property whenever some object A admits a weakly point-surjective morphism g : A ⟶ Y^A.",
+      "domain": "Category theory",
+      "background_assumptions": [],
+      "notes": ""
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "lawvere-1.1.diagonal",
+      "theorem_id": "lawvere-1.1",
+      "variant_id": null,
+      "method": "Diagonal construction using the uncurried morphism and weak point-surjectivity.",
+      "source": {
+        "citation": "F. William Lawvere, \"Diagonal arguments and cartesian closed categories\", Lecture Notes in Mathematics 92 (1969), 134–145: the definitions of weakly point-surjective morphism and of the fixed point property, and Theorem 1.1 with its proof (§1)",
+        "edition": "Reprints in Theory and Applications of Categories, No. 15 (2006), reprint p. 5; transcribed by hand from the typeset page",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
+      },
+      "text_policy": "",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "lawvere-1.1.diagonal.enc1",
+      "argument_id": "lawvere-1.1.diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
+      },
+      "blind": null,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Composition is written in the source's left-to-right order. Juxtaposition and a dot both denote composition. The notation Aδ is retained for the diagonal of A, and ε denotes evaluation. No text-extraction repairs were needed. Definitions implicit in the proof are stated only to the extent used. Ordinary composition laws and the compatibility of pairing with composition are implicit in the calculations and receive no separate background premises. The diagonal argument is a sequence of constructions and deductions without a separate procedural substructure. The proof introduces an arbitrary endomorphism without making a temporary supposition, so there are no assumption records.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Cartesian closed category",
+            "statement": "The ambient category is cartesian closed."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Weakly point-surjective morphism",
+            "statement": "There exist an object A and a weakly point-surjective arrow g : A ⟶ Y^A.",
+            "notes": "The object and morphism form a single existential condition in the theorem. The proof uses the names A and g supplied by that condition."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Weak point-surjectivity",
+            "statement": "An arrow g : X ⟶ Y^A is weakly point-surjective precisely when each f : A ⟶ Y admits a point x : 1 ⟶ X satisfying ⟨a, xg⟩ε = a.f for every point a : 1 ⟶ A.",
+            "notes": "The type of x is implicit in the source's definition and is made explicit from the composite xg."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Fixed point property",
+            "statement": "Y has the fixed point property precisely when every t : Y ⟶ Y admits a point y : 1 ⟶ Y satisfying y.t = y.",
+            "notes": "The source's defining equation also supplies the criterion for an individual point to be fixed by t."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Exponential and λ-transform",
+            "statement": "The exponential in a cartesian closed category gives a correspondence between g : A ⟶ Y^A and ḡ : A × A ⟶ Y, with ⟨a, x⟩ḡ = ⟨a, xg⟩ε for points a and x of A.",
+            "notes": "The source invokes the λ-transform without spelling out its defining correspondence. The formulation specializes the exponential universal property to the objects and evaluation order used here."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Diagonal morphism",
+            "statement": "The diagonal Aδ : A ⟶ A × A pairs the identity of A with itself.",
+            "notes": "The proof uses this implicit definition to compute the composite of a point with the diagonal."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "Uncurry g",
+            "statement": "Take ḡ : A × A ⟶ Y corresponding to g under the λ-transform.",
+            "notes": "The proof needs the morphism itself for the subsequent composite, so its introduction is a construction."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Represent maps by points",
+            "statement": "For each f : A ⟶ Y, some x : 1 ⟶ A satisfies ⟨a, x⟩ḡ = a.f for every a : 1 ⟶ A.",
+            "notes": "This is the general representation property obtained by unpacking weak point-surjectivity and using the defining evaluation identity of the λ-transform. The existential statement is the property needed here, before any particular f is chosen."
+          },
+          {
+            "id": "n9",
+            "role": "construction",
+            "label": "Arbitrary endomorphism",
+            "statement": "Choose an arbitrary t : Y ⟶ Y.",
+            "notes": "The source introduces t as an arbitrary object of consideration. No additional condition is temporarily assumed."
+          },
+          {
+            "id": "n10",
+            "role": "construction",
+            "label": "Form the diagonal composite",
+            "statement": "Define f : A ⟶ Y by f = (Aδ)ḡt.",
+            "notes": "The introduction of f is distinct from the choice of t in the same sentence. Its purpose is to supply a particular morphism to which the representation property applies."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Evaluate the diagonal",
+            "statement": "Each a : 1 ⟶ A satisfies a(Aδ) = ⟨a, a⟩.",
+            "notes": "The source explicitly gives this identity as the reason for the preceding displayed equality. It is recorded before that equality in dependency order. The calculation uses compatibility of pairing with composition."
+          },
+          {
+            "id": "n12",
+            "role": "assertion",
+            "label": "Represent the diagonal composite",
+            "statement": "There is a point x : 1 ⟶ A for which ⟨a, x⟩ḡ = ⟨a, a⟩ḡt holds for every a : 1 ⟶ A.",
+            "notes": "The source gives the existence of x together with its defining equality as a single deduction. The equality is the essential property used next, so this is an assertion. The application of the representation property and substitution of the diagonal calculation are kept together."
+          },
+          {
+            "id": "n13",
+            "role": "construction",
+            "label": "Construct the candidate point",
+            "statement": "Set y : 1 ⟶ Y equal to ⟨x, x⟩ḡ using the point x supplied by the preceding assertion.",
+            "notes": "The final sentence introduces y and establishes its fixedness. The introduction is recorded separately because it constructs the witness required by the conclusion."
+          },
+          {
+            "id": "n14",
+            "role": "assertion",
+            "label": "Verify fixedness",
+            "statement": "Taking a = x gives ⟨x, x⟩ḡ = ⟨x, x⟩ḡt, so y.t = y and y is fixed by t.",
+            "notes": "The source calls fixedness clear. The specialization and the resulting equation make that single implicit calculation explicit without introducing intermediate equality nodes."
+          },
+          {
+            "id": "n15",
+            "role": "conclusion",
+            "label": "Fixed point property of Y",
+            "statement": "Since t was arbitrary and has a fixed point, Y has the fixed point property.",
+            "notes": "The source ends with the fixed point for the arbitrary endomorphism. This conclusion makes explicit the implicit final generalization and application of the definition. They constitute the final inference establishing the theorem."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n7"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "to": "n7"
+          },
+          {
+            "from": "n2",
+            "to": "n8"
+          },
+          {
+            "from": "n3",
+            "to": "n8"
+          },
+          {
+            "from": "n5",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n1",
+            "to": "n10"
+          },
+          {
+            "from": "n6",
+            "to": "n10"
+          },
+          {
+            "from": "n7",
+            "to": "n10"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n8",
+            "to": "n12"
+          },
+          {
+            "from": "n10",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n7",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n4",
+            "to": "n14"
+          },
+          {
+            "from": "n12",
+            "to": "n14"
+          },
+          {
+            "from": "n13",
+            "to": "n14"
+          },
+          {
+            "from": "n4",
+            "to": "n15"
+          },
+          {
+            "from": "n9",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "lawvere-1.1.diagonal.enc1.main",
+      "encoding_id": "lawvere-1.1.diagonal.enc1",
+      "target_node_id": "n15",
+      "target_kind": "conclusion",
+      "description": "The complete proof through the conclusion that Y has the fixed point property."
+    }
+  ]
+}
+
+1. No.
+2. None.
+3. The packet leaves some discretion about separating a witness construction from verification of its property within a single sentence, and about how much of an implicit categorical definition to state. These choices are recorded in the node notes.

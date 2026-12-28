@@ -1,0 +1,337 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "real-algebraic-numbers-countable",
+      "statement": "The set of real algebraic numbers is countable: there is a sequence of real numbers in which every real algebraic number appears.",
+      "domain": "set theory; algebraic number theory",
+      "background_assumptions": [
+        "Classical logic",
+        "Standard arithmetic and algebra of integers, real numbers and polynomials with integer coefficients"
+      ],
+      "notes": "The statement follows the operator's wording. The source announces the slightly stronger claim that the real algebraic numbers correspond one-to-one with the positive integers."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "real-algebraic-numbers-countable.cantor-1874-height",
+      "theorem_id": "real-algebraic-numbers-countable",
+      "variant_id": null,
+      "method": "Direct enumeration: assign each real algebraic number a positive integer height, show each height occurs finitely often, and list the numbers by height and then by size",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen\", Journal für die reine und angewandte Mathematik 77 (1874), pp. 258–262: the opening of the introduction (pp. 258–259) and §. 1 (pp. 259–260)",
+        "edition": "Original journal printing (1874), transcribed from a scan of the printed pages; in the original German",
+        "pages": "printed pp. 258-260",
+        "public_domain": true,
+        "url": ""
+      },
+      "text_policy": "public-domain-text",
+      "notes": "The definition, the normalization of the equation and the bound on the number of roots come from the introduction; the height and the enumeration come from §. 1."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "real-algebraic-numbers-countable.cantor-1874-height.enc1",
+      "argument_id": "real-algebraic-numbers-countable.cantor-1874-height",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Global judgment calls. (1) The proof is direct, so there are no assumption nodes. (2) The introduction's announcement that the numbers can be put in a sequence is not a node, because it only states what §. 1 will establish. (3) The remark that infinitely many real algebraic numbers lie near any given number, and the remark that a law of correspondence can be modified at will, are omitted because no step uses them. (4) The enumeration is encoded as an algorithm capsule: it is a self-contained rule that takes the numbers grouped by height and outputs a sequence. The source calls it a mode of arrangement, and treating it as a plain sequence of constructions would also be defensible. (5) Background facts used silently and not given premise nodes: only finitely many integer tuples have a given height; a finite set of real numbers can be put in increasing order; every positive integer is reached by starting at 1 and repeatedly adding 1. (6) The source writes the sequence as infinite but does not argue that there are infinitely many real algebraic numbers; the operator's statement does not need this as a separate step. Text handling: the word split across pages 259 and 260 ('beispiels-' / 'weise') was rejoined; the long dash in 'n—1' was read as a minus sign; 'ω_ν' was read as omega with subscript nu; the square brackets in formula (3.) were read as absolute values, which is the source's own notation and not an extraction error. No other repairs were needed.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p_def_algebraic",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Real algebraic number",
+            "statement": "A real algebraic number is a real number that satisfies some not identically vanishing polynomial equation with integer coefficients."
+          },
+          {
+            "id": "p_uniqueness",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Uniqueness of the normalized equation",
+            "statement": "By standard principles of arithmetic and algebra, a real algebraic number satisfies only one irreducible integer equation with positive degree, positive leading coefficient and coefficients without a common divisor.",
+            "notes": "The source cites only 'known principles of arithmetic and algebra'. The fact is stated here as the step uses it."
+          },
+          {
+            "id": "p_root_bound",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Bound on the number of roots",
+            "statement": "An equation of the given form has at most as many real algebraic solutions as its degree.",
+            "notes": "The source states this as well known, without proof."
+          },
+          {
+            "id": "p_def_countable",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countability as listing",
+            "statement": "A collection is countable in the relevant sense when its members can be matched with the positive integers, or equivalently arranged in a sequence containing all of them, each at a definite place.",
+            "notes": "The source does not use the word 'countable'. Its introduction describes the matching and the sequence as two ways of saying the same thing; this is recorded as the definition used to connect the sequence with the operator's statement."
+          },
+          {
+            "id": "c_equation",
+            "role": "construction",
+            "label": "Normalized equation",
+            "statement": "For a real algebraic number ω, take an integer equation a₀ωⁿ + a₁ωⁿ⁻¹ + ... + aₙ = 0 that is irreducible, with n and a₀ positive and the coefficients sharing no common divisor.",
+            "notes": "Encoded as a construction, not an assertion, because later steps need the equation itself. The source says such an equation may be assumed and does not justify its existence. The arbitrary number ω is included here because the source does not introduce it in a separate step."
+          },
+          {
+            "id": "s_equation_determined",
+            "role": "assertion",
+            "label": "Equation is determined by ω",
+            "statement": "With these normalizations, the equation belonging to a real algebraic number is completely determined.",
+            "notes": "Kept separate from the cited principles: the premise is the general fact, and this node is its application to the normalized equation."
+          },
+          {
+            "id": "c_height",
+            "role": "construction",
+            "label": "Height of ω",
+            "statement": "Define the height of ω as N = n − 1 + |a₀| + |a₁| + ... + |aₙ|, computed from its normalized equation of degree n.",
+            "notes": "Encoded as a construction, not a definition premise, because the proof introduces the height itself. The verbal description and formula (3.) are the same step."
+          },
+          {
+            "id": "s_height_positive_integer",
+            "role": "assertion",
+            "label": "Height is a definite positive integer",
+            "statement": "Every real algebraic number has one definite height, and it is a positive integer."
+          },
+          {
+            "id": "s_finitely_many",
+            "role": "assertion",
+            "label": "Finitely many numbers per height",
+            "statement": "For each positive integer N, only finitely many real algebraic numbers have height N.",
+            "notes": "The source gives no reason. The edges reflect the evident one: a fixed height permits only finitely many normalized integer equations, and each has finitely many roots. The use of the root bound is therefore the encoder's reading, and the finiteness of the set of equations is implicit."
+          },
+          {
+            "id": "c_phi",
+            "role": "construction",
+            "label": "Counting function φ",
+            "statement": "Let φ(N) be the number of real algebraic numbers of height N."
+          },
+          {
+            "id": "s_phi_values",
+            "role": "assertion",
+            "label": "First values of φ",
+            "statement": "The first counts are φ(1) = 1, φ(2) = 2 and φ(3) = 4.",
+            "notes": "Given as examples without calculation. Kept as a node because the first steps of the enumeration use these values."
+          },
+          {
+            "id": "k_height1",
+            "role": "construction",
+            "capsule_id": "cap_enumeration",
+            "label": "Place height 1",
+            "statement": "Take the single real algebraic number of height 1 as the first term ω₁."
+          },
+          {
+            "id": "k_height2",
+            "role": "construction",
+            "capsule_id": "cap_enumeration",
+            "label": "Place height 2",
+            "statement": "Next place the two numbers of height 2 in increasing order, as ω₂ and ω₃."
+          },
+          {
+            "id": "k_height3",
+            "role": "construction",
+            "capsule_id": "cap_enumeration",
+            "label": "Place height 3",
+            "statement": "Then append the four numbers of height 3 in increasing order."
+          },
+          {
+            "id": "k_general_step",
+            "role": "construction",
+            "capsule_id": "cap_enumeration",
+            "label": "General step of the enumeration",
+            "statement": "In general, once all numbers up to some height N₁ have been given places, append those of height N₁ + 1 in increasing order.",
+            "notes": "This is a recursive rule. The repetition is described within this one node, so no cycle is drawn. The placements for heights 1, 2 and 3 are separate nodes because the source gives them separately, although those for heights 2 and 3 are instances of this rule."
+          },
+          {
+            "id": "c_sequence",
+            "role": "construction",
+            "label": "Resulting sequence",
+            "statement": "The procedure yields a sequence ω₁, ω₂, ..., ω_ν, ... of real algebraic numbers, so that one can speak of the ν-th one.",
+            "notes": "The source describes the sequence and its completeness in one sentence. The sequence is encoded here as an object, and its completeness is left to the conclusion."
+          },
+          {
+            "id": "concl",
+            "role": "conclusion",
+            "label": "Real algebraic numbers are countable",
+            "statement": "No real algebraic number is left out of the sequence, so the sequence lists them all and the set of real algebraic numbers is countable.",
+            "notes": "The source simply states that none is forgotten. The edges supply the evident reason: every number has a positive integer height, and each height is reached because only finitely many numbers precede it. The source does not restate the theorem in terms of countability at this point."
+          }
+        ],
+        "edges": [
+          {
+            "from": "p_def_algebraic",
+            "to": "c_equation"
+          },
+          {
+            "from": "c_equation",
+            "to": "s_equation_determined"
+          },
+          {
+            "from": "p_uniqueness",
+            "to": "s_equation_determined"
+          },
+          {
+            "from": "c_equation",
+            "to": "c_height"
+          },
+          {
+            "from": "s_equation_determined",
+            "to": "c_height"
+          },
+          {
+            "from": "c_height",
+            "to": "s_height_positive_integer"
+          },
+          {
+            "from": "s_equation_determined",
+            "to": "s_height_positive_integer"
+          },
+          {
+            "from": "c_equation",
+            "to": "s_height_positive_integer",
+            "notes": "Uses that the coefficients are integers and that n and a₀ are positive."
+          },
+          {
+            "from": "c_height",
+            "to": "s_finitely_many"
+          },
+          {
+            "from": "c_equation",
+            "to": "s_finitely_many",
+            "notes": "Uses that the coefficients are integers."
+          },
+          {
+            "from": "p_root_bound",
+            "to": "s_finitely_many",
+            "notes": "The source does not re-cite the root bound here; the use is inferred."
+          },
+          {
+            "from": "s_finitely_many",
+            "to": "c_phi"
+          },
+          {
+            "from": "c_phi",
+            "to": "s_phi_values"
+          },
+          {
+            "from": "c_height",
+            "to": "s_phi_values"
+          },
+          {
+            "from": "c_equation",
+            "to": "s_phi_values",
+            "notes": "The counts depend on the normalization, including irreducibility."
+          },
+          {
+            "from": "c_height",
+            "to": "k_height1"
+          },
+          {
+            "from": "s_phi_values",
+            "to": "k_height1"
+          },
+          {
+            "from": "k_height1",
+            "to": "k_height2"
+          },
+          {
+            "from": "c_height",
+            "to": "k_height2"
+          },
+          {
+            "from": "s_phi_values",
+            "to": "k_height2"
+          },
+          {
+            "from": "k_height2",
+            "to": "k_height3"
+          },
+          {
+            "from": "c_height",
+            "to": "k_height3"
+          },
+          {
+            "from": "s_phi_values",
+            "to": "k_height3"
+          },
+          {
+            "from": "k_height3",
+            "to": "k_general_step"
+          },
+          {
+            "from": "c_height",
+            "to": "k_general_step"
+          },
+          {
+            "from": "s_finitely_many",
+            "to": "k_general_step",
+            "notes": "Finiteness allows each group to be listed in increasing order and completed before the next begins."
+          },
+          {
+            "from": "k_general_step",
+            "to": "c_sequence"
+          },
+          {
+            "from": "c_sequence",
+            "to": "concl"
+          },
+          {
+            "from": "s_height_positive_integer",
+            "to": "concl"
+          },
+          {
+            "from": "s_finitely_many",
+            "to": "concl"
+          },
+          {
+            "from": "p_def_countable",
+            "to": "concl"
+          }
+        ],
+        "capsules": [
+          {
+            "capsule_id": "cap_enumeration",
+            "member_node_ids": [
+              "k_height1",
+              "k_height2",
+              "k_height3",
+              "k_general_step"
+            ],
+            "inputs": [
+              "c_height",
+              "s_finitely_many",
+              "s_phi_values"
+            ],
+            "outputs": [
+              "c_sequence"
+            ],
+            "description": "Lists the real algebraic numbers by increasing height and, within each height, by increasing size."
+          }
+        ],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "real-algebraic-numbers-countable.cantor-1874-height.enc1.main",
+      "encoding_id": "real-algebraic-numbers-countable.cantor-1874-height.enc1",
+      "target_node_id": "concl",
+      "target_kind": "conclusion",
+      "description": "The whole proof, from the definition of a real algebraic number to the conclusion that the enumeration by height lists all of them."
+    }
+  ]
+}

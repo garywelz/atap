@@ -1,0 +1,242 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "lawvere-fixed-point",
+      "statement": "Let C be a cartesian closed category and Y an object of C. If some object A of C admits a weakly point-surjective morphism g : A ⟶ Y^A, then every endomorphism t : Y ⟶ Y has a point y : 1 ⟶ Y with y.t = y; that is, Y has the fixed point property.",
+      "domain": "category theory",
+      "background_assumptions": [],
+      "notes": "Composition is written in diagrammatic order, as in the source: a.f means first a, then f."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "lawvere-fixed-point.diagonal",
+      "theorem_id": "lawvere-fixed-point",
+      "variant_id": null,
+      "method": "Direct diagonal argument: represent the composite of the diagonal, the uncurried morphism and t by a point x, then evaluate at x itself",
+      "source": {
+        "citation": "F. William Lawvere, \"Diagonal arguments and cartesian closed categories\", Lecture Notes in Mathematics 92 (1969), 134–145: the definitions of weakly point-surjective morphism and of the fixed point property, and Theorem 1.1 with its proof (§1)",
+        "edition": "Reprints in Theory and Applications of Categories, No. 15 (2006), reprint p. 5; transcribed by hand from the typeset page",
+        "pages": "TAC Reprints 15 (2006), reprint p. 5",
+        "public_domain": false,
+        "url": "http://www.tac.mta.ca/tac/reprints/articles/15/tr15.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "lawvere-fixed-point.diagonal.enc1",
+      "argument_id": "lawvere-fixed-point.diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "(1) The proof is direct: there are no temporary assumptions, contradictions, inductions or cases, so the assumptions list is empty. (2) It contains no self-contained procedure, so the capsules list is empty. (3) No text-extraction artifacts were found and no repairs were made; arrows written ⟶(h) were read as arrows labelled h, as the transcription note says. (4) The source's definition of weak point-surjectivity does not give the type of x; it was read as a point of the domain, x : 1 ⟶ X, which agrees with x : 1 ⟶ A in the proof. (5) Background facts used silently by the source have no premise nodes: associativity of composition, and the compatibility of pairing with composition that underlies the λ-transform equation. (6) The final generalization over t is not written in the source and was supplied as the conclusion node.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "p1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Cartesian closed category",
+            "statement": "The ambient category is cartesian closed, so it has a terminal object 1, binary products, and exponentials with evaluation morphisms ε.",
+            "notes": "Kept separate from the condition on A and g because the theorem states it as a separate opening clause. The structure listed is what the proof uses; the source does not spell it out in the given excerpt."
+          },
+          {
+            "id": "p2",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "A and g exist",
+            "statement": "There are an object A and a weakly point-surjective morphism g : A ⟶ Y^A.",
+            "notes": "The existence of A and the existence of g form one node because the theorem states them as one condition."
+          },
+          {
+            "id": "p3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Weakly point-surjective",
+            "statement": "A morphism g : X ⟶ Y^A is weakly point-surjective when each f : A ⟶ Y has some point x of X such that ⟨a, xg⟩ε = a.f for all points a : 1 ⟶ A."
+          },
+          {
+            "id": "p4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "λ-transform",
+            "statement": "The λ-transform of a morphism ḡ : A × A ⟶ Y is the morphism g : A ⟶ Y^A corresponding to it under the exponential adjunction; on points, ⟨a, xg⟩ε = ⟨a, x⟩ḡ.",
+            "notes": "The source uses this term without defining it in the given excerpt. It is included because both the introduction of ḡ and the rewriting of the surjectivity equation rely on it."
+          },
+          {
+            "id": "p5",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Diagonal on points",
+            "statement": "Composing a point a : 1 ⟶ A with the diagonal Aδ : A ⟶ A × A gives the pair ⟨a, a⟩.",
+            "notes": "The source states this fact in prose as the reason for a step, not inside a display, so it gets its own premise node. It could also be read as unpacking the definition of the diagonal morphism."
+          },
+          {
+            "id": "p6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Fixed point property",
+            "statement": "An object Y has the fixed point property when each endomorphism t of Y has a point y : 1 ⟶ Y satisfying y.t = y."
+          },
+          {
+            "id": "s1",
+            "role": "construction",
+            "label": "Introduce ḡ",
+            "statement": "Take ḡ : A × A ⟶ Y to be the morphism that has g as its λ-transform."
+          },
+          {
+            "id": "s2",
+            "role": "assertion",
+            "label": "Every f is represented via ḡ",
+            "statement": "Each morphism f : A ⟶ Y has a point x : 1 ⟶ A for which ⟨a, x⟩ḡ = a.f holds at every point a : 1 ⟶ A.",
+            "notes": "Kept as one node because the source gives it as one step, although it combines unpacking weak point-surjectivity with rewriting through the λ-transform. The f here is a bound variable of the claim, so it gets no node of its own."
+          },
+          {
+            "id": "s3",
+            "role": "construction",
+            "label": "Arbitrary endomorphism t",
+            "statement": "Let t : Y ⟶ Y be an arbitrary endomorphism of Y.",
+            "notes": "Encoded as a construction, not an assumption, because the source introduces t as an arbitrary object. The conclusion generalizes over it."
+          },
+          {
+            "id": "s4",
+            "role": "construction",
+            "label": "Diagonal composite f",
+            "statement": "Define f : A ⟶ Y as the composite of the diagonal Aδ, then ḡ, then t.",
+            "notes": "Separated from the introduction of t, although both occur in one sentence, because they introduce two different objects."
+          },
+          {
+            "id": "s5",
+            "role": "assertion",
+            "label": "x represents the composite",
+            "statement": "Some point x : 1 ⟶ A satisfies ⟨a, x⟩ḡ = ⟨a, a⟩ḡt for every point a : 1 ⟶ A.",
+            "notes": "This step both supplies x and states its property. It is an assertion because the equation is what the fixed-point step chiefly needs. Applying the general claim to f and rewriting with the diagonal fact are one node, as in the source."
+          },
+          {
+            "id": "s6",
+            "role": "assertion",
+            "label": "y is fixed by t",
+            "statement": "The point y = ⟨x, x⟩ḡ satisfies y.t = y.",
+            "notes": "The source defines y and claims it is fixed in one step, so this is one node; it is an assertion because the proof needs the property. The source calls the claim clear without giving a reason; the implicit reason is to set a = x in the preceding equation."
+          },
+          {
+            "id": "s7",
+            "role": "conclusion",
+            "label": "Y has the fixed point property",
+            "statement": "As t was an arbitrary endomorphism of Y, every endomorphism of Y has a fixed point, so Y has the fixed point property.",
+            "notes": "Supplied by the encoder: the source stops once it has a fixed point for the arbitrary t. The generalization is placed here, not in a separate inference node, because it is the final step establishing the theorem."
+          }
+        ],
+        "edges": [
+          {
+            "from": "p1",
+            "to": "s1",
+            "notes": "Cartesian closure guarantees that a morphism with λ-transform g exists."
+          },
+          {
+            "from": "p2",
+            "to": "s1"
+          },
+          {
+            "from": "p4",
+            "to": "s1"
+          },
+          {
+            "from": "p2",
+            "to": "s2"
+          },
+          {
+            "from": "p3",
+            "to": "s2",
+            "notes": "Used with X = A."
+          },
+          {
+            "from": "p4",
+            "to": "s2",
+            "notes": "Uncited use: replaces ⟨a, xg⟩ε by ⟨a, x⟩ḡ."
+          },
+          {
+            "from": "s1",
+            "to": "s2"
+          },
+          {
+            "from": "p1",
+            "to": "s4",
+            "notes": "Uncited use: the product A × A and its diagonal exist."
+          },
+          {
+            "from": "s1",
+            "to": "s4"
+          },
+          {
+            "from": "s3",
+            "to": "s4"
+          },
+          {
+            "from": "s2",
+            "to": "s5"
+          },
+          {
+            "from": "s4",
+            "to": "s5"
+          },
+          {
+            "from": "p5",
+            "to": "s5"
+          },
+          {
+            "from": "s1",
+            "to": "s6",
+            "notes": "ḡ is used to define y."
+          },
+          {
+            "from": "s3",
+            "to": "s6",
+            "notes": "The claim is about t."
+          },
+          {
+            "from": "s5",
+            "to": "s6"
+          },
+          {
+            "from": "s3",
+            "to": "s7",
+            "notes": "The generalization uses that t was arbitrary."
+          },
+          {
+            "from": "s6",
+            "to": "s7"
+          },
+          {
+            "from": "p6",
+            "to": "s7"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "lawvere-fixed-point.diagonal.enc1.main",
+      "encoding_id": "lawvere-fixed-point.diagonal.enc1",
+      "target_node_id": "s7",
+      "target_kind": "conclusion",
+      "description": "The whole proof, up to the conclusion that Y has the fixed point property."
+    }
+  ]
+}

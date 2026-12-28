@@ -1,0 +1,452 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "reals-uncountable",
+      "statement": "The set R of real numbers is uncountable: no sequence of real numbers includes every real number.",
+      "domain": "set theory / real analysis",
+      "background_assumptions": [
+        "classical logic (proof by contradiction)"
+      ],
+      "notes": "The operator's statement adds the 'no sequence lists every real' phrasing. The source's corollary says only that R is uncountable, and it does not separately derive the sequence phrasing."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "reals-uncountable.decimal-diagonal",
+      "theorem_id": "reals-uncountable",
+      "variant_id": null,
+      "method": "Cantor's diagonal argument on decimal expansions shows (0,1) is uncountable; the result passes to R because subsets of a countable set are countable",
+      "source": {
+        "citation": "Seçkin Demirbaş and Andrew Rechnitzer, PLP: An Introduction to Mathematical Proof, §12.3 \"Uncountable sets\": the facts on decimal expansions (p. 304), Theorem 12.3.1 with its proof (pp. 307–308), footnote 164, and Corollary 12.3.3 with its proof (p. 308)",
+        "edition": "PDF version dated January 26, 2026 (© 2018–2026); text converted from the PDF",
+        "pages": "pp. 304, 307-308",
+        "public_domain": false,
+        "url": "https://personal.math.ubc.ca/~PLP/"
+      },
+      "text_policy": "citation-only",
+      "notes": "The source proves the theorem as a corollary of the uncountability of (0,1). Both proofs are encoded in one graph."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "reals-uncountable.decimal-diagonal.enc1",
+      "argument_id": "reals-uncountable.decimal-diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "TEXT REPAIRS: (1) 'Since it is finite, it must be denumerable' is read as 'Since it is infinite'; the argument needs this, and the error may be in the source or from extraction. (2) The 'ij' ligature in 'bijection' is normalized. (3) The stray '(' before the two cases for b_n is read as a cases brace. (4) The split fractions are read as 1/9 and 2/9. (5) The broken 'k th' is read as 'kth'. (6) The scattered dots around '=' are read as vertical dots continuing the array. (7) Run-together subscripts such as 'a11', 'ann' and 'x1' are read as a_{11}, a_{nn} and x_1. SOURCE ISSUES: (a) The corollary says all subsets of a countable R must be 'denumerable'; this is read as 'countable', since finite subsets are not denumerable. (b) The strict bounds 1/9 < z < 2/9 do not follow merely from the digits being 1 or 2, since z could be all 1s or all 2s; non-strict bounds suffice for z in (0,1). JUDGMENT CALLS: Theorem 12.3.1 is proved in the source, so its proof is encoded rather than imported as a premise. The announcement that z will not be on the list is not a node. The general fact that a subset of a countable set is countable is not stated by the source in general form, so it is recorded here and in the relevant step, not as a premise. The p. 304 bullet saying some rationals have two repeating expansions, with its examples, is not a separate node because the more precise criterion (n8) covers it. No capsule is used: the diagonal rule is a single definition of a number, not a self-contained procedure. Definitions not stated in the source text are supplied where steps rely on them.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countable",
+            "statement": "A set is countable when it is either finite or denumerable.",
+            "notes": "Not stated in the supplied text; supplied because the step from infinite and countable to denumerable relies on it."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Denumerable",
+            "statement": "A set is denumerable when some bijection maps N onto it.",
+            "notes": "Not stated in the supplied text; supplied because the existence of f relies on it."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Bijection",
+            "statement": "A bijection is a function that is both injective and surjective, so every element of its codomain is a value of the function.",
+            "notes": "Not stated in the supplied text. The proof uses only surjectivity."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Uncountable",
+            "statement": "A set is uncountable when it is not countable.",
+            "notes": "Not stated in the supplied text; used both for (0,1) and for R."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Open interval (0,1)",
+            "statement": "(0,1) consists of the real numbers strictly between 0 and 1.",
+            "notes": "Stated within Theorem 12.3.1. Its use in the corollary, to see that (0,1) is a subset of R, is not cited there."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "(0,1) is infinite",
+            "statement": "The interval (0,1) has infinitely many elements.",
+            "notes": "The source text reads 'finite'; repaired to 'infinite'. Asserted without proof."
+          },
+          {
+            "id": "n7",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Rationals have repeating expansions",
+            "statement": "Each rational number can be written as a repeating decimal.",
+            "notes": "Stated on p. 304; its use when the array is written is not explicitly cited."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "When a rational has two expansions",
+            "statement": "A reduced fraction p/q has two decimal expansions exactly when q is a product of powers of 2 and 5, and those expansions end in all 9s or all 0s.",
+            "notes": "Stated on p. 304 without proof ('one can show'). Its use for z is indicated only indirectly, by footnote 164."
+          },
+          {
+            "id": "n9",
+            "role": "premise",
+            "premise_subtype": "background_fact",
+            "label": "Irrationals have unique expansions",
+            "statement": "Each irrational number has exactly one decimal expansion, and it does not repeat.",
+            "notes": "Stated on p. 304. Used for the array and for the uniqueness of z's expansion; neither use is explicitly cited."
+          },
+          {
+            "id": "n10",
+            "role": "assumption",
+            "label": "Suppose (0,1) is countable",
+            "statement": "For contradiction, suppose the interval (0,1) is countable."
+          },
+          {
+            "id": "n11",
+            "role": "construction",
+            "label": "Bijection f",
+            "statement": "Being infinite and countable, (0,1) is denumerable, which provides a bijection f from N to (0,1).",
+            "notes": "Denumerability and the existence of f are joined by 'and so' in one sentence, so they form one node. Classed as a construction because later steps need f."
+          },
+          {
+            "id": "n12",
+            "role": "construction",
+            "label": "List of the interval",
+            "statement": "Setting x_i = f(i) lists the whole of (0,1) as x_1, x_2, x_3, and so on."
+          },
+          {
+            "id": "n13",
+            "role": "construction",
+            "label": "Array of digits",
+            "statement": "Write each x_i as an infinite decimal 0.a_{i1}a_{i2}a_{i3}... with every a_{ij} a digit from 0 to 9, and arrange these in an infinite array.",
+            "notes": "The existence of the expansions is given as the reason in the same sentence, so it is included here. Where x_i has two expansions, the source does not say which is chosen; either works."
+          },
+          {
+            "id": "n14",
+            "role": "construction",
+            "label": "Diagonal number z",
+            "statement": "Define z = 0.b_1b_2b_3... by taking b_n = 2 when a_{nn} is 1, and b_n = 1 otherwise.",
+            "notes": "The sentence introducing z and the sentence fixing its digits are merged because together they define one object."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "z lies in (0,1)",
+            "statement": "All digits of z are 1 or 2, so z lies between 1/9 = 0.111... and 2/9 = 0.222..., and therefore belongs to (0,1).",
+            "notes": "One sentence joined by 'and hence', so one node. The source's strict bounds are not fully justified, but non-strict bounds suffice. The decimal values of 1/9 and 2/9 stay inside this step."
+          },
+          {
+            "id": "n16",
+            "role": "assertion",
+            "label": "z has only one expansion",
+            "statement": "Because z uses only the digits 1 and 2, its expansion ends in neither all 0s nor all 9s, so z has no second decimal expansion.",
+            "notes": "Made explicit from footnote 164, which says the digit choice avoids the double-expansion problem. The footnote mentions excluding only 9; the detailed reasoning from the p. 304 facts is supplied by the encoder."
+          },
+          {
+            "id": "n17",
+            "role": "assertion",
+            "label": "z must be on the list",
+            "statement": "Since f is a bijection onto (0,1) and z is in (0,1), z must occur somewhere in the list."
+          },
+          {
+            "id": "n18",
+            "role": "assumption",
+            "label": "Suppose z = x_k",
+            "statement": "Suppose z is the kth entry of the list, so that z = x_k.",
+            "notes": "Treated as a temporary assumption about an arbitrary position k, because the source next concludes that no such k exists."
+          },
+          {
+            "id": "n19",
+            "role": "assertion",
+            "label": "kth digits differ",
+            "statement": "By the choice of b_k, the kth digit of z is different from a_{kk}, the kth digit of x_k.",
+            "notes": "Placed in the scope of n18 because k is introduced there; the equality z = x_k is not itself used."
+          },
+          {
+            "id": "n20",
+            "role": "assertion",
+            "label": "z is not x_k",
+            "statement": "Therefore z and x_k are different numbers.",
+            "notes": "The source infers this directly from the differing digits. The needed uniqueness of z's expansion is supplied by n16, following footnote 164."
+          },
+          {
+            "id": "n21",
+            "role": "inference",
+            "label": "z is not on the list",
+            "statement": "No index k satisfies z = x_k, so z is missing from the list.",
+            "notes": "Discharges the assumption z = x_k and generalizes over k. Separated from the contradiction stated in the same sentence because that is a distinct inference."
+          },
+          {
+            "id": "n22",
+            "role": "contradiction",
+            "label": "Contradiction with f being a bijection",
+            "statement": "z is absent from the list, although the bijectivity of f requires it to be present.",
+            "notes": "The direct edge from n11 reflects the source's explicit appeal here to f being a bijection."
+          },
+          {
+            "id": "n23",
+            "role": "inference",
+            "label": "(0,1) is uncountable",
+            "statement": "Hence no bijection from N to (0,1) exists, and (0,1) is uncountable.",
+            "notes": "This is Theorem 12.3.1. It is an inference, not the conclusion, because the target theorem concerns R. The two claims are joined by 'and thus' in one sentence, so they form one node. Rejecting n10 gives uncountability through n4; the intermediate wording about bijections also implicitly recalls n1, n2 and n6, for which no extra edges are drawn."
+          },
+          {
+            "id": "n24",
+            "role": "assumption",
+            "label": "Suppose R is countable",
+            "statement": "For contradiction, suppose the set R of real numbers is countable.",
+            "notes": "The source phrases this as a conditional ('If R were countable'). It is exactly the negation of the theorem, so the conclusion discharges it."
+          },
+          {
+            "id": "n25",
+            "role": "assertion",
+            "label": "Subsets of R would be countable",
+            "statement": "Every subset of R would then be countable.",
+            "notes": "The source says 'denumerable'; read as 'countable'. The step uses the unstated general fact that subsets of countable sets are countable."
+          },
+          {
+            "id": "n26",
+            "role": "conclusion",
+            "label": "R is uncountable",
+            "statement": "Since (0,1) is an uncountable subset of R, R cannot be countable; so R is uncountable.",
+            "notes": "Discharges n24 directly. The source states no separate contradiction in the corollary, so none was added; the clash between n25 and n23 is absorbed here."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n10",
+            "to": "n11"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n1",
+            "to": "n11"
+          },
+          {
+            "from": "n2",
+            "to": "n11"
+          },
+          {
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "from": "n3",
+            "to": "n12"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n7",
+            "to": "n13"
+          },
+          {
+            "from": "n9",
+            "to": "n13"
+          },
+          {
+            "from": "n13",
+            "to": "n14"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          },
+          {
+            "from": "n5",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n16"
+          },
+          {
+            "from": "n8",
+            "to": "n16"
+          },
+          {
+            "from": "n9",
+            "to": "n16"
+          },
+          {
+            "from": "n11",
+            "to": "n17"
+          },
+          {
+            "from": "n12",
+            "to": "n17"
+          },
+          {
+            "from": "n15",
+            "to": "n17"
+          },
+          {
+            "from": "n3",
+            "to": "n17"
+          },
+          {
+            "from": "n18",
+            "to": "n19",
+            "notes": "Supplies the index k."
+          },
+          {
+            "from": "n13",
+            "to": "n19"
+          },
+          {
+            "from": "n14",
+            "to": "n19"
+          },
+          {
+            "from": "n19",
+            "to": "n20"
+          },
+          {
+            "from": "n16",
+            "to": "n20"
+          },
+          {
+            "from": "n13",
+            "to": "n20",
+            "notes": "The digits a_{kj} form an expansion of x_k."
+          },
+          {
+            "from": "n18",
+            "to": "n21"
+          },
+          {
+            "from": "n20",
+            "to": "n21"
+          },
+          {
+            "from": "n12",
+            "to": "n21"
+          },
+          {
+            "from": "n21",
+            "to": "n22"
+          },
+          {
+            "from": "n17",
+            "to": "n22"
+          },
+          {
+            "from": "n11",
+            "to": "n22"
+          },
+          {
+            "from": "n10",
+            "to": "n23"
+          },
+          {
+            "from": "n22",
+            "to": "n23"
+          },
+          {
+            "from": "n4",
+            "to": "n23"
+          },
+          {
+            "from": "n24",
+            "to": "n25"
+          },
+          {
+            "from": "n24",
+            "to": "n26"
+          },
+          {
+            "from": "n25",
+            "to": "n26"
+          },
+          {
+            "from": "n23",
+            "to": "n26"
+          },
+          {
+            "from": "n5",
+            "to": "n26",
+            "notes": "Gives that (0,1) is a subset of R."
+          },
+          {
+            "from": "n4",
+            "to": "n26"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n10",
+            "scope_node_ids": [
+              "n11",
+              "n12",
+              "n13",
+              "n14",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "n19",
+              "n20",
+              "n21",
+              "n22"
+            ],
+            "discharged_by_node_id": "n23"
+          },
+          {
+            "assumption_node_id": "n18",
+            "scope_node_ids": [
+              "n19",
+              "n20"
+            ],
+            "discharged_by_node_id": "n21"
+          },
+          {
+            "assumption_node_id": "n24",
+            "scope_node_ids": [
+              "n25"
+            ],
+            "discharged_by_node_id": "n26"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "reals-uncountable.decimal-diagonal.enc1.main",
+      "encoding_id": "reals-uncountable.decimal-diagonal.enc1",
+      "target_node_id": "n26",
+      "target_kind": "conclusion",
+      "description": "The whole proof that R is uncountable, including the diagonal argument for (0,1) and the passage to R."
+    }
+  ]
+}

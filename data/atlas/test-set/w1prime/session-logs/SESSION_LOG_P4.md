@@ -1,0 +1,19 @@
+# Session log — P4-lemma (Cohen generic real not in the ground model, Karagila Theorem 3.2)
+
+Cell: non-counting case (refutes, diagonal; the hypotheses agree: waist). Scope: designated lemma (inventory row 3). Runs under Amendment 2.
+
+## Source
+- 2026-12-28 18:13 UTC: Gary attached Forcing-2023.pdf, saved as messages/P4_karagila_forcing_2026-08-24_as_received.pdf (971,052 bytes, SHA-256 5907564a…22c8). pdfinfo: "Forcing lecture notes", Asaf Karagila, created 2026-08-24; title page "Last Update: August 24, 2026" — matches the inventory. Theorem 3.2 is on printed p. 15 = PDF p. 18, as the inventory says.
+- Excerpt (pdftotext, not layout, PDF pp. 17–19, cut to Theorem 3.2's statement and proof, ending before the Remark): messages/P4_source_karagila_thm3.2.txt (SHA-256 0f14022b…24ee). Extraction artifacts left for the encoders to repair under the packet: the big union in "c = ⋃G" is rendered as a stray "S" on its own line, and "≠" appears as "̸=". Definition 3.1 not included (proposed).
+- Proposed operator statement and target, awaiting Gary's approval.
+- 2026-12-28 18:23 UTC: Gary approved the excerpt and the proposed statement ("i approve", main chat, answering the post listing all seven).
+- Message built: messages/P4_message.txt (SHA-256 f44148db01325f577b99e6ac44fe86c2deba519ced586178df4300d896a6293f; packet blob caec2149… asserted).
+- 18:27 UTC: message copied into C:\atap-runs\P4-claude and P4-chatgpt; both copies' SHA-256 prefixes match the project file.
+- 18:27 UTC: P4 pair command given.
+- 18:28–18:31 UTC (pair finished 1:30:59 PM ET): Claude run then Codex run. Gary attached four of five files; P4.claude.out.json was not attached (asked for by the main chat). P4.claude.err.txt empty.
+- ChatGPT (Codex): raw/cli/P4.chatgpt.answer.txt (20,233 bytes, SHA-256 26ee6cac…8b79), events (22,584 bytes, 8bdf8200…7338), err (442 bytes, identical to P6's: the approval-policy warning only). Thread 01a2bde9-e9e4-7743-9298-137bcc42cfb8. Events: one agent_message (identical to the answer file), turn.completed (input 18,418, output 5,005). No tool call, command, file read or web search. Declaration "No"; lookups "none". Judged blind: true. Record records/p4.chatgpt.json: 36 nodes, 78 edges, one scope on n35 (inference "For every real f ∈ V, c ≠ f."), target_kind designated_lemma. schema_errors []; check_bundle []. Its third answer says the packet doesn't say whether a lemma-only scope should truncate the graph; it kept the whole proof. Not profiled until the pair is complete.
+- 18:33 UTC: Gary attached P4.claude.out.json (23,766 bytes, SHA-256 8e61cf8c…24a3) with the err file again (identical, empty) and his message copy (SHA-256 f44148db…, identical). Session 5dab8c24-1d7d-4656-a3fe-a3b57a364ce4; completed, 1 turn, 83.4 s; modelUsage claude-opus-5-6 only; web search 0, web fetch 0; no permission denials; tools off. Declaration: no other material; it saw the folder name C:\atap-runs\P4-claude, a memory folder path and general settings, no contents; lookups none. Judged blind: true. Record records/p4.claude.json (made by scripts/cli_record.py): 31 nodes, 62 edges, seven definition premises; one scope on c-differs-from-f, designated_lemma. schema_errors []; check_bundle []. It left out the recovery of G from c (outside the operator's statement) and noted it.
+- Exclusions before reading any P4 result: none.
+- 18:35 UTC: profiled both (profiles/p4.*.profile.json). Claude: NO WAIST (no derived dominator of the target). ChatGPT: NO WAIST (no derived dominator). Without definitions: none in either; no single removal flips.
+  - P4 primary: AGREED NO WAIST. Cell refutes, diagonal: both hypotheses predict a waist, so it matches neither; counts for neither (§6d).
+  - Both encoders noted that the packet does not say how a lemma-only scope bounds the graph; both encoded the whole proof and targeted the lemma.

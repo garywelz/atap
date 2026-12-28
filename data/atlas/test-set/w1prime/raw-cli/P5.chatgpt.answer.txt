@@ -1,0 +1,293 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "rationals-countably-infinite",
+      "statement": "The rational numbers can be enumerated in an infinite sequence, so ℚ has the same cardinality as ℕ.",
+      "domain": "set theory",
+      "background_assumptions": [],
+      "notes": ""
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "rationals-countably-infinite.array",
+      "theorem_id": "rationals-countably-infinite",
+      "variant_id": null,
+      "method": "Construct an array of reduced fractions and enumerate its entries along a path that snakes through the array.",
+      "source": {
+        "citation": "Richard Hammack, Book of Proof, 3rd ed., Chapter 14, Theorem 14.4 with its proof, pp. 276–278",
+        "edition": "Edition 3.4 (free PDF version); transcribed by hand from the PDF, with the arrays written as text as noted in brackets",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
+      },
+      "text_policy": "",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "rationals-countably-infinite.array.enc1",
+      "argument_id": "rationals-countably-infinite.array",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
+      },
+      "blind": null,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The opening observation about the sufficiency of producing a list is treated as an announcement of the proof strategy. Theorem 14.3 supplies the criterion used at the end. The array and path are successive constructions, with the traversal of the completed path treated as a self-contained procedure. The source leaves the existence and uniqueness of reduced fractional representations with positive denominators implicit, as well as the absence of repeated entries along the path. These background facts are recorded here without adding separate premises or proofs. The supplied transcription identifies the missing figure and gives its traversal order, so no additional geometric rule has been reconstructed. No text-extraction repairs were needed.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Rational number",
+            "statement": "A number is rational precisely when it can be expressed as a quotient of integers with a nonzero denominator.",
+            "notes": "The definition is implicit in the passage between rational numbers and the fractions used to populate the array."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Reduced fraction",
+            "statement": "A fraction is in reduced form when its numerator and denominator have no common positive divisor greater than 1.",
+            "notes": "The source uses this definition implicitly when distinguishing the included and excluded fractions in the example column. Positive denominators are the convention exhibited by the chart."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Theorem 14.3",
+            "statement": "A set whose elements can be arranged in an infinite list without repetition is countably infinite.",
+            "notes": "The source supplies only the theorem reference. The statement records the direction used in the final inference."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Countably infinite set",
+            "statement": "A set is countably infinite precisely when its cardinality equals that of ℕ.",
+            "notes": "The final restatement in cardinality notation unpacks this definition."
+          },
+          {
+            "id": "n5",
+            "role": "construction",
+            "label": "Infinite array",
+            "statement": "Introduce an infinite array in which to organize the rational numbers.",
+            "notes": "This introduces the object whose layout is specified in the following steps. Its coverage of ℚ is recorded separately."
+          },
+          {
+            "id": "n6",
+            "role": "construction",
+            "label": "Integer column headings",
+            "statement": "Label the columns by the integers in the order 0, 1, −1, 2, −2, 3, −3, and so on.",
+            "notes": "The construction includes the ordering property because the proof uses the resulting arrangement of columns."
+          },
+          {
+            "id": "n7",
+            "role": "construction",
+            "label": "Populate the columns",
+            "statement": "In the column labeled k, place every reduced fraction with numerator k and positive denominator, in increasing order of denominator.",
+            "notes": "The positive denominators and their ordering are read from the supplied array. The column for 0 contains only 0/1. The construction records the general rule and the chart together."
+          },
+          {
+            "id": "n8",
+            "role": "assertion",
+            "label": "Included fractions for 2",
+            "statement": "The column labeled 2 begins with 2/1, 2/3, 2/5 and 2/7 and continues through the positive odd denominators.",
+            "notes": "The source gives this as an example of the general construction. It is retained as a separate assertion because it applies the reduced-form condition to a particular numerator."
+          },
+          {
+            "id": "n9",
+            "role": "assertion",
+            "label": "Excluded fractions for 2",
+            "statement": "Fractions such as 2/2, 2/4 and 2/6 are absent from the column labeled 2 because their numerator and denominator share a factor of 2.",
+            "notes": "The exclusion and its stated reason form one inference. The elementary divisibility observation remains within this step."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Reduced forms under 1",
+            "statement": "Reducing the fractions with numerator 2 and positive even denominator gives entries in the column labeled 1.",
+            "notes": "This is a further inference in the sentence explaining the exclusions. Cancellation of the common factor is implicit in the source."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Array covers ℚ",
+            "statement": "Every rational number occurs somewhere in the completed array.",
+            "notes": "The source asks the reader to verify this from the chart. It is recorded as one assertion at that level of detail. The particular examples illustrate the construction and are not logically required to establish general coverage."
+          },
+          {
+            "id": "n12",
+            "role": "construction",
+            "label": "Snaking path",
+            "statement": "Draw an infinite path starting at 0/1 and moving back and forth through the array in the order indicated by the figure.",
+            "notes": "The proof needs the path as an object to traverse. Its coverage is a separate assertion. The source transcription supplies the initial traversal order in place of the figure."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "Path covers ℚ",
+            "statement": "The path passes through an entry for every rational number.",
+            "notes": "The source states this property directly and leaves its verification to the depicted path. No separate argument for eventual visitation has been added."
+          },
+          {
+            "id": "n14",
+            "role": "algorithm_capsule",
+            "capsule_id": "c1",
+            "label": "Read entries along path",
+            "statement": "Start at 0/1, follow the path successively and record the value of each encountered fraction in order.",
+            "notes": "The traversal is treated as a one-step procedure with the populated array and path as inputs and the ordered list as output. The resulting list and its coverage are recorded separately."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "Infinite rational enumeration",
+            "statement": "The traversal yields an infinite list containing all rational numbers, beginning 0, 1, 1/2, −1/2, −1, 2, 2/3, 2/5, −1/3, 1/3, 1/4, −1/4, 2/7, −2/7, −2/5, −2/3, −2, 3, 3/2, 3/4, 3/5, … .",
+            "notes": "The displayed sequence and the claim about its coverage form one result. The proof uses the list as an enumeration without repetitions, a property implicit in the reduced-fraction arrangement and the depicted traversal."
+          },
+          {
+            "id": "n16",
+            "role": "conclusion",
+            "label": "Countability of ℚ",
+            "statement": "By Theorem 14.3, the enumeration establishes that ℚ is countably infinite, equivalently |ℚ| = |ℕ|.",
+            "notes": "The application of the cited theorem is the final inference. The equivalent cardinality formulation is retained in the same conclusion."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n5",
+            "to": "n6"
+          },
+          {
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "from": "n2",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "to": "n8"
+          },
+          {
+            "from": "n2",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "to": "n9"
+          },
+          {
+            "from": "n2",
+            "to": "n9"
+          },
+          {
+            "from": "n9",
+            "to": "n10"
+          },
+          {
+            "from": "n7",
+            "to": "n10"
+          },
+          {
+            "from": "n2",
+            "to": "n10"
+          },
+          {
+            "from": "n1",
+            "to": "n11"
+          },
+          {
+            "from": "n6",
+            "to": "n11"
+          },
+          {
+            "from": "n7",
+            "to": "n11"
+          },
+          {
+            "from": "n7",
+            "to": "n12"
+          },
+          {
+            "from": "n11",
+            "to": "n13"
+          },
+          {
+            "from": "n12",
+            "to": "n13"
+          },
+          {
+            "from": "n7",
+            "to": "n14"
+          },
+          {
+            "from": "n12",
+            "to": "n14"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          },
+          {
+            "from": "n13",
+            "to": "n15"
+          },
+          {
+            "from": "n3",
+            "to": "n16"
+          },
+          {
+            "from": "n4",
+            "to": "n16"
+          },
+          {
+            "from": "n15",
+            "to": "n16"
+          }
+        ],
+        "capsules": [
+          {
+            "capsule_id": "c1",
+            "member_node_ids": [
+              "n14"
+            ],
+            "inputs": [
+              "n7",
+              "n12"
+            ],
+            "outputs": [
+              "n15"
+            ],
+            "description": "Generate the ordered sequence of rational values by repeatedly advancing along the prescribed path and recording each entry."
+          }
+        ],
+        "assumptions": []
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "rationals-countably-infinite.array.enc1.main",
+      "encoding_id": "rationals-countably-infinite.array.enc1",
+      "target_node_id": "n16",
+      "target_kind": "conclusion",
+      "description": "The complete argument establishing that the rational numbers are countably infinite."
+    }
+  ]
+}
+
+1. No.
+2. None.
+3. The boundary between a construction and a one-step algorithm capsule was unclear for the path traversal. The packet also leaves some discretion about retaining illustrative examples that are unnecessary to the final inference and about recording implicit properties required by a cited theorem whose full statement is unavailable. The encoding records these decisions in its notes.

@@ -1,0 +1,12 @@
+**1. Did you see any material from this project beyond this packet and the source text?**
+No. My session settings showed a working-directory path (`C:\atap-runs\P1-claude`) and a memory-folder path, but I saw no contents from either. Cantor's diagonal argument is well known and I know it from general training, but I consulted no other proof or encoding of it.
+
+**2. List every lookup you made.**
+None.
+
+**3. Which instructions in this packet were unclear?**
+- **Proof by example:** the packet does not say how to encode a proof carried out for one example and then declared to extend to the general case. I used an assertion for the example (n15) and a separate conclusion for the general theorem (n16).
+- **Citations by page only:** the subtype rule covers named theorems, numbered results, lemmas and exercises, but not a bare journal and page reference. I chose `imported_lemma` for n18.
+- **Definitions with several versions:** the packet does not say which version to use when the source relies on an unstated definition that has more than one form. This affected "smaller power" (n2).
+- **Objects defined in the proof:** it is not explicit whether unpacking an object the proof itself defines, such as M, also needs a definition premise. I treated the construction node as enough.
+- **Reasons given in a "because" clause:** the "one node per inference" rule and the rule against nodes for repeated facts pull in different directions when the clause restates a defining property. I kept the reason inside n13.

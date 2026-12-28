@@ -467,6 +467,47 @@ their verdict (§6d, ledger L-021) stands as recorded and nothing below can repl
    - The hypothesis developers have read all original results; the encoders have not. The
      rerun measures the encoding step's stability across session types, not the hypotheses.
 
+### Amendment 3 (2026-12-28): what the command-line run set-up enforced, and what it did not
+
+*Written on 2026-12-28 after all sixteen encodings of the eight other arguments had been profiled
+and read, following a methods review of the pull request that reports them.* It changes no rule,
+no record and no result. It corrects how strongly Amendment 2, item 2, describes the run
+conditions, and records a check made after the runs.
+
+1. **Codex could read outside the run folder.** Amendment 2 says "No project, repository or other
+   file is in reach." For Codex that was not enforced. The runs used `-s read-only` in the Windows
+   non-admin sandbox (the admin sandbox failed to set up twice; `SESSION_LOG_CLI_SETUP.md`), which
+   blocks writes, not reads. The evidence that no file was read is the event log of each run: a
+   thread start, a turn start, one answer message identical to the answer file, and the turn's
+   end, with no command, tool or file item. That shows no read happened; it does not show that
+   one could not.
+2. **Claude Code could not read files, but loads some by itself.** The runs used `--tools ""`, so
+   the model had no file, shell or web tool. Claude Code still loads instruction files
+   (`CLAUDE.md` and `CLAUDE.local.md` in the working folder and its parent folders, and the
+   user-level `~/.claude/CLAUDE.md`) and the working folder's own memory into the model's
+   context. Before the first run only the user-level file was checked (absent). The parent
+   folders and the memory folders were not checked at the time.
+3. **Check made after the runs** (2026-12-28 at about 19:25 UTC, by Gary on his PC with one
+   PowerShell command that only tests paths and lists files; results read from his pasted
+   output). None of these exists: `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`,
+   `AGENTS.override.md` or a `.claude` folder in `C:\` or in `C:\atap-runs` (the parents of every
+   run folder); `AGENTS.md` or `AGENTS.override.md` in the Codex settings folder used for the runs;
+   the user-level `~/.claude/CLAUDE.md`, `~/.claude/rules` and `~/.codex/AGENTS.md`. Claude Code
+   has a memory folder for each of the eight Claude run folders, and none holds any file. The
+   run folders themselves held only the message when each run started (the case session logs).
+   This check was made after the runs, so it shows the state then, not at each run; nothing in
+   the session logs suggests any of these files was created or removed in between.
+4. **What blindness rests on.** For these sixteen runs, `blind: true` rests on the §6b test: the
+   recorded absence of any lookup, tool or web request, and the encoders' declarations, with the
+   check in item 3. It does not rest on an enforced file boundary. Each Claude-family encoder said
+   it could see its run folder's name and a memory folder path, and in P5 the account email
+   address; none is project material. No `blind` flag changes.
+5. **The failed P6 launch.** The first P6 Claude launch stopped at sign-in with zero input tokens
+   and never reached the model. It is not an encoding and not a rerun of one; the P6 encoding is
+   the next launch, the first that reached the model.
+
+Ledger: recorded in L-022.
+
 ## Related records
 
 `docs/atlas/DISCOVERY_LEDGER.md` L-003, L-013, L-014, L-018, L-020; `docs/atlas/INVENTORY.md`

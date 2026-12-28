@@ -1,0 +1,660 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "cohen-new-real",
+      "statement": "For a V-generic filter G on Add(ω, 1), the union c = ⋃G is a function ω → 2 and c ∉ V.",
+      "domain": "Set theory, forcing",
+      "background_assumptions": [],
+      "notes": "The operator's theorem statement determines the theorem recorded here. The additional reconstruction claim in the source is outside that statement."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "cohen-new-real.density",
+      "theorem_id": "cohen-new-real",
+      "variant_id": null,
+      "method": "Use dense sets to establish totality and disagreement with ground-model reals, and filter compatibility to establish uniqueness of values.",
+      "source": {
+        "citation": "Asaf Karagila, Lecture Notes: Forcing & Symmetric Extensions, Chapter 3, Theorem 3.2 with its proof, printed p. 15 (PDF p. 18)",
+        "edition": "Last Update: August 24, 2026 (PDF from the author's site); text extracted from the PDF",
+        "pages": "printed p. 15 (PDF p. 18)",
+        "public_domain": false,
+        "url": "https://karagila.org/files/Forcing-2023.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": "The proof through the new-real claim is encoded. The subsequent reconstruction of G is omitted because it proves a separate claim."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "cohen-new-real.density.enc1",
+      "argument_id": "cohen-new-real.density",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "chatgpt",
+        "model": "gpt-6.3-astra, effort low (Codex CLI 0.180.0, exec mode, web search disabled, read-only sandbox)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The detached S following the theorem statement is restored as the union sign in c = ⋃G, in agreement with the operator's statement. Flattened subscripts Dn, Df, pi and pj are rendered as D_n, D_f, p_i and p_j. The separated negation mark in c ̸= f is rendered as ≠. Spacing in V [c] is normalized to V[c], and the flattened finite-subset exponent [ω]<ω is read as [ω]^{<ω} in the excluded reconstruction claim. The graph covers the operator's theorem, with its single scope targeting the designated intermediate result. Definitions implicit in the source are included only to the extent used. The proof implicitly treats the relevant dense sets as belonging to V, uses that adjoining a value at a fresh coordinate preserves a finite partial function, and uses ordinary elementary facts about ordered pairs, inclusion and equality. These background facts are not separately cited. No self-contained algorithm occurs.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Generic filter",
+            "statement": "G is a V-generic filter on Add(ω, 1)."
+          },
+          {
+            "id": "n2",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Union of the filter",
+            "statement": "The object c is specified by c = ⋃G.",
+            "notes": "The operator states this separately as a theorem condition, so it is recorded as a premise."
+          },
+          {
+            "id": "n3",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Cohen conditions and extension",
+            "statement": "Conditions in Add(ω, 1) are finite partial functions from ω to 2, and a condition extends another when it contains it as a set of ordered pairs.",
+            "notes": "The source uses both the nature of conditions and the extension order implicitly."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Membership in a union",
+            "statement": "An element belongs to ⋃G exactly when it belongs to some member of G."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Domain of a relation",
+            "statement": "A coordinate belongs to the domain of a relation precisely when it occurs as the first component of a pair in that relation."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Dense and open sets",
+            "statement": "A set of conditions is dense if every condition has an extension in it, and open if it contains every extension of each of its members.",
+            "notes": "The two defining properties are grouped because the source states them together for D_n."
+          },
+          {
+            "id": "n7",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Genericity over V",
+            "statement": "A V-generic filter meets every dense subset of the forcing that belongs to V.",
+            "notes": "The proof invokes this explicitly for D_n and implicitly for D_f."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Filter directedness",
+            "statement": "Any two members of a filter have a common stronger condition in the filter.",
+            "notes": "Only the directedness clause of the filter definition is needed."
+          },
+          {
+            "id": "n9",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Compatibility of conditions",
+            "statement": "Two conditions are compatible when they admit a common extension.",
+            "notes": "The source identifies compatibility and exhibits a common extension in the same step."
+          },
+          {
+            "id": "n10",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Function and its values",
+            "statement": "A relation is single-valued if two pairs with the same first coordinate have equal second coordinates. A function from ω to 2 is a single-valued subset of ω × 2 with domain ω, and its value at a coordinate is the corresponding second component.",
+            "notes": "This groups the graph interpretation of function evaluation with the defining conditions for a function used throughout the proof."
+          },
+          {
+            "id": "n11",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Binary reals",
+            "statement": "In this argument a real is represented by a function from ω to 2.",
+            "notes": "The representation is implicit in the theorem and in the comparison of conditions with ground-model reals."
+          },
+          {
+            "id": "n12",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Failure of inclusion",
+            "statement": "For p ⊈ f there must be an element of p that does not belong to f.",
+            "notes": "This is used to interpret membership in D_f as disagreement and to carry the disagreement into the union."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "Binary relation",
+            "statement": "Every pair in c lies in ω × 2."
+          },
+          {
+            "id": "n14",
+            "role": "construction",
+            "label": "Fix a coordinate",
+            "statement": "Choose an arbitrary n < ω.",
+            "notes": "The fixed coordinate is an arbitrary object introduced for the domain argument."
+          },
+          {
+            "id": "n15",
+            "role": "construction",
+            "label": "Coordinate dense set",
+            "statement": "Form D_n = {p ∈ Add(ω, 1) | n ∈ dom p}."
+          },
+          {
+            "id": "n16",
+            "role": "construction",
+            "label": "Arbitrary condition",
+            "statement": "Take any condition p in Add(ω, 1).",
+            "notes": "The source introduces p as an arbitrary object for checking density."
+          },
+          {
+            "id": "n17",
+            "role": "assertion",
+            "label": "Coordinate cases",
+            "statement": "Either n belongs to dom p or it does not.",
+            "notes": "The source gives the second case through its proposed extension. Its unstated case condition is made explicit to represent the case split."
+          },
+          {
+            "id": "n18",
+            "role": "assumption",
+            "label": "Coordinate already assigned",
+            "statement": "Suppose n ∈ dom p.",
+            "notes": "First branch of the density argument."
+          },
+          {
+            "id": "n19",
+            "role": "assertion",
+            "label": "Existing condition suffices",
+            "statement": "The condition p itself belongs to D_n and serves as an extension of p.",
+            "notes": "The reflexive extension is implicit in the source's first branch."
+          },
+          {
+            "id": "n20",
+            "role": "assumption",
+            "label": "Coordinate unassigned",
+            "statement": "Suppose n ∉ dom p.",
+            "notes": "Second branch of the density argument, implicit in the source's use of a fresh coordinate."
+          },
+          {
+            "id": "n21",
+            "role": "construction",
+            "label": "Assign zero",
+            "statement": "The condition p ∪ {⟨n, 0⟩} extends p and belongs to D_n.",
+            "notes": "The branch supplies a particular witness to the extension requirement. The construction and its stated properties are one source step."
+          },
+          {
+            "id": "n22",
+            "role": "inference",
+            "label": "Density and openness",
+            "statement": "In either case an extension in D_n exists for arbitrary p, so D_n is dense. It is also open because extensions retain the assigned coordinate.",
+            "notes": "This combines the cases and generalizes over p. The source states openness parenthetically alongside density, leaving its immediate justification implicit."
+          },
+          {
+            "id": "n23",
+            "role": "inference",
+            "label": "Total domain",
+            "statement": "Genericity ensures that every n < ω occurs in the domain of a member of G, giving dom c = ω.",
+            "notes": "The source concludes totality directly from genericity. The generalization over the arbitrary coordinate is included in that inference."
+          },
+          {
+            "id": "n24",
+            "role": "assumption",
+            "label": "Two candidate values",
+            "statement": "Suppose n < ω and both ⟨n, i⟩ and ⟨n, j⟩ belong to c.",
+            "notes": "The conditional supposition introduces the variables of the single-valuedness argument. Its n is independent of the earlier fixed coordinate."
+          },
+          {
+            "id": "n25",
+            "role": "construction",
+            "label": "Witnessing conditions",
+            "statement": "Choose p_i, p_j ∈ G with p_i(n) = i and p_j(n) = j.",
+            "notes": "The existence claim supplies the two conditions used in the next step, so its main role is construction."
+          },
+          {
+            "id": "n26",
+            "role": "construction",
+            "label": "Common extension",
+            "statement": "The conditions p_i and p_j are compatible, with a witness p ∈ G containing both p_i and p_j.",
+            "notes": "The source gives compatibility and its witness together. The argument needs the common extension itself to compare the values."
+          },
+          {
+            "id": "n27",
+            "role": "assertion",
+            "label": "Equal values",
+            "statement": "Since p assigns a unique value at n, i = j."
+          },
+          {
+            "id": "n28",
+            "role": "inference",
+            "label": "Single-valued union",
+            "statement": "For every coordinate in ω, any two values paired with it in c coincide.",
+            "notes": "The source ends the conditional argument at i = j. This generalization is supplied to discharge the supposition and express single-valuedness."
+          },
+          {
+            "id": "n29",
+            "role": "assertion",
+            "label": "Binary function",
+            "statement": "The relation c is a function from ω to 2.",
+            "notes": "The source moves directly to the newness argument after proving uniqueness. This implicit intermediate claim collects the relation, domain and uniqueness properties."
+          },
+          {
+            "id": "n30",
+            "role": "construction",
+            "label": "Ground-model real",
+            "statement": "Fix an arbitrary real f belonging to V.",
+            "notes": "The source introduces f as a given arbitrary object. No temporary hypothesis about f is made."
+          },
+          {
+            "id": "n31",
+            "role": "construction",
+            "label": "Disagreement set",
+            "statement": "For this f, form D_f = {p ∈ Add(ω, 1) | p ⊈ f}.",
+            "notes": "The set is introduced explicitly in the sentence that recalls its density. Its construction is distinguished from the imported result."
+          },
+          {
+            "id": "n32",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "Prior disagreement density",
+            "statement": "For each real in V, the Cohen conditions that are not subsets of that real form a dense set.",
+            "notes": "The phrase referring to an earlier argument is treated as an unnumbered imported lemma. The source states its content, so its proof is not expanded."
+          },
+          {
+            "id": "n33",
+            "role": "assertion",
+            "label": "Disagreement in the filter",
+            "statement": "Some condition in G disagrees with f at a coordinate where that condition is defined.",
+            "notes": "The source implicitly uses genericity again. The principal claim is the existence of disagreement, and the source does not name or subsequently manipulate a particular witness. Meeting D_f and interpreting that membership are kept together at the source's level of detail."
+          },
+          {
+            "id": "n34",
+            "role": "assertion",
+            "label": "Union differs from f",
+            "statement": "The disagreeing pair belongs to c, so c ≠ f.",
+            "notes": "The transfer of the disagreement to the union is implicit in the source's final inequality. A pair absent from f suffices for this inequality independently of the separate proof that c is a function."
+          },
+          {
+            "id": "n35",
+            "role": "inference",
+            "label": "Differences from all ground-model reals",
+            "statement": "For every real f ∈ V, c ≠ f.",
+            "notes": "The source expresses the universal claim by starting with an arbitrary f and ending with the inequality. Its generalization is made explicit as the operator's designated lemma."
+          },
+          {
+            "id": "n36",
+            "role": "conclusion",
+            "label": "New Cohen real",
+            "statement": "Since c is a binary function on ω and differs from every such real in V, c is a function ω → 2 with c ∉ V.",
+            "notes": "The source leaves this final combination implicit before turning to reconstruction. It is supplied to establish the operator's complete theorem."
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n13"
+          },
+          {
+            "from": "n2",
+            "to": "n13"
+          },
+          {
+            "from": "n3",
+            "to": "n13"
+          },
+          {
+            "from": "n4",
+            "to": "n13"
+          },
+          {
+            "from": "n14",
+            "to": "n15"
+          },
+          {
+            "from": "n14",
+            "to": "n17"
+          },
+          {
+            "from": "n16",
+            "to": "n17"
+          },
+          {
+            "from": "n18",
+            "to": "n19"
+          },
+          {
+            "from": "n14",
+            "to": "n19"
+          },
+          {
+            "from": "n15",
+            "to": "n19"
+          },
+          {
+            "from": "n16",
+            "to": "n19"
+          },
+          {
+            "from": "n3",
+            "to": "n19"
+          },
+          {
+            "from": "n20",
+            "to": "n21"
+          },
+          {
+            "from": "n14",
+            "to": "n21"
+          },
+          {
+            "from": "n15",
+            "to": "n21"
+          },
+          {
+            "from": "n16",
+            "to": "n21"
+          },
+          {
+            "from": "n3",
+            "to": "n21"
+          },
+          {
+            "from": "n5",
+            "to": "n21"
+          },
+          {
+            "from": "n17",
+            "to": "n22"
+          },
+          {
+            "from": "n18",
+            "to": "n22"
+          },
+          {
+            "from": "n19",
+            "to": "n22"
+          },
+          {
+            "from": "n20",
+            "to": "n22"
+          },
+          {
+            "from": "n21",
+            "to": "n22"
+          },
+          {
+            "from": "n3",
+            "to": "n22"
+          },
+          {
+            "from": "n5",
+            "to": "n22"
+          },
+          {
+            "from": "n6",
+            "to": "n22"
+          },
+          {
+            "from": "n15",
+            "to": "n22"
+          },
+          {
+            "from": "n16",
+            "to": "n22"
+          },
+          {
+            "from": "n1",
+            "to": "n23"
+          },
+          {
+            "from": "n2",
+            "to": "n23"
+          },
+          {
+            "from": "n4",
+            "to": "n23"
+          },
+          {
+            "from": "n5",
+            "to": "n23"
+          },
+          {
+            "from": "n7",
+            "to": "n23"
+          },
+          {
+            "from": "n13",
+            "to": "n23"
+          },
+          {
+            "from": "n14",
+            "to": "n23"
+          },
+          {
+            "from": "n15",
+            "to": "n23"
+          },
+          {
+            "from": "n22",
+            "to": "n23"
+          },
+          {
+            "from": "n24",
+            "to": "n25"
+          },
+          {
+            "from": "n1",
+            "to": "n25"
+          },
+          {
+            "from": "n2",
+            "to": "n25"
+          },
+          {
+            "from": "n3",
+            "to": "n25"
+          },
+          {
+            "from": "n4",
+            "to": "n25"
+          },
+          {
+            "from": "n10",
+            "to": "n25"
+          },
+          {
+            "from": "n25",
+            "to": "n26"
+          },
+          {
+            "from": "n1",
+            "to": "n26"
+          },
+          {
+            "from": "n3",
+            "to": "n26"
+          },
+          {
+            "from": "n8",
+            "to": "n26"
+          },
+          {
+            "from": "n9",
+            "to": "n26"
+          },
+          {
+            "from": "n25",
+            "to": "n27"
+          },
+          {
+            "from": "n26",
+            "to": "n27"
+          },
+          {
+            "from": "n3",
+            "to": "n27"
+          },
+          {
+            "from": "n10",
+            "to": "n27"
+          },
+          {
+            "from": "n24",
+            "to": "n28"
+          },
+          {
+            "from": "n27",
+            "to": "n28"
+          },
+          {
+            "from": "n10",
+            "to": "n28"
+          },
+          {
+            "from": "n13",
+            "to": "n29"
+          },
+          {
+            "from": "n23",
+            "to": "n29"
+          },
+          {
+            "from": "n28",
+            "to": "n29"
+          },
+          {
+            "from": "n10",
+            "to": "n29"
+          },
+          {
+            "from": "n30",
+            "to": "n31"
+          },
+          {
+            "from": "n1",
+            "to": "n33"
+          },
+          {
+            "from": "n3",
+            "to": "n33"
+          },
+          {
+            "from": "n7",
+            "to": "n33"
+          },
+          {
+            "from": "n10",
+            "to": "n33"
+          },
+          {
+            "from": "n11",
+            "to": "n33"
+          },
+          {
+            "from": "n12",
+            "to": "n33"
+          },
+          {
+            "from": "n30",
+            "to": "n33"
+          },
+          {
+            "from": "n31",
+            "to": "n33"
+          },
+          {
+            "from": "n32",
+            "to": "n33"
+          },
+          {
+            "from": "n2",
+            "to": "n34"
+          },
+          {
+            "from": "n4",
+            "to": "n34"
+          },
+          {
+            "from": "n12",
+            "to": "n34"
+          },
+          {
+            "from": "n33",
+            "to": "n34"
+          },
+          {
+            "from": "n30",
+            "to": "n35"
+          },
+          {
+            "from": "n34",
+            "to": "n35"
+          },
+          {
+            "from": "n11",
+            "to": "n36"
+          },
+          {
+            "from": "n29",
+            "to": "n36"
+          },
+          {
+            "from": "n35",
+            "to": "n36"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n18",
+            "scope_node_ids": [
+              "n19"
+            ],
+            "discharged_by_node_id": "n22"
+          },
+          {
+            "assumption_node_id": "n20",
+            "scope_node_ids": [
+              "n21"
+            ],
+            "discharged_by_node_id": "n22"
+          },
+          {
+            "assumption_node_id": "n24",
+            "scope_node_ids": [
+              "n25",
+              "n26",
+              "n27"
+            ],
+            "discharged_by_node_id": "n28"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "cohen-new-real.density.enc1.lemma",
+      "encoding_id": "cohen-new-real.density.enc1",
+      "target_node_id": "n35",
+      "target_kind": "designated_lemma",
+      "description": "The argument establishing that c differs from every real f belonging to V."
+    }
+  ]
+}

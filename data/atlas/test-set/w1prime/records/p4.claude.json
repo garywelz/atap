@@ -1,0 +1,558 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "cohen-real-is-new",
+      "statement": "Let G be a V-generic filter for the Cohen forcing Add(ω, 1) and let c = ⋃G. Then c is a function from ω to 2, and c does not belong to V.",
+      "domain": "set theory (forcing)",
+      "background_assumptions": [
+        "classical logic",
+        "V is the ground model and G is generic over it"
+      ],
+      "notes": "Follows the operator's statement. The source's theorem has a further clause (G can be recovered from c in V[c]) that the operator's statement leaves out."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "cohen-real-is-new.density",
+      "theorem_id": "cohen-real-is-new",
+      "variant_id": null,
+      "method": "Density arguments: genericity gives c full domain and makes it differ from each ground-model real, while the filter property makes it single-valued",
+      "source": {
+        "citation": "Asaf Karagila, Lecture Notes: Forcing & Symmetric Extensions, Chapter 3, Theorem 3.2 with its proof, printed p. 15 (PDF p. 18)",
+        "edition": "Last Update: August 24, 2026 (PDF from the author's site); text extracted from the PDF",
+        "pages": "printed p. 15 (PDF p. 18)",
+        "public_domain": false,
+        "url": "https://karagila.org/files/Forcing-2023.pdf"
+      },
+      "text_policy": "citation-only",
+      "notes": ""
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "cohen-real-is-new.density.enc1",
+      "argument_id": "cohen-real-is-new.density",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "claude",
+        "model": "claude-opus-5-6, effort medium (Claude Code 2.1.358, print mode, no tools)",
+        "prompt_version": "ENCODER_PACKET 0.4.0",
+        "date": "2026-12-28"
+      },
+      "blind": true,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "Global judgment calls. (1) The graph covers the whole proof of the operator's statement; the single scope targets the designated lemma c-differs-from-f. (2) The source's last sentence, recovering G from c inside V[c], is omitted because it proves only the clause absent from the operator's statement and supports no encoded step. (3) Background facts used silently and not given nodes: the sets D_n and D_f belong to V (needed to apply genericity), the law of excluded middle behind the case split, and every condition extends itself. Text repairs: (a) 'c = G' with a stray 'S' on a later line was read as c = ⋃G, the S being a displaced union symbol; (b) 'Dn', 'Df', 'pi', 'pj' were read as D_n, D_f, p_i, p_j; (c) 'c ̸= f' was read as c ≠ f; (d) '[ω]<ω' was read as the set of finite subsets of ω, in the omitted last sentence; (e) stray spaces, as in 'V [c]', were ignored.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "cond-G",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "G is a V-generic filter",
+            "statement": "G is a filter on Add(ω, 1) that is generic over V.",
+            "notes": "The source says only 'generic'; the operator's statement specifies V-generic. The two hypotheses of the theorem are kept as separate nodes because different steps use them."
+          },
+          {
+            "id": "cond-c",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "c is the union of G",
+            "statement": "c = ⋃G, so a pair lies in c exactly when it lies in some condition belonging to G.",
+            "notes": "Treated as a condition of the theorem rather than a construction, since the operator's statement places it among the hypotheses. The meaning of union is included here instead of in a separate definition node."
+          },
+          {
+            "id": "def-add",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of Add(ω, 1)",
+            "statement": "The conditions of Add(ω, 1) are the finite partial functions from ω to 2, and a condition is extended by any condition that contains it.",
+            "notes": "Not stated in the source excerpt; supplied because several steps unpack it."
+          },
+          {
+            "id": "def-dense",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of dense set",
+            "statement": "A set of conditions is dense when every condition has an extension belonging to the set.",
+            "notes": "Not stated in the source excerpt."
+          },
+          {
+            "id": "def-generic",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of V-generic",
+            "statement": "A filter is V-generic when it meets every dense set of conditions that belongs to V.",
+            "notes": "Not stated in the source excerpt."
+          },
+          {
+            "id": "def-filter",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of filter",
+            "statement": "A filter is a nonempty, upward-closed set of conditions in which any two members have a common extension that is also a member.",
+            "notes": "Not stated in the source excerpt; only the common-extension clause is used."
+          },
+          {
+            "id": "def-domain",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of domain",
+            "statement": "A number n is in the domain of a set of ordered pairs when some pair in the set has first coordinate n.",
+            "notes": "Not stated in the source excerpt."
+          },
+          {
+            "id": "def-function",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of function",
+            "statement": "A function is a set of ordered pairs that never pairs one first coordinate with two different second coordinates; it is a function from A to B when it is a subset of A × B with domain A.",
+            "notes": "Not stated in the source excerpt."
+          },
+          {
+            "id": "def-real",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Definition of real number",
+            "statement": "In this setting a real number is a function from ω to 2.",
+            "notes": "Not stated explicitly; read from the source calling c : ω → 2 a new real number. Needed to pass from c differing from all reals in V to c not being in V."
+          },
+          {
+            "id": "c-subset",
+            "role": "assertion",
+            "label": "c is a subset of ω × 2",
+            "statement": "Every element of c is a pair whose first coordinate is in ω and whose second is in 2.",
+            "notes": "The source calls this clear and gives no reason; the edges supply the evident one."
+          },
+          {
+            "id": "fix-n",
+            "role": "construction",
+            "label": "Arbitrary n",
+            "statement": "Fix an arbitrary natural number n."
+          },
+          {
+            "id": "set-Dn",
+            "role": "construction",
+            "label": "The set D_n",
+            "statement": "Let D_n be the set of all conditions in Add(ω, 1) whose domain contains n."
+          },
+          {
+            "id": "pick-p",
+            "role": "construction",
+            "label": "Arbitrary condition p",
+            "statement": "Take an arbitrary condition p in Add(ω, 1)."
+          },
+          {
+            "id": "case-split",
+            "role": "assertion",
+            "label": "Two cases for n and p",
+            "statement": "Either n is in the domain of p or it is not.",
+            "notes": "The source gives the cases and their results in one either/or clause; they are separated here following the rule for proof by cases."
+          },
+          {
+            "id": "case-in",
+            "role": "assumption",
+            "label": "Case 1: n in dom p",
+            "statement": "Suppose n belongs to the domain of p."
+          },
+          {
+            "id": "case-in-result",
+            "role": "assertion",
+            "label": "p is in D_n",
+            "statement": "In this case p itself already belongs to D_n."
+          },
+          {
+            "id": "case-out",
+            "role": "assumption",
+            "label": "Case 2: n not in dom p",
+            "statement": "Suppose n does not belong to the domain of p.",
+            "notes": "The source leaves this hypothesis implicit in the second half of its either/or clause."
+          },
+          {
+            "id": "case-out-result",
+            "role": "construction",
+            "label": "Extend p by sending n to 0",
+            "statement": "Adding the pair ⟨n, 0⟩ to p yields a condition that extends p and belongs to D_n.",
+            "notes": "Could be an assertion; encoded as a construction because the density argument needs this extension to exist."
+          },
+          {
+            "id": "Dn-dense",
+            "role": "inference",
+            "label": "D_n is dense",
+            "statement": "In both cases p has an extension in D_n, and p was arbitrary, so D_n is dense.",
+            "notes": "Combines and discharges the two cases. The source announces density before arguing for it. It also remarks that D_n is open, without proof; that is left out because no step uses it."
+          },
+          {
+            "id": "dom-c",
+            "role": "assertion",
+            "label": "dom c = ω",
+            "statement": "By genericity G meets D_n for each n, so every natural number is in the domain of c, and the domain of c is exactly ω.",
+            "notes": "Generalization over the arbitrary n is part of this step in the source, so no separate inference node is added. The inclusion of dom c in ω uses c ⊆ ω × 2, which the source does not re-cite."
+          },
+          {
+            "id": "assume-pairs",
+            "role": "assumption",
+            "label": "Two values at n",
+            "statement": "Suppose n is a natural number and both ⟨n, i⟩ and ⟨n, j⟩ belong to c.",
+            "notes": "A supposition made to prove a claim about all such n, i and j, hence an assumption. This n is separate from the one fixed in fix-n."
+          },
+          {
+            "id": "pick-pi-pj",
+            "role": "construction",
+            "label": "Conditions p_i and p_j",
+            "statement": "Choose conditions p_i and p_j in G that take the values i and j, respectively, at n."
+          },
+          {
+            "id": "common-ext",
+            "role": "construction",
+            "label": "Common extension in G",
+            "statement": "Because G is a filter, p_i and p_j are compatible, and some condition p in G contains both.",
+            "notes": "Compatibility and the existence of p are kept as one node, since both come from the filter property in a single step. Encoded as a construction because the next step uses p. This p is separate from the one in pick-p."
+          },
+          {
+            "id": "i-equals-j",
+            "role": "assertion",
+            "label": "i = j",
+            "statement": "Since p is a function that takes both values i and j at n, those values are equal."
+          },
+          {
+            "id": "c-function",
+            "role": "inference",
+            "label": "c is a function",
+            "statement": "Any two values that c assigns to the same number coincide, so c is a function.",
+            "notes": "Discharges the supposition of two values. The source announces this claim before the argument and does not restate it afterwards."
+          },
+          {
+            "id": "fix-f",
+            "role": "construction",
+            "label": "Arbitrary real f in V",
+            "statement": "Let f be an arbitrary real number belonging to V."
+          },
+          {
+            "id": "set-Df",
+            "role": "construction",
+            "label": "The set D_f",
+            "statement": "Let D_f be the set of all conditions in Add(ω, 1) that are not contained in f."
+          },
+          {
+            "id": "Df-dense",
+            "role": "premise",
+            "premise_subtype": "imported_lemma",
+            "label": "D_f is dense",
+            "statement": "For every real number f in V, the conditions not contained in f form a dense subset of Add(ω, 1).",
+            "notes": "The source cites this as seen before and gives no proof here, so it is a single premise. It is stated for all f so that it needs no incoming edge from the chosen f."
+          },
+          {
+            "id": "disagreeing-condition",
+            "role": "construction",
+            "label": "Condition in G disagreeing with f",
+            "statement": "By genericity G contains a condition that is not contained in f, and so disagrees with f somewhere.",
+            "notes": "Could be an assertion; encoded as a construction because the next step uses the condition. The source does not name genericity again here."
+          },
+          {
+            "id": "c-differs-from-f",
+            "role": "assertion",
+            "label": "c differs from every real in V",
+            "statement": "That condition is contained in c but not in f, so c ≠ f; as f was arbitrary, c differs from every real number in V.",
+            "notes": "The designated lemma. It is separate from the preceding step, though both are in one sentence, because they are distinct inferences and not a chain of equalities. Encoded as an assertion because its main job is deriving c ≠ f; the generalization over f is implicit in the source."
+          },
+          {
+            "id": "conclusion",
+            "role": "conclusion",
+            "label": "c is a new function from ω to 2",
+            "statement": "c is a function from ω to 2, and it is not in V, since otherwise it would be a real number in V and would have to differ from itself.",
+            "notes": "Supplied: the source proves the parts but does not restate the combined result. Taking f to be c is likewise left implicit in the source."
+          }
+        ],
+        "edges": [
+          {
+            "from": "cond-c",
+            "to": "c-subset"
+          },
+          {
+            "from": "cond-G",
+            "to": "c-subset"
+          },
+          {
+            "from": "def-add",
+            "to": "c-subset"
+          },
+          {
+            "from": "fix-n",
+            "to": "set-Dn"
+          },
+          {
+            "from": "def-add",
+            "to": "set-Dn"
+          },
+          {
+            "from": "def-add",
+            "to": "pick-p"
+          },
+          {
+            "from": "fix-n",
+            "to": "case-split"
+          },
+          {
+            "from": "pick-p",
+            "to": "case-split"
+          },
+          {
+            "from": "case-in",
+            "to": "case-in-result"
+          },
+          {
+            "from": "pick-p",
+            "to": "case-in-result"
+          },
+          {
+            "from": "set-Dn",
+            "to": "case-in-result"
+          },
+          {
+            "from": "case-out",
+            "to": "case-out-result"
+          },
+          {
+            "from": "pick-p",
+            "to": "case-out-result"
+          },
+          {
+            "from": "fix-n",
+            "to": "case-out-result"
+          },
+          {
+            "from": "set-Dn",
+            "to": "case-out-result"
+          },
+          {
+            "from": "def-add",
+            "to": "case-out-result"
+          },
+          {
+            "from": "def-domain",
+            "to": "case-out-result"
+          },
+          {
+            "from": "case-split",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "case-in",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "case-in-result",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "case-out",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "case-out-result",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "pick-p",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "set-Dn",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "def-dense",
+            "to": "Dn-dense"
+          },
+          {
+            "from": "Dn-dense",
+            "to": "dom-c"
+          },
+          {
+            "from": "set-Dn",
+            "to": "dom-c"
+          },
+          {
+            "from": "fix-n",
+            "to": "dom-c"
+          },
+          {
+            "from": "cond-G",
+            "to": "dom-c"
+          },
+          {
+            "from": "def-generic",
+            "to": "dom-c"
+          },
+          {
+            "from": "cond-c",
+            "to": "dom-c"
+          },
+          {
+            "from": "def-domain",
+            "to": "dom-c"
+          },
+          {
+            "from": "c-subset",
+            "to": "dom-c"
+          },
+          {
+            "from": "assume-pairs",
+            "to": "pick-pi-pj"
+          },
+          {
+            "from": "cond-c",
+            "to": "pick-pi-pj"
+          },
+          {
+            "from": "pick-pi-pj",
+            "to": "common-ext"
+          },
+          {
+            "from": "cond-G",
+            "to": "common-ext"
+          },
+          {
+            "from": "def-filter",
+            "to": "common-ext"
+          },
+          {
+            "from": "def-add",
+            "to": "common-ext"
+          },
+          {
+            "from": "common-ext",
+            "to": "i-equals-j"
+          },
+          {
+            "from": "pick-pi-pj",
+            "to": "i-equals-j"
+          },
+          {
+            "from": "def-add",
+            "to": "i-equals-j"
+          },
+          {
+            "from": "def-function",
+            "to": "i-equals-j"
+          },
+          {
+            "from": "assume-pairs",
+            "to": "c-function"
+          },
+          {
+            "from": "i-equals-j",
+            "to": "c-function"
+          },
+          {
+            "from": "c-subset",
+            "to": "c-function"
+          },
+          {
+            "from": "def-function",
+            "to": "c-function"
+          },
+          {
+            "from": "fix-f",
+            "to": "set-Df"
+          },
+          {
+            "from": "def-add",
+            "to": "set-Df"
+          },
+          {
+            "from": "set-Df",
+            "to": "disagreeing-condition"
+          },
+          {
+            "from": "Df-dense",
+            "to": "disagreeing-condition"
+          },
+          {
+            "from": "cond-G",
+            "to": "disagreeing-condition"
+          },
+          {
+            "from": "def-generic",
+            "to": "disagreeing-condition"
+          },
+          {
+            "from": "disagreeing-condition",
+            "to": "c-differs-from-f"
+          },
+          {
+            "from": "cond-c",
+            "to": "c-differs-from-f"
+          },
+          {
+            "from": "fix-f",
+            "to": "c-differs-from-f"
+          },
+          {
+            "from": "c-subset",
+            "to": "conclusion"
+          },
+          {
+            "from": "dom-c",
+            "to": "conclusion"
+          },
+          {
+            "from": "c-function",
+            "to": "conclusion"
+          },
+          {
+            "from": "c-differs-from-f",
+            "to": "conclusion"
+          },
+          {
+            "from": "def-function",
+            "to": "conclusion"
+          },
+          {
+            "from": "def-real",
+            "to": "conclusion"
+          }
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "case-in",
+            "scope_node_ids": [
+              "case-in-result"
+            ],
+            "discharged_by_node_id": "Dn-dense"
+          },
+          {
+            "assumption_node_id": "case-out",
+            "scope_node_ids": [
+              "case-out-result"
+            ],
+            "discharged_by_node_id": "Dn-dense"
+          },
+          {
+            "assumption_node_id": "assume-pairs",
+            "scope_node_ids": [
+              "pick-pi-pj",
+              "common-ext",
+              "i-equals-j"
+            ],
+            "discharged_by_node_id": "c-function"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "cohen-real-is-new.density.enc1.lemma",
+      "encoding_id": "cohen-real-is-new.density.enc1",
+      "target_node_id": "c-differs-from-f",
+      "target_kind": "designated_lemma",
+      "description": "The part of the proof showing that c differs from every real number f in V, up to and including that step."
+    }
+  ]
+}

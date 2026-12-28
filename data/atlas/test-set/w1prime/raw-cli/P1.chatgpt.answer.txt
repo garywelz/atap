@@ -1,0 +1,287 @@
+{
+  "atlas_schema_version": "0.1.0",
+  "record_type": "bundle",
+  "theorems": [
+    {
+      "theorem_id": "cantor-binary-functions",
+      "statement": "For every set L, the cardinality of the set of all functions from L into {0, 1} strictly exceeds the cardinality of L.",
+      "domain": "Set theory",
+      "background_assumptions": [],
+      "notes": "The operator specifies the general theorem. The source announces a general principle and illustrates its application with L equal to the real unit interval."
+    }
+  ],
+  "arguments": [
+    {
+      "argument_id": "cantor-binary-functions.diagonal",
+      "theorem_id": "cantor-binary-functions",
+      "variant_id": null,
+      "method": "Establish a lower cardinality bound using singleton indicator functions and exclude equality by diagonalization.",
+      "source": {
+        "citation": "Georg Cantor, \"Ueber eine elementare Frage der Mannigfaltigkeitslehre\", Jahresbericht der Deutschen Mathematiker-Vereinigung 1 (1890/91), pp. 75–78: the passage on pp. 76–77 extending the argument",
+        "edition": "Original journal printing (1891), transcribed from a scan of the printed pages; in the original German",
+        "pages": "",
+        "public_domain": null,
+        "url": ""
+      },
+      "text_policy": "",
+      "notes": "The source presents the absence of a maximum cardinality as the wider application of its argument. The encoding follows the operator's narrower target concerning binary-valued functions."
+    }
+  ],
+  "encodings": [
+    {
+      "encoding_id": "cantor-binary-functions.diagonal.enc1",
+      "argument_id": "cantor-binary-functions.diagonal",
+      "provenance": "new",
+      "encoder": {
+        "model_family": "",
+        "model": "",
+        "prompt_version": "",
+        "date": ""
+      },
+      "blind": null,
+      "status": "encoded",
+      "pi_informed_review": null,
+      "blinded_independent_review": null,
+      "notes": "The source explicitly chooses the real unit interval as an example after announcing the general applicability of the argument. I represent its domain by an arbitrary set L throughout, since the displayed constructions and comparisons use only membership in the common domain. This generalization is implicit in the source and is incorporated into the conclusion. I omit the introductory announcement of the wider result and the advance announcement of a contradiction. The binary diagonal construction is a specification of a function, so it receives no algorithm capsule. The elementary availability of a unique alternative to either binary value is implicit in the construction and is recorded there. No text-extraction repairs were necessary.",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "role": "premise",
+            "premise_subtype": "theorem_condition",
+            "label": "Domain is a set",
+            "statement": "L is a set.",
+            "notes": "This is the domain condition in the operator's general statement. The interval bounds belong to the source's illustrative instance."
+          },
+          {
+            "id": "n2",
+            "role": "construction",
+            "label": "Choose the domain",
+            "statement": "Fix an arbitrary set L, with x and z ranging over its elements.",
+            "notes": "The source introduces a given example. I treat this introduction as the choice of an arbitrary domain for the operator's general theorem."
+          },
+          {
+            "id": "n3",
+            "role": "construction",
+            "label": "Form the function set",
+            "statement": "Let M consist of all single-valued functions on L with values in {0, 1}.",
+            "notes": "The main purpose of this step is to introduce the set whose cardinality will be compared with that of L."
+          },
+          {
+            "id": "n4",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Membership in M",
+            "statement": "A function belongs to M exactly when it assigns each element of L a unique value in {0, 1}.",
+            "notes": "The source gives this membership criterion when introducing M. I distinguish its definitional use from the construction of M."
+          },
+          {
+            "id": "n5",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Equal cardinality",
+            "statement": "Two sets have equal cardinality exactly when their elements can be put into one-to-one correspondence."
+          },
+          {
+            "id": "n6",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "One-to-one correspondence",
+            "statement": "A one-to-one correspondence between L and M assigns each element of L exactly one element of M and assigns each element of M to exactly one element of L.",
+            "notes": "The source unpacks the correspondence in describing the specializations of its two-variable function."
+          },
+          {
+            "id": "n7",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Cardinality lower bound",
+            "statement": "M has cardinality at least that of L when L is equinumerous with a subset of M.",
+            "notes": "I encode the subset criterion used in the source as the definition of the weak cardinality comparison."
+          },
+          {
+            "id": "n8",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "label": "Equality of functions",
+            "statement": "Functions on the same domain are equal exactly when their values agree at every argument.",
+            "notes": "The proof implicitly uses this criterion to exclude a specialization by exhibiting one disagreeing value."
+          },
+          {
+            "id": "n9",
+            "role": "construction",
+            "label": "Singleton indicator functions",
+            "statement": "Form the subset S of M consisting of functions that take value 1 at one point x₀ of L and value 0 at every other point.",
+            "notes": "The source supplies this family as a concrete witness for the subset comparison. Its defining property is included in the construction."
+          },
+          {
+            "id": "n10",
+            "role": "assertion",
+            "label": "Indicators match domain points",
+            "statement": "S has the same cardinality as L, with each function corresponding to its unique point x₀ of value 1.",
+            "notes": "The source states equinumerosity without separately proving the correspondence. I make the indicated matching explicit within this assertion."
+          },
+          {
+            "id": "n11",
+            "role": "assertion",
+            "label": "Lower bound for M",
+            "statement": "The cardinality of M is at least that of L.",
+            "notes": "The source gives the subset witness and the resulting bound in one sentence. They have distinct logical jobs, so the bound is recorded separately."
+          },
+          {
+            "id": "n12",
+            "role": "assumption",
+            "label": "Suppose equal cardinality",
+            "statement": "Suppose that M and L have equal cardinality.",
+            "notes": "This temporary supposition negates the intermediate claim of unequal cardinalities. The lower bound is established independently."
+          },
+          {
+            "id": "n13",
+            "role": "assertion",
+            "label": "Correspondence exists",
+            "statement": "There is a one-to-one correspondence between the elements z of L and the functions in M.",
+            "notes": "The source derives the availability of a correspondence before expressing it as a two-variable function."
+          },
+          {
+            "id": "n14",
+            "role": "construction",
+            "label": "Represent the indexed functions",
+            "statement": "Choose a two-variable function φ on L × L such that φ(x, z) is the value at x of the function corresponding to z.",
+            "notes": "The indexed representation is needed as an object for diagonalization. The source's description of its coverage is recorded separately."
+          },
+          {
+            "id": "n15",
+            "role": "assertion",
+            "label": "Specializations enumerate M",
+            "statement": "Every fixed z yields a function x ↦ φ(x, z) in M, and every function in M arises for exactly one z.",
+            "notes": "I retain the two directions together as the single correspondence property stated in the source. The contradiction needs only the coverage direction."
+          },
+          {
+            "id": "n16",
+            "role": "construction",
+            "label": "Opposite diagonal function",
+            "statement": "Define g on L by choosing at each x the value in {0, 1} different from φ(x, x).",
+            "notes": "The source specifies g directly. Its existence and single-valuedness implicitly use the fact that each binary value has exactly one other binary value."
+          },
+          {
+            "id": "n17",
+            "role": "assertion",
+            "label": "Diagonal function belongs",
+            "statement": "The function g belongs to M."
+          },
+          {
+            "id": "n18",
+            "role": "assertion",
+            "label": "Disagreement at each index",
+            "statement": "For every z₀ in L, the values φ(z₀, z₀) and g(z₀) differ.",
+            "notes": "The source gives the disagreement as the reason that no specialization works. I represent z₀ as the universally ranging index in this assertion, since the source introduces no separate supposition about it."
+          },
+          {
+            "id": "n19",
+            "role": "assertion",
+            "label": "No specialization gives g",
+            "statement": "There is no z₀ in L for which the function x ↦ φ(x, z₀) equals g."
+          },
+          {
+            "id": "n20",
+            "role": "contradiction",
+            "label": "Coverage fails",
+            "statement": "The function g is in M and thus must occur among the specializations of φ, yet none of them equals g.",
+            "notes": "The source announces the contradiction before establishing its two sides. I place the contradiction after the claims that produce it."
+          },
+          {
+            "id": "n21",
+            "role": "inference",
+            "label": "Exclude equal cardinality",
+            "statement": "Consequently, M and L cannot have equal cardinality.",
+            "notes": "The source states this intermediate result before its indirect argument and recalls it in the final sentence. I place it at the discharge of the equality assumption."
+          },
+          {
+            "id": "n22",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "label": "Strict cardinality comparison",
+            "statement": "If the cardinality of one set is neither smaller than nor equal to that of another, it is greater.",
+            "notes": "I interpret the closing reference to Crelle's Journal, Bd. 84 S. 242 as supporting the final comparison rule. The source gives no name or number for the cited result, so I classify it as an imported theorem and state only the rule used here."
+          },
+          {
+            "id": "n23",
+            "role": "conclusion",
+            "label": "Strictly greater cardinality",
+            "statement": "For every set L, the set M of all functions from L into {0, 1} has strictly greater cardinality than L.",
+            "notes": "The final comparison combines the lower bound and the exclusion of equality. I include the implicit generalization from the source's illustrative domain in this concluding step."
+          }
+        ],
+        "edges": [
+          {"from": "n1", "to": "n2"},
+          {"from": "n2", "to": "n3"},
+          {"from": "n2", "to": "n9"},
+          {"from": "n3", "to": "n9"},
+          {"from": "n4", "to": "n9"},
+          {"from": "n5", "to": "n10"},
+          {"from": "n6", "to": "n10"},
+          {"from": "n9", "to": "n10"},
+          {"from": "n7", "to": "n11"},
+          {"from": "n9", "to": "n11"},
+          {"from": "n10", "to": "n11"},
+          {"from": "n2", "to": "n13"},
+          {"from": "n3", "to": "n13"},
+          {"from": "n5", "to": "n13"},
+          {"from": "n12", "to": "n13"},
+          {"from": "n13", "to": "n14"},
+          {"from": "n6", "to": "n15"},
+          {"from": "n13", "to": "n15"},
+          {"from": "n14", "to": "n15"},
+          {"from": "n4", "to": "n16"},
+          {"from": "n14", "to": "n16"},
+          {"from": "n15", "to": "n16"},
+          {"from": "n4", "to": "n17"},
+          {"from": "n16", "to": "n17"},
+          {"from": "n16", "to": "n18"},
+          {"from": "n8", "to": "n19"},
+          {"from": "n14", "to": "n19"},
+          {"from": "n18", "to": "n19"},
+          {"from": "n15", "to": "n20"},
+          {"from": "n17", "to": "n20"},
+          {"from": "n19", "to": "n20"},
+          {"from": "n12", "to": "n21"},
+          {"from": "n20", "to": "n21"},
+          {"from": "n2", "to": "n23"},
+          {"from": "n3", "to": "n23"},
+          {"from": "n11", "to": "n23"},
+          {"from": "n21", "to": "n23"},
+          {"from": "n22", "to": "n23"}
+        ],
+        "capsules": [],
+        "assumptions": [
+          {
+            "assumption_node_id": "n12",
+            "scope_node_ids": [
+              "n13",
+              "n14",
+              "n15",
+              "n16",
+              "n17",
+              "n18",
+              "n19",
+              "n20"
+            ],
+            "discharged_by_node_id": "n21"
+          }
+        ]
+      }
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "cantor-binary-functions.diagonal.enc1.main",
+      "encoding_id": "cantor-binary-functions.diagonal.enc1",
+      "target_node_id": "n23",
+      "target_kind": "conclusion",
+      "description": "The entire argument establishing that the set of binary-valued functions on L has greater cardinality than L."
+    }
+  ]
+}
+
+1. No.
+2. None.
+3. The packet did not explicitly resolve how to encode a general theorem illustrated by a particular domain, how to classify an unnamed bibliographic reference attached to a final inference, or how to distinguish an object's construction from the simultaneous introduction of its membership definition. I recorded these choices in the encoding.
