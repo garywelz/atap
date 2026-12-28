@@ -418,6 +418,55 @@ instrument was changed. No encoding needed a repair under §6c.
 Item 1 changes which G4 ChatGPT encoding counts, and so the tally; item 2 changes only the
 excluded P8 record's `blind` flag and adds a note to it.
 
+### Amendment 2 (2026-12-28): command-line encoders for the eight other arguments, and a declared reliability rerun of the seven counting cases
+
+*Written on 2026-12-28 and approved by Gary at 16:33 UTC that day, before any encoding of the eight other arguments was made and before any
+command-line run of any case. The seven counting cases had all been read (Amendment 1). For P6, a
+chat message was built and sent to Gary on 2026-12-28 at about 00:12 UTC but not run; it is
+withdrawn, and P6 is run as this amendment says.* It changes no rule for the seven counting cases:
+their verdict (§6d, ledger L-021) stands as recorded and nothing below can replace or revise it.
+
+1. **Session type for the eight other arguments** (P1, P4-lemma, P5, P6, P7a, P7b, P10, P11).
+   Each encoding is made with a command-line tool instead of a chat app: Claude Code for the Claude
+   family and Codex for the ChatGPT family. This replaces `OPERATOR_GUIDE.md` §2's chat settings
+   for these runs only. Everything else in §§3–6 and the guide applies unchanged: the same packet
+   (blob `caec2149…`), one message built as the guide's §2 says, the same message for both
+   families within a pair, one encoding per run, at most two repairs, and the §6b blindness test.
+2. **Conditions for each run.** The session log records each item.
+   - The run starts in a **new, empty folder outside any repository**, holding only the message
+     file. No project, repository or other file is in reach.
+   - **User-level instruction files** for each tool (for Claude Code, `~/.claude/CLAUDE.md` and
+     any memory it loads; for Codex, its global `AGENTS.md` and any memory) are read before the
+     first run. Their contents are recorded, and anything about this project is removed.
+   - **Web search, fetching and other tools are turned off** where the tool allows it. Where a
+     tool cannot be turned off, the run's full transcript is saved, and any lookup it shows makes
+     the encoding not blind under §6b.
+   - The message is passed to the tool **from the file, unchanged**. Each run is **one fresh,
+     non-interactive session**; a repair is a follow-up in that same session, and a restart is a
+     new encoding in a new folder.
+   - The **model and tool version** are named on the command line or read from the tool's output,
+     recorded, and kept the same for every run of one family in the series.
+   - The **raw output** (the encoder's whole answer and, where available, the transcript) is saved
+     to a file as the tool wrote it. Records are made from that file, not from a paste.
+3. **Reporting.** The eight arguments are reported case by case as §6d says, with their session
+   type stated. Their matches count for neither hypothesis. The paper states that they were
+   encoded under a different session type from the seven counting cases.
+4. **Reliability rerun of the seven counting cases (declared now, run only on Gary's word).** If
+   Gary chooses to run it, each counting case (P2, P8, P9, G1, G2, G3, G4) is encoded once more in
+   each family under items 1 and 2, with the same message as its original pair (the same excerpt,
+   statement, citation, edition and target). Its rules, fixed now:
+   - It is a **separate series**. It never replaces an original encoding, never enters the §6d
+     tally, and leaves the verdict unchanged whatever it shows.
+   - Within the rerun, the first eligible encoding per family counts (§6c), and the same
+     exclusion rules apply.
+   - **What is reported:** for each case and family, whether the rerun's waist presence matches
+     the original encoding's; for each case, whether the rerun pair agrees and whether its
+     agreed result matches the original agreed result. All seven are reported, whatever they show.
+   - The rerun's own hypothesis matches are reported beside the original tally, labelled as the
+     rerun, and are not described as favoring either hypothesis.
+   - The hypothesis developers have read all original results; the encoders have not. The
+     rerun measures the encoding step's stability across session types, not the hypotheses.
+
 ## Related records
 
 `docs/atlas/DISCOVERY_LEDGER.md` L-003, L-013, L-014, L-018, L-020; `docs/atlas/INVENTORY.md`
