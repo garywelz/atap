@@ -9,7 +9,7 @@ P5, P11), run on 2026-12-28. The eight count for neither hypothesis (§6d) and a
 by case.
 
 Results and the §6d verdict: [`RESULTS.md`](RESULTS.md). Departures from the pre-registration
-during the runs: Amendments 1 and 2 in §10 of the pre-registration, and ledger entries L-021 and
+during the runs: Amendments 1 to 3 in §10 of the pre-registration, and ledger entries L-021 and
 L-022.
 
 ## How the runs were made
@@ -51,23 +51,28 @@ described in its own section after them.
   Codex: `<case>.chatgpt.answer.txt` (the final answer), `<case>.chatgpt.events.jsonl` (the
   event log; each holds one answer message and no tool or command item) and the error stream,
   which in every run holds only Codex's notice that it cannot ask for approvals.
-- **Blindness** rests on the closing answers and on these files: no tool, lookup or web request
-  in any run. Each Claude run said its context showed its folder name and an empty memory folder
-  path; in P5 it also said it saw the account email address. None of these is project material,
-  and the address does not appear in the output.
+- **Blindness** is judged on the §6b test: the closing answers and these files record no tool,
+  lookup or web request in any run, and no encoder declared project material. Each Claude run
+  said its context showed its folder name and an empty memory folder path; in P5 it also said it
+  saw the account email address. None of these is project material, and the address does not
+  appear in the output. The set-up did not enforce a file boundary for Codex, whose read-only
+  sandbox can read outside the run folder; what was and was not enforced, and the check of
+  instruction files and memory, are in Amendment 3.
 - **Operator fields, validation and profiling** as for the counting cases. No encoding needed a
   repair and none was excluded.
 
 ## Folders
 
 - **`records/`:** the atlas records. `<case>.<family>.json` are the counting encodings under
-  §6c (the first eligible encoding per family). `g4.chatgpt.rerun.NOT-COUNTED.json` is the G4
+  §6c (the first eligible encoding per family) for P2, P8, P9 and G1–G4, and the one encoding per
+  family for each of the eight non-counting cases. `g4.chatgpt.rerun.NOT-COUNTED.json` is the G4
   ChatGPT rerun, which does not count under §6c and is reported as the series as conducted.
   `p8.chatgpt.personalized.EXCLUDED.json` is a run with `blind: false` (exposure could not be
   ruled out), excluded before P8 was read.
 - **`closing-answers/`:** each encoder's answers to the packet's three closing questions
   (exposure, look-ups, unclear instructions). The `blind` field rests on the first two.
-- **`profiles/`:** pipeline 0.2.0 output for each counting encoding and for the G4 rerun: the primary result, the result without definition premises, single removals, the
+- **`profiles/`:** pipeline 0.2.0 output for each counting encoding, the G4 rerun and all
+  sixteen non-counting encodings: the primary result, the result without definition premises, single removals, the
   environment, and the full profile.
 - **`session-logs/`:** one log per case, written as the runs happened: the session set-up, send
   and result times, validation, the exposure declaration and every exclusion, each logged before
@@ -113,3 +118,15 @@ them; their own limits are listed last.
   session files was `gpt-6.3-astra`.
 - **Folder names were visible to the encoders.** Claude Code shows its working folder and memory
   folder path in its context, so each Claude encoder saw a folder name such as `P6-claude`.
+- **Byte-identical input is not exact source fidelity.** Each pair received the same bytes, but
+  the excerpts are not exact copies of their sources in every case: P10, P11, P5 and the three
+  Cantor excerpts were transcribed by hand from page images; in P5 the drawn path through the
+  second array was replaced by a bracketed description written by the operator and approved
+  before the runs, which matters when comparing graph shapes; P7b's text comes from a text
+  conversion and keeps its conversion artifacts (flattened subscripts, broken fractions, a
+  ligature) and the source's own typo ("finite" for infinite), and its footnote is numbered 164 in
+  this edition where the inventory says 163; P4's excerpt keeps the extraction damage logged in
+  its session log. Each case's session log records these choices.
+- **The failed P6 launch is not an encoding.** The first P6 Claude launch stopped at sign-in and
+  never reached the model (zero input tokens); its output was kept on Gary's PC, outside the run
+  folder. The encoding that counts for P6 is the next launch, the first that reached the model.

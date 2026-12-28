@@ -16,3 +16,4 @@ Cell: non-counting case, legacy graph (constructs, diagonal; the hypotheses agre
 - Exclusions before reading any P11 result: none.
 - 19:08 UTC: profiled. Both: WAIST at n4, the choice of an index a for the function z, x⃗ ↦ f(S_1^n(z, z), x⃗); C3 V2. Without definitions: waist at n4 in both, C2 V2. No single removal flips.
   - P11 primary: AGREED WAIST, at the same step. Without definitions: AGREED WAIST. Cell constructs, diagonal (legacy): H-D predicts a waist, H-R none; the result matches H-D. Counts for neither (§6d).
+- 2026-12-28 19:30 UTC, correction (after review): the opening "Cell" line above says the hypotheses agree on a waist. That is wrong for this cell. In *constructs, diagonal*, H-D predicts a waist and H-R predicts none (pre-registration §2), as the result line and RESULTS.md say. The opening line is kept as written.

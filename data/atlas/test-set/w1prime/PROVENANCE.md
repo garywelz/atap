@@ -63,7 +63,7 @@ a63a5f17e3cbfd79d88aaa14caf0374852c6d96a9501cab78076ad21c41807d9  messages/open-
 
 These runs used the command-line tools (Amendment 2), so the encoders' raw output is stored in
 `raw-cli/` exactly as the tools wrote it, and is not listed here. What stays outside is the
-messages (seven of the eight hold copyrighted excerpts), the excerpts themselves, and the sources
+messages (five of the eight hold copyrighted excerpts; the three Cantor ones are public domain), the excerpts themselves, and the sources
 as received. The three Cantor excerpts (P6, P7a, P1; public domain) are also stored in
 `sources/`, and their hashes here match those copies.
 

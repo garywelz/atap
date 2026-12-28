@@ -682,10 +682,11 @@ after seeing the results.*
 - **Related artifacts:** L-013, L-014, L-018, L-020; the pre-registration §§5, 6c, 6d, 10
   (Amendment 1); `data/atlas/test-set/w1prime/RESULTS.md`.
 
-## L-022 — W1′ test set, eight non-counting cases: no refutes-diagonal case has an agreed waist
+## L-022 — W1′ test set, eight non-counting cases: no refutes-diagonal case has an agreed binding waist
 
 *2026-12-28. Written after all eight non-counting cases had been profiled and read. These cases
-count for neither hypothesis (§6d), and nothing here changes the verdict of L-021. The
+count for neither hypothesis (§6d), and nothing here changes the verdict of L-021. This entry is
+also the ledger record of Amendment 3 (§9), written after the same results had been read. The
 observations under **Conjecture** were made after seeing the results.*
 
 - **Question:** What do the eight arguments outside the verdict (P6, P4-lemma, P7b, P10, P7a, P1,
@@ -705,17 +706,22 @@ observations under **Conjecture** were made after seeing the results.*
     (*constructs, diagonal*; Claude has a waist at the step that takes ḡ).
   - **Without definition premises:** P10 becomes an agreed waist; P6 becomes a split (Claude
     gains a waist); the rest are unchanged.
-  - All sixteen runs were blind and valid; none was repaired or excluded.
+  - All sixteen runs were valid and judged blind on the §6b test; none was repaired or
+    excluded. What the set-up enforced and what it did not is in Amendment 3.
 - **Conjecture:** None adopted. Post hoc: in the *refutes, diagonal* cell, where both hypotheses
-  predict a waist, none of the four cases has an agreed waist. In P4-lemma and P7b neither graph
+  predict a waist, none of the four cases has an agreed binding waist: three are agreed no waist
+  and one is a split, which is not four agreed no waists. It says nothing about local waists:
+  P7b has a local waist in both encodings (at the step after the countability assumption), and
+  P1 and P7a have local waists in at least one. In P4-lemma and P7b neither graph
   has a derived step that every path to the target passes through; in P1 the only such step in
   each graph is a set-up step with one input; in P7a ChatGPT's graph reaches the contradiction by
   a second path that bypasses the general lemma. In the counting *constructs, diagonal* cases
   (L-021) and in P11 the waist sits at the diagonal construction; P5 is an agreed no waist and P10
   a split.
-  The two splits differ in kind: P10 turns on one definition premise (the diagonal map), the
-  calibration's pattern (L-020), while P7a turns on whether the listing supposed to exhaust M is
-  a step of its own.
+  For the two splits, a sufficient structural difference in the encoded graphs (not
+  necessarily the only one, and not evidence that the proofs differ) is of a different kind in
+  each: in P10, one definition premise (the diagonal map), the calibration's pattern (L-020); in
+  P7a, whether the listing supposed to exhaust M is a step of its own.
 - **Status:** `exploratory`, as L-013 frames the whole series.
 - **Validation plan:**
   - The refutes-diagonal observation came from these data, so they cannot test it; Phase 2 (L-013)
@@ -724,14 +730,18 @@ observations under **Conjecture** were made after seeing the results.*
     lemma-only scope bounds the graph (both P4-lemma encoders), and how to encode a proof worked
     on one example and then declared general (both P1 encoders).
   - The optional reliability rerun of the seven counting cases (Amendment 2) runs only on Gary's
-    word.
+    word, and stays a separate series.
 - **Caveats:**
   - Eight cases, two encoder families, one encoding each. Five have legacy graphs, so even their
-    blind encodings are exploratory (§1).
+    blind encodings are exploratory (§1). They are not independent: P1 and P7a come from the
+    same 1891 paper of Cantor's, and P7b proves the same theorem as the counting cases P2, P8 and
+    G1. Neither the eight nor all fifteen are independent trials.
   - These runs used command-line tools and settings that differ from the counting cases' chat
     sessions (Amendment 2); the two sets are not one series. The ChatGPT-family effort setting is
     the closest available match, not an exact one.
   - Each Claude-family encoder saw its run folder's name and an empty memory folder path, and in
-    P5 the account email address; none is project material.
-- **Related artifacts:** L-013, L-020, L-021; the pre-registration §§1, 6d, 10 (Amendment 2);
+    P5 the account email address; none is project material. Blindness rests on the recorded
+    absence of lookups, not on an enforced file boundary (Amendment 3).
+- **Related artifacts:** L-013, L-020, L-021; the pre-registration §§1, 4, 6d, 9, 10 (Amendments 2
+  and 3);
   `data/atlas/test-set/w1prime/RESULTS.md`.
