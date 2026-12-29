@@ -1,0 +1,431 @@
+{
+  "target": "irrational_sqrt_two",
+  "exporter": "atap_export 0.1.1",
+  "dropped_count": 51,
+  "dropped": [
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.mpr",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.ndrec",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.refl",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.symm",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "infraRoots: first component Exists",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Exists",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Exists",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Exists.casesOn",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Exists",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Exists.intro",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "FloorSemiring.instCharZero",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component HMul",
+      "origins": [
+        "proof term"
+      ],
+      "name": "HMul.hMul",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Iff",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Iff",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "infraRoots: first component Iff",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Iff.intro",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Iff",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Iff.mpr",
+      "first_used_by": "Nat.Prime.irrational_sqrt"
+    },
+    {
+      "reason": "infraRoots: first component Iff",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Iff.not",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Iff",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Iff.rfl",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "infraRoots: first component LE",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "LE.le",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component Membership",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Membership.mem",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "type"
+      ],
+      "name": "Nat.instAtLeastTwoHAddOfNat",
+      "first_used_by": "irrational_sqrt_two"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Nat.instMonoid",
+      "first_used_by": "Nat.Prime.irrational_sqrt"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "type"
+      ],
+      "name": "Nat.instNeZeroSucc",
+      "first_used_by": "irrational_sqrt_two"
+    },
+    {
+      "reason": "infraRoots: first component Not",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Not",
+      "first_used_by": "Nat.Prime.irrational_sqrt"
+    },
+    {
+      "reason": "infraRoots: first component OfNat",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "OfNat.ofNat",
+      "first_used_by": "irrational_sqrt_two"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Rat.instIsStrictOrderedRing",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Rat.instLE",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Rat.instLattice",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Rat.instMul",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Rat.instNatCast",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Rat.instOfNat",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Rat.instPartialOrder",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instAddGroup",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instDivisionRing",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instField",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instFloorRing",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instIsStrictOrderedRing",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instMul",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Real.instNatCast",
+      "first_used_by": "irrational_sqrt_two"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "Real.instRatCast",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Real.instRing",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Set.instMembership",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component cast",
+      "origins": [
+        "proof term"
+      ],
+      "name": "cast",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component congr",
+      "origins": [
+        "proof term"
+      ],
+      "name": "congr",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "infraRoots: first component congrArg",
+      "origins": [
+        "proof term"
+      ],
+      "name": "congrArg",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "infraRoots: first component id",
+      "origins": [
+        "proof term"
+      ],
+      "name": "id",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instDistribLatticeOfLinearOrder",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instDistribOfSemiring",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instHMul",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "instMulNat",
+      "first_used_by": "Nat.Prime.irrational_sqrt"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instMulZeroClassOfSemiring",
+      "first_used_by": "irrational_sqrt_ratCast_iff_of_nonneg"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "type"
+      ],
+      "name": "instOfNatAtLeastTwo",
+      "first_used_by": "irrational_sqrt_two"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "instOfNatNat",
+      "first_used_by": "irrational_sqrt_two"
+    },
+    {
+      "reason": "infraRoots: first component propext",
+      "origins": [
+        "proof term"
+      ],
+      "name": "propext",
+      "first_used_by": "irrational_sqrt_natCast_iff"
+    }
+  ],
+  "auxiliary_seen_through_count": 2,
+  "auxiliary_seen_through": [
+    "Rat.cast_abs._simp_1",
+    "Rat.cast_mul._simp_1"
+  ]
+}

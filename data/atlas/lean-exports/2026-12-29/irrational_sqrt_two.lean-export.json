@@ -21,7 +21,7 @@
       "status": "encoded",
       "provenance": "new",
       "pi_informed_review": null,
-      "notes": "Exported from Lean by atap_export 0.1.0. Scope cut: modules Mathlib.NumberTheory.Real.Irrational. Target irrational_sqrt_two. 61 nodes, 80 edges; 51 distinct infrastructure constants dropped (see AtapExport/Export.lean, infraRoots). Edges come from the constants used in each declaration's type and proof term; tactic structure inside a proof is not seen. blind is true because the exporter is a program that reads only the Lean environment; it has seen no other encoding.",
+      "notes": "Exported from Lean by atap_export 0.1.1, a separately specified formal encoding, not the prose encoder packet. Scope cut: modules Mathlib.NumberTheory.Real.Irrational. Target irrational_sqrt_two. 61 nodes, 80 edges; 51 distinct infrastructure constants dropped, each listed with its reason in the dropped-name manifest (see AtapExport/Export.lean, infraRoots). Edges come from the constants used in each declaration's type and proof term, so a premise means the constant occurs there, not that the proof unfolds it; tactic structure inside a proof is not seen, and there are no case or assumption nodes. Node statements are the declarations' Lean signatures. blind (false) was set by the operator: the exporter is a program that reads only the Lean environment, but its author had seen the calibration encodings of the square root of 2 when choosing the infrastructure filter, so this export is not an independent blind encoding.",
       "graph": {
         "nodes": [
           {
@@ -836,13 +836,13 @@
       },
       "encoding_id": "lean-mathlib.irrational-sqrt-two.lean-export.enc1",
       "encoder": {
-        "prompt_version": "atap_export 0.1.0",
+        "prompt_version": "atap_export 0.1.1",
         "model_family": "lean",
         "model": "Lean 4.38.0-rc2, declaration dependency graph",
         "date": "2026-12-29"
       },
       "blinded_independent_review": null,
-      "blind": true,
+      "blind": false,
       "argument_id": "lean-mathlib.irrational-sqrt-two"
     }
   ],

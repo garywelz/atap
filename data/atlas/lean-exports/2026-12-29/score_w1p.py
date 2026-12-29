@@ -1,7 +1,9 @@
 """Score one test-set record by pre-registration §4-§5 (pipeline 0.2.0 + moves.remove_premise).
-Usage: python3 -I score_w1p.py ATAP_REPO RECORD.json OUT.json"""
+Usage: python3 -I score_w1p.py ATAP_REPO RECORD.json OUT.json CREATED
+CREATED is the date (YYYY-MM-DD) recorded on the derived records made by moves.remove_premise,
+the date the transform is run."""
 import copy, hashlib, json, platform, sys, importlib.metadata as md
-repo, rec_path, out_path = sys.argv[1:4]
+repo, rec_path, out_path, created = sys.argv[1:5]
 sys.path.insert(0, f"{repo}/scripts/atlas")
 import atlas_profile as ap, moves, networkx
 BLOBS = {"docs/atlas/ENCODER_PACKET.md": "caec21490eafac139e01f5d452712ba0563f2a15",
@@ -47,14 +49,14 @@ else:
     try:
         rec = enc
         for i, nid in enumerate(defs):
-            rec = moves.remove_premise(rec, nid, derived_id=f"{enc['encoding_id']}.nodefs{i+1}", created="2026-12-24")
+            rec = moves.remove_premise(rec, nid, derived_id=f"{enc['encoding_id']}.nodefs{i+1}", created=created)
         out["without_definitions"] = {"chain": defs, **summ(profile(rec))}
     except Exception as e:
         out["without_definitions"] = {"result": "not computable", "reason": repr(e)}
 out["single_removals"] = {}
 for nid in defs:
     try:
-        r = moves.remove_premise(enc, nid, derived_id=f"{enc['encoding_id']}.minus-{nid}", created="2026-12-24")
+        r = moves.remove_premise(enc, nid, derived_id=f"{enc['encoding_id']}.minus-{nid}", created=created)
         s = summ(profile(r)); out["single_removals"][nid] = {**s, "flips_primary": s["waist"] != out["primary"]["waist"]}
     except Exception as e:
         out["single_removals"][nid] = {"result": "not computable", "reason": repr(e)}
