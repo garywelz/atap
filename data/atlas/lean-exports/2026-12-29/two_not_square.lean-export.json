@@ -1,0 +1,309 @@
+{
+  "theorems": [
+    {
+      "theorem_id": "lean-example.two-not-square.theorem",
+      "statement": "∀ (n : Nat), n * n ≠ 2",
+      "domain": "lean-export"
+    }
+  ],
+  "scopes": [
+    {
+      "target_node_id": "n1",
+      "target_kind": "conclusion",
+      "scope_id": "lean-example.two-not-square.lean-export.enc1.scope",
+      "encoding_id": "lean-example.two-not-square.lean-export.enc1",
+      "description": "Whole Lean proof of AtapExport.Examples.two_not_square, within the scope cut."
+    }
+  ],
+  "record_type": "bundle",
+  "encodings": [
+    {
+      "status": "encoded",
+      "provenance": "new",
+      "pi_informed_review": null,
+      "notes": "Exported from Lean by atap_export 0.1.0. Scope cut: modules AtapExport.Examples. Target AtapExport.Examples.two_not_square. 20 nodes, 23 edges; 55 distinct infrastructure constants dropped (see AtapExport/Export.lean, infraRoots). Edges come from the constants used in each declaration's type and proof term; tactic structure inside a proof is not seen. blind is true because the exporter is a program that reads only the Lean environment; it has seen no other encoding.",
+      "graph": {
+        "nodes": [
+          {
+            "statement": "∀ (n : Nat), n * n ≠ 2",
+            "role": "conclusion",
+            "notes": "Lean declaration AtapExport.Examples.two_not_square (module AtapExport.Examples.TwoNotSquare).",
+            "label": "AtapExport.Examples.two_not_square",
+            "id": "n1"
+          },
+          {
+            "statement": "∀ {a b : Int}, b ≤ a → 0 ≤ a - b",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Int.sub_nonneg_of_le (module Init.Data.Int.Order).",
+            "label": "Int.sub_nonneg_of_le",
+            "id": "n2"
+          },
+          {
+            "statement": "∀ {α : Type u_1} {a b c : α} [inst : LE α], a ≤ b → b = c → a ≤ c",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration le_of_le_of_eq (module Init.Core).",
+            "label": "le_of_le_of_eq",
+            "id": "n3"
+          },
+          {
+            "statement": "∀ {a b : Int}, a = b → a - b = 0",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Int.sub_eq_zero_of_eq (module Init.Data.Int.Lemmas).",
+            "label": "Int.sub_eq_zero_of_eq",
+            "id": "n4"
+          },
+          {
+            "statement": "∀ (n m : Nat), ↑(n * m) = ↑n * ↑m",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Int.natCast_mul (module Init.Data.Int.Lemmas).",
+            "label": "Int.natCast_mul",
+            "id": "n5"
+          },
+          {
+            "statement": "{α : Type u} → Option α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Option.none (module Init.Prelude).",
+            "label": "Option.none",
+            "id": "n6"
+          },
+          {
+            "statement": "{R : Type u} → [NatCast R] → Nat → R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Nat.cast (module Init.Data.Cast).",
+            "label": "Nat.cast",
+            "id": "n7"
+          },
+          {
+            "statement": "{α : Type u} → List α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration List.nil (module Init.Prelude).",
+            "label": "List.nil",
+            "id": "n8"
+          },
+          {
+            "statement": "{α : Type u} → α → List α → List α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration List.cons (module Init.Prelude).",
+            "label": "List.cons",
+            "id": "n9"
+          },
+          {
+            "statement": "∀ {p : Prop} [inst : Decidable p], decide p = true → p",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration of_decide_eq_true (module Init.Prelude).",
+            "label": "of_decide_eq_true",
+            "id": "n10"
+          },
+          {
+            "statement": "Type",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Int (module Init.Data.Int.Basic).",
+            "label": "Int",
+            "id": "n11"
+          },
+          {
+            "statement": "{α : Type u} → α → Option α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Option.some (module Init.Prelude).",
+            "label": "Option.some",
+            "id": "n12"
+          },
+          {
+            "statement": "Type",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Nat (module Init.Prelude).",
+            "label": "Nat",
+            "id": "n13"
+          },
+          {
+            "statement": "∀ {n : Nat}, 2 ≤ n → 4 ≤ n * n",
+            "role": "assertion",
+            "notes": "Lean declaration AtapExport.Examples.sq_ge_four (module AtapExport.Examples.TwoNotSquare).",
+            "label": "AtapExport.Examples.sq_ge_four",
+            "id": "n14"
+          },
+          {
+            "statement": "∀ {m n : Nat}, m < n.succ → m ≤ n",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Nat.le_of_lt_succ (module Init.Prelude).",
+            "label": "Nat.le_of_lt_succ",
+            "id": "n15"
+          },
+          {
+            "statement": "∀ {n : Nat}, n ≤ 1 → n * n ≤ 1",
+            "role": "assertion",
+            "notes": "Lean declaration AtapExport.Examples.sq_le_one (module AtapExport.Examples.TwoNotSquare).",
+            "label": "AtapExport.Examples.sq_le_one",
+            "id": "n16"
+          },
+          {
+            "statement": "∀ (n m : Nat), n < m ∨ n ≥ m",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Nat.lt_or_ge (module Init.Prelude).",
+            "label": "Nat.lt_or_ge",
+            "id": "n17"
+          },
+          {
+            "statement": "∀ {α : Type u_1} [inst : LE α] {x y : α}, x ≥ y ↔ y ≤ x",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration ge_iff_le (module Init.Core).",
+            "label": "ge_iff_le",
+            "id": "n18"
+          },
+          {
+            "statement": "∀ {n₁ m₁ n₂ m₂ : Nat}, n₁ ≤ n₂ → m₁ ≤ m₂ → n₁ * m₁ ≤ n₂ * m₂",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Nat.mul_le_mul (module Init.Data.Nat.Basic).",
+            "label": "Nat.mul_le_mul",
+            "id": "n19"
+          },
+          {
+            "statement": "∀ (n : Nat), n * 1 = n",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Nat.mul_one (module Init.Data.Nat.Basic).",
+            "label": "Nat.mul_one",
+            "id": "n20"
+          }
+        ],
+        "edges": [
+          {
+            "to": "n1",
+            "from": "n2"
+          },
+          {
+            "to": "n1",
+            "from": "n3"
+          },
+          {
+            "to": "n1",
+            "from": "n4"
+          },
+          {
+            "to": "n1",
+            "from": "n5"
+          },
+          {
+            "to": "n1",
+            "from": "n6"
+          },
+          {
+            "to": "n1",
+            "from": "n7"
+          },
+          {
+            "to": "n1",
+            "from": "n8"
+          },
+          {
+            "to": "n1",
+            "from": "n9"
+          },
+          {
+            "to": "n1",
+            "from": "n10"
+          },
+          {
+            "to": "n1",
+            "from": "n11"
+          },
+          {
+            "to": "n1",
+            "from": "n12"
+          },
+          {
+            "to": "n1",
+            "from": "n13"
+          },
+          {
+            "to": "n1",
+            "from": "n14"
+          },
+          {
+            "to": "n1",
+            "from": "n15"
+          },
+          {
+            "to": "n1",
+            "from": "n16"
+          },
+          {
+            "to": "n1",
+            "from": "n17"
+          },
+          {
+            "to": "n14",
+            "from": "n18"
+          },
+          {
+            "to": "n14",
+            "from": "n19"
+          },
+          {
+            "to": "n14",
+            "from": "n13"
+          },
+          {
+            "to": "n16",
+            "from": "n20"
+          },
+          {
+            "to": "n16",
+            "from": "n18"
+          },
+          {
+            "to": "n16",
+            "from": "n19"
+          },
+          {
+            "to": "n16",
+            "from": "n13"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      },
+      "encoding_id": "lean-example.two-not-square.lean-export.enc1",
+      "encoder": {
+        "prompt_version": "atap_export 0.1.0",
+        "model_family": "lean",
+        "model": "Lean 4.38.0-rc2, declaration dependency graph",
+        "date": "2026-12-29"
+      },
+      "blinded_independent_review": null,
+      "blind": true,
+      "argument_id": "lean-example.two-not-square"
+    }
+  ],
+  "atlas_schema_version": "0.1.0",
+  "arguments": [
+    {
+      "theorem_id": "lean-example.two-not-square.theorem",
+      "text_policy": "citation-only",
+      "source": {
+        "public_domain": false,
+        "pages": "n/a (Lean declaration)",
+        "edition": "Mathlib commit f43517a343d102a28b0695d05a6c71296dfd992f, Lean v4.38.0-rc2",
+        "citation": "see encoding notes"
+      },
+      "method": "Lean proof of AtapExport.Examples.two_not_square",
+      "argument_id": "lean-example.two-not-square"
+    }
+  ]
+}
