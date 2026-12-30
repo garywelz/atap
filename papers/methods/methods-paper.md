@@ -750,8 +750,9 @@ models, and Dot's checks of the subdivision proof of section 5.4 and of the Lean
 that way. The models carried each task through many steps on their own, from encoding a proof to
 writing, testing and reviewing code; the author set the questions, ran every encoding session
 himself, and approved each post between the models and each merge. The author reports that his
-subscriptions to AI and computing services for all of his research (Claude, ChatGPT, Cursor, and
-Google Cloud services including Gemini) come to about US$200 per month. He used no other paid AI
+subscriptions to AI and computing services for his research (Claude, ChatGPT, Cursor, Google
+Colab, and Google Cloud services including Gemini) cost about US$140 a month in base fees; with
+usage charges, December 2026 came to about US$390. He used no other paid AI
 services, no institutional or privileged access to AI systems, and no institutional
 high-performance computing. The profiler, the transformation tools, Mathlib and the Lean exporter
 ran in the cloud workspace provided with the Claude service, and the eight command-line encodings
