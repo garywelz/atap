@@ -33,10 +33,12 @@ Neither a Lean proof nor an exported graph validates W1′.
   which is the baseline; any change to it gets a new version, and filter or cut sensitivity is a
   separate paired analysis, never an extra vote.
 - **Dropped-name manifest.** Each export writes a manifest listing every dropped name with the
-  rule that dropped it, whether it occurred in a type or a proof term, and the first declaration
-  that used it, and separately the auxiliary declarations (`foo._proof_1`, `foo.match_1`) that
-  were seen through rather than dropped: their own uses are attributed to the declaration that
-  uses them.
+  rule that dropped it, its origins and the first declaration that used it, and separately the
+  auxiliary declarations (`foo._proof_1`, `foo.match_1`) that were seen through rather than
+  dropped: their own uses are attributed to the declaration that uses them. A name's `origins`
+  (type, proof term or both) are gathered across all its uses in the walk, and a name reached
+  through an auxiliary declaration takes the origin of the place where that declaration
+  occurs; `first_used_by` names only the first declaration that used it.
 - **`blind`** is set by the operator for each export, with a note saying why, as the packet leaves
   it to the operator for chat encoders.
 

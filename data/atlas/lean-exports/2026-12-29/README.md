@@ -29,8 +29,9 @@ validity.
 - **`blind` is false** in both, set by the operator: the exporter's author had seen the calibration
   encodings of √2 when choosing the infrastructure filter, and wrote the test example.
 - **`*.dropped.json`** are the dropped-name manifests: every constant dropped as infrastructure,
-  with its rule, its origin (type or proof term) and its first user, and the auxiliary
-  declarations seen through.
+  with its rule, its origins and its first user, and the auxiliary declarations seen through.
+  `origins` (type, proof term or both) are gathered across all of a name's uses, and carried
+  through auxiliary declarations; `first_used_by` names only the first user.
 
 Version 0.1.1 changes no graph: the two graphs are identical to those of 0.1.0, and so are their
 scores. It fixes the typing of an axiom inside the cut, refuses non-theorem targets, makes `blind`
