@@ -1,0 +1,79 @@
+digraph G {
+graph [rankdir=TB, fontname="Helvetica", nodesep=0.25, ranksep=0.35, newrank=true];
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.08,0.04"];
+edge [arrowsize=0.6, color="#444444"];
+subgraph cluster_a {
+label=<<b>P1, Cantor 1891 (Claude's encoding)</b>>; labelloc=t; fontsize=13; color="#bbbbbb"; style=rounded;
+"n1" [label=<<font point-size="8" color="#444444">n1 · premise: definition</font><br/>Equal power> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n2" [label=<<font point-size="8" color="#444444">n2 · premise: definition</font><br/>Smaller power> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n3" [label=<<font point-size="8" color="#444444">n3 · construction</font><br/>The set L> shape=box fillcolor="#ffc078" color="#e8590c" style="filled"];
+"n4" [label=<<font point-size="8" color="#444444">n4 · construction</font><br/>The set M<br/><font point-size="9" color="#333333">candidate, not a waist: C = 1, V = 2</font>> shape=box fillcolor="#ffc078" color="#e8590c" style="filled,dashed" penwidth=2.2 color="#333333"];
+"n5" [label=<<font point-size="8" color="#444444">n5 · construction</font><br/>Single-point<br/>functions> shape=box fillcolor="#ffc078" color="#e8590c" style="filled"];
+"n6" [label=<<font point-size="8" color="#444444">n6 · assertion</font><br/>Subset matches L in<br/>power> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n7" [label=<<font point-size="8" color="#444444">n7 · assertion</font><br/>M is not smaller<br/>than L> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n8" [label=<<font point-size="8" color="#444444">n8 · assumption</font><br/>Suppose equal power> shape=box fillcolor="#ffd43b" color="#f59f00" style="rounded,filled"];
+"n9" [label=<<font point-size="8" color="#444444">n9 · assertion</font><br/>Correspondence of M<br/>with z> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n10" [label=<<font point-size="8" color="#444444">n10 · construction</font><br/>Two-variable<br/>function φ> shape=box fillcolor="#ffc078" color="#e8590c" style="filled"];
+"n11" [label=<<font point-size="8" color="#444444">n11 · construction</font><br/>Diagonal function g> shape=box fillcolor="#ffc078" color="#e8590c" style="filled"];
+"n12" [label=<<font point-size="8" color="#444444">n12 · assertion</font><br/>g belongs to M> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n13" [label=<<font point-size="8" color="#444444">n13 · assertion</font><br/>g is missed by φ> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n14" [label=<<font point-size="8" color="#444444">n14 · inference</font><br/>M and L differ in<br/>power> shape=box fillcolor="#74c0fc" color="#4dabf7" style="filled"];
+"n15" [label=<<font point-size="8" color="#444444">n15 · assertion</font><br/>M is greater for<br/>this L> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n16" [label=<<font point-size="8" color="#444444">n16 · conclusion</font><br/>Theorem for every<br/>set> shape=box fillcolor="#b197fc" color="#7950f2" style="filled"];
+"n17" [label=<<font point-size="8" color="#444444">n17 · contradiction</font><br/>g is and is not<br/>represented> shape=hexagon, width=0, height=0, margin="0.02,0.01" fillcolor="#ff8787" color="#e03131" style="filled"];
+"n18" [label=<<font point-size="8" color="#444444">n18 · premise: imported lemma</font><br/>Cited comparison<br/>result> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n3" -> "n4" [];
+"n3" -> "n5" [];
+"n4" -> "n5" [];
+"n1" -> "n6" [];
+"n3" -> "n6" [];
+"n5" -> "n6" [];
+"n2" -> "n7" [];
+"n5" -> "n7" [];
+"n6" -> "n7" [];
+"n1" -> "n9" [];
+"n3" -> "n9" [];
+"n4" -> "n9" [];
+"n8" -> "n9" [];
+"n4" -> "n10" [];
+"n9" -> "n10" [];
+"n3" -> "n11" [];
+"n10" -> "n11" [];
+"n4" -> "n12" [];
+"n11" -> "n12" [];
+"n10" -> "n13" [];
+"n11" -> "n13" [];
+"n10" -> "n17" [];
+"n12" -> "n17" [];
+"n13" -> "n17" [];
+"n8" -> "n14" [];
+"n17" -> "n14" [];
+"n7" -> "n15" [];
+"n14" -> "n15" [];
+"n18" -> "n15" [];
+"n15" -> "n16" [];
+}
+subgraph cluster_key { label=<<b>Key</b>>; labeljust=l; fontsize=11; color="#cccccc"; style=rounded;
+"key_premise" [label="premise", shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01", style="filled", fillcolor="#dee2e6", color="#868e96", fontsize=9];
+"key_assumption" [label="assumption", shape=box, style="rounded,filled", fillcolor="#ffd43b", color="#f59f00", fontsize=9];
+"key_construction" [label="construction", shape=box, style="filled", fillcolor="#ffc078", color="#e8590c", fontsize=9];
+"key_assertion" [label="assertion", shape=box, style="rounded,filled", fillcolor="#8ce99a", color="#40c057", fontsize=9];
+"key_inference" [label="inference", shape=box, style="filled", fillcolor="#74c0fc", color="#4dabf7", fontsize=9];
+"key_contradiction" [label="contradiction", shape=hexagon, width=0, height=0, margin="0.02,0.01", style="filled", fillcolor="#ff8787", color="#e03131", fontsize=9];
+"key_conclusion" [label="conclusion", shape=box, style="filled", fillcolor="#b197fc", color="#7950f2", fontsize=9];
+"key_waist" [label="W1′ waist", shape=box, style="filled", fillcolor="#ffffff", penwidth=4, color="#1f2a8a", fontsize=9];
+"key_cand" [label="candidate, not a waist", shape=box, style="filled,dashed", fillcolor="#ffffff", penwidth=2.2, color="#333333", fontsize=9];
+"key_note" [label=<C: separate routes into the step<br align="left"/>from the starting points<br align="left"/>V: separate routes out of it<br align="left"/>to the conclusion<br align="left"/>>, shape=plain, style=solid, fillcolor="#ffffff", fontsize=9];
+{rank=same; "key_premise" "key_assumption" "key_construction" "key_assertion" "key_inference" "key_contradiction" "key_conclusion"}
+{rank=same; "key_waist" "key_cand" "key_note"}
+"key_premise" -> "key_assumption" [style=invis];
+"key_assumption" -> "key_construction" [style=invis];
+"key_construction" -> "key_assertion" [style=invis];
+"key_assertion" -> "key_inference" [style=invis];
+"key_inference" -> "key_contradiction" [style=invis];
+"key_contradiction" -> "key_conclusion" [style=invis];
+"key_premise" -> "key_waist" [style=invis];
+"key_waist" -> "key_cand" -> "key_note" [style=invis];
+}
+"n16" -> "key_premise" [style=invis];
+}

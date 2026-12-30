@@ -1,0 +1,70 @@
+---
+title: P1 Cantor 1891, Claude
+---
+flowchart TD
+  n_n1[/"Premise (definition): Equal power"/]
+  n_n2[/"Premise (definition): Smaller power"/]
+  n_n3["Construction: The set L"]
+  n_n4["Construction: The set M"]
+  n_n5["Construction: Single-point functions"]
+  n_n6("Assertion: Subset matches L in power")
+  n_n7("Assertion: M is not smaller than L")
+  n_n8(["Assumption: Suppose equal power"])
+  n_n9("Assertion: Correspondence of M with z")
+  n_n10["Construction: Two-variable function φ"]
+  n_n11["Construction: Diagonal function g"]
+  n_n12("Assertion: g belongs to M")
+  n_n13("Assertion: g is missed by φ")
+  n_n14["Inference: M and L differ in power"]
+  n_n15("Assertion: M is greater for this L")
+  n_n16["Conclusion: Theorem for every set"]
+  n_n17{{"Contradiction: g is and is not represented"}}
+  n_n18[/"Premise (imported lemma): Cited comparison result"/]
+  n_n3 --> n_n4
+  n_n3 --> n_n5
+  n_n4 --> n_n5
+  n_n1 --> n_n6
+  n_n3 --> n_n6
+  n_n5 --> n_n6
+  n_n2 --> n_n7
+  n_n5 --> n_n7
+  n_n6 --> n_n7
+  n_n1 --> n_n9
+  n_n3 --> n_n9
+  n_n4 --> n_n9
+  n_n8 --> n_n9
+  n_n4 --> n_n10
+  n_n9 --> n_n10
+  n_n3 --> n_n11
+  n_n10 --> n_n11
+  n_n4 --> n_n12
+  n_n11 --> n_n12
+  n_n10 --> n_n13
+  n_n11 --> n_n13
+  n_n10 --> n_n17
+  n_n12 --> n_n17
+  n_n13 --> n_n17
+  n_n8 --> n_n14
+  n_n17 --> n_n14
+  n_n7 --> n_n15
+  n_n14 --> n_n15
+  n_n18 --> n_n15
+  n_n15 --> n_n16
+  classDef premise fill:#dee2e6,stroke:#868e96,color:#1e1e1e
+  classDef assumption fill:#ffd43b,stroke:#f59f00,color:#1e1e1e
+  classDef construction fill:#ffc078,stroke:#e8590c,color:#1e1e1e
+  classDef assertion fill:#8ce99a,stroke:#40c057,color:#1e1e1e
+  classDef inference fill:#74c0fc,stroke:#4dabf7,color:#1e1e1e
+  classDef algorithm_capsule fill:#63e6be,stroke:#0ca678,color:#1e1e1e
+  classDef contradiction fill:#ff8787,stroke:#e03131,color:#1e1e1e
+  classDef conclusion fill:#b197fc,stroke:#7950f2,color:#1e1e1e
+  class n_n1,n_n2,n_n18 premise
+  class n_n8 assumption
+  class n_n3,n_n4,n_n5,n_n10,n_n11 construction
+  class n_n6,n_n7,n_n9,n_n12,n_n13,n_n15 assertion
+  class n_n14 inference
+  class n_n17 contradiction
+  class n_n16 conclusion
+  class n_n4 candidate
+  classDef waist stroke:#1f2a8a,stroke-width:5px
+  classDef candidate stroke:#333333,stroke-width:3px,stroke-dasharray:6 4
