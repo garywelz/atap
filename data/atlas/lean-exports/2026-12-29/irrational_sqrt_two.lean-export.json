@@ -1,0 +1,864 @@
+{
+  "theorems": [
+    {
+      "theorem_id": "lean-mathlib.irrational-sqrt-two.theorem",
+      "statement": "Irrational √2",
+      "domain": "lean-export"
+    }
+  ],
+  "scopes": [
+    {
+      "target_node_id": "n1",
+      "target_kind": "conclusion",
+      "scope_id": "lean-mathlib.irrational-sqrt-two.lean-export.enc1.scope",
+      "encoding_id": "lean-mathlib.irrational-sqrt-two.lean-export.enc1",
+      "description": "Whole Lean proof of irrational_sqrt_two, within the scope cut."
+    }
+  ],
+  "record_type": "bundle",
+  "encodings": [
+    {
+      "status": "encoded",
+      "provenance": "new",
+      "pi_informed_review": null,
+      "notes": "Exported from Lean by atap_export 0.1.1, a separately specified formal encoding, not the prose encoder packet. Scope cut: modules Mathlib.NumberTheory.Real.Irrational. Target irrational_sqrt_two. 61 nodes, 80 edges; 51 distinct infrastructure constants dropped, each listed with its reason in the dropped-name manifest (see AtapExport/Export.lean, infraRoots). Edges come from the constants used in each declaration's type and proof term, so a premise means the constant occurs there, not that the proof unfolds it; tactic structure inside a proof is not seen, and there are no case or assumption nodes. Node statements are the declarations' Lean signatures. blind (false) was set by the operator: the exporter is a program that reads only the Lean environment, but its author had seen the calibration encodings of the square root of 2 when choosing the infrastructure filter, so this export is not an independent blind encoding.",
+      "graph": {
+        "nodes": [
+          {
+            "statement": "Irrational √2",
+            "role": "conclusion",
+            "notes": "Lean declaration irrational_sqrt_two (module Mathlib.NumberTheory.Real.Irrational).",
+            "label": "irrational_sqrt_two",
+            "id": "n1"
+          },
+          {
+            "statement": "Nat.Prime 2",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Nat.prime_two (module Mathlib.Data.Nat.Prime.Defs).",
+            "label": "Nat.prime_two",
+            "id": "n2"
+          },
+          {
+            "statement": "Type",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Nat (module Init.Prelude).",
+            "label": "Nat",
+            "id": "n3"
+          },
+          {
+            "statement": "∀ {p : ℕ}, Nat.Prime p → Irrational √↑p",
+            "role": "assertion",
+            "notes": "Lean declaration Nat.Prime.irrational_sqrt (module Mathlib.NumberTheory.Real.Irrational).",
+            "label": "Nat.Prime.irrational_sqrt",
+            "id": "n4"
+          },
+          {
+            "statement": "Type",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Real (module Mathlib.Basic.Real.Basic).",
+            "label": "Real",
+            "id": "n5"
+          },
+          {
+            "statement": "ℝ → ℝ",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Real.sqrt (module Mathlib.Analysis.Real.Sqrt).",
+            "label": "Real.sqrt",
+            "id": "n6"
+          },
+          {
+            "statement": "ℝ → Prop",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Irrational (module Mathlib.NumberTheory.Real.Irrational).",
+            "label": "Irrational",
+            "id": "n7"
+          },
+          {
+            "statement": "∀ {M : Type u_2} [inst : Monoid M] {x : M}, Irreducible x → ¬IsSquare x",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Irreducible.not_isSquare (module Mathlib.Algebra.Group.Irreducible.Lemmas).",
+            "label": "Irreducible.not_isSquare",
+            "id": "n8"
+          },
+          {
+            "statement": "∀ {n : ℕ}, Irrational √↑n ↔ ¬IsSquare n",
+            "role": "assertion",
+            "notes": "Lean declaration irrational_sqrt_natCast_iff (module Mathlib.NumberTheory.Real.Irrational).",
+            "label": "irrational_sqrt_natCast_iff",
+            "id": "n9"
+          },
+          {
+            "statement": "{α : Type u_2} → [Mul α] → α → Prop",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration IsSquare (module Mathlib.Algebra.Group.Even).",
+            "label": "IsSquare",
+            "id": "n10"
+          },
+          {
+            "statement": "{R : Type u} → [NatCast R] → ℕ → R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Nat.cast (module Init.Data.Cast).",
+            "label": "Nat.cast",
+            "id": "n11"
+          },
+          {
+            "statement": "ℕ → Prop",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Nat.Prime (module Mathlib.Data.Nat.Prime.Defs).",
+            "label": "Nat.Prime",
+            "id": "n12"
+          },
+          {
+            "statement": "∀ {α : Type u_2} [inst : DivisionRing α] (n : ℕ), ↑↑n = ↑n",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Rat.cast_natCast (module Mathlib.Data.Rat.Cast.Defs).",
+            "label": "Rat.cast_natCast",
+            "id": "n13"
+          },
+          {
+            "statement": "{K : Type u_2} → [self : DivisionRing K] → RatCast K",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration DivisionRing.toRatCast (module Mathlib.Algebra.Field.Defs).",
+            "label": "DivisionRing.toRatCast",
+            "id": "n14"
+          },
+          {
+            "statement": "{K : Type u_2} → [self : DivisionRing K] → Ring K",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration DivisionRing.toRing (module Mathlib.Algebra.Field.Defs).",
+            "label": "DivisionRing.toRing",
+            "id": "n15"
+          },
+          {
+            "statement": "{R : Type u} → [self : Ring R] → AddGroupWithOne R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Ring.toAddGroupWithOne (module Mathlib.Algebra.Ring.Defs).",
+            "label": "Ring.toAddGroupWithOne",
+            "id": "n16"
+          },
+          {
+            "statement": "{R : Type u} → [self : AddGroupWithOne R] → AddMonoidWithOne R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration AddGroupWithOne.toAddMonoidWithOne (module Mathlib.Data.Int.Cast.Defs).",
+            "label": "AddGroupWithOne.toAddMonoidWithOne",
+            "id": "n17"
+          },
+          {
+            "statement": "∀ {R : Type u} [inst : Semiring R] [inst_1 : PartialOrder R] [IsStrictOrderedRing R], IsOrderedRing R",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration IsStrictOrderedRing.toIsOrderedRing (module Mathlib.Algebra.Order.Ring.Defs).",
+            "label": "IsStrictOrderedRing.toIsOrderedRing",
+            "id": "n18"
+          },
+          {
+            "statement": "∀ {α : Type u_3} [inst : Semiring α] [inst_1 : PartialOrder α] [IsOrderedRing α] (n : ℕ), 0 ≤ ↑n",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Nat.cast_nonneg (module Mathlib.Data.Nat.Cast.Order.Ring).",
+            "label": "Nat.cast_nonneg",
+            "id": "n19"
+          },
+          {
+            "statement": "∀ {q : ℚ}, 0 ≤ q → (Irrational √↑q ↔ ¬IsSquare q)",
+            "role": "assertion",
+            "notes": "Lean declaration irrational_sqrt_ratCast_iff_of_nonneg (module Mathlib.NumberTheory.Real.Irrational).",
+            "label": "irrational_sqrt_ratCast_iff_of_nonneg",
+            "id": "n20"
+          },
+          {
+            "statement": "Semiring ℚ",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Rat.semiring (module Mathlib.Algebra.Ring.Rat).",
+            "label": "Rat.semiring",
+            "id": "n21"
+          },
+          {
+            "statement": "{α : Type u} → [self : Semiring α] → NonAssocSemiring α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Semiring.toNonAssocSemiring (module Mathlib.Algebra.Ring.Defs).",
+            "label": "Semiring.toNonAssocSemiring",
+            "id": "n22"
+          },
+          {
+            "statement": "{α : Type u} → [self : NonAssocSemiring α] → AddCommMonoidWithOne α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration NonAssocSemiring.toAddCommMonoidWithOne (module Mathlib.Algebra.Ring.Defs).",
+            "label": "NonAssocSemiring.toAddCommMonoidWithOne",
+            "id": "n23"
+          },
+          {
+            "statement": "{R : Type u_2} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration AddCommMonoidWithOne.toAddMonoidWithOne (module Mathlib.Data.Nat.Cast.Defs).",
+            "label": "AddCommMonoidWithOne.toAddMonoidWithOne",
+            "id": "n24"
+          },
+          {
+            "statement": "{R : Type u_2} → [self : AddMonoidWithOne R] → NatCast R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration AddMonoidWithOne.toNatCast (module Mathlib.Data.Nat.Cast.Defs).",
+            "label": "AddMonoidWithOne.toNatCast",
+            "id": "n25"
+          },
+          {
+            "statement": "{K : Type u} → [RatCast K] → ℚ → K",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Rat.cast (module Batteries.Classes.RatCast).",
+            "label": "Rat.cast",
+            "id": "n26"
+          },
+          {
+            "statement": "∀ {n : ℕ}, IsSquare ↑n ↔ IsSquare n",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Rat.isSquare_natCast_iff (module Mathlib.Data.Rat.Lemmas).",
+            "label": "Rat.isSquare_natCast_iff",
+            "id": "n27"
+          },
+          {
+            "statement": "Type",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Rat (module Init.Data.Rat.Basic).",
+            "label": "Rat",
+            "id": "n28"
+          },
+          {
+            "statement": "∀ (x : ℝ), √(x * x) = |x|",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Real.sqrt_mul_self_eq_abs (module Mathlib.Analysis.Real.Sqrt).",
+            "label": "Real.sqrt_mul_self_eq_abs",
+            "id": "n29"
+          },
+          {
+            "statement": "∀ {α : Type u_1} [inst : DivisionRing α] [CharZero α] (p q : ℚ), ↑(p * q) = ↑p * ↑q",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Rat.cast_mul (module Mathlib.Data.Rat.Cast.CharZero).",
+            "label": "Rat.cast_mul",
+            "id": "n30"
+          },
+          {
+            "statement": "{R : Type u} → [self : Ring R] → Semiring R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Ring.toSemiring (module Mathlib.Algebra.Ring.Defs).",
+            "label": "Ring.toSemiring",
+            "id": "n31"
+          },
+          {
+            "statement": "{R : Type u_1} → [self : Distrib R] → Mul R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Distrib.toMul (module Mathlib.Algebra.Ring.Defs).",
+            "label": "Distrib.toMul",
+            "id": "n32"
+          },
+          {
+            "statement": "(R : Type u_1) → [AddMonoidWithOne R] → Prop",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration CharZero (module Mathlib.Algebra.CharZero.Defs).",
+            "label": "CharZero",
+            "id": "n33"
+          },
+          {
+            "statement": "Type u_2 → Type u_2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration DivisionRing (module Mathlib.Algebra.Field.Defs).",
+            "label": "DivisionRing",
+            "id": "n34"
+          },
+          {
+            "statement": "∀ {K : Type u_2} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] (q : ℚ), ↑|q| = |↑q|",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Rat.cast_abs (module Mathlib.Data.Rat.Cast.Order).",
+            "label": "Rat.cast_abs",
+            "id": "n35"
+          },
+          {
+            "statement": "{R : Type u} → [self : AddGroupWithOne R] → AddGroup R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration AddGroupWithOne.toAddGroup (module Mathlib.Data.Int.Cast.Defs).",
+            "label": "AddGroupWithOne.toAddGroup",
+            "id": "n36"
+          },
+          {
+            "statement": "AddGroup ℚ",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Rat.addGroup (module Mathlib.Data.Rat.Defs).",
+            "label": "Rat.addGroup",
+            "id": "n37"
+          },
+          {
+            "statement": "{α : Type u_1} → [Lattice α] → [AddGroup α] → α → α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration abs (module Mathlib.Algebra.Order.Group.Unbundled.Abs).",
+            "label": "abs",
+            "id": "n38"
+          },
+          {
+            "statement": "{K : Type u} → [self : Field K] → DivisionRing K",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Field.toDivisionRing (module Mathlib.Algebra.Field.Defs).",
+            "label": "Field.toDivisionRing",
+            "id": "n39"
+          },
+          {
+            "statement": "{α : Type u_1} → [self : DistribLattice α] → Lattice α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration DistribLattice.toLattice (module Mathlib.Order.Defs.Lattice).",
+            "label": "DistribLattice.toLattice",
+            "id": "n40"
+          },
+          {
+            "statement": "{α : Type u} → [self : Lattice α] → SemilatticeInf α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Lattice.toSemilatticeInf (module Mathlib.Order.Defs.Lattice).",
+            "label": "Lattice.toSemilatticeInf",
+            "id": "n41"
+          },
+          {
+            "statement": "{α : Type u} → [self : SemilatticeInf α] → PartialOrder α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration SemilatticeInf.toPartialOrder (module Mathlib.Order.Defs.Lattice).",
+            "label": "SemilatticeInf.toPartialOrder",
+            "id": "n42"
+          },
+          {
+            "statement": "{K : Type u_1} → [Field K] → Semifield K",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Field.toSemifield (module Mathlib.Algebra.Field.Defs).",
+            "label": "Field.toSemifield",
+            "id": "n43"
+          },
+          {
+            "statement": "{K : Type u_2} → [self : Semifield K] → CommSemiring K",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Semifield.toCommSemiring (module Mathlib.Algebra.Field.Defs).",
+            "label": "Semifield.toCommSemiring",
+            "id": "n44"
+          },
+          {
+            "statement": "{R : Type u} → [self : CommSemiring R] → Semiring R",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration CommSemiring.toSemiring (module Mathlib.Algebra.Ring.Defs).",
+            "label": "CommSemiring.toSemiring",
+            "id": "n45"
+          },
+          {
+            "statement": "(R : Type u_1) → [Semiring R] → [PartialOrder R] → Prop",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration IsStrictOrderedRing (module Mathlib.Algebra.Order.Ring.Defs).",
+            "label": "IsStrictOrderedRing",
+            "id": "n46"
+          },
+          {
+            "statement": "Type u_2 → Type u_2",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration LinearOrder (module Mathlib.Order.Defs.LinearOrder).",
+            "label": "LinearOrder",
+            "id": "n47"
+          },
+          {
+            "statement": "Type u → Type u",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Field (module Mathlib.Algebra.Field.Defs).",
+            "label": "Field",
+            "id": "n48"
+          },
+          {
+            "statement": "Lattice ℝ",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Real.lattice (module Mathlib.Basic.Real.Basic).",
+            "label": "Real.lattice",
+            "id": "n49"
+          },
+          {
+            "statement": "∀ {q : ℚ} {K : Type u_2} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K], 0 ≤ ↑q ↔ 0 ≤ q",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Rat.cast_nonneg (module Mathlib.Data.Rat.Cast.Order).",
+            "label": "Rat.cast_nonneg",
+            "id": "n50"
+          },
+          {
+            "statement": "{M₀ : Type u} → [self : MulZeroClass M₀] → Zero M₀",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration MulZeroClass.toZero (module Mathlib.Algebra.GroupWithZero.Defs).",
+            "label": "MulZeroClass.toZero",
+            "id": "n51"
+          },
+          {
+            "statement": "{α : Type u_1} → [Zero α] → OfNat α 0",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Zero.toOfNat0 (module Init.Data.Zero).",
+            "label": "Zero.toOfNat0",
+            "id": "n52"
+          },
+          {
+            "statement": "{α : Type u_2} → [self : PartialOrder α] → Preorder α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration PartialOrder.toPreorder (module Mathlib.Order.Defs.PartialOrder).",
+            "label": "PartialOrder.toPreorder",
+            "id": "n53"
+          },
+          {
+            "statement": "{α : Type u_2} → [self : Preorder α] → LE α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Preorder.toLE (module Mathlib.Order.Defs.PartialOrder).",
+            "label": "Preorder.toLE",
+            "id": "n54"
+          },
+          {
+            "statement": "∀ {x : ℝ}, 0 ≤ x → √x * √x = x",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Real.mul_self_sqrt (module Mathlib.Analysis.Real.Sqrt).",
+            "label": "Real.mul_self_sqrt",
+            "id": "n55"
+          },
+          {
+            "statement": "LinearOrder ℝ",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Real.linearOrder (module Mathlib.Basic.Real.Basic).",
+            "label": "Real.linearOrder",
+            "id": "n56"
+          },
+          {
+            "statement": "{α : Type u_1} → [inst : Ring α] → [inst_1 : LinearOrder α] → [FloorRing α] → FloorSemiring α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration FloorRing.toFloorSemiring (module Mathlib.Algebra.Order.Floor.Defs).",
+            "label": "FloorRing.toFloorSemiring",
+            "id": "n57"
+          },
+          {
+            "statement": "PartialOrder ℝ",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Real.partialOrder (module Mathlib.Basic.Real.Basic).",
+            "label": "Real.partialOrder",
+            "id": "n58"
+          },
+          {
+            "statement": "∀ {α : Type u_1} [inst : DivisionRing α] [CharZero α], Function.Injective Rat.cast",
+            "role": "premise",
+            "premise_subtype": "imported_theorem",
+            "notes": "Lean declaration Rat.cast_injective (module Mathlib.Data.Rat.Cast.CharZero).",
+            "label": "Rat.cast_injective",
+            "id": "n59"
+          },
+          {
+            "statement": "{α : Type u} → {ι : Sort u_1} → (ι → α) → Set α",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Set.range (module Mathlib.Data.Set.Operations).",
+            "label": "Set.range",
+            "id": "n60"
+          },
+          {
+            "statement": "Type u → Type u",
+            "role": "premise",
+            "premise_subtype": "definition",
+            "notes": "Lean declaration Set (module Mathlib.Data.Set.Defs).",
+            "label": "Set",
+            "id": "n61"
+          }
+        ],
+        "edges": [
+          {
+            "to": "n1",
+            "from": "n2"
+          },
+          {
+            "to": "n1",
+            "from": "n3"
+          },
+          {
+            "to": "n1",
+            "from": "n4"
+          },
+          {
+            "to": "n1",
+            "from": "n5"
+          },
+          {
+            "to": "n1",
+            "from": "n6"
+          },
+          {
+            "to": "n1",
+            "from": "n7"
+          },
+          {
+            "to": "n4",
+            "from": "n8"
+          },
+          {
+            "to": "n4",
+            "from": "n9"
+          },
+          {
+            "to": "n4",
+            "from": "n10"
+          },
+          {
+            "to": "n4",
+            "from": "n5"
+          },
+          {
+            "to": "n4",
+            "from": "n11"
+          },
+          {
+            "to": "n4",
+            "from": "n6"
+          },
+          {
+            "to": "n4",
+            "from": "n7"
+          },
+          {
+            "to": "n4",
+            "from": "n12"
+          },
+          {
+            "to": "n4",
+            "from": "n3"
+          },
+          {
+            "to": "n9",
+            "from": "n13"
+          },
+          {
+            "to": "n9",
+            "from": "n14"
+          },
+          {
+            "to": "n9",
+            "from": "n15"
+          },
+          {
+            "to": "n9",
+            "from": "n16"
+          },
+          {
+            "to": "n9",
+            "from": "n17"
+          },
+          {
+            "to": "n9",
+            "from": "n18"
+          },
+          {
+            "to": "n9",
+            "from": "n19"
+          },
+          {
+            "to": "n9",
+            "from": "n20"
+          },
+          {
+            "to": "n9",
+            "from": "n21"
+          },
+          {
+            "to": "n9",
+            "from": "n22"
+          },
+          {
+            "to": "n9",
+            "from": "n23"
+          },
+          {
+            "to": "n9",
+            "from": "n24"
+          },
+          {
+            "to": "n9",
+            "from": "n25"
+          },
+          {
+            "to": "n9",
+            "from": "n26"
+          },
+          {
+            "to": "n9",
+            "from": "n27"
+          },
+          {
+            "to": "n9",
+            "from": "n28"
+          },
+          {
+            "to": "n9",
+            "from": "n10"
+          },
+          {
+            "to": "n9",
+            "from": "n5"
+          },
+          {
+            "to": "n9",
+            "from": "n11"
+          },
+          {
+            "to": "n9",
+            "from": "n6"
+          },
+          {
+            "to": "n9",
+            "from": "n7"
+          },
+          {
+            "to": "n9",
+            "from": "n3"
+          },
+          {
+            "to": "n20",
+            "from": "n29"
+          },
+          {
+            "to": "n20",
+            "from": "n30"
+          },
+          {
+            "to": "n20",
+            "from": "n31"
+          },
+          {
+            "to": "n20",
+            "from": "n32"
+          },
+          {
+            "to": "n20",
+            "from": "n14"
+          },
+          {
+            "to": "n20",
+            "from": "n26"
+          },
+          {
+            "to": "n20",
+            "from": "n28"
+          },
+          {
+            "to": "n20",
+            "from": "n15"
+          },
+          {
+            "to": "n20",
+            "from": "n16"
+          },
+          {
+            "to": "n20",
+            "from": "n17"
+          },
+          {
+            "to": "n20",
+            "from": "n33"
+          },
+          {
+            "to": "n20",
+            "from": "n34"
+          },
+          {
+            "to": "n20",
+            "from": "n35"
+          },
+          {
+            "to": "n20",
+            "from": "n36"
+          },
+          {
+            "to": "n20",
+            "from": "n37"
+          },
+          {
+            "to": "n20",
+            "from": "n38"
+          },
+          {
+            "to": "n20",
+            "from": "n39"
+          },
+          {
+            "to": "n20",
+            "from": "n40"
+          },
+          {
+            "to": "n20",
+            "from": "n41"
+          },
+          {
+            "to": "n20",
+            "from": "n42"
+          },
+          {
+            "to": "n20",
+            "from": "n43"
+          },
+          {
+            "to": "n20",
+            "from": "n44"
+          },
+          {
+            "to": "n20",
+            "from": "n45"
+          },
+          {
+            "to": "n20",
+            "from": "n46"
+          },
+          {
+            "to": "n20",
+            "from": "n47"
+          },
+          {
+            "to": "n20",
+            "from": "n48"
+          },
+          {
+            "to": "n20",
+            "from": "n49"
+          },
+          {
+            "to": "n20",
+            "from": "n50"
+          },
+          {
+            "to": "n20",
+            "from": "n51"
+          },
+          {
+            "to": "n20",
+            "from": "n52"
+          },
+          {
+            "to": "n20",
+            "from": "n53"
+          },
+          {
+            "to": "n20",
+            "from": "n54"
+          },
+          {
+            "to": "n20",
+            "from": "n55"
+          },
+          {
+            "to": "n20",
+            "from": "n56"
+          },
+          {
+            "to": "n20",
+            "from": "n57"
+          },
+          {
+            "to": "n20",
+            "from": "n58"
+          },
+          {
+            "to": "n20",
+            "from": "n59"
+          },
+          {
+            "to": "n20",
+            "from": "n10"
+          },
+          {
+            "to": "n20",
+            "from": "n6"
+          },
+          {
+            "to": "n20",
+            "from": "n60"
+          },
+          {
+            "to": "n20",
+            "from": "n61"
+          },
+          {
+            "to": "n20",
+            "from": "n5"
+          },
+          {
+            "to": "n20",
+            "from": "n7"
+          }
+        ],
+        "capsules": [],
+        "assumptions": []
+      },
+      "encoding_id": "lean-mathlib.irrational-sqrt-two.lean-export.enc1",
+      "encoder": {
+        "prompt_version": "atap_export 0.1.1",
+        "model_family": "lean",
+        "model": "Lean 4.38.0-rc2, declaration dependency graph",
+        "date": "2026-12-29"
+      },
+      "blinded_independent_review": null,
+      "blind": false,
+      "argument_id": "lean-mathlib.irrational-sqrt-two"
+    }
+  ],
+  "atlas_schema_version": "0.1.0",
+  "arguments": [
+    {
+      "theorem_id": "lean-mathlib.irrational-sqrt-two.theorem",
+      "text_policy": "citation-only",
+      "source": {
+        "public_domain": false,
+        "pages": "n/a (Lean declaration)",
+        "edition": "Mathlib commit f43517a343d102a28b0695d05a6c71296dfd992f, Lean v4.38.0-rc2",
+        "citation": "see encoding notes"
+      },
+      "method": "Lean proof of irrational_sqrt_two",
+      "argument_id": "lean-mathlib.irrational-sqrt-two"
+    }
+  ]
+}

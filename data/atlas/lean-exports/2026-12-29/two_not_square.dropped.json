@@ -1,0 +1,460 @@
+{
+  "target": "AtapExport.Examples.two_not_square",
+  "exporter": "atap_export 0.1.1",
+  "dropped_count": 55,
+  "dropped": [
+    {
+      "reason": "infraRoots: first component Bool",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Bool",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Bool",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Bool.true",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Decidable",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Decidable.decide",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.mp",
+      "first_used_by": "AtapExport.Examples.sq_le_one"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.mpr",
+      "first_used_by": "AtapExport.Examples.sq_ge_four"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.refl",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.symm",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Eq",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Eq.trans",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component False",
+      "origins": [
+        "proof term"
+      ],
+      "name": "False",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component GE",
+      "origins": [
+        "proof term"
+      ],
+      "name": "GE.ge",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component HMul",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "HMul.hMul",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component HSub",
+      "origins": [
+        "proof term"
+      ],
+      "name": "HSub.hSub",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Int.instLEInt",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Int.instMul",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Int.instNegInt",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Int.instSub",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component LE",
+      "origins": [
+        "proof term"
+      ],
+      "name": "LE",
+      "first_used_by": "AtapExport.Examples.sq_ge_four"
+    },
+    {
+      "reason": "infraRoots: first component LE",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "LE.le",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component LT",
+      "origins": [
+        "proof term"
+      ],
+      "name": "LT.lt",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Coeffs.ofList",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Constraint.addEquality_sat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Constraint.addInequality_sat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Constraint.isImpossible",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Constraint.mk",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Int.ofNat_congr",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Int.ofNat_le_of_le",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.Int.sub_congr",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo.coordinate",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo.coordinate_eval_0",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo.eval",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo.instSub",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo.mk",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.LinearCombo.sub_eval",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.combo_sat'",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Lean",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Lean.Omega.tidy_sat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Ne",
+      "origins": [
+        "type"
+      ],
+      "name": "Ne",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Neg",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Neg.neg",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component OfNat",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "OfNat.ofNat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Or",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Or",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component Or",
+      "origins": [
+        "proof term"
+      ],
+      "name": "Or.casesOn",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component congrArg",
+      "origins": [
+        "proof term"
+      ],
+      "name": "congrArg",
+      "first_used_by": "AtapExport.Examples.sq_le_one"
+    },
+    {
+      "reason": "infraRoots: first component id",
+      "origins": [
+        "proof term"
+      ],
+      "name": "id",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instDecidableEqBool",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "instHMul",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instHSub",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "instLENat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instLTNat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "instMulNat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instNatCastInt",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term"
+      ],
+      "name": "instOfNat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "instance name (a component starts with inst)",
+      "origins": [
+        "proof term",
+        "type"
+      ],
+      "name": "instOfNatNat",
+      "first_used_by": "AtapExport.Examples.two_not_square"
+    },
+    {
+      "reason": "infraRoots: first component propext",
+      "origins": [
+        "proof term"
+      ],
+      "name": "propext",
+      "first_used_by": "AtapExport.Examples.sq_ge_four"
+    }
+  ],
+  "auxiliary_seen_through_count": 3,
+  "auxiliary_seen_through": [
+    "AtapExport.Examples.two_not_square._proof_1_1",
+    "AtapExport.Examples.two_not_square._proof_1_2",
+    "ge_iff_le._simp_1"
+  ]
+}
