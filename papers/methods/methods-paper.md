@@ -762,8 +762,8 @@ arguments and the results, and takes responsibility for the content.
 
 ## References
 
-*Checked at the publisher's or a library record on 2026-12-29, except Welz (2026), which is cited
-from the author's own records.*
+*Checked at the publisher's or a library record on 2026-12-29, except Welz (2026), checked against
+its Zenodo record on 2026-12-30.*
 
 - Cichon, E. A. (1983). A short proof of two recently discovered independence results using
   recursion theoretic methods. *Proceedings of the American Mathematical Society* 87(4), 704–706.
