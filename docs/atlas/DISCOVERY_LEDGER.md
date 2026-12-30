@@ -95,6 +95,18 @@ that hypothesis. Record it under **evidence already seen**.
   original vertices, the dominance relations among them, and vertex-disjoint path counts
   between them.
 - **Status:** `exploratory`. Relayed from the planning dialogue; not yet verified in the repo.
+  - 2026-12-30: validation step (1) done, step (2) still open. Claude wrote the proof out as
+    Proposition 1 in the methods paper (`papers/methods/methods-paper.md`, section 5.4), and on
+    2026-12-29 it was checked by a reviewer other than its author: Dot, a ChatGPT session, on
+    the liaison issue of the private repository `garywelz/duet-dot-liaison`. The verdict was
+    correct, with clarifications now in the paper: acyclicity is not needed; the condition is
+    that no edge u→v remains after the replacement (with the direct edge kept, a one-edge graph
+    goes from 1 disjoint path to 2); paths may have length zero; path families consist of
+    distinct paths; and the dominance part uses the reachability part. The original claim also
+    came from ChatGPT (origin above), so the reviewer is outside the model that wrote this proof,
+    not outside the model family that first stated it. The relay remark beside it holds only on
+    the prepared graph and leaves L-005 open. Step (2), the empirical transformation test, has not
+    been run.
 - **Validation plan:** (1) Write the proof out and have it checked by a reviewer outside the
   model that produced it. (2) Test it empirically: apply subdivision as a `derived` transform to
   the transformation-test set (Euclid primes, P7b, Dickson) and compare the quantities.

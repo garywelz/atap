@@ -1,0 +1,56 @@
+digraph G {
+graph [rankdir=TB, fontname="Helvetica", nodesep=0.25, ranksep=0.35, newrank=true];
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.08,0.04"];
+edge [arrowsize=0.6, color="#444444"];
+subgraph cluster_a {
+label=<<b>P9, the diagonal lemma (Claude's encoding)</b>>; labelloc=t; fontsize=13; color="#bbbbbb"; style=rounded;
+"n1" [label=<<font point-size="8" color="#444444">n1 · premise: theorem condition</font><br/>T is nice> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n2" [label=<<font point-size="8" color="#444444">n2 · premise: theorem condition</font><br/>φ is a one-variable<br/>wff> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n3" [label=<<font point-size="8" color="#444444">n3 · premise: background fact</font><br/>Nice theories<br/>capture diag_T> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n4" [label=<<font point-size="8" color="#444444">n4 · premise: definition</font><br/>Definition of<br/>diagonalization> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n5" [label=<<font point-size="8" color="#444444">n5 · premise: definition</font><br/>Definition of<br/>capturing> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n6" [label=<<font point-size="8" color="#444444">n6 · premise: definition</font><br/>Definition of diag_T> shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01" fillcolor="#dee2e6" color="#868e96" style="filled"];
+"n7" [label=<<font point-size="8" color="#444444">n7 · construction</font><br/>Choose Diag_T<br/><font point-size="9" color="#1f2a8a"><b>W1′ waist, C = 2, V = 2</b></font>> shape=box fillcolor="#ffc078" color="#e8590c" style="filled" penwidth=4 color="#1f2a8a"];
+"n8" [label=<<font point-size="8" color="#444444">n8 · construction</font><br/>Define ψ> shape=box fillcolor="#ffc078" color="#e8590c" style="filled"];
+"n9" [label=<<font point-size="8" color="#444444">n9 · construction</font><br/>Construct γ> shape=box fillcolor="#ffc078" color="#e8590c" style="filled"];
+"n10" [label=<<font point-size="8" color="#444444">n10 · assertion</font><br/>(i) γ unpacked in T> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n11" [label=<<font point-size="8" color="#444444">n11 · assertion</font><br/>Value of diag_T at<br/>⌜ψ⌝> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n12" [label=<<font point-size="8" color="#444444">n12 · assertion</font><br/>(ii) Diag_T pins<br/>down ⌜γ⌝> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n13" [label=<<font point-size="8" color="#444444">n13 · assertion</font><br/>Replace Diag_T by<br/>identity> shape=box fillcolor="#8ce99a" color="#40c057" style="rounded,filled"];
+"n14" [label=<<font point-size="8" color="#444444">n14 · conclusion</font><br/>(iii) Diagonal<br/>sentence for φ> shape=box fillcolor="#b197fc" color="#7950f2" style="filled"];
+"n1" -> "n7" [];
+"n3" -> "n7" [];
+"n2" -> "n8" [];
+"n7" -> "n8" [];
+"n8" -> "n9" [];
+"n4" -> "n10" [];
+"n8" -> "n10" [];
+"n9" -> "n10" [];
+"n6" -> "n11" [];
+"n9" -> "n11" [];
+"n5" -> "n12" [];
+"n7" -> "n12" [];
+"n11" -> "n12" [];
+"n10" -> "n13" [];
+"n12" -> "n13" [];
+"n13" -> "n14" [];
+"n9" -> "n14" [];
+}
+subgraph cluster_key { label=<<b>Key</b>>; labeljust=l; fontsize=11; color="#cccccc"; style=rounded;
+"key_premise" [label="premise", shape=polygon, sides=4, skew=0.18, width=0, height=0, margin="0.02,0.01", style="filled", fillcolor="#dee2e6", color="#868e96", fontsize=9];
+"key_construction" [label="construction", shape=box, style="filled", fillcolor="#ffc078", color="#e8590c", fontsize=9];
+"key_assertion" [label="assertion", shape=box, style="rounded,filled", fillcolor="#8ce99a", color="#40c057", fontsize=9];
+"key_conclusion" [label="conclusion", shape=box, style="filled", fillcolor="#b197fc", color="#7950f2", fontsize=9];
+"key_waist" [label="W1′ waist", shape=box, style="filled", fillcolor="#ffffff", penwidth=4, color="#1f2a8a", fontsize=9];
+"key_cand" [label="candidate, not a waist", shape=box, style="filled,dashed", fillcolor="#ffffff", penwidth=2.2, color="#333333", fontsize=9];
+"key_note" [label=<C: separate routes into the step<br align="left"/>from the starting points<br align="left"/>V: separate routes out of it<br align="left"/>to the conclusion<br align="left"/>>, shape=plain, style=solid, fillcolor="#ffffff", fontsize=9];
+{rank=same; "key_premise" "key_construction" "key_assertion" "key_conclusion"}
+{rank=same; "key_waist" "key_cand" "key_note"}
+"key_premise" -> "key_construction" [style=invis];
+"key_construction" -> "key_assertion" [style=invis];
+"key_assertion" -> "key_conclusion" [style=invis];
+"key_premise" -> "key_waist" [style=invis];
+"key_waist" -> "key_cand" -> "key_note" [style=invis];
+}
+"n14" -> "key_premise" [style=invis];
+}

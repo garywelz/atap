@@ -1,0 +1,82 @@
+---
+title: G2 as encoded, Claude
+---
+flowchart TD
+  n_p1[/"Premise (definition): Definition of rational number"/]
+  n_p2[/"Premise (definition): Definition of irrational number"/]
+  n_p3[/"Premise (definition): Definition of factorial"/]
+  n_p4[/"Premise (background fact): Maclaurin series of the exponential"/]
+  n_p5[/"Premise (imported lemma): Geometric series formula"/]
+  n_a1(["Assumption: Suppose e is rational"])
+  n_s1["Construction: Write e as a/b"]
+  n_s2("Assertion: Series expression for a/b")
+  n_s3("Assertion: Multiply by b!")
+  n_s4("Assertion: Left-hand side is an integer")
+  n_s5["Construction: Split the series into A and B"]
+  n_s6("Assertion: Factorial ratio for n at most b")
+  n_s7("Assertion: A is a finite sum of integers")
+  n_s8("Assertion: A is an integer")
+  n_s9("Assertion: B is positive")
+  n_s10("Assertion: Upper bound for each term of B")
+  n_s11("Assertion: When the bound is strict")
+  n_s12("Assertion: B is below a geometric series")
+  n_s13("Assertion: Geometric series equals 1/b")
+  n_s14("Assertion: B lies strictly between 0 and 1")
+  n_s15("Assertion: B is not an integer")
+  n_x1{{"Contradiction: Integer equals integer plus non-integer"}}
+  n_c1["Conclusion: e is irrational"]
+  n_a1 --> n_s1
+  n_p1 --> n_s1
+  n_s1 --> n_s2
+  n_p4 --> n_s2
+  n_s2 --> n_s3
+  n_s1 --> n_s3
+  n_s1 --> n_s4
+  n_s3 --> n_s4
+  n_p3 --> n_s4
+  n_s3 --> n_s5
+  n_s1 --> n_s6
+  n_p3 --> n_s6
+  n_s5 --> n_s7
+  n_s6 --> n_s7
+  n_s7 --> n_s8
+  n_s5 --> n_s9
+  n_s1 --> n_s10
+  n_p3 --> n_s10
+  n_s10 --> n_s11
+  n_s5 --> n_s12
+  n_s10 --> n_s12
+  n_s11 --> n_s12
+  n_s12 --> n_s13
+  n_p5 --> n_s13
+  n_s1 --> n_s13
+  n_s9 --> n_s14
+  n_s12 --> n_s14
+  n_s13 --> n_s14
+  n_s1 --> n_s14
+  n_s14 --> n_s15
+  n_s3 --> n_x1
+  n_s4 --> n_x1
+  n_s5 --> n_x1
+  n_s8 --> n_x1
+  n_s15 --> n_x1
+  n_x1 --> n_c1
+  n_a1 --> n_c1
+  n_p2 --> n_c1
+  classDef premise fill:#dee2e6,stroke:#868e96,color:#1e1e1e
+  classDef assumption fill:#ffd43b,stroke:#f59f00,color:#1e1e1e
+  classDef construction fill:#ffc078,stroke:#e8590c,color:#1e1e1e
+  classDef assertion fill:#8ce99a,stroke:#40c057,color:#1e1e1e
+  classDef inference fill:#74c0fc,stroke:#4dabf7,color:#1e1e1e
+  classDef algorithm_capsule fill:#63e6be,stroke:#0ca678,color:#1e1e1e
+  classDef contradiction fill:#ff8787,stroke:#e03131,color:#1e1e1e
+  classDef conclusion fill:#b197fc,stroke:#7950f2,color:#1e1e1e
+  class n_p1,n_p2,n_p3,n_p4,n_p5 premise
+  class n_a1 assumption
+  class n_s1,n_s5 construction
+  class n_s2,n_s3,n_s4,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14,n_s15 assertion
+  class n_x1 contradiction
+  class n_c1 conclusion
+  class n_s1 waist
+  classDef waist stroke:#1f2a8a,stroke-width:5px
+  classDef candidate stroke:#333333,stroke-width:3px,stroke-dasharray:6 4

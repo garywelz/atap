@@ -1,0 +1,50 @@
+---
+title: P9 diagonal lemma, Claude
+---
+flowchart TD
+  n_n1[/"Premise (theorem condition): T is nice"/]
+  n_n2[/"Premise (theorem condition): φ is a one-variable wff"/]
+  n_n3[/"Premise (background fact): Nice theories capture diag_T"/]
+  n_n4[/"Premise (definition): Definition of diagonalization"/]
+  n_n5[/"Premise (definition): Definition of capturing"/]
+  n_n6[/"Premise (definition): Definition of diag_T"/]
+  n_n7["Construction: Choose Diag_T"]
+  n_n8["Construction: Define ψ"]
+  n_n9["Construction: Construct γ"]
+  n_n10("Assertion: (i) γ unpacked in T")
+  n_n11("Assertion: Value of diag_T at ⌜ψ⌝")
+  n_n12("Assertion: (ii) Diag_T pins down ⌜γ⌝")
+  n_n13("Assertion: Replace Diag_T by identity")
+  n_n14["Conclusion: (iii) Diagonal sentence for φ"]
+  n_n1 --> n_n7
+  n_n3 --> n_n7
+  n_n2 --> n_n8
+  n_n7 --> n_n8
+  n_n8 --> n_n9
+  n_n4 --> n_n10
+  n_n8 --> n_n10
+  n_n9 --> n_n10
+  n_n6 --> n_n11
+  n_n9 --> n_n11
+  n_n5 --> n_n12
+  n_n7 --> n_n12
+  n_n11 --> n_n12
+  n_n10 --> n_n13
+  n_n12 --> n_n13
+  n_n13 --> n_n14
+  n_n9 --> n_n14
+  classDef premise fill:#dee2e6,stroke:#868e96,color:#1e1e1e
+  classDef assumption fill:#ffd43b,stroke:#f59f00,color:#1e1e1e
+  classDef construction fill:#ffc078,stroke:#e8590c,color:#1e1e1e
+  classDef assertion fill:#8ce99a,stroke:#40c057,color:#1e1e1e
+  classDef inference fill:#74c0fc,stroke:#4dabf7,color:#1e1e1e
+  classDef algorithm_capsule fill:#63e6be,stroke:#0ca678,color:#1e1e1e
+  classDef contradiction fill:#ff8787,stroke:#e03131,color:#1e1e1e
+  classDef conclusion fill:#b197fc,stroke:#7950f2,color:#1e1e1e
+  class n_n1,n_n2,n_n3,n_n4,n_n5,n_n6 premise
+  class n_n7,n_n8,n_n9 construction
+  class n_n10,n_n11,n_n12,n_n13 assertion
+  class n_n14 conclusion
+  class n_n7 waist
+  classDef waist stroke:#1f2a8a,stroke-width:5px
+  classDef candidate stroke:#333333,stroke-width:3px,stroke-dasharray:6 4
