@@ -32,7 +32,8 @@ The live mathematics-paper count is on the Space landing. The collection —
 algorithms, axiomatic theories, and proofs as directed graphs — is browsable in
 the [full catalog](https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/mathematics-database-table.html?v=2).
 
-Current manuscript: [proof-graphs.md](https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md)  
+Methods paper: [Proof Graphs as Measurements](https://doi.org/10.5281/zenodo.25796646) (Zenodo preprint, version 1, December 2026; not peer reviewed)  
+Working manuscript: [proof-graphs.md](https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md)  
 Open questions: [docs/research_focus.json](https://github.com/garywelz/atap/blob/main/docs/research_focus.json)
 
 ## Related projects
@@ -42,7 +43,9 @@ Open questions: [docs/research_focus.json](https://github.com/garywelz/atap/blob
 
 ## Citation
 
-Welz, G. (2026). *Proof Graphs and Three Families of Self-Referential and Descent Proofs.* Working manuscript. https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md
+Welz, G. (2026). *Proof Graphs as Measurements: A Blind, Pre-registered Protocol for Encoding Informal Proofs, with a First Application to Diagonal Arguments.* Preprint, version 1, 30 December 2026; not peer reviewed. Zenodo. https://doi.org/10.5281/zenodo.25796646
+
+The earlier working manuscript, a separate paper still under revision: Welz, G. (2026). *Proof Graphs and Three Families of Self-Referential and Descent Proofs.* https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md
 
 Live page: https://huggingface.co/spaces/garywelz/atap
 
