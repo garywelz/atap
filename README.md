@@ -23,7 +23,7 @@ The Hugging Face Space for this engine is **[huggingface.co/spaces/garywelz/atap
 | | |
 |---|---|
 | **Open questions** | [`docs/research_focus.json`](docs/research_focus.json) — the engine's current questions and frontier, including the limit that the central empirical claim still rests on a small encoded set |
-| **Papers** | [`collaborations/mathematics-database/`](collaborations/mathematics-database/) — current manuscript `proof-graphs.md`, submission packets, and LaTeX rebuild |
+| **Papers** | [`papers/methods/`](papers/methods/) — the methods paper, published on Zenodo (see Citation below), with its PDF. [`collaborations/mathematics-database/`](collaborations/mathematics-database/) — the working manuscript `proof-graphs.md`, submission packets, and LaTeX rebuild |
 
 The chart files and process metadata that the table renders are **not** sourced from this repository. Their source of truth remains the `mathematics-processes-database` folder in the Hugging Face Space tree of `copernicus-web` (a private repo), published on GCS at the browse URL above.
 
@@ -78,11 +78,17 @@ The bridge a specialist on either side is likely to miss is methodological, not 
 
 ## Citation
 
-If you build on this work, cite the current manuscript in this repository:
+If you build on this work, cite the methods paper:
+
+> Welz, G. (2026). *Proof Graphs as Measurements: A Blind, Pre-registered Protocol for Encoding Informal Proofs, with a First Application to Diagonal Arguments.* Preprint, version 1, 30 December 2026; not peer reviewed. Zenodo. [doi.org/10.5281/zenodo.25796646](https://doi.org/10.5281/zenodo.25796646)
+
+All versions: [10.5281/zenodo.25796645](https://doi.org/10.5281/zenodo.25796645). PDF in this repository: [`papers/methods/Welz-2026-proof-graphs-as-measurements-v1.pdf`](papers/methods/Welz-2026-proof-graphs-as-measurements-v1.pdf).
+
+The earlier working manuscript is a separate paper and is still under revision:
 
 > Welz, G. (2026). *Proof Graphs and Three Families of Self-Referential and Descent Proofs: A Graph-Theoretic Representation of Mathematical Justification Structure.* Working manuscript. [github.com/garywelz/atap](https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md)
 
-A prior deposit is on Zenodo ([10.5281/zenodo.21015812](https://doi.org/10.5281/zenodo.21015812)); it predates the August 2026 retitle and three-family revision.
+A prior deposit of that manuscript is on Zenodo ([10.5281/zenodo.21015812](https://doi.org/10.5281/zenodo.21015812)); it predates the August 2026 retitle and three-family revision.
 
 ## License
 
